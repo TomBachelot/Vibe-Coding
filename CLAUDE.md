@@ -10,13 +10,13 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 - **Adresse :** https://vibe-coding-virid-five.vercel.app — interface en français, pas de domaine payant.
 
 ## Méthode (obligatoire pour chaque fonctionnalité)
-1. Pose-moi tes questions avant de coder.
-2. Propose un plan de 5 à 8 étapes, chacune avec son moyen de vérification. Attends ma validation : valider une étape vaut accord pour sa mise en ligne.
-3. Écris le test d'abord, puis le code jusqu'à ce qu'il passe. Ne modifie jamais un test pour le faire passer.
-4. Lance tests et build, montre-moi le résultat, puis sauvegarde sur `main`.
-5. Vérifie en ligne : sur téléphone, avec un 2e compte, avec une saisie bizarre.
-6. Explique ce que tu as changé et pourquoi dans `JOURNAL.md`, rangé par séance du cours. N'y note que les étapes qui font avancer l'appli (mise en ligne, fonctionnalités, sécurité, IA), jamais le rangement ni l'organisation du projet. Ajoute tout choix structurant dans `DECISIONS.md`.
-7. Après 2 corrections ratées, reviens à la dernière version qui marchait et propose une autre approche.
+1. Propose un plan de 5 à 8 étapes, chacune avec son moyen de vérification. Attends ma validation : valider une étape du plan vaut accord pour sa mise en ligne.
+2. Écris le test d'abord, puis le code jusqu'à ce qu'il passe. Ne modifie jamais un test pour le faire passer.
+3. Lance tests et build, montre-moi le résultat, puis sauvegarde sur `main`.
+4. Vérifie en ligne : sur téléphone, avec un 2e compte, avec une saisie bizarre.
+5. Explique ce que tu as changé et pourquoi dans `JOURNAL.md`, rangé par séance du cours. N'y note que les étapes qui font avancer l'appli (mise en ligne, fonctionnalités, sécurité, IA), jamais le rangement ni l'organisation du projet. Ajoute tout choix structurant dans `DECISIONS.md`.
+6. Après 2 corrections ratées, reviens à la dernière version qui marchait et propose une autre approche.
+7. Si on bloque plus de 20 minutes, prépare-moi le message pour le mur des blocages : ce que j'ai fait, ce que j'attendais, ce qui s'est passé, l'erreur complète.
 - Tu écris et testes tout le code : je ne code pas sur mon ordinateur. Tout se fait sur `main`.
 - Comptes de test : **Sam** (propose), **Léa** (cherche), **Intrus** (essaie de lire ce qui ne le regarde pas).
 
@@ -118,21 +118,20 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 - Aucune clé (`sk-ant`, `service_role`, clé Brevo) ni dans le dépôt, historique compris, ni dans les fichiers JavaScript du site en ligne.
 - Un appel quotidien automatique garde le projet Supabase actif.
 
-## Ordre de construction (une étape ne s'ouvre que si la précédente tourne en ligne)
-1. Charte · comptes complets (Brevo, confirmation, mot de passe oublié, URL Vercel) · comptes Sam, Léa et Intrus.
-2. Annonces : publier, modifier, clore, liste, filtres.
-3. Palier 1 complet · notifications · supprimer mon compte.
-4. Les 2 premières IA (CV à l'inscription, rédaction d'annonce) · mentions légales et confidentialité · appel quotidien Supabase · statistiques.
-5. Audit de sécurité (et chasse aux failles du cours) : tout est noté et corrigé dans `FAILLES.md`.
-6. Palier 2 · signalement et modération.
-7. Palier 3 (suggestions de personnes et invitations) · photos.
-8. Avis · finition du design.
-9. Avant la démo : annonces d'exemple étiquetées, vérification des clés dans tout l'historique, dépôt rendu public, code gelé la veille.
-10. Avant l'ouverture au campus : suppression de toutes les annonces, comptes et avis d'exemple.
+## Ordre de construction (un lot ne s'ouvre que si le précédent tourne en ligne)
+- **Lot A (séance 2) :** charte · comptes complets (Brevo, confirmation, mot de passe oublié, URL Vercel) · comptes Sam, Léa et Intrus.
+- **Lot B (séance 2) :** annonces : publier, modifier, clore, liste, filtres.
+- **Lot C (séance 3) :** palier 1 complet · notifications · supprimer mon compte.
+- **Lot D (séance 4) :** les 2 premières IA (CV à l'inscription, rédaction d'annonce) · mentions légales et confidentialité · appel quotidien Supabase · statistiques.
+- **Lot E (séance 5) :** audit de sécurité et chasse aux failles : tout est noté et corrigé dans `FAILLES.md`.
+- **Lot F :** palier 2 · signalement et modération.
+- **Lot G :** palier 3 (suggestions de personnes et invitations) · photos.
+- **Lot H :** avis · finition du design.
+- **Lot I (séance 6) :** annonces d'exemple étiquetées · vérification des clés dans tout l'historique · dépôt rendu public · deux comptes de démo ouverts à l'avance · partage de connexion du téléphone testé · démo répétée 3 fois en ligne · code gelé la veille.
+- **Lot J (après le module) :** suppression de toutes les annonces, comptes et avis d'exemple, puis ouverture au campus.
 - En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On ne rogne jamais sur les règles d'or ni sur les failles.
 
 ## Ce que tu ne fais jamais
-- Pas d'étape tant que la précédente ne tourne pas en ligne.
 - Hors périmètre : paiement, connexion Google, emails de notification, application mobile native, conversations de groupe, domaine payant.
 - Jamais de clé ou de secret dans le code : `ANTHROPIC_API_KEY` et la clé Brevo vivent côté serveur (variables Vercel ou réglages Supabase), sans préfixe `NEXT_PUBLIC_`. La clé `service_role` n'est jamais utilisée par l'appli.
 - Jamais de modification directe de la base : chaque changement est un fichier dans `supabase/migrations/`, sauvegardé sur `main`. Réglages Auth, SMTP, Storage, tâches planifiées et visibilité du dépôt : demandés à part.
