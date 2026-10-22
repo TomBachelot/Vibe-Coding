@@ -5,7 +5,7 @@ export default function Home() {
       <p className="text-lg">
         Propose ce que tu sais faire, trouve ce dont tu as besoin.
       </p>
-      <p className="text-sm opacity-70">Bientôt en ligne sur le campus.</p>
+      <p className="text-sm opacity-70">En ligne sur le campus.</p>
     </main>
   );
 }
