@@ -1,6 +1,6 @@
 # Trokéo — fiche d'identité du projet
 
-Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de réponse et mes garde-fous, dans `.claude/rules/` (chargés automatiquement). À tenir à jour : `JOURNAL.md`, `DECISIONS.md`, `FAILLES.md`.
+Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de réponse et mes garde-fous, dans `.claude/rules/` (chargés automatiquement), et les règles Next.js 16 de @AGENTS.md. À tenir à jour : `JOURNAL.md`, `DECISIONS.md`, `FAILLES.md`.
 
 ## Ce qu'on construit
 - **Objectif :** une appli finie et complète, réellement ouverte aux étudiants du campus après le module.

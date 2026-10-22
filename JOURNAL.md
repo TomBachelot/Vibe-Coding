@@ -120,3 +120,14 @@ Petit lexique :
 - **Point de retour :** la sauvegarde `905d288`, avec l'ancienne fiche.
 - **Vérifié :** aucun fichier de code touché ; test, construction et contrôle du
   code sans erreur ; page en ligne inchangée.
+
+### 13. Le tri avant de coder
+- **Quoi :** la fiche `CLAUDE.md` appelle maintenant `AGENTS.md`, le fichier
+  fourni par Next.js 16. La migration de test est volontairement gardée.
+- **Pourquoi :** Next.js 16 a beaucoup changé ; `AGENTS.md` oblige l'IA à lire la
+  documentation à jour avant de coder, au lieu de se fier à ses souvenirs. La
+  migration de test est déjà enregistrée par Supabase : supprimer le fichier
+  pourrait faire échouer les prochaines migrations.
+- **Point de retour :** la sauvegarde `7cfe14d`, sans cet appel.
+- **Vérifié :** test, construction et contrôle du code sans erreur ; la page
+  d'accueil en ligne affiche le titre et ses deux phrases.
