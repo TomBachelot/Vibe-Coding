@@ -1,0 +1,46 @@
+# Trokéo — décisions et pourquoi
+
+Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a écarté. C'est la base de l'oral.
+
+## Produit
+- **Objectif : appli finie, réellement ouverte au campus.** Le cours parle d'une « vraie application » dont la gagnante sera publiée sur le campus. Écarté : viser le seul palier 1 noté.
+- **Les 3 paliers, dans l'ordre.** Chaque palier ne s'ouvre que si le précédent tourne en ligne (règle du cours). En cas de retard, on retire les avis, puis les photos, puis le palier 3.
+- **Un seul compte qui propose et cherche.** Imposé par le brief.
+- **Le CV est proposé juste après l'inscription, avec un bouton « Passer ».** C'est fidèle au parcours du cours (slide 13) sans bloquer personne.
+- **Le message de la demande de contact est limité à 500 caractères.** Sam sait pourquoi on le contacte, et la règle d'or 3 est testable dès le palier 1.
+- **Les coordonnées révélées sont l'email et le téléphone facultatif.** Le téléphone aide à s'organiser ; le rendre facultatif respecte la minimisation du RGPD.
+- **Les annonces sont visibles sans compte, les coordonnées jamais.** La liste sert de vitrine. C'est la seule exception assumée à « pas de `using (true)` », car ces tables ne contiennent aucune donnée personnelle.
+- **Toute adresse email peut s'inscrire.** Les comptes de test et ceux de la chasse aux failles ne dépendent pas d'une adresse d'école.
+- **Fonctions en plus :** signalement et modération, notifications dans l'appli, photos d'annonce, avis, clore une annonce, suppression de compte.
+
+## IA
+- **IA 1, profil depuis le CV (imposée).** Le PDF est lu puis jeté, et seules les compétences validées sont gardées (minimisation).
+- **IA 2, rédaction d'annonce (inventée).**
+  - Besoin : écrire une bonne annonce est difficile, et une seule zone de texte libre vaut mieux que quatre champs.
+  - Bénéfice : la catégorie est juste, donc la recherche marche.
+  - Contrôle humain : rien n'est publié sans relecture.
+  - Bonus : elle retire toute coordonnée glissée dans le texte, ce qui protège la règle d'or 1.
+- **IA 3, suggestion de personnes (palier 3).**
+  - Fidèle aux « rencontres » du cours : on suggère des personnes, pas seulement des annonces.
+  - La base présélectionne les profils, l'IA classe et explique ses choix.
+  - L'humain invite, et l'invité décide seul de demander le contact. La règle d'or 1 tient donc toujours.
+- **Les 3 IA suivent les mêmes règles :**
+  - réponse imposée en JSON ;
+  - texte fourni traité comme une donnée, jamais comme des instructions (OWASP LLM01) ;
+  - solution sans IA en cas d'échec ;
+  - limites quotidiennes par compte, pour maîtriser le coût et les abus.
+- **Fournisseur : API Anthropic.** Elle lit les PDF directement, donc pas de bibliothèque d'extraction à ajouter.
+
+## Sécurité et données
+- **Coordonnées dans une table à part, protégée par la RLS.** Le cours demande de les protéger « dans la base, pas seulement à l'écran ».
+- **Mot de passe de 12 caractères, avec 4 types de caractères.** C'est la règle de la recommandation CNIL précédente. La CNIL raisonne aujourd'hui en entropie.
+- **Emails d'Auth via Brevo (gratuit, 300 par jour).** Le serveur intégré de Supabase est limité à 2 emails par heure, ce qui empêche la confirmation et le mot de passe oublié.
+- **CV de 4 Mo maximum.** Vercel coupe toute requête vers une fonction au-delà de 4,5 Mo.
+- **Identifiants en UUID, contenu interdit affiché « introuvable ».** La vraie protection reste la RLS.
+- **Statistiques avec Vercel Web Analytics.** L'outil n'utilise pas de cookies, donc pas de bannière de consentement.
+- **Appel quotidien à la base.** Supabase gratuit met en pause un projet inactif 7 jours.
+- **Dépôt GitHub privé, rendu public juste avant la démo,** après une vérification des clés dans tout l'historique.
+
+## Démo
+- **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
+- **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.

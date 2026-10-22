@@ -108,3 +108,15 @@ Petit lexique :
 - **Point de retour :** la sauvegarde `61fde94`, sans ces deux fichiers.
 - **Vérifié :** test, construction et contrôle du code sans erreur ; page en
   ligne inchangée.
+
+### 12. La fiche d'identité complète
+- **Quoi :** `CLAUDE.md` est remplacé par la fiche cadrée en conversation (appli
+  complète, 3 IA, critères vérifiables, ordre de construction). Ajout de
+  `DECISIONS.md` (chaque choix et son pourquoi) et de `FAILLES.md` (registre des
+  failles, au format de la chasse aux failles du cours).
+- **Pourquoi :** l'IA relit cette fiche à chaque demande ; plus elle est précise
+  et vérifiable, moins elle part dans tous les sens. `DECISIONS.md` prépare
+  l'oral, `FAILLES.md` la séance de sécurité.
+- **Point de retour :** la sauvegarde `905d288`, avec l'ancienne fiche.
+- **Vérifié :** aucun fichier de code touché ; test, construction et contrôle du
+  code sans erreur ; page en ligne inchangée.
