@@ -1,12 +1,12 @@
 # Journal du projet Trokéo
 
-Ce journal raconte chaque étape du projet en mots simples : **ce qu'on a fait**,
-**pourquoi**, et **comment on a vérifié que ça marche**.
-Les étapes sont dans l'ordre, de la plus ancienne à la plus récente.
+Ce journal raconte chaque étape qui fait avancer l'appli, rangée par séance du
+cours, en mots simples : **ce qu'on a fait**, **pourquoi**, et **comment on a
+vérifié que ça marche**.
 
 Petit lexique :
 - **Sauvegarde** (un « commit ») : une photo du projet à un instant donné, rangée
-  sur GitHub. Chaque sauvegarde a un code, par exemple `3fd77cb`, qui permet
+  sur GitHub. Chaque sauvegarde a un code, par exemple `905d288`, qui permet
   d'y revenir.
 - **Mise en ligne** (un « déploiement ») : Vercel fabrique le site à partir de la
   dernière sauvegarde et le publie sur l'adresse publique.
@@ -14,7 +14,7 @@ Petit lexique :
 
 ---
 
-## 22 octobre 2026 — Séance 2 : mise en place de l'environnement
+## Séance 1 — L'appli en ligne
 
 ### 1. La fiche d'identité
 - **Quoi :** un fichier `CLAUDE.md` qui décrit l'appli Trokéo : pour qui, quel
@@ -22,7 +22,7 @@ Petit lexique :
 - **Pourquoi :** l'IA le relit à chaque demande. Sans lui, elle part dans tous
   les sens (méthode du cours, séance 1).
 - **Vérifié :** le fichier est bien à la racine du projet sur GitHub.
-- **Note :** c'est un premier jet, à retravailler.
+- **Note :** c'est un premier jet, complété à la séance 2 (étape 9).
 
 ### 2. Le projet de départ
 - **Quoi :** un projet Next.js (l'outil qui fabrique le site), écrit en
@@ -77,57 +77,29 @@ Petit lexique :
 - **Pourquoi :** avec le déploiement automatique, un changement fait directement
   risquerait d'être appliqué deux fois.
 
-### 8. La checklist Vercel
-- **Quoi :** les suggestions de Vercel ont été traitées (5/5) : domaine payant,
-  prévisualisations, statistiques et option payante ont été volontairement
-  ignorés.
-- **Pourquoi :** l'adresse Vercel suffit pour le cours, on travaille uniquement
-  sur `main`, et les statistiques de visite viendront après le palier 1.
+---
 
-### 9. Le nettoyage du projet
-- **Quoi :** suppression de 5 images d'exemple du dossier `public/`, livrées avec
-  Next.js et jamais utilisées.
-- **Pourquoi :** garder un projet propre, où chaque fichier a une raison d'être.
-- **Point de retour :** la sauvegarde `3fd77cb`, qui contient encore ces images.
-- **Vérifié :** aucune référence à ces images dans le code ; test, construction
-  et contrôle du code sans erreur ; page en ligne inchangée.
+## Séance 2 — Le cadrage avant de coder
 
-### 10. Ce journal
-- **Quoi :** création de ce fichier.
-- **Pourquoi :** pouvoir comprendre et expliquer chaque action du projet, et
-  montrer la méthode de travail (30 % de la note).
-
-### 11. Mes règles de travail, permanentes pour Claude Code
-- **Quoi :** ajout de deux fichiers dans `.claude/rules/` : `methode.md` (comment
-  Claude doit répondre : reformuler, poser les QCM, justifier ses choix) et
+### 8. Mes règles de travail pour Claude Code
+- **Quoi :** deux fichiers dans `.claude/rules/` : `methode.md` (comment Claude
+  doit répondre : reformuler, poser les QCM, justifier ses choix) et
   `garde-fous.md` (ne jamais casser ce qui est validé sans alerte et accord).
-- **Pourquoi :** Claude Code charge ce dossier au début de chaque session, et
-  seulement pour ce projet. Plus besoin de recoller ces règles à chaque fois.
-  Les conversations de réflexion, elles, utilisent les instructions du projet
-  Trokéo dans claude.ai.
-- **Point de retour :** la sauvegarde `61fde94`, sans ces deux fichiers.
+- **Pourquoi :** le cours demande de garder la main sur l'IA. Claude Code charge
+  ce dossier au début de chaque session, pour ce projet seulement.
 - **Vérifié :** test, construction et contrôle du code sans erreur ; page en
   ligne inchangée.
 
-### 12. La fiche d'identité complète
-- **Quoi :** `CLAUDE.md` est remplacé par la fiche cadrée en conversation (appli
-  complète, 3 IA, critères vérifiables, ordre de construction). Ajout de
+### 9. La fiche d'identité complète
+- **Quoi :** `CLAUDE.md` est remplacé par la fiche cadrée en conversation : appli
+  complète, 3 paliers, 3 IA, critères vérifiables, ordre de construction. Elle
+  fait aussi lire `AGENTS.md`, les règles de Next.js 16. Ajout de
   `DECISIONS.md` (chaque choix et son pourquoi) et de `FAILLES.md` (registre des
   failles, au format de la chasse aux failles du cours).
-- **Pourquoi :** l'IA relit cette fiche à chaque demande ; plus elle est précise
-  et vérifiable, moins elle part dans tous les sens. `DECISIONS.md` prépare
-  l'oral, `FAILLES.md` la séance de sécurité.
+- **Pourquoi :** plus la fiche est précise et vérifiable, moins l'IA part dans
+  tous les sens. Next.js 16 a beaucoup changé : `AGENTS.md` oblige l'IA à lire la
+  documentation à jour. `DECISIONS.md` prépare l'oral, `FAILLES.md` la séance
+  de sécurité.
 - **Point de retour :** la sauvegarde `905d288`, avec l'ancienne fiche.
 - **Vérifié :** aucun fichier de code touché ; test, construction et contrôle du
   code sans erreur ; page en ligne inchangée.
-
-### 13. Le tri avant de coder
-- **Quoi :** la fiche `CLAUDE.md` appelle maintenant `AGENTS.md`, le fichier
-  fourni par Next.js 16. La migration de test est volontairement gardée.
-- **Pourquoi :** Next.js 16 a beaucoup changé ; `AGENTS.md` oblige l'IA à lire la
-  documentation à jour avant de coder, au lieu de se fier à ses souvenirs. La
-  migration de test est déjà enregistrée par Supabase : supprimer le fichier
-  pourrait faire échouer les prochaines migrations.
-- **Point de retour :** la sauvegarde `7cfe14d`, sans cet appel.
-- **Vérifié :** test, construction et contrôle du code sans erreur ; la page
-  d'accueil en ligne affiche le titre et ses deux phrases.

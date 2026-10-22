@@ -15,7 +15,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 3. Écris le test d'abord, puis le code jusqu'à ce qu'il passe. Ne modifie jamais un test pour le faire passer.
 4. Lance tests et build, montre-moi le résultat, puis sauvegarde sur `main`.
 5. Vérifie en ligne : sur téléphone, avec un 2e compte, avec une saisie bizarre.
-6. Explique ce que tu as changé et pourquoi dans `JOURNAL.md` ; ajoute tout choix structurant dans `DECISIONS.md`.
+6. Explique ce que tu as changé et pourquoi dans `JOURNAL.md`, rangé par séance du cours. N'y note que les étapes qui font avancer l'appli (mise en ligne, fonctionnalités, sécurité, IA), jamais le rangement ni l'organisation du projet. Ajoute tout choix structurant dans `DECISIONS.md`.
 7. Après 2 corrections ratées, reviens à la dernière version qui marchait et propose une autre approche.
 - Tu écris et testes tout le code : je ne code pas sur mon ordinateur. Tout se fait sur `main`.
 - Comptes de test : **Sam** (propose), **Léa** (cherche), **Intrus** (essaie de lire ce qui ne le regarde pas).
