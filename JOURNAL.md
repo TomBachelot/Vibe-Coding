@@ -96,3 +96,15 @@ Petit lexique :
 - **Quoi :** création de ce fichier.
 - **Pourquoi :** pouvoir comprendre et expliquer chaque action du projet, et
   montrer la méthode de travail (30 % de la note).
+
+### 11. Mes règles de travail, permanentes pour Claude Code
+- **Quoi :** ajout de deux fichiers dans `.claude/rules/` : `methode.md` (comment
+  Claude doit répondre : reformuler, poser les QCM, justifier ses choix) et
+  `garde-fous.md` (ne jamais casser ce qui est validé sans alerte et accord).
+- **Pourquoi :** Claude Code charge ce dossier au début de chaque session, et
+  seulement pour ce projet. Plus besoin de recoller ces règles à chaque fois.
+  Les conversations de réflexion, elles, utilisent les instructions du projet
+  Trokéo dans claude.ai.
+- **Point de retour :** la sauvegarde `61fde94`, sans ces deux fichiers.
+- **Vérifié :** test, construction et contrôle du code sans erreur ; page en
+  ligne inchangée.
