@@ -15,3 +15,4 @@
 - Pas de bonus (messagerie, suggestions) tant que le palier 1 ne tourne pas en ligne.
 - Pas de travail de design tant que la fonctionnalité ne marche pas.
 - Jamais de clé d'API ou de secret dans le code : tout passe par les variables Vercel.
+- Jamais de modification directe de la base Supabase : chaque changement est un fichier dans `supabase/migrations/`, sauvegardé sur `main`, que Supabase applique tout seul.
