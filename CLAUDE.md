@@ -145,3 +145,4 @@ Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV �
 ## Éléments validés (protégés)
 1. La page d'accueil en ligne (titre Trokéo + 2 phrases).
 2. La chaîne GitHub ↔ Vercel ↔ Supabase et ses réglages (accès limité au dépôt, variables Production, migrations auto depuis `main`, protection Vercel désactivée).
+3. La direction visuelle : `design/CHARTE.md` et les 8 maquettes de `design/maquettes/` (thème sombre et thème clair, bouton soleil/lune, espacements de l'accueil). Base de la charte unique du lot A.

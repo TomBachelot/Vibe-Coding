@@ -41,6 +41,11 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Appel quotidien à la base.** Supabase gratuit met en pause un projet inactif 7 jours.
 - **Dépôt GitHub privé, rendu public juste avant la démo,** après une vérification des clés dans tout l'historique.
 
+## Design
+- **Direction inspirée de Crush : verre dépoli, mot TROKÉO géant, objets 3D liés à l'appli** (pièce de troc + un objet par catégorie). Le contenu reste sur des feuilles blanches pour la lisibilité. Détail : `design/CHARTE.md`.
+- **Deux thèmes, sombre et clair, avec un bouton soleil/lune.** Au premier lancement, le thème suit le réglage de l'appareil (`prefers-color-scheme`, recommandé par Apple), puis le choix est mémorisé sur l'appareil. Écarté : un seul thème imposé.
+- **Accessibilité visée : WCAG 2.1 AA.** Contraste 4,5:1 pour le texte, 3:1 pour les éléments graphiques, cibles de 44 px, bouton pause pour les animations.
+
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
 - **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.

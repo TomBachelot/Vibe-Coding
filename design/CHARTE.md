@@ -1,0 +1,102 @@
+# Trokéo — charte graphique (validée)
+
+Ce fichier décrit le design validé. Il sert de référence pour coder la charte unique de l'appli (lot A) : un seul fichier de styles avec deux jeux de couleurs.
+
+- **Maquettes source :** `design/maquettes/` (8 écrans, format Claude Design). Elles sont lisibles comme du code, mais ne s'affichent que dans le canevas.
+- **Canevas en ligne (privé) :** https://claude.ai/artifact/A6ohv3QQQt1ZNDjtrVbZRF
+- **Rangée « Version actuelle » = thème sombre** (`Main`, `AccueilMobile`, `Annonces`, `Demande`). **Rangée « Version claire » = thème clair** (fichiers `…Clair`).
+
+## Direction
+- Inspiration Crush : grand mot TROKÉO en verre, fond en verre dépoli, objets 3D flottants en temps réel.
+- Les objets 3D parlent de l'appli : une pièce de troc (deux flèches) au centre, puis un objet par catégorie. Appareil photo = Photo, ordinateur = Dev, clé = Logement/coloc, voiture = Covoiturage, bouton lecture = Vidéo.
+- Peu de texte. Une seule action principale par écran, en citron.
+- Le contenu (listes, fiches, formulaires) est toujours posé sur une feuille blanche, dans les deux thèmes.
+
+## Deux thèmes
+- **Au premier lancement :** le thème suit le réglage de l'appareil (`prefers-color-scheme`).
+- **Bouton soleil/lune dans l'en-tête** (44 px). Son nom accessible est « Passer en thème clair » ou « Passer en thème sombre ». Le choix est mémorisé sur l'appareil.
+- **Place du bouton :**
+  - ordinateur : à gauche de « Se connecter » ;
+  - téléphone : à droite, à côté du menu ;
+  - écrans de l'appli : à côté de la cloche ;
+  - fiche demande : en haut à droite, en face du retour.
+
+## Polices (Google Fonts)
+| Usage | Police | Détail |
+|---|---|---|
+| Titres, mot TROKÉO, étiquettes | Barlow Condensed 500/600/700 | Majuscules, interlettrage 0,01–0,06 em |
+| Texte, boutons | Inter Tight 300/400/500/600 | Accroche « Troque tes talents. » en 300 |
+
+**Tailles :**
+- accroche : 30–48 px sur ordinateur, 28 px sur téléphone ;
+- titre d'écran : 52 px (Annonces) ou 34 px (fiche) ;
+- texte : 15–16 px ;
+- mentions : 12–13 px minimum.
+
+## Couleurs communes
+| Rôle | Valeur |
+|---|---|
+| Citron (action principale, 1 par écran) | `#DDF450`, texte `#13231A` |
+| Vert profond (boutons secondaires pleins, badges, onglet actif) | `#3B6145`, texte blanc |
+| Texte principal sur blanc | `#13231A` |
+| Texte secondaire sur blanc | `#4A5A4E` |
+| Étiquette « Je propose » | `#3B6145` |
+| Étiquette « Je cherche » | `#6B5320` |
+| Surfaces douces | `#F3F6F1` (citation), `#EEF3EC` (onglets) |
+| Bordures | `#E3E9E1`, `#DDE5DA` |
+| Texte indicatif des champs | `#5B6B5F` |
+| Vignette « Je propose » (dégradé) | `#FFFFFF → #E3EFDF → #CFE3CA` |
+| Vignette « Je cherche » (dégradé) | `#FFFFFF → #F6EEDC → #EADBB8` |
+
+## Thème sombre (version actuelle)
+| Rôle | Valeur |
+|---|---|
+| Fond extérieur | `#24452F → #0F1F16` |
+| Carte d'accueil (dégradé radial) | `#A3C9A4 → #7FA984 → #5C8562 → #3F6447 → #2E4E36` |
+| Mot TROKÉO en verre | `#2F6A42 → #3E7D51 → #2A5A39`, reflet blanc et citron |
+| Texte sur fond vert | `#FFFFFF` |
+| Bouton contour | bord blanc 85 %, fond `rgba(15,31,22,0.22)` |
+| Barre du bas (téléphone) | `#13231A`, liens inactifs `#C9D8C6` |
+| Bouton « Laisser un avis » | `#13231A` |
+
+## Thème clair
+| Rôle | Valeur |
+|---|---|
+| Fond extérieur | `#F7FAF4 → #DFEADB` |
+| Carte d'accueil (dégradé radial) | `#FFFFFF → #EEF6EB → #D9EAD5 → #C7DFC3 → #B6D4B2` |
+| Mot TROKÉO en verre | `#A9CDA9 → #8DBA8F → #79A97C`, contour blanc |
+| Texte sur fond clair | `#13231A` |
+| Bouton contour | bord `#13231A`, fond blanc 50 % |
+| Champ de recherche | bord `#5B7A60` 1,5 px |
+| Pastille de la cloche | `#3B6145`, texte blanc |
+| Barre du bas (téléphone) | blanc 82 % en verre, bord `#C6D6C2`, liens inactifs `#3F5046`, bouton + citron bordé `#13231A` |
+| Flèches « Voir l'annonce », bouton « Laisser un avis » | `#3B6145` |
+
+## Formes
+- **Boutons principaux :** pilule (`border-radius: 999px`), 56 px de haut sur téléphone, 60 px sur ordinateur.
+- **Boutons ronds :** 44 px (pause, thème, menu, cloche, retour, flèches).
+- **Grandes cartes et feuilles :** coins 30 px. **Vignettes :** 64 px, coins 16 px.
+
+## 3D (Three.js, dépendance à valider au lot A)
+- **Matériaux brillants** (`MeshPhysicalMaterial` avec vernis et irisation) et éclairage d'ambiance `RoomEnvironment`.
+- **Thème sombre :** corps nacrés `#F5F8F2`, accents sauge `#8FB592`, citron `#DDF450`, vert foncé `#24472F`, verre `#14281B`.
+- **Thème clair :** corps `#3B6145` et accents nacrés, pour rester lisibles sur fond clair.
+- **Vignettes des listes :** objets foncés (`#3B6145`, olive `#4F6409`, `#1F3B2A`) sur les vignettes pastel, contraste d'au moins 3:1. Elles sont calculées une seule fois en image.
+- **Si la 3D ne charge pas :** la page reste complète sans elle.
+
+## Accessibilité (vérifiée sur les maquettes)
+- **Contrastes mesurés :**
+  - citron + `#13231A` : 13,35:1 ;
+  - blanc sur `#3B6145` : 7,04:1 ;
+  - `#6B5320` sur blanc : 7,28:1 ;
+  - `#4A5A4E` sur blanc : 7,33:1 ;
+  - `#13231A` sur fond clair : 11,23:1 ;
+  - bord de recherche : 3,61:1 ;
+  - liens inactifs clairs : 8,58:1 ;
+  - liens inactifs sombres : 11,01:1.
+- **Cible :** 4,5:1 pour le texte, 3:1 pour le grand texte et les éléments graphiques (WCAG 1.4.3 et 1.4.11).
+- **Focus visible :** `outline: 3px solid #DDF450; outline-offset: 3px; box-shadow: 0 0 0 7px #13231A`.
+- **Cibles tactiles :** 44 px minimum.
+- **Animations :** bouton pause pour celles qui durent plus de 5 s (WCAG 2.2.2), et arrêt si l'appareil demande moins de mouvement (`prefers-reduced-motion`).
+- **Éléments décoratifs :** le mot géant, la 3D et les vignettes sont masqués aux lecteurs d'écran (`aria-hidden`).
+- **Liens « Voir l'annonce » :** un nom complet, par exemple « Voir l'annonce : … ».
