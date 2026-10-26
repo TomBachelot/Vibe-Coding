@@ -119,17 +119,85 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 - Un appel quotidien automatique garde le projet Supabase actif.
 
 ## Ordre de construction (un lot ne s'ouvre que si le précédent tourne en ligne)
-- **Lot A (séance 2) :** charte · comptes complets (Brevo, confirmation, mot de passe oublié, URL Vercel) · comptes Sam, Léa et Intrus.
-- **Lot B (séance 2) :** annonces : publier, modifier, clore, liste, filtres.
-- **Lot C (séance 3) :** palier 1 complet · notifications · supprimer mon compte.
-- **Lot D (séance 4) :** les 2 premières IA (CV à l'inscription, rédaction d'annonce) · mentions légales et confidentialité · appel quotidien Supabase · statistiques.
-- **Lot E (séance 5) :** audit de sécurité et chasse aux failles : tout est noté et corrigé dans `FAILLES.md`.
-- **Lot F :** palier 2 · signalement et modération.
-- **Lot G :** palier 3 (suggestions de personnes et invitations) · photos.
-- **Lot H :** avis · finition du design.
-- **Lot I (séance 6) :** annonces d'exemple étiquetées · vérification des clés dans tout l'historique · dépôt rendu public · deux comptes de démo ouverts à l'avance · partage de connexion du téléphone testé · démo répétée 3 fois en ligne · code gelé la veille.
-- **Lot J (après le module) :** suppression de toutes les annonces, comptes et avis d'exemple, puis ouverture au campus.
-- En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On ne rogne jamais sur les règles d'or ni sur les failles.
+Chaque lot est découpé en petits morceaux (A1, A2…). On construit **un seul morceau à la fois**, à fond : il est testé, mis en ligne et validé par moi (écran, téléphone, comptes de test) avant de passer au suivant. Une conversation par lot.
+
+**Lot A (séance 2) : charte, accueil, comptes**
+- A1 Charte (un seul fichier : couleurs, polices, boutons) + nouvelle page d'accueil en thème sombre, sans 3D (remplace l'accueil validé : accord à redemander).
+- A2 Objets 3D de l'accueil (Three.js, accord à demander) : bouton pause, mouvement réduit, page complète si la 3D ne charge pas.
+- A3 Thème clair + bouton soleil/lune (suit le réglage de l'appareil, choix mémorisé).
+- A4 Inscription : prénom, email avec arobase, mot de passe 12 car. et 4 types (`motdepasse12` refusé).
+- A5 Emails via Brevo : compte actif seulement après clic de confirmation, lien vers l'adresse Vercel.
+- A6 Connexion, déconnexion, reconnexion : le compte existe toujours.
+- A7 Mot de passe oublié (lien vers l'adresse Vercel).
+- A8 Comptes de test Sam, Léa et Intrus.
+
+**Lot B (séance 2) : annonces**
+- B1 Table des annonces et sa RLS (lisible si ouverte, modifiable par son auteur seul), tests Sam et Intrus.
+- B2 Publier : titre 5–80, description 20–1 000, catégorie de la liste ; toujours là après rechargement.
+- B3 Liste sans compte et fiche d'annonce : `<script>` affiché en texte, emojis et accents ; états vide, chargement, erreur.
+- B4 Filtres type et catégorie.
+- B5 Modifier mon annonce (Intrus échoue).
+- B6 Clore (« pourvue » disparaît de la liste) et supprimer (Intrus échoue).
+
+**Lot C (séance 3) : palier 1, notifications, suppression du compte**
+- C1 Table des coordonnées et sa RLS + « Mon profil » : téléphone (refuse `12345`, accepte 06/07 et +33), apparaître dans les suggestions.
+- C2 Demander le contact : sans compte → connexion ; message 500 car. ; Léa prévenue ; impossible sur sa propre annonce, deux fois, ou après un refus.
+- C3 Mes demandes reçues et envoyées (restent visibles si l'annonce est pourvue) ; Intrus : 0 ligne et « introuvable ».
+- C4 Accepter ou refuser.
+- C5 Coordonnées après accord seulement (ni écran, ni onglet Réseau, ni requête directe avant) ; tests des règles d'or avec Sam, Léa et Intrus.
+- C6 Badge de notifications (demande, acceptation), qui disparaît une fois ouvert.
+- C7 Supprimer mon compte : tout est effacé, plus de reconnexion possible.
+
+**Lot D (séance 4) : les 2 premières IA et l'administratif**
+- D1 Après l'inscription : compétences à la main, bouton « Passer ».
+- D2 IA du CV : PDF ≤ 4 Mo → compétences → relecture → « Valider » ; PDF jamais stocké ; les 3 CV de test passent.
+- D3 IA du CV : limite 5 par jour ; panne ou plus de 20 s → message clair et saisie manuelle.
+- D4 IA de rédaction : texte en vrac → formulaire pré-rempli ; les 3 phrases de test passent, aucune coordonnée.
+- D5 IA de rédaction : limite 20 par jour ; solution sans IA en cas de panne.
+- D6 Pages Mentions légales et Confidentialité.
+- D7 Appel quotidien automatique qui garde Supabase actif.
+- D8 Statistiques sans cookie (Vercel Web Analytics, dépendance à accepter).
+
+**Lot E (séance 5) : audit de sécurité, tout noté et corrigé dans `FAILLES.md`**
+- E1 RLS : chaque table et chaque stockage en « RLS enabled », aucun `using (true)` hors exceptions documentées.
+- E2 Attaques depuis Intrus : requêtes directes, identifiants dans l'adresse, onglet Réseau.
+- E3 Aucune clé dans le dépôt, l'historique ou le site en ligne.
+- E4 Injections : code dans les champs, instructions cachées pour l'IA.
+- E5 Robustesse : réseau coupé, 375 px, clavier, contrastes.
+
+**Lot F : palier 2, signalement et modération**
+- F1 Table des messages et sa RLS : seulement après accord, lisible par les deux participants ; Intrus : 0 ligne.
+- F2 Écran de conversation, messages de 1 000 car. maximum.
+- F3 Temps réel (sans recharger) + badge message.
+- F4 Signaler une annonce : une seule fois, motif de la liste.
+- F5 Masquage automatique à 3 signalements de comptes différents.
+- F6 Écran de modération (moi seul) ; un non-modérateur est refusé par la base.
+
+**Lot G : palier 3 et photos**
+- G1 Présélection par la base : jamais l'auteur, jamais un profil qui a refusé, aucune coordonnée.
+- G2 Classement par l'IA : 5 max avec une raison ; instructions cachées ignorées ; limite 20 par jour.
+- G3 IA en panne : la liste triée par catégorie s'affiche quand même.
+- G4 Inviter : une fois par personne et par annonce, badge ; l'invité peut ignorer.
+- G5 Photo d'annonce : JPEG, PNG ou WebP ≤ 2 Mo ; un faux .jpg est refusé.
+- G6 Position GPS retirée ; Intrus ne peut ni modifier ni supprimer la photo de Sam.
+
+**Lot H : avis et finition**
+- H1 Laisser un avis : demande acceptée, une seule fois, note de 1 à 5, 300 car. max.
+- H2 Ni se noter soi-même, ni modifier l'avis d'un autre ; avis affichés sur le profil public.
+- H3 Tous les écrans à la charte, avec leurs états vide, chargement, erreur.
+- H4 Vérification de tous les écrans : 375 px, clavier, contrastes.
+
+**Lot I (séance 6) : démo**
+- I1 Annonces d'exemple étiquetées « Exemple ».
+- I2 Vérification des clés dans tout l'historique, puis dépôt rendu public.
+- I3 Deux comptes de démo ouverts à l'avance, partage de connexion du téléphone testé.
+- I4 Démo répétée 3 fois en ligne, code gelé la veille.
+
+**Lot J (après le module) : ouverture**
+- J1 Suppression de toutes les annonces, comptes et avis d'exemple.
+- J2 Ouverture au campus.
+
+En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On ne rogne jamais sur les règles d'or ni sur les failles.
 
 ## Ce que tu ne fais jamais
 - Hors périmètre : paiement, connexion Google, emails de notification, application mobile native, conversations de groupe, domaine payant.

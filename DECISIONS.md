@@ -5,6 +5,7 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 ## Produit
 - **Objectif : appli finie, réellement ouverte au campus.** Le cours parle d'une « vraie application » dont la gagnante sera publiée sur le campus. Écarté : viser le seul palier 1 noté.
 - **Les 3 paliers, dans l'ordre.** Chaque palier ne s'ouvre que si le précédent tourne en ligne (règle du cours). En cas de retard, on retire les avis, puis les photos, puis le palier 3.
+- **Construction en petits morceaux (A1, A2…), un seul à la fois, validé en ligne avant le suivant.** Les petits lots réduisent les pannes et facilitent la relecture (DORA, *Working in small batches* ; étude SmartBear/Cisco : moins d'erreurs repérées au-delà de 200 à 400 lignes relues d'un coup). La page d'accueil passe en premier (A1), comme vitrine.
 - **Un seul compte qui propose et cherche.** Imposé par le brief.
 - **Le CV est proposé juste après l'inscription, avec un bouton « Passer ».** C'est fidèle au parcours du cours (slide 13) sans bloquer personne.
 - **Le message de la demande de contact est limité à 500 caractères.** Sam sait pourquoi on le contacte, et la règle d'or 3 est testable dès le palier 1.
