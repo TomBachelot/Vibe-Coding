@@ -114,6 +114,12 @@ describe("charte unique (src/app/globals.css)", () => {
     expect(rond).toMatch(/height:\s*44px/);
   });
 
+  test("le mot géant laisse la place à l'accent du É (zone peinte agrandie vers le haut, mot immobile)", () => {
+    const mot = charte.match(/\.mot-geant\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(mot).toMatch(/padding-top:\s*0\.2em/);
+    expect(mot).toMatch(/margin-top:\s*-0\.2em/);
+  });
+
   test("montre le focus clavier comme le veut la charte", () => {
     expect(charte).toMatch(
       /:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--color-citron\);[^}]*outline-offset:\s*3px;[^}]*box-shadow:\s*0 0 0 7px var\(--color-encre\);/,

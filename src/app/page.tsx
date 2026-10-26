@@ -30,9 +30,9 @@ export default function Home() {
         </header>
 
         <main className="relative z-[1] flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[1fr_auto] md:gap-x-4">
-          {/* Téléphone : le premier écran s'arrête à la pastille (hauteur de l'écran moins l'en-tête de 62 px).
+          {/* Téléphone : le premier écran s'arrête à « J’ai déjà un compte » (hauteur de l'écran moins l'en-tête de 62 px).
               Ordinateur : ce bloc s'efface (display: contents) et la grille range tout sur un seul écran. */}
-          <div className="flex flex-col max-md:min-h-[calc(100svh-62px)] md:contents">
+          <div className="flex flex-col pb-4 max-md:min-h-[calc(100svh-62px)] md:contents">
             <div className="flex flex-1 flex-col justify-center md:col-span-2">
               <div className="flex flex-1 flex-col items-center justify-center py-6 md:flex-none md:py-0">
                 <h1 className="halo apparition">
@@ -60,18 +60,10 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-
-            <p className="pastille apparition apparition-3 mt-4 mb-6 flex items-center gap-2 self-center text-[13px] md:mt-[22px] md:mb-0 md:text-[15px]">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="size-[14px] md:size-[18px]">
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-              Coordonnées cachées jusqu’à ton accord
-            </p>
           </div>
 
           {/* Téléphone : sous le premier écran. Ordinateur : en bas à droite, sans les phrases. */}
-          <section aria-labelledby="titre-etapes" className="apparition apparition-3 pt-10 md:mt-[22px] md:self-center md:pt-0">
+          <section aria-labelledby="titre-etapes" className="apparition apparition-3 pt-10 md:col-start-2 md:mt-[22px] md:self-center md:pt-0">
             <h2 id="titre-etapes" className="titre-section md:sr-only">
               Comment ça marche
             </h2>

@@ -138,3 +138,7 @@ Petit lexique :
   puis le pied de page. Vérifié : 28 tests ; le premier écran s'arrête bien
   à la pastille (iPhone SE compris) ; textes au-dessus de 5,4:1 ; ordinateur
   identique au pixel près à la version validée.
+- **Troisième retouche :**
+  - **Mention retirée :** « Coordonnées cachées jusqu'à ton accord » disparaît de l'accueil, sur téléphone et sur ordinateur. Elle n'est pas obligatoire et l'étape 03 dit la même chose.
+  - **Accent du É réparé :** il n'était rempli qu'à moitié. Le mot a des lignes très serrées, et le remplissage brillant s'arrêtait en haut du mot, sous le haut de l'accent. La zone de remplissage monte maintenant un peu plus haut, sans déplacer le mot.
+  - **Vérifié :** 29 tests passent. Sur ordinateur, seuls l'accent, le brillant voisin et la ligne retirée changent ; les 3 étapes restent en bas à droite.

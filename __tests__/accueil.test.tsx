@@ -76,9 +76,11 @@ describe("page d'accueil", () => {
     expect(textes[2]).toContain("Après accord, chacun voit les coordonnées de l’autre.");
   });
 
-  test("rappelle que les coordonnées restent cachées", () => {
+  test("la mention « Coordonnées cachées » est retirée ; l'étape 03 garde le message", () => {
     render(<Home />);
-    expect(screen.getByText("Coordonnées cachées jusqu’à ton accord")).toBeDefined();
+    expect(screen.queryByText("Coordonnées cachées jusqu’à ton accord")).toBeNull();
+    const etapes = within(screen.getByRole("list", { name: "Comment ça marche" })).getAllByRole("listitem");
+    expect(etapes[2].textContent).toContain("Après accord, chacun voit les coordonnées de l’autre.");
   });
 
   test("le menu du téléphone contient Annonces, Comment ça marche et Se connecter", () => {
