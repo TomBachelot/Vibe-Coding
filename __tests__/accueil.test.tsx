@@ -65,6 +65,17 @@ describe("page d'accueil", () => {
     expect(textes[2]).toContain("Échange");
   });
 
+  test("« Comment ça marche » a un titre et explique chaque étape en une phrase", () => {
+    render(<Home />);
+    expect(screen.getByRole("heading", { level: 2, name: "Comment ça marche" })).toBeDefined();
+    const textes = within(screen.getByRole("list", { name: "Comment ça marche" }))
+      .getAllByRole("listitem")
+      .map((li) => li.textContent);
+    expect(textes[0]).toContain("Ce que tu sais faire, ou ce que tu cherches.");
+    expect(textes[1]).toContain("Demande le contact sur une annonce qui t’intéresse.");
+    expect(textes[2]).toContain("Après accord, chacun voit les coordonnées de l’autre.");
+  });
+
   test("rappelle que les coordonnées restent cachées", () => {
     render(<Home />);
     expect(screen.getByText("Coordonnées cachées jusqu’à ton accord")).toBeDefined();

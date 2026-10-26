@@ -131,3 +131,10 @@ Petit lexique :
   feuille blanche descend jusqu'en bas. La charte (`design/CHARTE.md`) note ce
   changement. Vérifié : 27 tests, carte à 100 % de l'écran à 375 et 390 px,
   aucun fond visible autour, tous les textes au-dessus de 5,4:1.
+- **Deuxième retouche, sur téléphone :** sous les boutons, tout était collé et
+  se ressemblait. Le premier écran ne garde que l'essentiel : les boutons, le
+  lien « J'ai déjà un compte » souligné et une pastille avec le cadenas. En
+  faisant défiler, on trouve « Comment ça marche », avec une phrase par étape,
+  puis le pied de page. Vérifié : 28 tests ; le premier écran s'arrête bien
+  à la pastille (iPhone SE compris) ; textes au-dessus de 5,4:1 ; ordinateur
+  identique au pixel près à la version validée.

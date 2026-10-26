@@ -82,6 +82,10 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Téléphone :** la carte verte va bord à bord et occupe toute la hauteur de l'écran (`100svh`), sans coins arrondis ni fond autour.
 - **Ordinateur :** la carte occupe toute la fenêtre, avec une marge de 16 px et des coins de 36 px.
 - **Pied de page** (« Trokéo — l'entraide du campus », Mentions légales, Confidentialité) : dans la carte, en bas, sous un filet blanc à 15 % ; centré sur téléphone.
+- **Agencement sur téléphone :**
+  - le premier écran montre TROKÉO, l'accroche, les 2 boutons, « J'ai déjà un compte » (souligné) et la pastille cadenas, en verre ;
+  - en faisant défiler : « Comment ça marche », avec les 3 étapes expliquées chacune en une phrase dans un cadre en verre, puis le pied de page ;
+  - les lumières de la carte restent calées sur le premier écran.
 - **Lumière de la carte :** un halo centré sur le mot géant, pour que l'accroche reste sur le vert foncé (5,5:1 au lieu de 2,6:1 sur téléphone).
 - **Écrans de l'appli sur téléphone :** la feuille blanche descend jusqu'en bas de l'écran, seuls les coins du haut sont arrondis (comme les maquettes `Annonces` et `Demande`).
 
