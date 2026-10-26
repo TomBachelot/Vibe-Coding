@@ -211,6 +211,12 @@ En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On
 Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA de rédaction → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, coordonnées visibles → conversation → avis.
 
 ## Éléments validés (protégés)
-1. La page d'accueil en ligne (titre Trokéo + 2 phrases).
+1. La page d'accueil en ligne (A1) :
+   - thème sombre, carte verte plein écran (bord à bord sur téléphone, toute la fenêtre sur ordinateur) ;
+   - sur téléphone, un premier écran épuré, puis « Comment ça marche » et le pied de page en faisant défiler ;
+   - sans la mention « Coordonnées cachées » ;
+   - détail dans `design/CHARTE.md`, section « Accueil plein écran ».
 2. La chaîne GitHub ↔ Vercel ↔ Supabase et ses réglages (accès limité au dépôt, variables Production, migrations auto depuis `main`, protection Vercel désactivée).
 3. La direction visuelle : `design/CHARTE.md` et les 8 maquettes de `design/maquettes/` (thème sombre et thème clair, bouton soleil/lune, espacements de l'accueil). Base de la charte unique du lot A.
+4. La charte unique `src/app/globals.css` (couleurs, polices hébergées avec le site, boutons, focus clavier) et ses tests `__tests__/charte.test.ts`.
+5. Les pages « Bientôt » (`/inscription`, `/connexion`, `/annonces`, `/mentions-legales`, `/confidentialite`) : provisoires, chacune remplacée par son morceau à la même adresse.

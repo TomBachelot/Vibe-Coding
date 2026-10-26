@@ -142,3 +142,4 @@ Petit lexique :
   - **Mention retirée :** « Coordonnées cachées jusqu'à ton accord » disparaît de l'accueil, sur téléphone et sur ordinateur. Elle n'est pas obligatoire et l'étape 03 dit la même chose.
   - **Accent du É réparé :** il n'était rempli qu'à moitié. Le mot a des lignes très serrées, et le remplissage brillant s'arrêtait en haut du mot, sous le haut de l'accent. La zone de remplissage monte maintenant un peu plus haut, sans déplacer le mot.
   - **Vérifié :** 29 tests passent. Sur ordinateur, seuls l'accent, le brillant voisin et la ligne retirée changent ; les 3 étapes restent en bas à droite.
+- **Validé :** accueil accepté en ligne, sur téléphone et sur ordinateur (sauvegarde `3e5931f`). C'est le nouvel élément validé n° 1 de la fiche.
