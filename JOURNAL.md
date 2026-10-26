@@ -103,3 +103,25 @@ Petit lexique :
 - **Point de retour :** la sauvegarde `905d288`, avec l'ancienne fiche.
 - **Vérifié :** aucun fichier de code touché ; test, construction et contrôle du
   code sans erreur ; page en ligne inchangée.
+
+### 10. La charte et le nouvel accueil (A1)
+- **Quoi :** un seul fichier de styles, `src/app/globals.css`, qui contient la
+  charte : couleurs, polices, boutons et focus clavier. Le nouvel accueil, en
+  thème sombre, reprend les maquettes ordinateur et téléphone, sans 3D. Ses
+  boutons mènent à des pages « Bientôt » (inscription, connexion, annonces,
+  mentions légales, confidentialité), qui garderont leur adresse une fois
+  construites.
+- **Pourquoi :** une charte unique garantit que tous les écrans se ressemblent ;
+  un test refuse toute couleur écrite ailleurs. Les polices de la charte
+  reviennent (retirées à la séance 1, car injoignables), mais hébergées avec le
+  site : le navigateur des visiteurs n'appelle jamais Google (RGPD).
+- **Problème rencontré :** sur téléphone, « Troque tes talents. » tombait sur la
+  partie claire du dégradé (contraste 2,6:1, trop faible). Correction : la
+  lumière est centrée sur le mot géant, et l'accroche reste sur le vert foncé
+  (5,5:1).
+- **Point de retour :** la sauvegarde `4f3ba4c`, avec l'ancien accueil.
+- **Vérifié :** 25 tests automatiques, dont celui de l'ancien accueil, inchangé ;
+  contrôle du code et construction sans erreur ; captures à 375, 390 et
+  1 440 px ; aucun défilement horizontal à 320 px ; parcours complet au clavier ;
+  tous les textes mesurés au-dessus de 4,5:1 ; aucune requête vers Google ;
+  mise en ligne réussie sur Vercel (sauvegarde `7cdddc2`).

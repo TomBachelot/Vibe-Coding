@@ -46,6 +46,12 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Direction inspirée de Crush : verre dépoli, mot TROKÉO géant, objets 3D liés à l'appli** (pièce de troc + un objet par catégorie). Le contenu reste sur des feuilles blanches pour la lisibilité. Détail : `design/CHARTE.md`.
 - **Deux thèmes, sombre et clair, avec un bouton soleil/lune.** Au premier lancement, le thème suit le réglage de l'appareil (`prefers-color-scheme`, recommandé par Apple), puis le choix est mémorisé sur l'appareil. Écarté : un seul thème imposé.
 - **Accessibilité visée : WCAG 2.1 AA.** Contraste 4,5:1 pour le texte, 3:1 pour les éléments graphiques, cibles de 44 px, bouton pause pour les animations.
+- **Charte unique dans `src/app/globals.css` (Tailwind v4, `@theme`).** Couleurs, polices, formes et boutons au même endroit ; un test refuse toute couleur écrite en dur dans un écran et vérifie les contrastes. Écarté : des couleurs réparties dans chaque écran.
+- **Polices hébergées avec le site (`next/font`).** Le navigateur n'appelle jamais Google : le tribunal de Munich (20/01/2022, 3 O 17493/20) a jugé l'appel direct à Google Fonts contraire au RGPD. Écarté : le lien direct vers Google Fonts.
+- **Titre de l'accueil lu par les lecteurs d'écran : « Trokéo ».** Le mot géant reste décoratif et « Troque tes talents. » sert d'accroche ; l'écran est identique à la maquette.
+- **Lumière de la carte d'accueil centrée sur le mot géant.** Sur téléphone, la maquette plaçait l'accroche sur la zone claire (2,6:1) ; elle passe à 5,5:1.
+- **Pages « Bientôt » à leurs vraies adresses.** Aucun lien cassé pendant la construction ; chaque morceau remplace le contenu sans changer l'adresse. Écarté : masquer les boutons ou afficher « introuvable ».
+- **Animations continues (reflet, bulles) en A2, avec la 3D et le bouton pause.** Une animation de plus de 5 s exige un bouton pause (WCAG 2.2.2) : un seul morceau gère tout le mouvement.
 
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
