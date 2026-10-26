@@ -1,24 +1,374 @@
+/* ==========================================================================
+   Charte Trokéo : le seul fichier de styles de l'appli.
+   Source : design/CHARTE.md (direction visuelle validée).
+   Couleurs, polices, formes, boutons et focus : tous les écrans passent par ici,
+   aucun écran n'écrit de couleur en dur (vérifié par __tests__/charte.test.ts).
+   Lot A1 : thème sombre seulement. Le thème clair (A3) redéfinira les
+   couleurs « par rôle », sans toucher aux écrans.
+   ========================================================================== */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Couleurs communes aux deux thèmes */
+  --color-citron: #DDF450;        /* action principale, une seule par écran */
+  --color-encre: #13231A;         /* texte principal sur blanc et sur citron */
+  --color-vert: #3B6145;          /* boutons secondaires pleins, badges, « Je propose » */
+  --color-texte-doux: #4A5A4E;    /* texte secondaire sur blanc */
+  --color-cherche: #6B5320;       /* étiquette « Je cherche » */
+  --color-indicatif: #5B6B5F;     /* texte indicatif des champs */
+  --color-surface-douce: #F3F6F1; /* citation */
+  --color-onglets: #EEF3EC;
+  --color-bordure: #E3E9E1;
+  --color-bordure-forte: #DDE5DA;
+  --color-blanc: #FFFFFF;
+
+  /* Couleurs par rôle : thème sombre */
+  --color-fond-haut: #24452F;     /* fond extérieur, centre */
+  --color-fond-bas: #0F1F16;      /* fond extérieur, bords */
+  --color-sur-fond: #FFFFFF;      /* texte posé sur le fond vert */
+  --color-sur-fond-doux: #C9D8C6; /* liens discrets sur le fond vert foncé */
+  --color-carte-1: #A3C9A4;       /* carte d'accueil, du centre vers les bords */
+  --color-carte-2: #7FA984;
+  --color-carte-3: #5C8562;
+  --color-carte-4: #3F6447;
+  --color-carte-5: #2E4E36;
+  --color-verre-1: #2F6A42;       /* mot TROKÉO en verre */
+  --color-verre-2: #3E7D51;
+  --color-verre-3: #2A5A39;
+
+  /* Formes */
+  --radius-pilule: 999px;
+  --radius-carte: 36px;
+  --radius-feuille: 30px;
+  --radius-vignette: 16px;
 }
 
+/* Polices : chargées par next/font dans layout.tsx (hébergées avec le site) */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-titre: var(--font-barlow), "Arial Narrow", sans-serif;
+  --font-texte: var(--font-inter-tight), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Effets du thème sombre (dégradés, verre, ombres) */
+:root {
+  color-scheme: dark;
+  --fond-exterieur: radial-gradient(ellipse 80% 60% at 50% 30%, var(--color-fond-haut) 0%, var(--color-fond-bas) 75%);
+  --carte-fond: radial-gradient(ellipse 80% 70% at 50% 35%, var(--color-carte-4) 0%, var(--color-carte-5) 100%);
+  /* Halo lumineux centré sur le mot géant : l'accroche reste sur le vert foncé */
+  --halo: radial-gradient(closest-side, var(--color-carte-1) 0%, var(--color-carte-2) 35%, var(--color-carte-3) 65%, var(--color-carte-4) 85%, transparent 100%);
+  --carte-verre:
+    linear-gradient(135deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0.06) 100%),
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgb(0 0 0 / 0) 50%, rgb(15 31 22 / 0.4) 100%),
+    radial-gradient(circle at 20% 22%, rgb(220 245 205 / 0.3) 0, rgb(220 245 205 / 0) 130px),
+    radial-gradient(circle at 82% 26%, rgb(221 244 80 / 0.16) 0, rgb(221 244 80 / 0) 150px);
+  --mot-verre: linear-gradient(180deg, var(--color-verre-1) 0%, var(--color-verre-2) 45%, var(--color-verre-3) 100%);
+  --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.65) 47%, rgb(232 255 140 / 0.5) 51%, rgb(255 255 255 / 0) 60%);
+  --contour-bord: rgb(255 255 255 / 0.85);
+  --contour-fond: rgb(15 31 22 / 0.22);
+  --ombre-carte: 0 40px 100px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.5);
+  --ombre-citron: 0 16px 34px rgb(15 31 22 / 0.35);
+  --ombre-texte: 0 2px 22px rgb(15 31 22 / 0.5);
+}
+
+@layer base {
+  html {
+    background: var(--color-fond-bas);
+  }
+
+  body {
+    background: var(--fond-exterieur);
+    color: var(--color-sur-fond);
+    font-family: var(--font-texte);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+@layer components {
+  /* Liens texte : survol citron */
+  .lien {
+    text-decoration: none;
+  }
+
+  .lien:hover {
+    color: var(--color-citron);
+  }
+
+  /* Boutons : pilule, 56 px sur téléphone, 60 px sur ordinateur */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 0 30px;
+    border-radius: var(--radius-pilule);
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  @media (min-width: 48rem) {
+    .btn {
+      min-height: 60px;
+      font-size: 18px;
+    }
+  }
+
+  /* Bouton plus petit, pour l'en-tête */
+  .btn-petit {
+    min-height: 48px;
+    padding: 0 24px;
+    font-size: 16px;
+  }
+
+  /* Action principale : une seule par écran */
+  .btn-citron {
+    background: var(--color-citron);
+    color: var(--color-encre);
+    font-weight: 600;
+    box-shadow: var(--ombre-citron);
+  }
+
+  .btn-citron:hover {
+    background: color-mix(in srgb, var(--color-citron) 88%, var(--color-blanc));
+  }
+
+  /* Bouton contour, en verre, posé sur le fond vert */
+  .btn-contour {
+    border: 1.5px solid var(--contour-bord);
+    background: var(--contour-fond);
+    color: var(--color-sur-fond);
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-contour:hover {
+    border-color: var(--color-citron);
+  }
+
+  /* Bouton secondaire plein */
+  .btn-vert {
+    background: var(--color-vert);
+    color: var(--color-blanc);
+    font-weight: 600;
+  }
+
+  /* Bouton rond : pause, thème, menu, cloche, retour, flèches */
+  .btn-rond {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--contour-bord);
+    border-radius: var(--radius-pilule);
+    background: var(--contour-fond);
+    color: var(--color-sur-fond);
+    cursor: pointer;
+  }
+
+  /* Feuille blanche : le contenu est toujours posé dessus, dans les deux thèmes */
+  .feuille {
+    border-radius: var(--radius-feuille);
+    background: var(--color-blanc);
+    color: var(--color-encre);
+  }
+
+  /* Titres en Barlow Condensed majuscules */
+  .titre-ecran {
+    font-family: var(--font-titre);
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .titre-fiche {
+    font-family: var(--font-titre);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .logo {
+    font-family: var(--font-titre);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  @media (min-width: 48rem) {
+    .logo {
+      font-size: 32px;
+    }
+  }
+
+  .etiquette {
+    font-family: var(--font-titre);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Carte d'accueil en verre dépoli */
+  .carte-accueil {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-feuille);
+    background: var(--carte-verre), var(--carte-fond);
+    box-shadow: var(--ombre-carte);
+  }
+
+  @media (min-width: 48rem) {
+    .carte-accueil {
+      border-radius: var(--radius-carte);
+    }
+  }
+
+  .halo {
+    position: relative;
+  }
+
+  .halo::before {
+    content: "";
+    position: absolute;
+    inset: -45% -22%;
+    z-index: -1;
+    background: var(--halo);
+    pointer-events: none;
+  }
+
+  @media (min-width: 48rem) {
+    .halo::before {
+      inset: -25% -13%;
+    }
+  }
+
+  /* Mot TROKÉO géant en verre (décoratif) */
+  .mot-geant {
+    display: block;
+    font-family: var(--font-titre);
+    font-size: clamp(84px, 28vw, 350px);
+    font-weight: 600;
+    line-height: 0.84;
+    letter-spacing: 0.01em;
+    background-image: var(--mot-reflet), var(--mot-verre);
+    background-size: 240% 100%, 100% 100%;
+    background-position: 30% 0, 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.28);
+    filter: drop-shadow(0 24px 40px rgb(15 31 22 / 0.3));
+  }
+
+  @media (min-width: 48rem) {
+    .mot-geant {
+      font-size: clamp(84px, 26vw, 350px);
+    }
+  }
+
+  /* Accroche « Troque tes talents. » */
+  .accroche {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    text-align: center;
+    text-shadow: var(--ombre-texte);
+  }
+
+  @media (min-width: 48rem) {
+    .accroche {
+      font-size: clamp(30px, 3.6vw, 48px);
+    }
+  }
+
+  /* Numéros des étapes « Comment ça marche » */
+  .etape-numero {
+    margin-right: 6px;
+    font-family: var(--font-titre);
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* Menu du téléphone (élément <details>) */
+  .menu-mobile > summary {
+    list-style: none;
+  }
+
+  .menu-mobile > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu-panneau {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    min-width: 220px;
+    padding: 8px;
+    border-radius: 20px;
+    background: var(--color-encre);
+    box-shadow: 0 16px 40px rgb(15 31 22 / 0.35);
+  }
+
+  .menu-panneau a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    color: var(--color-sur-fond);
+    text-decoration: none;
+  }
+
+  .menu-panneau a:hover {
+    color: var(--color-citron);
+  }
+
+  /* Apparition douce, moins d'une seconde */
+  .apparition {
+    animation: apparition 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .apparition-2 {
+    animation-delay: 0.1s;
+  }
+
+  .apparition-3 {
+    animation-delay: 0.2s;
+  }
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apparition {
+    animation: none;
+  }
+}
+
+/* Focus clavier visible partout (hors couche, pour passer devant les ombres des boutons) */
+:focus-visible {
+  outline: 3px solid var(--color-citron);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--color-encre);
 }
