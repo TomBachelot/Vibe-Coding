@@ -77,6 +77,14 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 - **Boutons ronds :** 44 px (pause, thème, menu, cloche, retour, flèches).
 - **Grandes cartes et feuilles :** coins 30 px. **Vignettes :** 64 px, coins 16 px.
 
+## Accueil plein écran (changement demandé après A1)
+Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
+- **Téléphone :** la carte verte va bord à bord et occupe toute la hauteur de l'écran (`100svh`), sans coins arrondis ni fond autour.
+- **Ordinateur :** la carte occupe toute la fenêtre, avec une marge de 16 px et des coins de 36 px.
+- **Pied de page** (« Trokéo — l'entraide du campus », Mentions légales, Confidentialité) : dans la carte, en bas, sous un filet blanc à 15 % ; centré sur téléphone.
+- **Lumière de la carte :** un halo centré sur le mot géant, pour que l'accroche reste sur le vert foncé (5,5:1 au lieu de 2,6:1 sur téléphone).
+- **Écrans de l'appli sur téléphone :** la feuille blanche descend jusqu'en bas de l'écran, seuls les coins du haut sont arrondis (comme les maquettes `Annonces` et `Demande`).
+
 ## 3D (Three.js, dépendance à valider au lot A)
 - **Matériaux brillants** (`MeshPhysicalMaterial` avec vernis et irisation) et éclairage d'ambiance `RoomEnvironment`.
 - **Thème sombre :** corps nacrés `#F5F8F2`, accents sauge `#8FB592`, citron `#DDF450`, vert foncé `#24472F`, verre `#14281B`.

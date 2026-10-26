@@ -84,4 +84,11 @@ describe("page d'accueil", () => {
     expect(adresse(within(pied).getByRole("link", { name: "Mentions légales" }))).toBe("/mentions-legales");
     expect(adresse(within(pied).getByRole("link", { name: "Confidentialité" }))).toBe("/confidentialite");
   });
+
+  test("le pied de page est dans la carte verte, qui occupe tout l'écran", () => {
+    const { container } = render(<Home />);
+    const pied = screen.getByRole("contentinfo");
+    expect(pied.closest(".carte-accueil")).not.toBeNull();
+    expect(container.querySelector(".carte-accueil")?.classList.contains("plein-ecran")).toBe(true);
+  });
 });

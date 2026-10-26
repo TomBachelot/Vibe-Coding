@@ -125,3 +125,9 @@ Petit lexique :
   1 440 px ; aucun défilement horizontal à 320 px ; parcours complet au clavier ;
   tous les textes mesurés au-dessus de 4,5:1 ; aucune requête vers Google ;
   mise en ligne réussie sur Vercel (sauvegarde `7cdddc2`).
+- **Retouche après relecture :** la carte verte occupe maintenant tout l'écran
+  (bord à bord sur téléphone, fine marge sur ordinateur) et le pied de page est
+  rangé dans la carte, centré sur téléphone. Sur les pages « Bientôt », la
+  feuille blanche descend jusqu'en bas. La charte (`design/CHARTE.md`) note ce
+  changement. Vérifié : 27 tests, carte à 100 % de l'écran à 375 et 390 px,
+  aucun fond visible autour, tous les textes au-dessus de 5,4:1.

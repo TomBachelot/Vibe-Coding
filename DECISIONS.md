@@ -50,6 +50,7 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Polices hébergées avec le site (`next/font`).** Le navigateur n'appelle jamais Google : le tribunal de Munich (20/01/2022, 3 O 17493/20) a jugé l'appel direct à Google Fonts contraire au RGPD. Écarté : le lien direct vers Google Fonts.
 - **Titre de l'accueil lu par les lecteurs d'écran : « Trokéo ».** Le mot géant reste décoratif et « Troque tes talents. » sert d'accroche ; l'écran est identique à la maquette.
 - **Lumière de la carte d'accueil centrée sur le mot géant.** Sur téléphone, la maquette plaçait l'accroche sur la zone claire (2,6:1) ; elle passe à 5,5:1.
+- **Accueil plein écran (retour après A1).** Sur téléphone, la carte verte occupe tout l'écran, sans fond autour ; sur ordinateur, toute la fenêtre avec une marge de 16 px. Le pied de page est rangé dans la carte. Écarté : la carte flottante de la maquette, qui laissait un fond vide autour et en dessous.
 - **Pages « Bientôt » à leurs vraies adresses.** Aucun lien cassé pendant la construction ; chaque morceau remplace le contenu sans changer l'adresse. Écarté : masquer les boutons ou afficher « introuvable ».
 - **Animations continues (reflet, bulles) en A2, avec la 3D et le bouton pause.** Une animation de plus de 5 s exige un bouton pause (WCAG 2.2.2) : un seul morceau gère tout le mouvement.
 

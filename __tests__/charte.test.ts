@@ -91,6 +91,11 @@ describe("charte unique (src/app/globals.css)", () => {
     }
   });
 
+  test("le pied de page, posé dans la carte, reste lisible (4,5:1 minimum)", () => {
+    expect(contraste(couleur("sur-fond-doux"), couleur("carte-4"))).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(couleur("sur-fond-doux"), couleur("carte-5"))).toBeGreaterThanOrEqual(4.5);
+  });
+
   test("l'accroche, en grand texte, reste lisible sur le vert moyen de la carte (3:1 minimum)", () => {
     expect(contraste(couleur("sur-fond"), couleur("carte-3"))).toBeGreaterThanOrEqual(3);
   });

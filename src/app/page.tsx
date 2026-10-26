@@ -5,8 +5,8 @@ import MenuMobile from "../components/MenuMobile";
 // La 3D, le reflet animé et le bouton pause arrivent en A2, le thème clair en A3.
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col p-3 md:p-[clamp(12px,3vw,40px)]">
-      <div className="carte-accueil mx-auto flex w-full max-w-[1320px] flex-1 flex-col px-5 pt-[18px] pb-6 md:flex-none md:px-[clamp(18px,3.5vw,44px)] md:pt-[26px] md:pb-[30px]">
+    <div className="flex flex-1 flex-col md:p-4">
+      <div className="carte-accueil plein-ecran flex flex-1 flex-col px-5 pt-[18px] pb-2 md:px-[clamp(18px,3.5vw,44px)] md:pt-[26px] md:pb-3">
         <header className="relative z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 md:gap-4">
           <div>
             <nav aria-label="Navigation principale" className="hidden flex-wrap gap-6 md:flex">
@@ -30,30 +30,32 @@ export default function Home() {
         </header>
 
         <main className="relative z-[1] flex flex-1 flex-col">
-          <div className="flex flex-1 flex-col items-center justify-center py-6 md:flex-none md:py-0">
-            <h1 className="halo apparition md:mt-[18px]">
-              <span className="sr-only">Trokéo</span>
-              <span aria-hidden="true" className="mot-geant">
-                TROKÉO
-              </span>
-            </h1>
-            <p className="accroche apparition apparition-2 mt-4 md:mt-[14px]">Troque tes talents.</p>
-          </div>
+          <div className="flex flex-1 flex-col justify-center">
+            <div className="flex flex-1 flex-col items-center justify-center py-6 md:flex-none md:py-0">
+              <h1 className="halo apparition">
+                <span className="sr-only">Trokéo</span>
+                <span aria-hidden="true" className="mot-geant">
+                  TROKÉO
+                </span>
+              </h1>
+              <p className="accroche apparition apparition-2 mt-4 md:mt-[14px]">Troque tes talents.</p>
+            </div>
 
-          <div className="apparition apparition-2 flex flex-col gap-3 md:mt-[52px] md:flex-row md:flex-wrap md:justify-center">
-            <Link href="/inscription" className="btn btn-citron">
-              Créer mon compte
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m13 6 6 6-6 6" />
-              </svg>
-            </Link>
-            <Link href="/annonces" className="btn btn-contour">
-              Voir les annonces
-            </Link>
-            <Link href="/connexion" className="lien flex min-h-11 items-center justify-center text-[15px] md:hidden">
-              J’ai déjà un compte
-            </Link>
+            <div className="apparition apparition-2 flex flex-col gap-3 md:mt-[52px] md:flex-row md:flex-wrap md:justify-center">
+              <Link href="/inscription" className="btn btn-citron">
+                Créer mon compte
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </Link>
+              <Link href="/annonces" className="btn btn-contour">
+                Voir les annonces
+              </Link>
+              <Link href="/connexion" className="lien flex min-h-11 items-center justify-center text-[15px] md:hidden">
+                J’ai déjà un compte
+              </Link>
+            </div>
           </div>
 
           <div className="apparition apparition-3 mt-3 flex flex-col items-center gap-4 md:mt-[22px] md:flex-row md:flex-wrap md:justify-between">
@@ -80,19 +82,19 @@ export default function Home() {
             </ol>
           </div>
         </main>
-      </div>
 
-      <footer className="mx-auto flex w-full max-w-[1320px] flex-wrap items-center justify-between gap-x-3 px-2 pt-3 text-sm text-sur-fond-doux md:px-[clamp(18px,3.5vw,44px)]">
-        <span>Trokéo — l’entraide du campus</span>
-        <span className="flex gap-[18px]">
-          <Link href="/mentions-legales" className="lien inline-block py-3">
-            Mentions légales
-          </Link>
-          <Link href="/confidentialite" className="lien inline-block py-3">
-            Confidentialité
-          </Link>
-        </span>
-      </footer>
+        <footer className="pied-carte relative z-[1] mt-4 flex flex-col items-center pt-2 text-[13px] text-sur-fond-doux md:mt-[22px] md:flex-row md:justify-between md:pt-1 md:text-sm">
+          <span className="py-1">Trokéo — l’entraide du campus</span>
+          <span className="flex gap-6">
+            <Link href="/mentions-legales" className="lien inline-flex min-h-11 items-center">
+              Mentions légales
+            </Link>
+            <Link href="/confidentialite" className="lien inline-flex min-h-11 items-center">
+              Confidentialité
+            </Link>
+          </span>
+        </footer>
+      </div>
     </div>
   );
 }

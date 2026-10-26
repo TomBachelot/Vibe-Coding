@@ -231,6 +231,26 @@
     }
   }
 
+  /* Carte plein écran : bord à bord sur téléphone, fine marge sur ordinateur */
+  .plein-ecran {
+    min-height: 100svh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (min-width: 48rem) {
+    .plein-ecran {
+      min-height: calc(100svh - 32px);
+      border-radius: var(--radius-carte);
+      box-shadow: var(--ombre-carte);
+    }
+  }
+
+  /* Pied de page posé dans la carte, séparé par un filet */
+  .pied-carte {
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+  }
+
   .halo {
     position: relative;
   }
