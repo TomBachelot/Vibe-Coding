@@ -116,6 +116,19 @@ describe("page d'accueil", () => {
     expect(container.querySelector("canvas.fond-3d")?.getAttribute("aria-hidden")).toBe("true");
   });
 
+  test("le bouton soleil/lune est dans l'en-tête : à gauche de « Se connecter » sur ordinateur, à côté du menu sur téléphone", () => {
+    render(<Home />);
+    const entete = screen.getByRole("banner");
+    const bouton = within(entete).getByRole("button", { name: /Passer en thème/ });
+    expect(bouton.classList.contains("btn-rond")).toBe(true);
+    const suivants = [bouton.nextElementSibling, bouton.nextElementSibling?.nextElementSibling];
+    expect(suivants[0]?.textContent).toBe("Se connecter");
+    expect(suivants[1]?.tagName).toBe("DETAILS");
+    // Téléphone : 8 px entre le bouton et le menu, pour que l'en-tête tienne à 320 px sans toucher le logo
+    expect(bouton.parentElement?.className).toMatch(/(^| )gap-2( |$)/);
+    expect(bouton.parentElement?.className).toMatch(/(^| )md:gap-3( |$)/);
+  });
+
   test("les bulles de lumière sont décoratives", () => {
     const { container } = render(<Home />);
     const bulles = container.querySelector(".bulles");

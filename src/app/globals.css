@@ -3,8 +3,9 @@
    Source : design/CHARTE.md (direction visuelle validée).
    Couleurs, polices, formes, boutons et focus : tous les écrans passent par ici,
    aucun écran n'écrit de couleur en dur (vérifié par __tests__/charte.test.ts).
-   Lot A1 : thème sombre seulement. Le thème clair (A3) redéfinira les
-   couleurs « par rôle », sans toucher aux écrans.
+   Deux thèmes : le sombre par défaut, et le clair (A3), posé par
+   <html data-theme="clair"> (src/lib/theme.ts). Le bloc du thème clair ne
+   redéfinit que les couleurs et effets « par rôle », sans toucher aux écrans.
    ========================================================================== */
 @import "tailwindcss";
 
@@ -39,6 +40,8 @@
   --color-3d-sauge: #8FB592;      /* objets 3D : accents */
   --color-3d-profond: #24472F;    /* objets 3D : détails foncés (+ citron de la charte) */
   --color-3d-verre: #14281B;      /* objets 3D : verre (objectif, écran, vitres) */
+  --color-3d-corps: #F5F8F2;      /* objets 3D hors pièce de troc : corps (nacre ; vert en thème clair) */
+  --color-3d-accent: #8FB592;     /* objets 3D hors pièce de troc : accents (sauge ; nacre en thème clair) */
   --color-logo-tranche: #B2CAB6;       /* logo à plat (favicon) : couleurs de la pièce 3D vert profond laqué telle qu'affichée */
   --color-logo-disque-clair: #4F8A62;
   --color-logo-disque: #4A865E;
@@ -82,8 +85,18 @@
   --mot-irise: linear-gradient(100deg, rgb(214 247 236 / 0) 15%, rgb(214 247 236 / 0.55) 35%, rgb(240 250 200 / 0.45) 55%, rgb(214 247 236 / 0) 75%);
   /* Rayon qui traverse le mot : blanc et vert d'eau, assorti au verre (jamais de jaune) */
   --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.7) 47%, rgb(214 247 236 / 0.6) 51%, rgb(255 255 255 / 0) 60%);
+  /* Bord lumineux du mot, comme la tranche d'un verre */
+  --mot-bord: rgb(255 255 255 / 0.6);
   --contour-bord: rgb(255 255 255 / 0.85);
   --contour-fond: rgb(15 31 22 / 0.22);
+  --contour-survol: var(--color-citron);
+  --lien-survol: var(--color-citron);
+  --lien-survol-trait: none;
+  /* Filets (pied de page, étapes) et cadre en verre des étapes sur téléphone */
+  --filet: rgb(255 255 255 / 0.15);
+  --etapes-bord: rgb(255 255 255 / 0.28);
+  --etapes-fond: rgb(15 31 22 / 0.2);
+  --etapes-ombre: inset 0 1px 0 rgb(255 255 255 / 0.25);
   --ombre-carte: 0 40px 100px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.5);
   --ombre-citron: 0 16px 34px rgb(15 31 22 / 0.35);
   --ombre-texte: 0 2px 22px rgb(15 31 22 / 0.5);
@@ -99,6 +112,45 @@
   }
 }
 
+/* Thème clair (maquettes …Clair) : seulement les couleurs et effets « par rôle » */
+:root[data-theme="clair"] {
+  color-scheme: light;
+  --color-fond-haut: #F7FAF4;
+  --color-fond-bas: #DFEADB;
+  --color-sur-fond: #13231A;
+  --color-sur-fond-doux: #3F5046;
+  --color-carte-1: #FFFFFF;
+  --color-carte-2: #EEF6EB;
+  --color-carte-3: #D9EAD5;
+  --color-carte-4: #C7DFC3;
+  --color-carte-5: #B6D4B2;
+  /* Mot TROKÉO en verre vert profond : le vert clair de la maquette restait sous 3:1 (1,7 à 2,7:1) */
+  --color-verre-1: #24563A;
+  --color-verre-2: #1C4A30;
+  --color-verre-3: #163E27;
+  /* Objets 3D : corps verts et accents nacrés, lisibles sur la carte claire (la pièce de troc ne change pas) */
+  --color-3d-corps: #3B6145;
+  --color-3d-accent: #F5F8F2;
+  --carte-verre: linear-gradient(135deg, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0.15) 100%);
+  /* Reflets adoucis : sur des lettres foncées, un reflet réduit le contraste (3:1 gardé sur toute la course du rayon) */
+  --mot-biais: linear-gradient(115deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0) 60%, rgb(255 255 255 / 0.05) 76%, rgb(255 255 255 / 0) 88%);
+  --mot-irise: linear-gradient(100deg, rgb(143 181 146 / 0) 15%, rgb(143 181 146 / 0.15) 35%, rgb(214 247 236 / 0.15) 55%, rgb(143 181 146 / 0) 75%);
+  --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.16) 47%, rgb(214 247 236 / 0.16) 51%, rgb(255 255 255 / 0) 60%);
+  --mot-bord: #3F7652;
+  --contour-bord: var(--color-encre);
+  --contour-fond: rgb(255 255 255 / 0.5);
+  --contour-survol: var(--color-vert);
+  /* Survol d'un lien : souligné (le citron serait illisible sur la carte claire) */
+  --lien-survol: var(--color-encre);
+  --lien-survol-trait: underline;
+  --filet: rgb(19 35 26 / 0.15);
+  --etapes-bord: rgb(255 255 255 / 0.9);
+  --etapes-fond: rgb(255 255 255 / 0.45);
+  --etapes-ombre: inset 0 1px 0 rgb(255 255 255), 0 12px 30px rgb(47 74 55 / 0.12);
+  --ombre-carte: 0 40px 100px rgb(47 74 55 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.8), inset 0 1px 0 rgb(255 255 255);
+  --ombre-texte: none;
+}
+
 @layer base {
   html {
     background: var(--color-fond-bas);
@@ -112,13 +164,14 @@
 }
 
 @layer components {
-  /* Liens texte : survol citron */
+  /* Liens texte : survol citron (souligné en thème clair) */
   .lien {
     text-decoration: none;
   }
 
   .lien:hover {
-    color: var(--color-citron);
+    color: var(--lien-survol);
+    text-decoration-line: var(--lien-survol-trait);
   }
 
   /* Boutons : pilule, 56 px sur téléphone, 60 px sur ordinateur */
@@ -171,7 +224,7 @@
   }
 
   .btn-contour:hover {
-    border-color: var(--color-citron);
+    border-color: var(--contour-survol);
   }
 
   /* Bouton secondaire plein */
@@ -277,7 +330,7 @@
 
   /* Pied de page posé dans la carte, séparé par un filet */
   .pied-carte {
-    border-top: 1px solid rgb(255 255 255 / 0.15);
+    border-top: 1px solid var(--filet);
   }
 
   .halo {
@@ -317,7 +370,7 @@
     background-clip: text;
     color: transparent;
     /* Bord lumineux, comme la tranche d'un verre */
-    -webkit-text-stroke: 2px rgb(255 255 255 / 0.6);
+    -webkit-text-stroke: 2px var(--mot-bord);
     filter: drop-shadow(0 24px 40px rgb(15 31 22 / 0.3));
     /* Rayon blanc et vert d'eau qui traverse le mot toutes les 7 s */
     animation: reflet 7s linear infinite;
@@ -423,10 +476,10 @@
     .etapes-liste {
       margin-top: 16px;
       padding: 4px 20px;
-      border: 1px solid rgb(255 255 255 / 0.28);
+      border: 1px solid var(--etapes-bord);
       border-radius: 26px;
-      background: rgb(15 31 22 / 0.2);
-      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+      background: var(--etapes-fond);
+      box-shadow: var(--etapes-ombre);
       backdrop-filter: blur(14px);
     }
 
@@ -438,7 +491,7 @@
     }
 
     .etapes-liste > li + li {
-      border-top: 1px solid rgb(255 255 255 / 0.15);
+      border-top: 1px solid var(--filet);
     }
 
     .etapes-liste .etape-numero {
@@ -495,7 +548,7 @@
     min-height: 44px;
     padding: 0 14px;
     border-radius: 12px;
-    color: var(--color-sur-fond);
+    color: var(--color-blanc);
     text-decoration: none;
   }
 
@@ -618,6 +671,13 @@
 :root[data-mouvement="pause"] .mot-geant,
 :root[data-mouvement="pause"] .bulle {
   animation-play-state: paused;
+}
+
+/* Bouton soleil/lune : ses deux noms et ses deux icônes sont dans la page, seuls ceux du thème affiché restent
+   (le bon nom est lu dès l'affichage, sans attendre le JavaScript) */
+:root[data-theme="clair"] .si-sombre,
+:root:not([data-theme="clair"]) .si-clair {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

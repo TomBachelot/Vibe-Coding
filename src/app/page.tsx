@@ -1,12 +1,13 @@
 import Link from "next/link";
 import BoutonPause from "../components/BoutonPause";
+import BoutonTheme from "../components/BoutonTheme";
 import Fond3D from "../components/Fond3D";
 import MenuMobile from "../components/MenuMobile";
 import ModaleEtapes from "../components/ModaleEtapes";
 import { ETAPES } from "../components/etapes";
 
-// Accueil, thème sombre (maquettes design/maquettes/Main et AccueilMobile).
-// A2 : objets 3D, reflet et bulles animés, bouton pause. Le thème clair arrive en A3.
+// Accueil (maquettes design/maquettes/Main et AccueilMobile, et leurs versions …Clair).
+// A2 : objets 3D, reflet et bulles animés, bouton pause. A3 : thème clair et bouton soleil/lune.
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col md:p-4">
@@ -32,7 +33,10 @@ export default function Home() {
           <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
             TROKÉO
           </Link>
-          <div className="flex items-center justify-end gap-3">
+          {/* Bouton soleil/lune : à gauche de « Se connecter » sur ordinateur, à côté du menu sur téléphone
+              (8 px d'écart : l'en-tête tient à 320 px sans toucher le logo) */}
+          <div className="flex items-center justify-end gap-2 md:gap-3">
+            <BoutonTheme />
             <Link href="/connexion" className="btn btn-contour btn-petit hidden md:inline-flex">
               Se connecter
             </Link>

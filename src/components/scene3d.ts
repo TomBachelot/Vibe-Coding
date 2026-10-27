@@ -41,6 +41,7 @@ import {
 export type Scene3D = {
   pret: Promise<void>;
   mettreEnPause: (pause: boolean) => void;
+  changerCouleurs: () => void;
   arreter: () => void;
 };
 
@@ -79,9 +80,15 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   contre.position.set(6, -2, -3);
   scene.add(principale, contre);
 
+  const finitionNacre = { roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.3, iridescenceIOR: 1.35, sheen: 0.3 };
+  const finitionSauge = { roughness: 0.16, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.45, iridescenceIOR: 1.4 };
   const M = {
-    nacre: new MeshPhysicalMaterial({ color: couleur("--color-3d-nacre"), roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.3, iridescenceIOR: 1.35, sheen: 0.3, sheenColor: couleur("--color-3d-nacre") }),
-    sauge: new MeshPhysicalMaterial({ color: couleur("--color-3d-sauge"), roughness: 0.16, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.45, iridescenceIOR: 1.4 }),
+    // Nacre et sauge de la pièce de troc : les mêmes dans les deux thèmes
+    nacre: new MeshPhysicalMaterial({ ...finitionNacre, color: couleur("--color-3d-nacre"), sheenColor: couleur("--color-3d-nacre") }),
+    sauge: new MeshPhysicalMaterial({ ...finitionSauge, color: couleur("--color-3d-sauge") }),
+    // Corps et accents des autres objets : nacre et sauge en sombre, vert et nacre en clair (changerCouleurs)
+    corps: new MeshPhysicalMaterial({ ...finitionNacre, color: couleur("--color-3d-corps"), sheenColor: couleur("--color-3d-corps") }),
+    accent: new MeshPhysicalMaterial({ ...finitionSauge, color: couleur("--color-3d-accent") }),
     citron: new MeshPhysicalMaterial({ color: couleur("--color-citron"), roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08 }),
     profond: new MeshPhysicalMaterial({ color: couleur("--color-3d-profond"), roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }),
     verre: new MeshPhysicalMaterial({ color: couleur("--color-3d-verre"), roughness: 0.04, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }),
@@ -150,12 +157,12 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   // Photo : un appareil photo
   const creerAppareilPhoto = () => {
     const g = new Group();
-    g.add(maille(dalle(1.6, 1.05, 0.24, 0.5, 0.08), M.nacre));
-    g.add(maille(dalle(0.5, 0.28, 0.1, 0.36, 0.05), M.nacre, -0.36, 0.62, 0));
+    g.add(maille(dalle(1.6, 1.05, 0.24, 0.5, 0.08), M.corps));
+    g.add(maille(dalle(0.5, 0.28, 0.1, 0.36, 0.05), M.corps, -0.36, 0.62, 0));
     const fut = maille(new CylinderGeometry(0.38, 0.38, 0.3, 48), M.profond, 0.05, -0.02, 0.38);
     fut.rotation.x = Math.PI / 2;
     g.add(fut);
-    g.add(maille(new TorusGeometry(0.38, 0.07, 24, 64), M.sauge, 0.05, -0.02, 0.53));
+    g.add(maille(new TorusGeometry(0.38, 0.07, 24, 64), M.accent, 0.05, -0.02, 0.53));
     const objectif = maille(new SphereGeometry(0.31, 48, 48), M.verre, 0.05, -0.02, 0.5);
     objectif.scale.z = 0.4;
     g.add(objectif);
@@ -178,21 +185,21 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   // Dev : un ordinateur portable
   const creerOrdinateur = () => {
     const g = new Group();
-    const base = maille(dalle(1.8, 1.2, 0.12, 0.06, 0.03), M.nacre, 0, -0.55, 0.1);
+    const base = maille(dalle(1.8, 1.2, 0.12, 0.06, 0.03), M.corps, 0, -0.55, 0.1);
     base.rotation.x = -Math.PI / 2;
     g.add(base);
     const ecran = new Group();
     ecran.position.set(0, 0, -0.48);
     ecran.rotation.x = -0.22;
     g.add(ecran);
-    ecran.add(maille(dalle(1.7, 1.1, 0.12, 0.06, 0.03), M.nacre));
+    ecran.add(maille(dalle(1.7, 1.1, 0.12, 0.06, 0.03), M.corps));
     ecran.add(maille(dalle(1.48, 0.88, 0.08, 0.01, 0.005), M.verre, 0, 0, 0.06));
     const chevron: [number, number][] = [[-0.2, 0], [0.06, 0.26], [0.17, 0.26], [-0.07, 0], [0.17, -0.26], [0.06, -0.26]];
     ecran.add(maille(polygone(chevron, 0.04), M.citron, -0.33, 0, 0.11));
     const chevron2 = maille(polygone(chevron, 0.04), M.citron, 0.33, 0, 0.11);
     chevron2.rotation.y = Math.PI;
     ecran.add(chevron2);
-    const barre = maille(new BoxGeometry(0.07, 0.56, 0.05), M.sauge, 0, 0, 0.11);
+    const barre = maille(new BoxGeometry(0.07, 0.56, 0.05), M.accent, 0, 0, 0.11);
     barre.rotation.z = -0.35;
     ecran.add(barre);
     return g;
@@ -201,7 +208,7 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   // Covoiturage : une voiture
   const creerVoiture = () => {
     const g = new Group();
-    g.add(maille(dalle(2.0, 0.55, 0.24, 0.9, 0.08), M.nacre));
+    g.add(maille(dalle(2.0, 0.55, 0.24, 0.9, 0.08), M.corps));
     g.add(maille(dalle(1.1, 0.5, 0.22, 0.74, 0.06), M.verre, -0.12, 0.46, 0));
     for (const [x, z] of [[-0.62, 0.48], [0.62, 0.48], [-0.62, -0.48], [0.62, -0.48]]) {
       const roue = maille(new CylinderGeometry(0.25, 0.25, 0.2, 40), M.profond, x, -0.32, z);
@@ -216,7 +223,7 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   // Vidéo : un bouton lecture
   const creerLecture = () => {
     const g = new Group();
-    g.add(maille(dalle(1.2, 1.2, 0.34, 0.3, 0.07), M.nacre));
+    g.add(maille(dalle(1.2, 1.2, 0.34, 0.3, 0.07), M.corps));
     g.add(maille(polygone([[-0.2, -0.3], [0.32, 0], [-0.2, 0.3]], 0.1), M.citron, 0.04, 0, 0.26));
     return g;
   };
@@ -406,6 +413,15 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
       enPauseActuelle = pause;
       if (pause) stopper();
       else demarrer();
+    },
+    // Thème changé : les objets prennent les couleurs du nouveau thème, sans reconstruire la scène.
+    // Animée, l'image suivante les montre ; figée, la scène est redessinée une fois (jamais d'image vide).
+    changerCouleurs() {
+      const corps = couleur("--color-3d-corps");
+      M.corps.color.copy(corps);
+      M.corps.sheenColor.copy(corps);
+      M.accent.color.copy(couleur("--color-3d-accent"));
+      if (pret && !enMarche) dessinerUneFois();
     },
     arreter() {
       arretee = true;

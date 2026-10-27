@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { abonner, lirePause } from "../lib/mouvement";
+import { abonnerTheme } from "../lib/theme";
 
 // Objets 3D flottants de l'accueil (décoratifs, masqués aux lecteurs d'écran).
 // Three.js n'est chargé qu'une fois la page affichée et au repos, et jamais sans carte graphique
@@ -23,8 +24,10 @@ export default function Fond3D() {
           if (fini) return;
           const scene = demarrerScene(canvas, { mouvementReduit, enPause: lirePause() });
           const desabonner = abonner(() => scene.mettreEnPause(lirePause()));
+          const desabonnerTheme = abonnerTheme(() => scene.changerCouleurs());
           arreter = () => {
             desabonner();
+            desabonnerTheme();
             scene.arreter();
           };
           return Promise.resolve(scene.pret).then(() => {

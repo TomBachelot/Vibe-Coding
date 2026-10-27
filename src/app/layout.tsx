@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter_Tight } from "next/font/google";
+import { SCRIPT_THEME } from "../lib/theme";
 import "./globals.css";
 
 // Polices de la charte, hébergées avec le site : le navigateur n'appelle jamais Google.
@@ -24,7 +25,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${barlow.variable} ${interTight.variable} h-full antialiased`}>
+    // Le script de thème change <html> avant React : suppressHydrationWarning lui fait garder ce qu'il a posé
+    <html lang="fr" className={`${barlow.variable} ${interTight.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
