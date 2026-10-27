@@ -27,18 +27,24 @@
   --color-fond-bas: #0F1F16;      /* fond extérieur, bords */
   --color-sur-fond: #FFFFFF;      /* texte posé sur le fond vert */
   --color-sur-fond-doux: #C9D8C6; /* liens discrets sur le fond vert foncé */
-  --color-carte-1: #55805D;       /* carte d'accueil, du centre vers les bords */
+  --color-carte-1: #4F7957;       /* carte d'accueil, du centre vers les bords */
   --color-carte-2: #4A7552;
   --color-carte-3: #436A4B;
   --color-carte-4: #3F6447;
   --color-carte-5: #2E4E36;
-  --color-verre-1: #FFFFFF;       /* mot TROKÉO en verre nacré, du haut vers le bas */
-  --color-verre-2: #EEF5EA;
-  --color-verre-3: #CFE3CA;
+  --color-verre-1: #E8F6E3;       /* mot TROKÉO en verre vert d'eau, du haut vers le bas */
+  --color-verre-2: #C4E5BC;
+  --color-verre-3: #B0DBA8;
   --color-3d-nacre: #F5F8F2;      /* objets 3D : corps nacrés */
   --color-3d-sauge: #8FB592;      /* objets 3D : accents */
   --color-3d-profond: #24472F;    /* objets 3D : détails foncés (+ citron de la charte) */
   --color-3d-verre: #14281B;      /* objets 3D : verre (objectif, écran, vitres) */
+  --color-3d-argent: #E4ECE2;     /* objets 3D : pièce de troc en argent satiné */
+  --color-logo-argent-clair: #F1F2F1;  /* logo à plat (favicon) : couleurs de la pièce 3D telle qu'affichée */
+  --color-logo-argent: #D4D7D3;
+  --color-logo-argent-ombre: #B9BEB8;
+  --color-logo-fleche: #669874;        /* flèche du haut et filet */
+  --color-logo-fleche-sombre: #415A49; /* flèche du bas */
 
   /* Formes */
   --radius-pilule: 999px;
@@ -70,6 +76,9 @@
     radial-gradient(var(--geo-vignette), rgb(0 0 0 / 0) 50%, rgb(15 31 22 / 0.4) 100%);
   /* Le dégradé commence sous la marge de 0.2em réservée à l'accent du É (voir .mot-geant) */
   --mot-verre: linear-gradient(180deg, var(--color-verre-1) 0.2em, var(--color-verre-2) 0.578em, var(--color-verre-3) 100%);
+  /* Effet verre du mot : un reflet fixe en biais et de légers reflets irisés (bleuté, citron) */
+  --mot-biais: linear-gradient(115deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0) 60%, rgb(255 255 255 / 0.28) 76%, rgb(255 255 255 / 0) 88%);
+  --mot-irise: linear-gradient(100deg, rgb(214 247 236 / 0) 15%, rgb(214 247 236 / 0.55) 35%, rgb(240 250 200 / 0.45) 55%, rgb(214 247 236 / 0) 75%);
   --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.65) 47%, rgb(232 255 140 / 0.5) 51%, rgb(255 255 255 / 0) 60%);
   --contour-bord: rgb(255 255 255 / 0.85);
   --contour-fond: rgb(15 31 22 / 0.22);
@@ -299,13 +308,14 @@
     font-weight: 600;
     line-height: 0.84;
     letter-spacing: 0.01em;
-    background-image: var(--mot-reflet), var(--mot-verre);
-    background-size: 240% 100%, 100% 100%;
-    background-position: 30% 0, 0 0;
+    background-image: var(--mot-reflet), var(--mot-biais), var(--mot-irise), var(--mot-verre);
+    background-size: 240% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-position: 30% 0, 0 0, 0 0, 0 0;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.28);
+    /* Bord lumineux, comme la tranche d'un verre */
+    -webkit-text-stroke: 2px rgb(255 255 255 / 0.6);
     filter: drop-shadow(0 24px 40px rgb(15 31 22 / 0.3));
     /* Reflet blanc et citron qui traverse le mot toutes les 7 s */
     animation: reflet 7s linear infinite;
@@ -519,11 +529,11 @@
 
 @keyframes reflet {
   from {
-    background-position: -60% 0, 0 0;
+    background-position: -60% 0, 0 0, 0 0, 0 0;
   }
 
   to {
-    background-position: 160% 0, 0 0;
+    background-position: 160% 0, 0 0, 0 0, 0 0;
   }
 }
 

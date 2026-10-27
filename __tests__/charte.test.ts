@@ -53,15 +53,16 @@ describe("charte unique (src/app/globals.css)", () => {
       ["fond-bas", "#0F1F16"],
       ["sur-fond", "#FFFFFF"],
       ["sur-fond-doux", "#C9D8C6"],
-      // Lumière de la carte adoucie et mot TROKÉO nacré : retour des collègues après A2 (titre trop ton sur ton)
-      ["carte-1", "#55805D"],
+      // Lumière de la carte adoucie et mot TROKÉO en verre vert d'eau irisé : retours après A2
+      // (titre trop ton sur ton, puis trop classique en blanc)
+      ["carte-1", "#4F7957"],
       ["carte-2", "#4A7552"],
       ["carte-3", "#436A4B"],
       ["carte-4", "#3F6447"],
       ["carte-5", "#2E4E36"],
-      ["verre-1", "#FFFFFF"],
-      ["verre-2", "#EEF5EA"],
-      ["verre-3", "#CFE3CA"],
+      ["verre-1", "#E8F6E3"],
+      ["verre-2", "#C4E5BC"],
+      ["verre-3", "#B0DBA8"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);
@@ -74,6 +75,20 @@ describe("charte unique (src/app/globals.css)", () => {
       ["3d-sauge", "#8FB592"],
       ["3d-profond", "#24472F"],
       ["3d-verre", "#14281B"],
+      ["3d-argent", "#E4ECE2"],
+    ];
+    for (const [nom, valeur] of attendues) {
+      expect(couleur(nom), nom).toBe(valeur);
+    }
+  });
+
+  test("définit les couleurs du logo à plat (favicon), relevées sur la pièce 3D telle qu'affichée", () => {
+    const attendues: [string, string][] = [
+      ["logo-argent-clair", "#F1F2F1"],
+      ["logo-argent", "#D4D7D3"],
+      ["logo-argent-ombre", "#B9BEB8"],
+      ["logo-fleche", "#669874"],
+      ["logo-fleche-sombre", "#415A49"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);
@@ -138,7 +153,7 @@ describe("charte unique (src/app/globals.css)", () => {
   test("la 3D écrit en entier le nom des couleurs qu'elle lit (sinon Tailwind ne les publie pas sur le site)", () => {
     const scene = readFileSync(join(racine, "src/components/scene3d.ts"), "utf8");
     expect(scene).not.toMatch(/--color-\$\{/);
-    for (const nom of ["citron", "3d-nacre", "3d-sauge", "3d-profond", "3d-verre"]) {
+    for (const nom of ["citron", "3d-nacre", "3d-sauge", "3d-profond", "3d-verre", "3d-argent"]) {
       expect(scene, nom).toContain(`"--color-${nom}"`);
     }
   });
@@ -161,6 +176,14 @@ describe("charte unique (src/app/globals.css)", () => {
     const mot = charte.match(/\.mot-geant\s*\{([^}]*)\}/)?.[1] ?? "";
     expect(mot).toMatch(/padding-top:\s*0\.2em/);
     expect(mot).toMatch(/margin-top:\s*-0\.2em/);
+  });
+
+  test("le mot géant est en verre : reflet en biais, reflets irisés, bord lumineux, en plus du reflet animé", () => {
+    const mot = charte.match(/\.mot-geant\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(mot).toMatch(/background-image:\s*var\(--mot-reflet\),\s*var\(--mot-biais\),\s*var\(--mot-irise\),\s*var\(--mot-verre\)/);
+    expect(mot).toMatch(/-webkit-text-stroke:\s*2px/);
+    expect(charte).toMatch(/--mot-biais:\s*linear-gradient/);
+    expect(charte).toMatch(/--mot-irise:\s*linear-gradient/);
   });
 
   test("montre le focus clavier comme le veut la charte", () => {

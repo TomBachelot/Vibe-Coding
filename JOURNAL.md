@@ -191,3 +191,14 @@ Petit lexique :
     - Pixels d'objets mesurés à l'écran, à 6 tailles : 0 sur l'accroche, les boutons, l'accent et le bouton pause.
     - Sur téléphone (360, 375, 390 et 430 px de large), aucun objet ne touche la pièce ni ne sort de l'écran.
     - Pas de défilement horizontal à 320 px, et tout est utilisable au clavier.
+- **Deuxième retouche (titre, pièce, favicon, clignement) :**
+  - **Titre :** le blanc nacré faisait trop classique. Le mot passe en verre vert d'eau irisé (reflet fixe en biais, reflets irisés, bord lumineux), et reste au-dessus de 3:1 partout à l'intérieur des lettres (au pire 3,81:1).
+  - **Pièce de troc :** le citron faisait « doré ». Elle passe en argent satiné, avec un filet et des flèches vert foncé : élégante, et toujours dominante.
+  - **Favicon :** la pièce de la page dessinée à plat, à l'identique. Ses mesures viennent maintenant d'un seul fichier, partagé avec la 3D (`piece.ts`), et un test vérifie que le dessin reste identique.
+  - **Clignement au défilement :** quelques secondes après l'ouverture, la zone 3D était redimensionnée à la même taille, ce qui l'efface (norme HTML) jusqu'à l'image suivante. Elle n'est plus redimensionnée que si sa taille change, et elle est redessinée aussitôt.
+  - **Animation sur téléphone :** la scène pouvait se figer pour de bon si sa toute première image était lente, ce qui est courant sur téléphone. Les premières images ne comptent plus, et la décision se prend sur la médiane de 30 images.
+  - **Point de retour :** la sauvegarde `c6af0b2`.
+  - **Vérifié :**
+    - 101 tests passent, dont les nouveaux : règles de rendu 3D, effet verre du titre, favicon identique à la pièce.
+    - Pendant l'animation et le défilement, la zone 3D n'est plus jamais effacée (journal des redimensionnements).
+    - La phrase « Troque tes talents. » reste à 6,8:1 ; pas de défilement horizontal à 320 px ; clavier inchangé.

@@ -24,6 +24,8 @@ import {
   WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { PIECE } from "./piece";
+import { IMAGES_DE_CHAUFFE, IMAGES_MESUREES, doitFiger, essaiTropLent, tailleDeDessin, type Taille } from "./rendu3d";
 import {
   BALANCEMENT_PIECE,
   FLOTTEMENT,
@@ -41,9 +43,6 @@ export type Scene3D = {
   mettreEnPause: (pause: boolean) => void;
   arreter: () => void;
 };
-
-// Au-delà de 50 ms par image (moins de 20 images par seconde), l'appareil peine : on fige la scène.
-const IMAGE_TROP_LENTE_MS = 50;
 
 type Options = { mouvementReduit: boolean; enPause: boolean };
 
@@ -86,6 +85,7 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     citron: new MeshPhysicalMaterial({ color: couleur("--color-citron"), roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08 }),
     profond: new MeshPhysicalMaterial({ color: couleur("--color-3d-profond"), roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }),
     verre: new MeshPhysicalMaterial({ color: couleur("--color-3d-verre"), roughness: 0.04, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }),
+    argent: new MeshPhysicalMaterial({ color: couleur("--color-3d-argent"), roughness: 0.2, metalness: 0.95, clearcoat: 1, clearcoatRoughness: 0.05 }),
   };
 
   // Formes de base
@@ -106,21 +106,19 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   };
   const dalle = (w: number, h: number, r: number, profondeur: number, biseau: number) =>
     new ExtrudeGeometry(rectangleArrondi(w, h, r), { depth: profondeur, bevelEnabled: true, bevelThickness: biseau, bevelSize: biseau, bevelSegments: 4, curveSegments: 18 }).center();
-  const polygone = (points: [number, number][], profondeur: number) =>
-    new ExtrudeGeometry(new Shape(points.map(([x, y]) => new Vector2(x, y))), { depth: profondeur, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 3 }).center();
+  const polygone = (points: [number, number][], profondeur: number, biseau = 0.025) =>
+    new ExtrudeGeometry(new Shape(points.map(([x, y]) => new Vector2(x, y))), { depth: profondeur, bevelEnabled: true, bevelThickness: biseau, bevelSize: biseau, bevelSegments: 3 }).center();
   const maille = (g: BufferGeometry, m: Material, x = 0, y = 0, z = 0) => {
     const o = new Mesh(g, m);
     o.position.set(x, y, z);
     return o;
   };
 
-  // La pièce de troc, logo de l'appli : un disque citron, seul de sa couleur parmi les objets nacrés,
-  // et deux flèches foncées qui s'échangent
+  // La pièce de troc, logo de l'appli (mesures partagées avec le favicon, piece.ts) : un disque en argent
+  // satiné, seul métal parmi les objets nacrés, et deux flèches vertes qui s'échangent
   const creerPiece = () => {
     const g = new Group();
-    const R = 1.35;
-    const H = 0.36;
-    const r = 0.13;
+    const { rayon: R, epaisseur: H, arrondi: r } = PIECE;
     const profil = [new Vector2(0, -H / 2), new Vector2(R - r, -H / 2)];
     for (let i = 1; i <= 8; i++) {
       const a = -Math.PI / 2 + (i / 8) * (Math.PI / 2);
@@ -131,15 +129,18 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
       profil.push(new Vector2(R - r + r * Math.cos(a), H / 2 - r + r * Math.sin(a)));
     }
     profil.push(new Vector2(0, H / 2));
-    const disque = new Mesh(new LatheGeometry(profil, 96), M.citron);
+    const disque = new Mesh(new LatheGeometry(profil, 96), M.argent);
     disque.rotation.x = Math.PI / 2;
     g.add(disque);
-    const bord = new Mesh(new TorusGeometry(1.08, 0.035, 16, 120), M.profond);
+    const bord = new Mesh(new TorusGeometry(PIECE.rayonFilet, PIECE.epaisseurFilet, 16, 120), M.profond);
     bord.position.z = H / 2 + 0.01;
     g.add(bord);
-    const fleche: [number, number][] = [[-0.62, -0.08], [0.3, -0.08], [0.3, -0.24], [0.66, 0], [0.3, 0.24], [0.3, 0.08], [-0.62, 0.08]];
-    g.add(maille(polygone(fleche, 0.08), M.profond, 0.02, 0.27, H / 2 + 0.06));
-    const retour = maille(polygone(fleche, 0.08), M.verre, -0.02, -0.27, H / 2 + 0.06);
+    // polygone() recentre la flèche sur sa boîte : on la décale d'autant pour garder ses vrais points
+    const xs = PIECE.fleche.map(([x]) => x);
+    const dx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const dy = PIECE.hauteurFleches;
+    g.add(maille(polygone(PIECE.fleche, 0.08, PIECE.biseauFleche), M.profond, dx, dy, H / 2 + 0.06));
+    const retour = maille(polygone(PIECE.fleche, 0.08, PIECE.biseauFleche), M.verre, -dx, -dy, H / 2 + 0.06);
     retour.rotation.z = Math.PI;
     g.add(retour);
     return g;
@@ -262,12 +263,16 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   // Mise en page selon la forme du canvas : portrait = téléphone
   let telephone = false;
   const poses = new Map<Object3D, Pose | undefined>();
+  let taille: Taille | null = null;
   const mettreEnPage = () => {
-    const w = canvas.clientWidth || 1;
-    const h = canvas.clientHeight || 1;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    // Taille de dessin changée seulement si elle change vraiment : sinon le canvas s'efface (clignement)
+    const nouvelle = tailleDeDessin(canvas.clientWidth, canvas.clientHeight, taille);
+    if (nouvelle) {
+      taille = nouvelle;
+      renderer.setSize(nouvelle.largeur, nouvelle.hauteur, false);
+      camera.aspect = nouvelle.largeur / nouvelle.hauteur;
+      camera.updateProjectionMatrix();
+    }
     telephone = camera.aspect < 1;
     const zones = telephone ? null : mesurerZones();
     const places = zones ? placerOrdinateur(zones) : null;
@@ -333,10 +338,10 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     dernier = maintenant;
     poser(temps);
     renderer.render(scene, camera);
-    // Surveillance des 20 premières images (on ignore un retour d'onglet caché, > 1 s)
-    if (ecart < 1000 && mesures.length < 20) {
+    // Surveillance du début jusqu'à la décision (on ignore un retour d'onglet caché, > 1 s) : voir rendu3d.ts
+    if (ecart < 1000 && mesures.length < IMAGES_DE_CHAUFFE + IMAGES_MESUREES) {
       mesures.push(ecart);
-      if (mesures.length === 20 && mesures.reduce((a, b) => a + b, 0) / 20 > IMAGE_TROP_LENTE_MS) {
+      if (doitFiger(mesures)) {
         tropLent = true;
         stopper();
         return;
@@ -359,9 +364,11 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     renderer.render(scene, camera);
   };
 
+  // Après chaque mise en page, la scène est redessinée aussitôt, même si l'animation tourne :
+  // le canvas n'affiche jamais d'image vide (clignement).
   const redimensionnement = new ResizeObserver(() => {
     mettreEnPage();
-    if (pret && !enMarche) dessinerUneFois();
+    if (pret) dessinerUneFois();
   });
   redimensionnement.observe(canvas);
 
@@ -382,18 +389,18 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   const recaler = () => {
     if (arretee) return;
     mettreEnPage();
-    if (pret && !enMarche) dessinerUneFois();
+    if (pret) dessinerUneFois();
   };
   document.fonts?.ready.then(recaler);
   const recalage = setTimeout(recaler, 1200);
 
   // Les effets de lumière (shaders) sont préparés sans bloquer la page, puis une image d'essai
-  // est chronométrée : trop lente, la scène reste figée ; sinon l'animation démarre.
+  // est chronométrée : très lente, la scène reste figée ; sinon l'animation démarre.
   const preparation = renderer.compileAsync(scene, camera).then(() => {
     if (arretee) return;
     const debut = performance.now();
     dessinerUneFois();
-    tropLent = performance.now() - debut > IMAGE_TROP_LENTE_MS;
+    tropLent = essaiTropLent(performance.now() - debut);
     pret = true;
     demarrer();
   });

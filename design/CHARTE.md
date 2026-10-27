@@ -52,8 +52,8 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 | Rôle | Valeur |
 |---|---|
 | Fond extérieur | `#24452F → #0F1F16` |
-| Carte d'accueil (dégradé radial) | `#55805D → #4A7552 → #436A4B → #3F6447 → #2E4E36` (lumière adoucie après A2) |
-| Mot TROKÉO en verre nacré | `#FFFFFF → #EEF5EA → #CFE3CA`, reflet blanc et citron (le vert sur vert de la maquette était à 1,7:1) |
+| Carte d'accueil (dégradé radial) | `#4F7957 → #4A7552 → #436A4B → #3F6447 → #2E4E36` (lumière adoucie après A2) |
+| Mot TROKÉO en verre vert d'eau irisé | `#E8F6E3 → #C4E5BC → #B0DBA8`, reflet fixe en biais, reflets irisés (bleuté, citron), bord blanc lumineux de 2 px, et le reflet blanc et citron qui passe (le vert sur vert de la maquette était à 1,7:1) |
 | Texte sur fond vert | `#FFFFFF` |
 | Bouton contour | bord blanc 85 %, fond `rgba(15,31,22,0.22)` |
 | Barre du bas (téléphone) | `#13231A`, liens inactifs `#C9D8C6` |
@@ -95,11 +95,11 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 ## 3D (Three.js 0.186, morceau A2)
 - **Matériaux brillants** (`MeshPhysicalMaterial` avec vernis et irisation) et éclairage d'ambiance `RoomEnvironment`.
 - **Thème sombre :** corps nacrés `#F5F8F2`, accents sauge `#8FB592`, citron `#DDF450`, vert foncé `#24472F`, verre `#14281B`.
-- **La pièce de troc, logo de l'appli, domine :** seul objet citron (bord et flèches foncés) parmi les objets nacrés, et au moins 1,8 fois plus grande que chacun d'eux.
+- **La pièce de troc, logo de l'appli, domine :** seul objet en métal, argent satiné `#E4ECE2` (filet et flèches vert foncé), parmi les objets nacrés, et au moins 1,8 fois plus grande que chacun d'eux. Ses mesures sont dans `src/components/piece.ts`, partagées avec le favicon.
 - **Thème clair :** corps `#3B6145` et accents nacrés, pour rester lisibles sur fond clair.
 - **Vignettes des listes :** objets foncés (`#3B6145`, olive `#4F6409`, `#1F3B2A`) sur les vignettes pastel, contraste d'au moins 3:1. Elles sont calculées une seule fois en image.
 - **Si la 3D ne charge pas :** la page reste complète sans elle.
-- **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre` et `--color-citron`).
+- **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre`, `--color-3d-argent` et `--color-citron`).
 - **Placement sur ordinateur :** calculé à partir des vraies zones du mot, de l'accroche et des boutons (`src/components/placement3d.ts`), pour qu'aucun objet ne passe sur un texte, à toutes les tailles d'écran.
   - La pièce de troc, 1,5 fois plus grande que dans la maquette, mord sur le bas du O (un quart d'elle au plus), à droite des boutons. Elle ne touche jamais l'accent, l'accroche ni les boutons, et aucun objet ne la touche.
   - L'appareil photo et la voiture se placent dans les marges, à gauche et à droite du mot ; ils rétrécissent si la marge est étroite.
@@ -118,11 +118,12 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
   - la 3D est chargée après l'affichage, quand la page est au repos ;
   - elle n'est jamais chargée sans carte graphique, sans WebGL ou en mode « économie de données » ;
   - elle s'arrête hors écran ;
-  - elle se fige si une image dépasse 50 ms.
+  - elle se fige si l'appareil peine : après 10 images de démarrage, la durée médiane de 30 images dépasse 50 ms ;
+  - elle n'est jamais vidée sans être redessinée aussitôt (pas de clignement).
 
 ## Favicon (icône de l'onglet)
-- **Dessin :** la pièce de troc à plat. Disque citron `#DDF450` cerclé d'encre `#13231A`, flèche du haut vert `#3B6145`, flèche du bas encre.
-- **Lisible à 16 px**, sur un onglet clair comme sombre : les flèches sont contrastées à 5,75:1 et 13,35:1 avec le citron.
+- **Dessin :** la pièce de troc de l'accueil, dessinée à plat avec ses mesures exactes (disque, filet, flèches et leur biseau, `src/components/piece.ts`). Un test vérifie que le dessin reste identique à la pièce 3D.
+- **Couleurs « logo »,** relevées sur la pièce 3D telle qu'affichée : argent `#F1F2F1 → #D4D7D3 → #B9BEB8`, filet et flèche du haut `#669874`, flèche du bas `#415A49`.
 - **Fichiers** (conventions Next.js) : `src/app/icon.svg` (la source), `favicon.ico` (16, 32 et 48 px) et `apple-icon.png` (180 px, fond encre, pour l'écran d'accueil de l'iPhone), rendus depuis le SVG.
 
 ## Accessibilité (vérifiée sur les maquettes)
