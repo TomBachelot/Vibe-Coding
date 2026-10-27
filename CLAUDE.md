@@ -223,5 +223,5 @@ Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV �
 2. La chaîne GitHub ↔ Vercel ↔ Supabase et ses réglages (accès limité au dépôt, variables Production, migrations auto depuis `main`, protection Vercel désactivée).
 3. La direction visuelle : `design/CHARTE.md` et les 8 maquettes de `design/maquettes/` (thème sombre et thème clair, bouton soleil/lune, espacements de l'accueil). Base de la charte unique du lot A.
 4. La charte unique `src/app/globals.css` (couleurs, polices hébergées avec le site, boutons, focus clavier) et ses tests `__tests__/charte.test.ts`.
-6. La 3D de l'accueil et ses règles, avec leurs tests : placement (`placement3d.ts`), mesures de la pièce partagées avec le favicon (`piece.ts`), rendu sans clignement ni remontée (`rendu3d.ts`), scène (`scene3d.ts`).
 5. Les pages « Bientôt » (`/inscription`, `/connexion`, `/annonces`, `/mentions-legales`, `/confidentialite`) : provisoires, chacune remplacée par son morceau à la même adresse.
+6. La 3D de l'accueil et ses règles, avec leurs tests : placement (`placement3d.ts`), mesures de la pièce partagées avec le favicon (`piece.ts`), rendu sans clignement ni remontée (`rendu3d.ts`), scène (`scene3d.ts`).
