@@ -215,3 +215,34 @@ Petit lexique :
     - 111 tests passent, dont la fenêtre (ouverture, étapes, fermeture, focus rendu) et les couleurs du logo.
     - Dans un vrai navigateur : ordre au clavier Annonces → Comment ça marche → logo ; ouverture avec Entrée ; Tab reste dans la fenêtre ; Échap et clic sur le fond la ferment.
     - Sur un écran de 1 024 × 560, la fenêtre tient dans l'écran.
+
+### 12. Le thème clair et le bouton soleil/lune (A3)
+- **Quoi :**
+  - L'appli a maintenant un thème clair, celui de la maquette claire, en plus du sombre.
+  - À la première visite, le site prend le thème réglé sur l'appareil, et le suit s'il change pendant la visite.
+  - Un bouton soleil/lune permet de changer de thème : à gauche de « Se connecter » sur ordinateur, à côté du menu sur téléphone. Le choix est mémorisé sur l'appareil, sans cookie.
+  - En clair, les objets 3D sont verts avec des accents nacrés ; la pièce de troc garde sa laque verte. Les pages « Bientôt » et la fenêtre « Comment ça marche » suivent le thème.
+- **Pourquoi :** les deux thèmes font partie de la direction visuelle validée. Suivre le réglage de l'appareil respecte le choix déjà fait par chacun.
+- **Problèmes rencontrés :**
+  - **Titre de la maquette claire illisible :** son vert clair sur la carte claire n'avait que 1,7 à 2,7:1 de contraste, sous le minimum de 3:1. Il passe en verre vert profond, avec des reflets adoucis : sur des lettres foncées, chaque reflet réduit le contraste. Mesuré sur toute la course du rayon, il reste au pire à 3,42:1.
+  - **Survol des liens :** le citron devenait illisible sur la carte claire. En clair, un lien survolé est souligné.
+  - **Menu du téléphone :** son texte serait devenu foncé sur un panneau foncé. Il reste un panneau foncé à texte blanc dans les deux thèmes.
+- **Point de retour :** la sauvegarde `9b505b4`, avec l'accueil validé en A2.
+- **Vérifié :**
+  - 145 tests passent, dont les nouveaux : thème (appareil, choix mémorisé, valeur inconnue, stockage bloqué), contrastes du clair, bouton soleil/lune.
+  - Le thème sombre est identique au pixel près à la version validée, sur 5 tailles d'écran.
+  - En clair, le texte le moins contrasté est à 5,33:1.
+  - Chargement enregistré image par image : jamais le mauvais thème, même une image, et aucune erreur dans la console.
+  - Changement de thème avec la 3D en mouvement : les objets sont présents sur chaque image capturée, donc aucun clignement. En pause, la scène est redessinée aux nouvelles couleurs.
+  - Entrée et Espace changent de thème, le focus reste visible dans les deux thèmes, et l'en-tête tient à 320 px.
+  - Mise en ligne réussie sur Vercel (sauvegarde `2e8052a`).
+- **Correction trouvée en vérifiant sur un vrai téléphone :**
+  - **Le défaut :** sur iPhone, les objets 3D étaient minuscules et la pièce passait sur « Troque tes talents. ». Il existait déjà en A2, mais le simulateur de Chrome ne le montrait pas.
+  - **La cause :** la 3D choisissait sa disposition d'après la forme de sa zone. Les barres de Safari réduisent la hauteur visible, la zone devenait plus large que haute, et la 3D prenait à tort la disposition d'ordinateur. Sur tablette en portrait, c'était l'inverse : la pièce recouvrait « TRO ».
+  - **La correction :**
+    - La disposition suit maintenant la mise en page de l'accueil : en portrait sur téléphone et sur tablette en portrait, d'ordinateur ailleurs.
+    - En portrait, les places validées suivent la taille du mot, puis chaque objet reste dans son espace, au-dessus du mot ou sous l'accroche et les boutons.
+    - Sur un écran peu haut, la pièce rétrécit sans toucher les lettres ni l'accent (environ 65 % de sa taille sur un iPhone dans Safari, 54 % sur un iPhone SE), et elle domine toujours les autres objets.
+  - **Un test corrigé :** écrit avant le code, il supposait qu'à 402 × 760 rien ne rétrécit. La pièce y passe à 93 % pour s'écarter de l'accent : c'était l'hypothèse du test qui était fausse. Il ne porte plus que sur l'écran vraiment haut (402 × 874), et l'écran 402 × 760 reste couvert par tous les autres tests de placement.
+  - **Vérifié :** 214 tests passent, dont 69 nouveaux sur 11 écrans mesurés (téléphones et tablettes) : aucun objet sur une lettre, sur l'accent ou sur un texte, tout dans l'écran. L'ordinateur est identique au pixel près, dans les deux thèmes, et le téléphone de référence garde ses places validées (à 0,2 % près).
+- **Validé :** A3 accepté en ligne, sur téléphone et sur ordinateur (sauvegarde `1ee8989`).

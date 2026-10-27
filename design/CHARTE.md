@@ -13,11 +13,14 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 - Le contenu (listes, fiches, formulaires) est toujours posé sur une feuille blanche, dans les deux thèmes.
 
 ## Deux thèmes
-- **Au premier lancement :** le thème suit le réglage de l'appareil (`prefers-color-scheme`).
-- **Bouton soleil/lune dans l'en-tête** (44 px). Son nom accessible est « Passer en thème clair » ou « Passer en thème sombre ». Le choix est mémorisé sur l'appareil.
+- **Au premier lancement :** le thème suit le réglage de l'appareil (`prefers-color-scheme`), même s'il change pendant la visite.
+- **Bouton soleil/lune dans l'en-tête** (44 px). Son nom accessible est « Passer en thème clair » ou « Passer en thème sombre ». Le choix est mémorisé sur l'appareil, sans cookie, et l'emporte ensuite sur le réglage de l'appareil.
+- **Icône :** le soleil en thème sombre (il propose le clair), la lune en thème clair.
+- **Sans clignement :** le thème est posé avant le premier affichage (`<html data-theme="clair|sombre">`, `src/lib/theme.ts`). Sans JavaScript, la page reste en thème sombre.
+- **Dans la charte (`globals.css`) :** le bloc `:root[data-theme="clair"]` ne redéfinit que les couleurs et effets « par rôle ». Les écrans ne changent pas.
 - **Place du bouton :**
   - ordinateur : à gauche de « Se connecter » ;
-  - téléphone : à droite, à côté du menu ;
+  - téléphone : à droite, à côté du menu (8 px d'écart, pour tenir à 320 px sans toucher le logo) ;
   - écrans de l'appli : à côté de la cloche ;
   - fiche demande : en haut à droite, en face du retour.
 
@@ -64,9 +67,14 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 |---|---|
 | Fond extérieur | `#F7FAF4 → #DFEADB` |
 | Carte d'accueil (dégradé radial) | `#FFFFFF → #EEF6EB → #D9EAD5 → #C7DFC3 → #B6D4B2` |
-| Mot TROKÉO en verre | `#A9CDA9 → #8DBA8F → #79A97C`, contour blanc (environ 2:1 sur la carte claire : à revoir en A3 pour atteindre 3:1) |
-| Texte sur fond clair | `#13231A` |
-| Bouton contour | bord `#13231A`, fond blanc 50 % |
+| Mot TROKÉO en verre vert profond (A3) | `#24563A → #1C4A30 → #163E27`, bord `#3F7652` de 2 px, reflets adoucis (biais blanc 10 %, irisé sauge et vert d'eau 15 %, rayon blanc et vert d'eau 16 %) : au pire 3,42:1 sur toute la course du rayon. Le vert clair de la maquette (`#A9CDA9 → #79A97C`) n'avait que 1,7 à 2,7:1 |
+| Texte sur fond clair | `#13231A` (10,2:1 sur le bord le plus foncé de la carte) |
+| Texte discret (pied de page, étapes) | `#3F5046` (5,3:1 au pire) |
+| Survol d'un lien | souligné, sans changer de couleur (le citron serait illisible) |
+| Bouton contour | bord `#13231A`, fond blanc 50 % ; au survol, bord `#3B6145` |
+| Filets (pied de page, étapes) | encre 15 % |
+| Étapes « Comment ça marche » (téléphone) | verre blanc : fond blanc 45 %, bord blanc 90 % |
+| Menu du téléphone | le même panneau encre à texte blanc que le thème sombre |
 | Champ de recherche | bord `#5B7A60` 1,5 px |
 | Pastille de la cloche | `#3B6145`, texte blanc |
 | Barre du bas (téléphone) | blanc 82 % en verre, bord `#C6D6C2`, liens inactifs `#3F5046`, bouton + citron bordé `#13231A` |
@@ -96,18 +104,20 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Matériaux brillants** (`MeshPhysicalMaterial` avec vernis et irisation) et éclairage d'ambiance `RoomEnvironment`.
 - **Thème sombre :** corps nacrés `#F5F8F2`, accents sauge `#8FB592`, citron `#DDF450`, vert foncé `#24472F`, verre `#14281B`.
 - **La pièce de troc, logo de l'appli, domine :** seul objet foncé, en vert profond laqué `#24472F` (vernis brillant, léger irisé), parmi les objets nacrés, avec un filet sauge, une flèche blanche nacrée en haut et une flèche sauge en bas, et au moins 1,8 fois plus grande que chacun d'eux. Ses mesures sont dans `src/components/piece.ts`, partagées avec le favicon.
-- **Thème clair :** corps `#3B6145` et accents nacrés, pour rester lisibles sur fond clair.
+- **Thème clair (A3) :** corps `#3B6145` et accents nacrés, pour rester lisibles sur fond clair. La pièce de troc garde ses couleurs. Au changement de thème, seules les couleurs changent, sans reconstruire la scène (pas de clignement) ; en pause, la scène est redessinée une fois.
 - **Vignettes des listes :** objets foncés (`#3B6145`, olive `#4F6409`, `#1F3B2A`) sur les vignettes pastel, contraste d'au moins 3:1. Elles sont calculées une seule fois en image.
 - **Si la 3D ne charge pas :** la page reste complète sans elle.
-- **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre` et `--color-citron`).
+- **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre` et `--color-citron`). Le corps et les accents des objets autres que la pièce passent par `--color-3d-corps` et `--color-3d-accent`, qui changent avec le thème.
+- **Disposition :** en portrait sur téléphone (moins de 48rem, la limite de la mise en page) et partout où la zone 3D est plus haute que large (tablette en portrait) ; d'ordinateur ailleurs. Jamais d'après la seule forme de la zone : sur un vrai téléphone, les barres du navigateur la rendent plus large que haute.
 - **Placement sur ordinateur :** calculé à partir des vraies zones du mot, de l'accroche et des boutons (`src/components/placement3d.ts`), pour qu'aucun objet ne passe sur un texte, à toutes les tailles d'écran. Les objets ne sont placés et montrés qu'une fois le texte à sa place définitive (polices chargées, apparition terminée) : ils ne bougent pas au chargement.
   - La pièce de troc, 1,5 fois plus grande que dans la maquette, mord sur le bas du O (un quart d'elle au plus), à droite des boutons. Elle ne touche jamais l'accent, l'accroche ni les boutons, et aucun objet ne la touche.
   - L'appareil photo et la voiture se placent dans les marges, à gauche et à droite du mot ; ils rétrécissent si la marge est étroite.
   - La clé et le bouton lecture se placent au-dessus des lettres, loin de l'accent du É. Sur un écran peu haut, la clé passe à gauche entre le mot et les boutons, et le bouton lecture est caché.
   - L'ordinateur portable se place à gauche des boutons.
-- **Placement sur téléphone :** d'après la maquette `AccueilMobile`, ajustée.
+- **Placement en portrait (téléphone, tablette en portrait) :** d'après la maquette `AccueilMobile`, ajustée. Les places validées sur un écran de 390 × 844 suivent la taille du mot, puis chaque objet reste dans son espace, calculé à partir des vraies zones du texte (`placerTelephone`).
   - La pièce de troc, 1,2 fois plus grande que dans la maquette, est remontée au-dessus du mot, et le mot et l'accroche sont descendus de 20 px.
-  - L'appareil photo et l'ordinateur, plus petits, se placent dans les coins du haut, sans toucher la pièce ni sortir de l'écran ; la clé et la voiture restent sous l'accroche.
+  - L'appareil photo et l'ordinateur, plus petits, se placent dans les coins du haut, sans toucher la pièce ni sortir de l'écran ; la clé et la voiture restent sous l'accroche (et sous les boutons, sur tablette).
+  - Sur un écran peu haut (barres du navigateur), la pièce monte au plus haut. Elle peut descendre dans l'espace réservé à l'accent, au-dessus des lettres, sans toucher les lettres ni l'accent du É. Elle rétrécit seulement si cela ne suffit pas : environ 65 % de sa taille sur un iPhone dans Safari, 54 % sur un iPhone SE. Elle domine toujours (1,8 fois), et les autres objets rétrécissent avec elle.
   - La 3D va jusqu'aux bords de l'écran.
 - **Effets lumineux retenus :** le reflet qui traverse TROKÉO (7 s) et les 2 bulles qui dérivent (16 et 20 s). Le faisceau et l'éclat de la maquette sont écartés.
 - **Bouton pause :**
@@ -135,7 +145,8 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
   - `#13231A` sur fond clair : 11,23:1 ;
   - bord de recherche : 3,61:1 ;
   - liens inactifs clairs : 8,58:1 ;
-  - liens inactifs sombres : 11,01:1.
+  - liens inactifs sombres : 11,01:1 ;
+  - accueil clair, mesuré sur les pixels (A3) : texte le moins contrasté à 5,33:1, mot TROKÉO au pire à 3,42:1 sur toute la course du rayon (thème sombre : 3,79:1).
 - **Cible :** 4,5:1 pour le texte, 3:1 pour le grand texte et les éléments graphiques (WCAG 1.4.3 et 1.4.11).
 - **Focus visible :** `outline: 3px solid #DDF450; outline-offset: 3px; box-shadow: 0 0 0 7px #13231A`.
 - **Cibles tactiles :** 44 px minimum.
