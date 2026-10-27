@@ -100,7 +100,7 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Vignettes des listes :** objets foncés (`#3B6145`, olive `#4F6409`, `#1F3B2A`) sur les vignettes pastel, contraste d'au moins 3:1. Elles sont calculées une seule fois en image.
 - **Si la 3D ne charge pas :** la page reste complète sans elle.
 - **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre`, `--color-3d-argent` et `--color-citron`).
-- **Placement sur ordinateur :** calculé à partir des vraies zones du mot, de l'accroche et des boutons (`src/components/placement3d.ts`), pour qu'aucun objet ne passe sur un texte, à toutes les tailles d'écran.
+- **Placement sur ordinateur :** calculé à partir des vraies zones du mot, de l'accroche et des boutons (`src/components/placement3d.ts`), pour qu'aucun objet ne passe sur un texte, à toutes les tailles d'écran. Les objets ne sont placés et montrés qu'une fois le texte à sa place définitive (polices chargées, apparition terminée) : ils ne bougent pas au chargement.
   - La pièce de troc, 1,5 fois plus grande que dans la maquette, mord sur le bas du O (un quart d'elle au plus), à droite des boutons. Elle ne touche jamais l'accent, l'accroche ni les boutons, et aucun objet ne la touche.
   - L'appareil photo et la voiture se placent dans les marges, à gauche et à droite du mot ; ils rétrécissent si la marge est étroite.
   - La clé et le bouton lecture se placent au-dessus des lettres, loin de l'accent du É. Sur un écran peu haut, la clé passe à gauche entre le mot et les boutons, et le bouton lecture est caché.

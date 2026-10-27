@@ -22,6 +22,18 @@ export function essaiTropLent(dureeMs: number): boolean {
   return dureeMs > ESSAI_TROP_LENT_MS;
 }
 
+// Sur ordinateur, les objets se placent d'après la position du texte à l'écran. On attend donc qu'il soit à sa
+// place définitive : polices chargées et apparition terminée (le texte monte de 18 px en 0,7 s). Sinon les
+// objets, placés trop bas, remontaient au recalage. Les animations sans fin (reflet, bulles) ne sont pas attendues.
+type DocumentTexte = {
+  fonts?: { ready: Promise<unknown> };
+  getAnimations?: () => { finished: Promise<unknown> }[];
+};
+export function texteEnPlace(doc: DocumentTexte): Promise<void> {
+  const apparitions = (doc.getAnimations?.() ?? []).filter((a) => "animationName" in a && a.animationName === "apparition");
+  return Promise.all([doc.fonts?.ready, ...apparitions.map((a) => a.finished.catch(() => undefined))]).then(() => undefined);
+}
+
 // Redonner une taille à un canvas, même identique, efface son image (norme HTML) : les objets clignotaient.
 // On ne change donc la taille de dessin que si elle change vraiment (null sinon).
 export type Taille = { largeur: number; hauteur: number };

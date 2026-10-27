@@ -202,3 +202,7 @@ Petit lexique :
     - 101 tests passent, dont les nouveaux : règles de rendu 3D, effet verre du titre, favicon identique à la pièce.
     - Pendant l'animation et le défilement, la zone 3D n'est plus jamais effacée (journal des redimensionnements).
     - La phrase « Troque tes talents. » reste à 6,8:1 ; pas de défilement horizontal à 320 px ; clavier inchangé.
+- **Objets qui remontaient au chargement (ordinateur) :**
+  - **Cause :** la 3D mesurait la position du texte pendant son apparition, quand il est encore 18 px plus bas. Les objets étaient donc placés trop bas, puis remontaient au recalage.
+  - **Correction :** la 3D attend que le texte soit à sa place définitive (apparition terminée, polices chargées) avant de placer et de montrer les objets, et suit ensuite la taille du mot.
+  - **Vérifié :** reproduit avant la correction (l'appareil photo passait de y = 347 à y = 328). Après, il apparaît directement à y = 328. Les 104 tests passent, et toujours aucun objet sur les textes, à 6 tailles d'écran.

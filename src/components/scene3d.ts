@@ -25,7 +25,7 @@ import {
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { PIECE } from "./piece";
-import { IMAGES_DE_CHAUFFE, IMAGES_MESUREES, doitFiger, essaiTropLent, tailleDeDessin, type Taille } from "./rendu3d";
+import { IMAGES_DE_CHAUFFE, IMAGES_MESUREES, doitFiger, essaiTropLent, tailleDeDessin, texteEnPlace, type Taille } from "./rendu3d";
 import {
   BALANCEMENT_PIECE,
   FLOTTEMENT,
@@ -364,13 +364,15 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     renderer.render(scene, camera);
   };
 
-  // Après chaque mise en page, la scène est redessinée aussitôt, même si l'animation tourne :
-  // le canvas n'affiche jamais d'image vide (clignement).
+  // La mise en page suit la taille du canvas et celle du mot (police chargée, écran changé). Après chaque
+  // mise en page, la scène est redessinée aussitôt, même si l'animation tourne : jamais d'image vide (clignement).
   const redimensionnement = new ResizeObserver(() => {
     mettreEnPage();
     if (pret) dessinerUneFois();
   });
   redimensionnement.observe(canvas);
+  const motGeant = document.querySelector(".mot-geant");
+  if (motGeant) redimensionnement.observe(motGeant);
 
   const visibilite = new IntersectionObserver(([entree]) => {
     visible = entree.isIntersecting;
@@ -384,20 +386,12 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
 
   mettreEnPage();
 
-  // Les places dépendent de la taille réelle du mot : on les recalcule une fois les polices chargées
-  // et l'apparition du mot terminée (moins d'une seconde).
-  const recaler = () => {
+  // Les effets de lumière (shaders) sont préparés sans bloquer la page. Les objets ne sont placés et montrés
+  // qu'une fois le texte à sa place définitive (rendu3d.ts) : ils apparaissent directement au bon endroit.
+  // Puis une image d'essai est chronométrée : très lente, la scène reste figée ; sinon l'animation démarre.
+  const preparation = Promise.all([renderer.compileAsync(scene, camera), texteEnPlace(document)]).then(() => {
     if (arretee) return;
     mettreEnPage();
-    if (pret) dessinerUneFois();
-  };
-  document.fonts?.ready.then(recaler);
-  const recalage = setTimeout(recaler, 1200);
-
-  // Les effets de lumière (shaders) sont préparés sans bloquer la page, puis une image d'essai
-  // est chronométrée : très lente, la scène reste figée ; sinon l'animation démarre.
-  const preparation = renderer.compileAsync(scene, camera).then(() => {
-    if (arretee) return;
     const debut = performance.now();
     dessinerUneFois();
     tropLent = essaiTropLent(performance.now() - debut);
@@ -414,7 +408,6 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     },
     arreter() {
       arretee = true;
-      clearTimeout(recalage);
       stopper();
       redimensionnement.disconnect();
       visibilite.disconnect();

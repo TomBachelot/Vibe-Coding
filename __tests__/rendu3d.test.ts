@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { IMAGES_DE_CHAUFFE, IMAGES_MESUREES, doitFiger, essaiTropLent, tailleDeDessin } from "../src/components/rendu3d";
+import { IMAGES_DE_CHAUFFE, IMAGES_MESUREES, doitFiger, essaiTropLent, tailleDeDessin, texteEnPlace } from "../src/components/rendu3d";
 
 // Durées d'images (en ms) : n images de chauffe, puis les images mesurées
 const images = (chauffe: number, mesuree: number, n = IMAGES_MESUREES) => [...Array(IMAGES_DE_CHAUFFE).fill(chauffe), ...Array(n).fill(mesuree)];
@@ -31,6 +31,42 @@ describe("rendu 3D : ne figer la scène que si l'appareil peine vraiment", () =>
   test("l'image d'essai n'empêche le démarrage que si elle est vraiment très lente", () => {
     expect(essaiTropLent(120)).toBe(false);
     expect(essaiTropLent(400)).toBe(true);
+  });
+});
+
+describe("rendu 3D : placer les objets une fois le texte à sa place (sinon ils remontent au chargement)", () => {
+  const unInstant = () => new Promise((fin) => setTimeout(fin, 0));
+
+  test("on attend la fin de l'apparition du texte, sans attendre les animations sans fin (reflet)", async () => {
+    let finir = () => {};
+    const apparition = { animationName: "apparition", finished: new Promise<void>((fin) => (finir = fin)) };
+    const reflet = { animationName: "reflet", finished: new Promise<void>(() => {}) };
+    const document = { fonts: { ready: Promise.resolve() }, getAnimations: () => [apparition, reflet] };
+    let enPlace = false;
+    const attente = texteEnPlace(document).then(() => (enPlace = true));
+    await unInstant();
+    expect(enPlace).toBe(false);
+    finir();
+    await attente;
+    expect(enPlace).toBe(true);
+  });
+
+  test("on attend aussi le chargement des polices, qui change la taille du mot", async () => {
+    let charger = () => {};
+    const document = { fonts: { ready: new Promise<void>((fin) => (charger = fin)) }, getAnimations: () => [] };
+    let enPlace = false;
+    const attente = texteEnPlace(document).then(() => (enPlace = true));
+    await unInstant();
+    expect(enPlace).toBe(false);
+    charger();
+    await attente;
+    expect(enPlace).toBe(true);
+  });
+
+  test("une apparition interrompue, ou un navigateur sans ces outils, ne bloque jamais la 3D", async () => {
+    const interrompue = { animationName: "apparition", finished: Promise.reject(new Error("interrompue")) };
+    await expect(texteEnPlace({ fonts: { ready: Promise.resolve() }, getAnimations: () => [interrompue] })).resolves.toBeUndefined();
+    await expect(texteEnPlace({})).resolves.toBeUndefined();
   });
 });
 
