@@ -207,3 +207,11 @@ Petit lexique :
   - **Correction :** la 3D attend que le texte soit à sa place définitive (apparition terminée, polices chargées) avant de placer et de montrer les objets, et suit ensuite la taille du mot.
   - **Vérifié :** reproduit avant la correction (l'appareil photo passait de y = 347 à y = 328). Après, il apparaît directement à y = 328. Les 104 tests passent, et toujours aucun objet sur les textes, à 6 tailles d'écran.
 - **Rayon du titre sans jaune :** le rayon qui traverse TROKÉO passe du blanc et citron au blanc et vert d'eau, assorti au verre. Un test refuse désormais toute teinte jaune dans ce rayon. Contraste inchangé : au moins 3,81:1 à l'intérieur des lettres.
+- **« Comment ça marche » sur ordinateur, et pièce en vert profond laqué :**
+  - **Lien rétabli en haut à gauche :** il ouvre les 3 étapes dans une fenêtre au-dessus de l'accueil, puisqu'elles ne sont pas sur l'accueil d'ordinateur. Elle se ferme avec « Fermer », Échap ou un clic sur le fond, et la main revient au bouton.
+  - **Pièce de troc :** l'argent laisse place au vert profond laqué, avec un filet sauge, une flèche blanche et une flèche sauge. Le favicon suit, avec les couleurs relevées sur la pièce affichée.
+  - **Texte des étapes écrit une seule fois,** pour la section du téléphone et la fenêtre.
+  - **Vérifié :**
+    - 111 tests passent, dont la fenêtre (ouverture, étapes, fermeture, focus rendu) et les couleurs du logo.
+    - Dans un vrai navigateur : ordre au clavier Annonces → Comment ça marche → logo ; ouverture avec Entrée ; Tab reste dans la fenêtre ; Échap et clic sur le fond la ferment.
+    - Sur un écran de 1 024 × 560, la fenêtre tient dans l'écran.

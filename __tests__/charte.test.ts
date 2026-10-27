@@ -75,20 +75,21 @@ describe("charte unique (src/app/globals.css)", () => {
       ["3d-sauge", "#8FB592"],
       ["3d-profond", "#24472F"],
       ["3d-verre", "#14281B"],
-      ["3d-argent", "#E4ECE2"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);
     }
   });
 
-  test("définit les couleurs du logo à plat (favicon), relevées sur la pièce 3D telle qu'affichée", () => {
+  test("définit les couleurs du logo à plat (favicon), relevées sur la pièce 3D vert profond laqué telle qu'affichée", () => {
     const attendues: [string, string][] = [
-      ["logo-argent-clair", "#F1F2F1"],
-      ["logo-argent", "#D4D7D3"],
-      ["logo-argent-ombre", "#B9BEB8"],
-      ["logo-fleche", "#669874"],
-      ["logo-fleche-sombre", "#415A49"],
+      ["logo-tranche", "#B2CAB6"],
+      ["logo-disque-clair", "#4F8A62"],
+      ["logo-disque", "#4A865E"],
+      ["logo-disque-ombre", "#3F7652"],
+      ["logo-filet", "#C4D8C8"],
+      ["logo-fleche-haut", "#F7F7F7"],
+      ["logo-fleche-bas", "#E1ECE1"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);
@@ -153,7 +154,7 @@ describe("charte unique (src/app/globals.css)", () => {
   test("la 3D écrit en entier le nom des couleurs qu'elle lit (sinon Tailwind ne les publie pas sur le site)", () => {
     const scene = readFileSync(join(racine, "src/components/scene3d.ts"), "utf8");
     expect(scene).not.toMatch(/--color-\$\{/);
-    for (const nom of ["citron", "3d-nacre", "3d-sauge", "3d-profond", "3d-verre", "3d-argent"]) {
+    for (const nom of ["citron", "3d-nacre", "3d-sauge", "3d-profond", "3d-verre"]) {
       expect(scene, nom).toContain(`"--color-${nom}"`);
     }
   });

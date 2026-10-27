@@ -85,7 +85,8 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     citron: new MeshPhysicalMaterial({ color: couleur("--color-citron"), roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08 }),
     profond: new MeshPhysicalMaterial({ color: couleur("--color-3d-profond"), roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }),
     verre: new MeshPhysicalMaterial({ color: couleur("--color-3d-verre"), roughness: 0.04, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }),
-    argent: new MeshPhysicalMaterial({ color: couleur("--color-3d-argent"), roughness: 0.2, metalness: 0.95, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    // Laque vert profond de la pièce de troc : vernis brillant et léger irisé
+    laque: new MeshPhysicalMaterial({ color: couleur("--color-3d-profond"), roughness: 0.12, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.03, iridescence: 0.25, iridescenceIOR: 1.3 }),
   };
 
   // Formes de base
@@ -114,8 +115,8 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     return o;
   };
 
-  // La pièce de troc, logo de l'appli (mesures partagées avec le favicon, piece.ts) : un disque en argent
-  // satiné, seul métal parmi les objets nacrés, et deux flèches vertes qui s'échangent
+  // La pièce de troc, logo de l'appli (mesures partagées avec le favicon, piece.ts) : un disque en vert profond
+  // laqué, seul objet foncé parmi les objets nacrés, un filet sauge, une flèche blanche et une flèche sauge
   const creerPiece = () => {
     const g = new Group();
     const { rayon: R, epaisseur: H, arrondi: r } = PIECE;
@@ -129,18 +130,18 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
       profil.push(new Vector2(R - r + r * Math.cos(a), H / 2 - r + r * Math.sin(a)));
     }
     profil.push(new Vector2(0, H / 2));
-    const disque = new Mesh(new LatheGeometry(profil, 96), M.argent);
+    const disque = new Mesh(new LatheGeometry(profil, 96), M.laque);
     disque.rotation.x = Math.PI / 2;
     g.add(disque);
-    const bord = new Mesh(new TorusGeometry(PIECE.rayonFilet, PIECE.epaisseurFilet, 16, 120), M.profond);
+    const bord = new Mesh(new TorusGeometry(PIECE.rayonFilet, PIECE.epaisseurFilet, 16, 120), M.sauge);
     bord.position.z = H / 2 + 0.01;
     g.add(bord);
     // polygone() recentre la flèche sur sa boîte : on la décale d'autant pour garder ses vrais points
     const xs = PIECE.fleche.map(([x]) => x);
     const dx = (Math.min(...xs) + Math.max(...xs)) / 2;
     const dy = PIECE.hauteurFleches;
-    g.add(maille(polygone(PIECE.fleche, 0.08, PIECE.biseauFleche), M.profond, dx, dy, H / 2 + 0.06));
-    const retour = maille(polygone(PIECE.fleche, 0.08, PIECE.biseauFleche), M.verre, -dx, -dy, H / 2 + 0.06);
+    g.add(maille(polygone(PIECE.fleche, 0.08, PIECE.biseauFleche), M.nacre, dx, dy, H / 2 + 0.06));
+    const retour = maille(polygone(PIECE.fleche, 0.08, PIECE.biseauFleche), M.sauge, -dx, -dy, H / 2 + 0.06);
     retour.rotation.z = Math.PI;
     g.add(retour);
     return g;

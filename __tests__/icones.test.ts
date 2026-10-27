@@ -50,15 +50,17 @@ describe("icônes du site : la pièce de troc, comme sur la page", () => {
     });
   });
 
-  test("icon.svg prend les couleurs du logo dans la charte : argent, flèche claire en haut, flèche sombre en bas", () => {
+  test("icon.svg prend les couleurs du logo dans la charte : disque vert laqué, filet, flèche blanche en haut, sauge en bas", () => {
     const valeurs = new Set([...charte.matchAll(/#[0-9a-fA-F]{6}\b/g)].map((m) => m[0].toUpperCase()));
     const couleurs = [...svg.matchAll(/#[0-9a-fA-F]{3,8}\b/g)].map((m) => m[0].toUpperCase());
     expect(couleurs.length).toBeGreaterThan(0);
     for (const c of couleurs) expect(valeurs.has(c), c).toBe(true);
+    const [, filet] = svg.match(/<circle[^>]*>/g) ?? [];
+    expect(filet).toContain(`stroke="${couleur("logo-filet")}"`);
     const [haut, bas] = svg.match(/<path[^>]*>/g) ?? [];
-    expect(haut).toContain(`fill="${couleur("logo-fleche")}"`);
-    expect(bas).toContain(`fill="${couleur("logo-fleche-sombre")}"`);
-    expect(svg).toContain(couleur("logo-argent"));
+    expect(haut).toContain(`fill="${couleur("logo-fleche-haut")}"`);
+    expect(bas).toContain(`fill="${couleur("logo-fleche-bas")}"`);
+    expect(svg).toContain(couleur("logo-disque"));
   });
 
   test("favicon.ico contient la pièce en 16, 32 et 48 px, et n'est plus celui de Next.js", () => {

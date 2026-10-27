@@ -39,12 +39,13 @@
   --color-3d-sauge: #8FB592;      /* objets 3D : accents */
   --color-3d-profond: #24472F;    /* objets 3D : détails foncés (+ citron de la charte) */
   --color-3d-verre: #14281B;      /* objets 3D : verre (objectif, écran, vitres) */
-  --color-3d-argent: #E4ECE2;     /* objets 3D : pièce de troc en argent satiné */
-  --color-logo-argent-clair: #F1F2F1;  /* logo à plat (favicon) : couleurs de la pièce 3D telle qu'affichée */
-  --color-logo-argent: #D4D7D3;
-  --color-logo-argent-ombre: #B9BEB8;
-  --color-logo-fleche: #669874;        /* flèche du haut et filet */
-  --color-logo-fleche-sombre: #415A49; /* flèche du bas */
+  --color-logo-tranche: #B2CAB6;       /* logo à plat (favicon) : couleurs de la pièce 3D vert profond laqué telle qu'affichée */
+  --color-logo-disque-clair: #4F8A62;
+  --color-logo-disque: #4A865E;
+  --color-logo-disque-ombre: #3F7652;
+  --color-logo-filet: #C4D8C8;
+  --color-logo-fleche-haut: #F7F7F7;
+  --color-logo-fleche-bas: #E1ECE1;
 
   /* Formes */
   --radius-pilule: 999px;
@@ -502,6 +503,41 @@
     color: var(--color-citron);
   }
 
+  /* Bouton qui a l'allure d'un lien : il ouvre une fenêtre au lieu de changer de page */
+  .lien-bouton {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* Fenêtre « Comment ça marche » (ordinateur) : feuille blanche au-dessus de l'accueil assombri.
+     margin: auto la centre (la remise à zéro de Tailwind retire celle du navigateur). */
+  .modale {
+    width: min(560px, calc(100% - 32px));
+    max-height: calc(100svh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-feuille);
+    background: var(--color-blanc);
+    color: var(--color-encre);
+    box-shadow: 0 40px 100px rgb(0 0 0 / 0.45);
+    overflow: auto;
+  }
+
+  .modale[open] {
+    animation: ouverture 0.25s ease-out both;
+  }
+
+  .modale::backdrop {
+    background: rgb(15 31 22 / 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
   /* Apparition douce, moins d'une seconde */
   .apparition {
     animation: apparition 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -520,6 +556,18 @@
   from {
     opacity: 0;
     transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ouverture {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
   }
 
   to {
@@ -575,7 +623,8 @@
 @media (prefers-reduced-motion: reduce) {
   .apparition,
   .mot-geant,
-  .bulle {
+  .bulle,
+  .modale[open] {
     animation: none;
   }
 

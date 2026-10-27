@@ -85,7 +85,7 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Agencement sur téléphone :**
   - le premier écran montre TROKÉO, l'accroche, les 2 boutons et « J'ai déjà un compte » (souligné) ;
   - en faisant défiler : « Comment ça marche », avec les 3 étapes expliquées chacune en une phrase dans un cadre en verre, puis le pied de page ;
-  - sur ordinateur, les étapes « 01 Publie · 02 Demande · 03 Échange » et le lien « Comment ça marche » de l'en-tête sont retirés : seul le bouton pause reste en bas à droite ;
+  - sur ordinateur, les étapes « 01 Publie · 02 Demande · 03 Échange » ne sont pas sur l'accueil : seul le bouton pause reste en bas à droite. « Comment ça marche », en haut à gauche après « Annonces », ouvre les 3 étapes dans une fenêtre (feuille blanche de 560 px au-dessus de l'accueil assombri, bouton « Fermer », puis « Créer mon compte ») ;
   - les lumières de la carte restent calées sur le premier écran.
 - **Mention « Coordonnées cachées jusqu'à ton accord » retirée de l'accueil** (téléphone et ordinateur). Elle n'est pas obligatoire, et l'étape 03 dit déjà la même chose. L'avertissement exigé reste dans le formulaire de demande de contact (lot C).
 - **Mot TROKÉO :** la zone de remplissage brillant monte de 0,2 em au-dessus des lettres, pour que l'accent du É soit entièrement rempli.
@@ -95,11 +95,11 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 ## 3D (Three.js 0.186, morceau A2)
 - **Matériaux brillants** (`MeshPhysicalMaterial` avec vernis et irisation) et éclairage d'ambiance `RoomEnvironment`.
 - **Thème sombre :** corps nacrés `#F5F8F2`, accents sauge `#8FB592`, citron `#DDF450`, vert foncé `#24472F`, verre `#14281B`.
-- **La pièce de troc, logo de l'appli, domine :** seul objet en métal, argent satiné `#E4ECE2` (filet et flèches vert foncé), parmi les objets nacrés, et au moins 1,8 fois plus grande que chacun d'eux. Ses mesures sont dans `src/components/piece.ts`, partagées avec le favicon.
+- **La pièce de troc, logo de l'appli, domine :** seul objet foncé, en vert profond laqué `#24472F` (vernis brillant, léger irisé), parmi les objets nacrés, avec un filet sauge, une flèche blanche nacrée en haut et une flèche sauge en bas, et au moins 1,8 fois plus grande que chacun d'eux. Ses mesures sont dans `src/components/piece.ts`, partagées avec le favicon.
 - **Thème clair :** corps `#3B6145` et accents nacrés, pour rester lisibles sur fond clair.
 - **Vignettes des listes :** objets foncés (`#3B6145`, olive `#4F6409`, `#1F3B2A`) sur les vignettes pastel, contraste d'au moins 3:1. Elles sont calculées une seule fois en image.
 - **Si la 3D ne charge pas :** la page reste complète sans elle.
-- **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre`, `--color-3d-argent` et `--color-citron`).
+- **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre` et `--color-citron`).
 - **Placement sur ordinateur :** calculé à partir des vraies zones du mot, de l'accroche et des boutons (`src/components/placement3d.ts`), pour qu'aucun objet ne passe sur un texte, à toutes les tailles d'écran. Les objets ne sont placés et montrés qu'une fois le texte à sa place définitive (polices chargées, apparition terminée) : ils ne bougent pas au chargement.
   - La pièce de troc, 1,5 fois plus grande que dans la maquette, mord sur le bas du O (un quart d'elle au plus), à droite des boutons. Elle ne touche jamais l'accent, l'accroche ni les boutons, et aucun objet ne la touche.
   - L'appareil photo et la voiture se placent dans les marges, à gauche et à droite du mot ; ils rétrécissent si la marge est étroite.
@@ -123,7 +123,7 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 
 ## Favicon (icône de l'onglet)
 - **Dessin :** la pièce de troc de l'accueil, dessinée à plat avec ses mesures exactes (disque, filet, flèches et leur biseau, `src/components/piece.ts`). Un test vérifie que le dessin reste identique à la pièce 3D.
-- **Couleurs « logo »,** relevées sur la pièce 3D telle qu'affichée : argent `#F1F2F1 → #D4D7D3 → #B9BEB8`, filet et flèche du haut `#669874`, flèche du bas `#415A49`.
+- **Couleurs « logo »,** relevées sur la pièce 3D telle qu'affichée : disque `#4F8A62 → #4A865E → #3F7652`, tranche `#B2CAB6`, filet `#C4D8C8`, flèche du haut `#F7F7F7`, flèche du bas `#E1ECE1`.
 - **Fichiers** (conventions Next.js) : `src/app/icon.svg` (la source), `favicon.ico` (16, 32 et 48 px) et `apple-icon.png` (180 px, fond encre, pour l'écran d'accueil de l'iPhone), rendus depuis le SVG.
 
 ## Accessibilité (vérifiée sur les maquettes)

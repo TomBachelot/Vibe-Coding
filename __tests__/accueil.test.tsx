@@ -103,10 +103,11 @@ describe("page d'accueil", () => {
     expect(screen.getByRole("region", { name: "Comment ça marche" }).className).toContain("md:hidden");
   });
 
-  test("la navigation de l'ordinateur ne pointe plus vers les étapes (elles n'y sont plus)", () => {
+  test("sur ordinateur, la navigation propose « Annonces » et « Comment ça marche », qui ouvre une fenêtre", () => {
     render(<Home />);
-    const navOrdinateur = screen.getAllByRole("navigation", { name: "Navigation principale" }).find((n) => n.className.includes("md:flex"));
-    expect(within(navOrdinateur as HTMLElement).getAllByRole("link").map((l) => l.textContent)).toEqual(["Annonces"]);
+    const navOrdinateur = screen.getAllByRole("navigation", { name: "Navigation principale" }).find((n) => n.className.includes("md:flex")) as HTMLElement;
+    expect(within(navOrdinateur).getAllByRole("link").map((l) => l.textContent)).toEqual(["Annonces"]);
+    expect(within(navOrdinateur).getByRole("button", { name: "Comment ça marche" }).getAttribute("aria-haspopup")).toBe("dialog");
   });
 
   test("propose un bouton pause des animations et un fond 3D décoratif", () => {

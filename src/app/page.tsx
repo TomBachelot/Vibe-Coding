@@ -2,6 +2,8 @@ import Link from "next/link";
 import BoutonPause from "../components/BoutonPause";
 import Fond3D from "../components/Fond3D";
 import MenuMobile from "../components/MenuMobile";
+import ModaleEtapes from "../components/ModaleEtapes";
+import { ETAPES } from "../components/etapes";
 
 // Accueil, thème sombre (maquettes design/maquettes/Main et AccueilMobile).
 // A2 : objets 3D, reflet et bulles animés, bouton pause. Le thème clair arrive en A3.
@@ -19,11 +21,12 @@ export default function Home() {
             <div className="md:hidden">
               <BoutonPause />
             </div>
-            {/* Ordinateur : pas de lien « Comment ça marche », les étapes ne sont affichées que sur téléphone */}
+            {/* Ordinateur : « Comment ça marche » ouvre les étapes dans une fenêtre (elles ne sont pas sur l'accueil) */}
             <nav aria-label="Navigation principale" className="hidden flex-wrap gap-6 md:flex">
               <Link href="/annonces" className="lien inline-flex min-h-11 items-center text-base">
                 Annonces
               </Link>
+              <ModaleEtapes />
             </nav>
           </div>
           <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
@@ -80,27 +83,17 @@ export default function Home() {
               Comment ça marche
             </h2>
             <ol id="comment-ca-marche" aria-label="Comment ça marche" className="etapes-liste scroll-mt-16 text-[15px]">
-              <li>
-                <span aria-hidden="true" className="etape-numero">01</span>
-                <span className="etape-corps">
-                  <span className="etape-titre">Publie</span>
-                  <span className="etape-texte">Ce que tu sais faire, ou ce que tu cherches.</span>
-                </span>
-              </li>
-              <li>
-                <span aria-hidden="true" className="etape-numero">02</span>
-                <span className="etape-corps">
-                  <span className="etape-titre">Demande</span>
-                  <span className="etape-texte">Demande le contact sur une annonce qui t’intéresse.</span>
-                </span>
-              </li>
-              <li>
-                <span aria-hidden="true" className="etape-numero">03</span>
-                <span className="etape-corps">
-                  <span className="etape-titre">Échange</span>
-                  <span className="etape-texte">Après accord, chacun voit les coordonnées de l’autre.</span>
-                </span>
-              </li>
+              {ETAPES.map((etape) => (
+                <li key={etape.numero}>
+                  <span aria-hidden="true" className="etape-numero">
+                    {etape.numero}
+                  </span>
+                  <span className="etape-corps">
+                    <span className="etape-titre">{etape.titre}</span>
+                    <span className="etape-texte">{etape.texte}</span>
+                  </span>
+                </li>
+              ))}
             </ol>
           </section>
 
