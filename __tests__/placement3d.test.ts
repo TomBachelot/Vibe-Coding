@@ -1,5 +1,14 @@
 import { describe, expect, test } from "vitest";
-import { FLOTTEMENT, GABARITS, placerOrdinateur, type Boite, type Zones } from "../src/components/placement3d";
+import {
+  BALANCEMENT_PIECE,
+  FLOTTEMENT,
+  FLOTTEMENT_TELEPHONE,
+  GABARITS,
+  PLACES_TELEPHONE,
+  placerOrdinateur,
+  type Boite,
+  type Zones,
+} from "../src/components/placement3d";
 
 // Zones réelles de l'accueil mesurées dans le navigateur (unités de la scène 3D, y vers le haut)
 const ecrans: [string, Zones][] = [
@@ -10,29 +19,81 @@ const ecrans: [string, Zones][] = [
 ];
 
 type Nom = keyof typeof GABARITS;
+type Disque = { x: number; y: number; r: number };
+const autres = (Object.keys(GABARITS) as Nom[]).filter((nom) => nom !== "piece");
 
-// Encombrement d'un objet à sa place, flottement compris
-function encombrement(nom: Nom, z: Zones): Boite {
+// Encombrement d'un objet à sa place, flottement compris (null s'il est caché)
+function encombrement(nom: Nom, z: Zones): Boite | null {
   const place = placerOrdinateur(z)[nom];
+  if (!place) return null;
   const g = GABARITS[nom];
   const fx = nom === "piece" ? 0 : FLOTTEMENT.x;
-  const fy = nom === "piece" ? 0.1 : FLOTTEMENT.y;
+  const fy = nom === "piece" ? BALANCEMENT_PIECE.ordinateur : FLOTTEMENT.y;
   return { gauche: place.x - g.l * place.s - fx, droite: place.x + g.l * place.s + fx, haut: place.y + g.h * place.s + fy, bas: place.y - g.h * place.s - fy };
 }
 
-// Chevauchement horizontal et vertical de deux boîtes (0 si elles ne se touchent pas)
-function chevauchement(a: Boite, b: Boite) {
+// Chevauchement horizontal et vertical de deux boîtes (0 si elles ne se touchent pas ou si l'objet est caché)
+function chevauchement(a: Boite | null, b: Boite) {
+  if (!a) return 0;
   const l = Math.min(a.droite, b.droite) - Math.max(a.gauche, b.gauche);
   const h = Math.min(a.haut, b.haut) - Math.max(a.bas, b.bas);
   return l > 0 && h > 0 ? Math.min(l, h) : 0;
 }
 
+// La pièce de troc vue de face est un disque : touche-t-il une boîte (jamais un objet caché) ?
+function touche(d: Disque, b: Boite | null) {
+  if (!b) return false;
+  const x = Math.min(Math.max(d.x, b.gauche), b.droite);
+  const y = Math.min(Math.max(d.y, b.bas), b.haut);
+  return (x - d.x) ** 2 + (y - d.y) ** 2 < d.r ** 2;
+}
+
+// Part du disque posée dans une boîte, et abscisse la plus à gauche de cette part
+function partDans(d: Disque, b: Boite) {
+  let total = 0;
+  let dedans = 0;
+  let gauche = Infinity;
+  const pas = d.r / 60;
+  for (let x = d.x - d.r; x <= d.x + d.r; x += pas) {
+    for (let y = d.y - d.r; y <= d.y + d.r; y += pas) {
+      if ((x - d.x) ** 2 + (y - d.y) ** 2 > d.r ** 2) continue;
+      total++;
+      if (x >= b.gauche && x <= b.droite && y >= b.bas && y <= b.haut) {
+        dedans++;
+        gauche = Math.min(gauche, x);
+      }
+    }
+  }
+  return { part: dedans / total, gauche };
+}
+
 describe("placement des objets 3D sur ordinateur", () => {
-  test.each(ecrans)("%s : la pièce de troc est sous le mot, à côté de l'accroche et des boutons, sans les toucher", (_e, z) => {
-    const piece = encombrement("piece", z);
-    expect(chevauchement(piece, z.mot)).toBe(0);
-    expect(chevauchement(piece, z.accroche)).toBe(0);
-    expect(chevauchement(piece, z.actions)).toBe(0);
+  test.each(ecrans)("%s : la pièce de troc domine, au moins 1,8 fois la taille du plus gros autre objet", (_e, z) => {
+    const places = placerOrdinateur(z);
+    const rayon = GABARITS.piece.l * places.piece.s;
+    for (const nom of autres) {
+      const place = places[nom];
+      if (place) expect(rayon / (Math.max(GABARITS[nom].l, GABARITS[nom].h) * place.s), nom).toBeGreaterThanOrEqual(1.8);
+    }
+  });
+
+  test.each(ecrans)("%s : la pièce de troc ne mord que sur le bas du O (un quart d'elle au plus), sans toucher l'accroche ni les boutons", (_e, z) => {
+    const p = placerOrdinateur(z).piece;
+    // Au plus haut de son balancement
+    const { part, gauche } = partDans({ x: p.x, y: p.y + BALANCEMENT_PIECE.ordinateur, r: GABARITS.piece.l * p.s }, z.mot);
+    expect(part).toBeLessThanOrEqual(0.25);
+    // Le O est la dernière lettre : il commence vers 84 % de la largeur du mot
+    if (part > 0) expect(gauche).toBeGreaterThanOrEqual(z.mot.gauche + 0.84 * (z.mot.droite - z.mot.gauche));
+    expect(chevauchement(encombrement("piece", z), z.accroche)).toBe(0);
+    expect(chevauchement(encombrement("piece", z), z.actions)).toBe(0);
+  });
+
+  test.each(ecrans)("%s : aucun objet ne touche la pièce de troc", (_e, z) => {
+    const p = placerOrdinateur(z).piece;
+    const disque = { x: p.x, y: p.y, r: GABARITS.piece.l * p.s + BALANCEMENT_PIECE.ordinateur };
+    for (const nom of autres) {
+      expect(touche(disque, encombrement(nom, z)), nom).toBe(false);
+    }
   });
 
   test.each(ecrans)("%s : aucun objet ne touche l'accroche ni les boutons", (_e, z) => {
@@ -42,10 +103,10 @@ describe("placement des objets 3D sur ordinateur", () => {
     }
   });
 
-  test.each(ecrans)("%s : les objets ne touchent les lettres du mot que de quelques pixels au plus", (_e, z) => {
+  test.each(ecrans)("%s : les autres objets ne touchent les lettres du mot que de quelques pixels au plus", (_e, z) => {
     // Le haut de la boîte du mot est réservé à l'accent : les lettres commencent à 30 % de sa hauteur
     const lettres = { ...z.mot, haut: z.mot.haut - 0.3 * (z.mot.haut - z.mot.bas) };
-    for (const nom of Object.keys(GABARITS) as Nom[]) {
+    for (const nom of autres) {
       expect(chevauchement(encombrement(nom, z), lettres), nom).toBeLessThanOrEqual(0.1);
     }
   });
@@ -62,10 +123,45 @@ describe("placement des objets 3D sur ordinateur", () => {
   test.each(ecrans)("%s : tous les objets restent dans la zone 3D", (_e, z) => {
     for (const nom of Object.keys(GABARITS) as Nom[]) {
       const b = encombrement(nom, z);
+      if (!b) continue;
       expect(b.gauche, nom).toBeGreaterThanOrEqual(-z.demiLargeur - 0.001);
       expect(b.droite, nom).toBeLessThanOrEqual(z.demiLargeur + 0.001);
       expect(b.bas, nom).toBeGreaterThanOrEqual(-z.demiHauteur - 0.001);
       expect(b.haut, nom).toBeLessThanOrEqual(z.demiHauteur + 0.001);
+    }
+  });
+});
+
+describe("placement des objets 3D sur téléphone", () => {
+  // Place vue par la caméra, posée à 10 unités (scene3d.ts) : la perspective est ramenée au plan z = 0
+  const vue = (nom: Nom) => {
+    const pose = PLACES_TELEPHONE[nom];
+    if (!pose) return null;
+    const k = 10 / (10 - pose.p[2]);
+    return { x: pose.p[0] * k, y: pose.p[1] * k, s: pose.s * k };
+  };
+  const visibles = autres.filter((nom) => vue(nom));
+
+  test("la pièce de troc domine, au moins 1,8 fois la taille du plus gros autre objet", () => {
+    const rayon = GABARITS.piece.l * vue("piece")!.s;
+    for (const nom of visibles) {
+      expect(rayon / (Math.max(GABARITS[nom].l, GABARITS[nom].h) * vue(nom)!.s), nom).toBeGreaterThanOrEqual(1.8);
+    }
+  });
+
+  test("aucun objet ne touche la pièce de troc", () => {
+    const p = vue("piece")!;
+    const disque = { x: p.x, y: p.y, r: GABARITS.piece.l * p.s + BALANCEMENT_PIECE.telephone };
+    for (const nom of visibles) {
+      const v = vue(nom)!;
+      const g = GABARITS[nom];
+      const boite = {
+        gauche: v.x - g.l * v.s - FLOTTEMENT_TELEPHONE.x,
+        droite: v.x + g.l * v.s + FLOTTEMENT_TELEPHONE.x,
+        haut: v.y + g.h * v.s + FLOTTEMENT_TELEPHONE.y,
+        bas: v.y - g.h * v.s - FLOTTEMENT_TELEPHONE.y,
+      };
+      expect(touche(disque, boite), nom).toBe(false);
     }
   });
 });

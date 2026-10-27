@@ -27,14 +27,14 @@
   --color-fond-bas: #0F1F16;      /* fond extérieur, bords */
   --color-sur-fond: #FFFFFF;      /* texte posé sur le fond vert */
   --color-sur-fond-doux: #C9D8C6; /* liens discrets sur le fond vert foncé */
-  --color-carte-1: #A3C9A4;       /* carte d'accueil, du centre vers les bords */
-  --color-carte-2: #7FA984;
-  --color-carte-3: #5C8562;
+  --color-carte-1: #55805D;       /* carte d'accueil, du centre vers les bords */
+  --color-carte-2: #4A7552;
+  --color-carte-3: #436A4B;
   --color-carte-4: #3F6447;
   --color-carte-5: #2E4E36;
-  --color-verre-1: #2F6A42;       /* mot TROKÉO en verre */
-  --color-verre-2: #3E7D51;
-  --color-verre-3: #2A5A39;
+  --color-verre-1: #FFFFFF;       /* mot TROKÉO en verre nacré, du haut vers le bas */
+  --color-verre-2: #EEF5EA;
+  --color-verre-3: #CFE3CA;
   --color-3d-nacre: #F5F8F2;      /* objets 3D : corps nacrés */
   --color-3d-sauge: #8FB592;      /* objets 3D : accents */
   --color-3d-profond: #24472F;    /* objets 3D : détails foncés (+ citron de la charte) */
@@ -63,8 +63,8 @@
   --haut-bulle-1: 22%;
   --haut-bulle-2: 26%;
   --carte-fond: radial-gradient(var(--geo-fond), var(--color-carte-4) 0%, var(--color-carte-5) 100%);
-  /* Halo lumineux centré sur le mot géant : l'accroche reste sur le vert foncé */
-  --halo: radial-gradient(closest-side, var(--color-carte-1) 0%, var(--color-carte-2) 35%, var(--color-carte-3) 65%, var(--color-carte-4) 85%, transparent 100%);
+  /* Lumière douce centrée sur le mot géant : le mot nacré et les textes blancs restent lisibles partout */
+  --halo: radial-gradient(closest-side, var(--color-carte-1) 0%, var(--color-carte-2) 45%, var(--color-carte-3) 70%, var(--color-carte-4) 85%, transparent 100%);
   --carte-verre:
     linear-gradient(135deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0.06) 100%),
     radial-gradient(var(--geo-vignette), rgb(0 0 0 / 0) 50%, rgb(15 31 22 / 0.4) 100%);

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Pièce de troc, logo de Trokéo : couleurs de la charte (citron, encre, vert) -->
+  <circle cx="32" cy="32" r="29.5" fill="#DDF450" stroke="#13231A" stroke-width="3"/>
+  <path d="M13 20.5h25V15l13 9-13 9v-5.5H13z" fill="#3B6145"/>
+  <path d="M51 36.5H26V31l-13 9 13 9v-5.5h25z" fill="#13231A"/>
+</svg>

@@ -180,3 +180,14 @@ Petit lexique :
     - 71 tests passent.
     - Pixels d'objets mesurés à l'écran, à 6 tailles et 3 instants : 0 sur l'accroche, les boutons, l'accent et le bouton pause. Sur le mot, 0 sauf à 1 280 × 720 (0,05 % de sa zone).
     - Contraste au-dessus de 5:1 ; tous les contrôles d'A2 repassés.
+- **Retouche après relecture des collègues :**
+  - **Titre trop ton sur ton :** mesuré sur l'écran, le mot TROKÉO vert sur la carte verte n'avait que 1,74:1 de contraste, sous le minimum de 3:1 pour un grand texte. Il passe en blanc nacré, et la lumière de la carte est adoucie : 4,7:1 en médiane, et 100 % de l'intérieur des lettres au-dessus de 3:1 (99,99 % sur téléphone).
+  - **Pièce de troc dominante :** elle devient citron, seule de sa couleur parmi les objets nacrés, et 1,5 fois plus grande sur ordinateur (1,2 fois sur téléphone). Sur ordinateur, elle mord sur le bas du O, jamais sur l'accent, la phrase ou les boutons. Sur téléphone, l'appareil photo et l'ordinateur, plus petits, passent dans les coins du haut.
+  - **Favicon :** la pièce de troc à plat, citron et encre, remplace l'icône par défaut de Next.js, avec l'icône de l'écran d'accueil de l'iPhone.
+  - **Défaut corrigé en passant :** les couleurs de la 3D n'arrivaient sur le site que parce que la charte écrite les citait. Si cette phrase changeait, toute la 3D devenait blanche. Leur nom complet est maintenant écrit dans le code, et un test le vérifie.
+  - **Point de retour :** la sauvegarde `334dd84`.
+  - **Vérifié :**
+    - 88 tests passent, dont les nouveaux : contraste du mot, place et taille de la pièce, favicon.
+    - Pixels d'objets mesurés à l'écran, à 6 tailles : 0 sur l'accroche, les boutons, l'accent et le bouton pause.
+    - Sur téléphone (360, 375, 390 et 430 px de large), aucun objet ne touche la pièce ni ne sort de l'écran.
+    - Pas de défilement horizontal à 320 px, et tout est utilisable au clavier.

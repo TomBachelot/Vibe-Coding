@@ -24,7 +24,17 @@ import {
   WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { FLOTTEMENT, placerOrdinateur, type Place, type PlacesOrdinateur, type Zones } from "./placement3d";
+import {
+  BALANCEMENT_PIECE,
+  FLOTTEMENT,
+  FLOTTEMENT_TELEPHONE,
+  PLACES_TELEPHONE,
+  placerOrdinateur,
+  type Place,
+  type PlacesOrdinateur,
+  type Pose,
+  type Zones,
+} from "./placement3d";
 
 export type Scene3D = {
   pret: Promise<void>;
@@ -36,12 +46,10 @@ export type Scene3D = {
 const IMAGE_TROP_LENTE_MS = 50;
 
 type Options = { mouvementReduit: boolean; enPause: boolean };
-type Pose = { p: [number, number, number]; s: number };
 
-// Un objet qui flotte : son nom (pour le placement sur ordinateur), sa profondeur, sa place sur téléphone
-// (absente = caché sur téléphone) et son rythme propre.
+// Un objet qui flotte : son nom (pour ses places, voir placement3d.ts) et sa profondeur sur ordinateur
 type NomObjet = Exclude<keyof PlacesOrdinateur, "piece">;
-type Definition = { nom: NomObjet; objet: Object3D; z: number; telephone?: Pose };
+type Definition = { nom: NomObjet; objet: Object3D; z: number };
 
 export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPause }: Options): Scene3D {
   // failIfMajorPerformanceCaveat : refus si l'appareil n'a qu'un rendu logiciel (sans carte graphique)
@@ -60,23 +68,24 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   const camera = new PerspectiveCamera(35, 1, 0.1, 100);
   camera.position.set(0, 0, 10);
 
-  // Couleurs lues dans la charte (src/app/globals.css), seule source des couleurs de l'appli
+  // Couleurs lues dans la charte (src/app/globals.css), seule source des couleurs de l'appli.
+  // Noms écrits en entier : Tailwind ne publie une couleur de la charte que s'il trouve son nom dans le code.
   const style = getComputedStyle(document.documentElement);
-  const couleur = (nom: string) => new Color(style.getPropertyValue(`--color-${nom}`).trim());
+  const couleur = (variable: string) => new Color(style.getPropertyValue(variable).trim());
 
   // Intensités de la maquette ×π : depuis Three.js r155, l'éclairage est physique (guide de migration)
   const principale = new DirectionalLight(0xffffff, 1.5 * Math.PI);
   principale.position.set(-4, 6, 6);
-  const contre = new DirectionalLight(couleur("citron"), 0.8 * Math.PI);
+  const contre = new DirectionalLight(couleur("--color-citron"), 0.8 * Math.PI);
   contre.position.set(6, -2, -3);
   scene.add(principale, contre);
 
   const M = {
-    nacre: new MeshPhysicalMaterial({ color: couleur("3d-nacre"), roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.3, iridescenceIOR: 1.35, sheen: 0.3, sheenColor: couleur("3d-nacre") }),
-    sauge: new MeshPhysicalMaterial({ color: couleur("3d-sauge"), roughness: 0.16, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.45, iridescenceIOR: 1.4 }),
-    citron: new MeshPhysicalMaterial({ color: couleur("citron"), roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08 }),
-    profond: new MeshPhysicalMaterial({ color: couleur("3d-profond"), roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }),
-    verre: new MeshPhysicalMaterial({ color: couleur("3d-verre"), roughness: 0.04, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }),
+    nacre: new MeshPhysicalMaterial({ color: couleur("--color-3d-nacre"), roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, iridescence: 0.3, iridescenceIOR: 1.35, sheen: 0.3, sheenColor: couleur("--color-3d-nacre") }),
+    sauge: new MeshPhysicalMaterial({ color: couleur("--color-3d-sauge"), roughness: 0.16, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.05, iridescence: 0.45, iridescenceIOR: 1.4 }),
+    citron: new MeshPhysicalMaterial({ color: couleur("--color-citron"), roughness: 0.22, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08 }),
+    profond: new MeshPhysicalMaterial({ color: couleur("--color-3d-profond"), roughness: 0.2, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    verre: new MeshPhysicalMaterial({ color: couleur("--color-3d-verre"), roughness: 0.04, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0 }),
   };
 
   // Formes de base
@@ -105,7 +114,8 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     return o;
   };
 
-  // La pièce de troc : un disque nacré, deux flèches qui s'échangent
+  // La pièce de troc, logo de l'appli : un disque citron, seul de sa couleur parmi les objets nacrés,
+  // et deux flèches foncées qui s'échangent
   const creerPiece = () => {
     const g = new Group();
     const R = 1.35;
@@ -121,15 +131,15 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
       profil.push(new Vector2(R - r + r * Math.cos(a), H / 2 - r + r * Math.sin(a)));
     }
     profil.push(new Vector2(0, H / 2));
-    const disque = new Mesh(new LatheGeometry(profil, 96), M.nacre);
+    const disque = new Mesh(new LatheGeometry(profil, 96), M.citron);
     disque.rotation.x = Math.PI / 2;
     g.add(disque);
-    const bord = new Mesh(new TorusGeometry(1.08, 0.035, 16, 120), M.sauge);
+    const bord = new Mesh(new TorusGeometry(1.08, 0.035, 16, 120), M.profond);
     bord.position.z = H / 2 + 0.01;
     g.add(bord);
     const fleche: [number, number][] = [[-0.62, -0.08], [0.3, -0.08], [0.3, -0.24], [0.66, 0], [0.3, 0.24], [0.3, 0.08], [-0.62, 0.08]];
     g.add(maille(polygone(fleche, 0.08), M.profond, 0.02, 0.27, H / 2 + 0.06));
-    const retour = maille(polygone(fleche, 0.08), M.citron, -0.02, -0.27, H / 2 + 0.06);
+    const retour = maille(polygone(fleche, 0.08), M.verre, -0.02, -0.27, H / 2 + 0.06);
     retour.rotation.z = Math.PI;
     g.add(retour);
     return g;
@@ -212,15 +222,13 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   const pieceDeTroc = creerPiece();
   scene.add(pieceDeTroc);
 
-  // Sur téléphone : places de la maquette AccueilMobile (pièce remontée, appareil photo et ordinateur écartés).
-  // Sur ordinateur : places calculées à partir des vraies zones du texte (placement3d.ts).
-  const PIECE_TELEPHONE: Pose = { p: [0, 1.6, 0.5], s: 0.56 };
+  // Places sur téléphone : fixes (PLACES_TELEPHONE). Sur ordinateur : calculées à partir des vraies zones du texte.
   const definitions: Definition[] = [
-    { nom: "appareilPhoto", objet: creerAppareilPhoto(), z: 0, telephone: { s: 0.48, p: [-1.5, 2.25, 0] } },
-    { nom: "cle", objet: creerCle(), z: -0.6, telephone: { s: 0.46, p: [-1.4, -2.0, 0] } },
+    { nom: "appareilPhoto", objet: creerAppareilPhoto(), z: 0 },
+    { nom: "cle", objet: creerCle(), z: -0.6 },
     { nom: "lecture", objet: creerLecture(), z: -0.6 },
-    { nom: "ordinateur", objet: creerOrdinateur(), z: -0.3, telephone: { s: 0.44, p: [1.55, 2.15, -0.3] } },
-    { nom: "voiture", objet: creerVoiture(), z: 0.2, telephone: { s: 0.4, p: [1.3, -2.05, 0.2] } },
+    { nom: "ordinateur", objet: creerOrdinateur(), z: -0.3 },
+    { nom: "voiture", objet: creerVoiture(), z: 0.2 },
   ];
   const flottants = definitions.map((d, i) => ({ objet: d.objet, phase: i * 1.1, vitesse: 0.45 + 0.12 * (i % 3), rx: 0.25 * Math.sin(i), ry: (i % 2 ? -1 : 1) * 0.5 }));
   for (const d of definitions) scene.add(d.objet);
@@ -263,8 +271,11 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     telephone = camera.aspect < 1;
     const zones = telephone ? null : mesurerZones();
     const places = zones ? placerOrdinateur(zones) : null;
-    poses.set(pieceDeTroc, telephone ? PIECE_TELEPHONE : places ? aProfondeur(places.piece, 0.5) : undefined);
-    for (const d of definitions) poses.set(d.objet, telephone ? d.telephone : places ? aProfondeur(places[d.nom], d.z) : undefined);
+    poses.set(pieceDeTroc, telephone ? PLACES_TELEPHONE.piece : places ? aProfondeur(places.piece, 0.5) : undefined);
+    for (const d of definitions) {
+      const place = places?.[d.nom];
+      poses.set(d.objet, telephone ? PLACES_TELEPHONE[d.nom] : place ? aProfondeur(place, d.z) : undefined);
+    }
     for (const [objet, pose] of poses) {
       objet.visible = pose !== undefined;
       if (pose) objet.scale.setScalar(pose.s);
@@ -288,12 +299,12 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     camera.lookAt(0, 0, 0);
 
     const piece = poses.get(pieceDeTroc);
-    if (piece) pieceDeTroc.position.set(piece.p[0], piece.p[1] + Math.sin(t * 0.9) * (telephone ? 0.06 : 0.1), piece.p[2]);
+    if (piece) pieceDeTroc.position.set(piece.p[0], piece.p[1] + Math.sin(t * 0.9) * (telephone ? BALANCEMENT_PIECE.telephone : BALANCEMENT_PIECE.ordinateur), piece.p[2]);
     pieceDeTroc.rotation.set(-0.28 + Math.sin(t * 0.5) * 0.06, Math.sin(t * 0.55) * 0.55, 0.16);
 
-    // Flottement : mêmes ampleurs que celles prévues par placement3d.ts (FLOTTEMENT) sur ordinateur
-    const ampleurX = telephone ? 0.08 : FLOTTEMENT.x;
-    const ampleurY = telephone ? 0.16 : FLOTTEMENT.y;
+    // Flottement : mêmes ampleurs que celles prévues par placement3d.ts
+    const ampleurX = telephone ? FLOTTEMENT_TELEPHONE.x : FLOTTEMENT.x;
+    const ampleurY = telephone ? FLOTTEMENT_TELEPHONE.y : FLOTTEMENT.y;
     for (const f of flottants) {
       const pose = poses.get(f.objet);
       if (!pose) continue;

@@ -53,14 +53,15 @@ describe("charte unique (src/app/globals.css)", () => {
       ["fond-bas", "#0F1F16"],
       ["sur-fond", "#FFFFFF"],
       ["sur-fond-doux", "#C9D8C6"],
-      ["carte-1", "#A3C9A4"],
-      ["carte-2", "#7FA984"],
-      ["carte-3", "#5C8562"],
+      // Lumière de la carte adoucie et mot TROKÉO nacré : retour des collègues après A2 (titre trop ton sur ton)
+      ["carte-1", "#55805D"],
+      ["carte-2", "#4A7552"],
+      ["carte-3", "#436A4B"],
       ["carte-4", "#3F6447"],
       ["carte-5", "#2E4E36"],
-      ["verre-1", "#2F6A42"],
-      ["verre-2", "#3E7D51"],
-      ["verre-3", "#2A5A39"],
+      ["verre-1", "#FFFFFF"],
+      ["verre-2", "#EEF5EA"],
+      ["verre-3", "#CFE3CA"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);
@@ -110,6 +111,36 @@ describe("charte unique (src/app/globals.css)", () => {
 
   test("l'accroche, en grand texte, reste lisible sur le vert moyen de la carte (3:1 minimum)", () => {
     expect(contraste(couleur("sur-fond"), couleur("carte-3"))).toBeGreaterThanOrEqual(3);
+  });
+
+  test("le texte blanc reste lisible même au centre de la lumière de la carte (4,5:1 minimum)", () => {
+    expect(contraste(couleur("sur-fond"), couleur("carte-1"))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("le mot TROKÉO, en très grand texte, se détache de chaque vert de la carte (3:1 minimum)", () => {
+    for (const mot of ["verre-1", "verre-2", "verre-3"]) {
+      for (const fond of ["carte-1", "carte-2", "carte-3", "carte-4", "carte-5"]) {
+        expect(contraste(couleur(mot), couleur(fond)), `${mot} sur ${fond}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  test("la lumière de la carte n'utilise que les verts de la carte, du plus clair au centre au plus foncé", () => {
+    const halo = charte.match(/--halo:\s*([^;]*);/)?.[1] ?? "";
+    expect(halo).not.toMatch(/#|rgba?\(|hsla?\(/);
+    const verts = [...halo.matchAll(/--color-(carte-\d)/g)].map((m) => m[1]);
+    expect(verts[0]).toBe("carte-1");
+    for (let i = 1; i < verts.length; i++) {
+      expect(luminance(couleur(verts[i])), verts[i]).toBeLessThanOrEqual(luminance(couleur(verts[i - 1])));
+    }
+  });
+
+  test("la 3D écrit en entier le nom des couleurs qu'elle lit (sinon Tailwind ne les publie pas sur le site)", () => {
+    const scene = readFileSync(join(racine, "src/components/scene3d.ts"), "utf8");
+    expect(scene).not.toMatch(/--color-\$\{/);
+    for (const nom of ["citron", "3d-nacre", "3d-sauge", "3d-profond", "3d-verre"]) {
+      expect(scene, nom).toContain(`"--color-${nom}"`);
+    }
   });
 
   test("définit les deux polices de la charte", () => {
