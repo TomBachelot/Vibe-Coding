@@ -1,6 +1,6 @@
-// Placement des objets 3D. Sur ordinateur, il est calculé à partir des vraies zones du mot géant, de
-// l'accroche et des boutons, pour qu'aucun objet ne passe sur un texte, quelle que soit la taille de l'écran.
-// Sur téléphone, les places sont fixes (maquette AccueilMobile, ajustée).
+// Placement des objets 3D, calculé à partir des vraies zones du mot géant, de l'accroche et des boutons, pour
+// qu'aucun objet ne passe sur un texte, quelle que soit la taille de l'écran. Sur ordinateur : objets autour du
+// mot. En portrait (téléphone, tablette) : la maquette AccueilMobile ajustée, adaptée à la hauteur visible.
 // Unités de la scène 3D (plan z = 0), y vers le haut. Testé dans __tests__/placement3d.test.ts.
 
 export type Boite = { gauche: number; droite: number; haut: number; bas: number };
@@ -106,4 +106,80 @@ export function placerOrdinateur({ mot, accroche, actions, demiLargeur: L, demiH
   };
 
   return { piece, appareilPhoto, cle, lecture, ordinateur, voiture };
+}
+
+// Disposition en portrait (pièce au-dessus du mot) : sur téléphone, même quand les barres du navigateur rendent la
+// zone 3D plus large que haute, et partout où la zone 3D est plus haute que large (tablette en portrait)
+export function enPortrait(ecranOrdinateur: boolean, aspect: number) {
+  return !ecranOrdinateur || aspect < 1;
+}
+
+// Profondeur de chaque objet en portrait (la pièce, devant, paraît plus grande)
+export const PROFONDEURS_TELEPHONE = { piece: 0.5, appareilPhoto: 0, cle: 0, ordinateur: -0.3, voiture: 0.2 };
+export type PlacesPortrait = Record<keyof typeof PROFONDEURS_TELEPHONE, Place>;
+
+const LARGEUR_MOT_REFERENCE = 3.32; // largeur du mot sur l'écran où PLACES_TELEPHONE est validé (390 × 844)
+const BORD_PORTRAIT = 0.1;
+const ECART_PORTRAIT = 0.15;
+
+// Portrait : les places validées (PLACES_TELEPHONE) suivent la taille du mot, puis chaque objet reste dans sa bande,
+// au-dessus du mot ou sous l'accroche et les boutons. Sur un écran peu haut (barres du navigateur), un objet
+// rétrécit au lieu de toucher un texte ou de sortir de l'écran. Places au plan z = 0, comme placerOrdinateur.
+export function placerTelephone({ mot, accroche, actions, demiHauteur: H }: Zones): PlacesPortrait {
+  const largeurMot = mot.droite - mot.gauche;
+  const hauteurMot = mot.haut - mot.bas;
+  const f = largeurMot / LARGEUR_MOT_REFERENCE;
+  // Le haut de la boîte du mot est réservé à l'accent : les lettres commencent à 30 % de sa hauteur
+  const hautLettres = mot.haut - 0.3 * hauteurMot;
+  const plafond = H - BORD_PORTRAIT;
+  // Sur tablette, les boutons sont dans la zone 3D ; sur téléphone, ils sont dessous
+  const pied = actions.bas > -H ? Math.min(accroche.bas, actions.bas) : accroche.bas;
+  // Vu de la caméra (posée à 10 unités), un objet plus proche paraît plus grand et bouge plus
+  const vu = (nom: keyof typeof PROFONDEURS_TELEPHONE) => 10 / (10 - PROFONDEURS_TELEPHONE[nom]);
+  const reference = (nom: keyof typeof PROFONDEURS_TELEPHONE) => {
+    const pose = PLACES_TELEPHONE[nom]!;
+    const k = (10 / (10 - pose.p[2])) * f;
+    return { x: pose.p[0] * k, y: pose.p[1] * k, s: pose.s * k };
+  };
+
+  // Pièce de troc : à sa place validée si elle tient sous le haut de l'écran. Sinon elle monte au plus haut et
+  // peut descendre dans l'espace réservé à l'accent, au-dessus des lettres, sans toucher les lettres ni l'accent
+  // du É (au-dessus de la 5e lettre sur 6) ; elle rétrécit seulement si cela ne suffit pas.
+  const ref = reference("piece");
+  const balancement = BALANCEMENT_PIECE.telephone * vu("piece");
+  const accent = { gauche: mot.gauche + 0.66 * largeurMot, droite: mot.gauche + 0.84 * largeurMot, haut: mot.haut, bas: mot.haut - 0.4 * hauteurMot };
+  const centre = (r: number) => Math.min(ref.y, plafond - balancement - r);
+  const libre = (r: number) => {
+    const y = centre(r);
+    const R = r + balancement;
+    if (y - R < hautLettres + 0.05 * f) return false;
+    const px = borne(0, accent.gauche, accent.droite);
+    const py = borne(y, accent.bas, accent.haut);
+    return px ** 2 + (py - y) ** 2 >= R ** 2;
+  };
+  let r = GABARITS.piece.l * ref.s;
+  if (!libre(r)) {
+    // Plus grand rayon libre, par dichotomie
+    let bas = 0;
+    let haut = r;
+    for (let i = 0; i < 30; i++) {
+      const milieu = (bas + haut) / 2;
+      if (libre(milieu)) bas = milieu;
+      else haut = milieu;
+    }
+    r = bas;
+  }
+  const piece = { x: 0, y: centre(r), s: r / GABARITS.piece.l };
+
+  // Autres objets : dans leur bande, et jamais plus de 1/1,8 de la pièce (elle domine)
+  const placer = (nom: Exclude<keyof typeof PROFONDEURS_TELEPHONE, "piece">): Place => {
+    const g = GABARITS[nom];
+    const p = reference(nom);
+    const fy = FLOTTEMENT_TELEPHONE.y * vu(nom);
+    const bande = p.y > 0 ? { bas: mot.haut + ECART_PORTRAIT, haut: plafond } : { bas: -H + BORD_PORTRAIT, haut: pied - ECART_PORTRAIT };
+    const s = Math.min(p.s, r / 1.8 / Math.max(g.l, g.h), (bande.haut - bande.bas - 2 * fy) / (2 * g.h));
+    return { x: p.x, y: borne(p.y, bande.bas + g.h * s + fy, bande.haut - g.h * s - fy), s };
+  };
+
+  return { piece, appareilPhoto: placer("appareilPhoto"), cle: placer("cle"), ordinateur: placer("ordinateur"), voiture: placer("voiture") };
 }

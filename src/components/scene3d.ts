@@ -31,7 +31,10 @@ import {
   FLOTTEMENT,
   FLOTTEMENT_TELEPHONE,
   PLACES_TELEPHONE,
+  PROFONDEURS_TELEPHONE,
+  enPortrait,
   placerOrdinateur,
+  placerTelephone,
   type Place,
   type PlacesOrdinateur,
   type Pose,
@@ -231,7 +234,7 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   const pieceDeTroc = creerPiece();
   scene.add(pieceDeTroc);
 
-  // Places sur téléphone : fixes (PLACES_TELEPHONE). Sur ordinateur : calculées à partir des vraies zones du texte.
+  // Places calculées à partir des vraies zones du texte : en portrait (placerTelephone) ou sur ordinateur.
   const definitions: Definition[] = [
     { nom: "appareilPhoto", objet: creerAppareilPhoto(), z: 0 },
     { nom: "cle", objet: creerCle(), z: -0.6 },
@@ -268,8 +271,10 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     return { p: [place.x * r, place.y * r, z], s: place.s * r };
   };
 
-  // Mise en page selon la forme du canvas : portrait = téléphone
+  // Disposition en portrait (téléphone, tablette en portrait) ou d'ordinateur : voir enPortrait (placement3d.ts).
+  // Le téléphone se reconnaît à la mise en page de l'accueil (48rem), jamais à la seule forme du canvas.
   let telephone = false;
+  const ecranOrdinateur = window.matchMedia("(min-width: 48rem)");
   const poses = new Map<Object3D, Pose | undefined>();
   let taille: Taille | null = null;
   const mettreEnPage = () => {
@@ -281,13 +286,23 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
       camera.aspect = nouvelle.largeur / nouvelle.hauteur;
       camera.updateProjectionMatrix();
     }
-    telephone = camera.aspect < 1;
-    const zones = telephone ? null : mesurerZones();
-    const places = zones ? placerOrdinateur(zones) : null;
-    poses.set(pieceDeTroc, telephone ? PLACES_TELEPHONE.piece : places ? aProfondeur(places.piece, 0.5) : undefined);
-    for (const d of definitions) {
-      const place = places?.[d.nom];
-      poses.set(d.objet, telephone ? PLACES_TELEPHONE[d.nom] : place ? aProfondeur(place, d.z) : undefined);
+    telephone = enPortrait(ecranOrdinateur.matches, camera.aspect);
+    const zones = mesurerZones();
+    if (telephone) {
+      // Sans zones mesurées, les places validées de la maquette ; le bouton lecture est caché
+      const places = zones ? placerTelephone(zones) : null;
+      poses.set(pieceDeTroc, places ? aProfondeur(places.piece, PROFONDEURS_TELEPHONE.piece) : PLACES_TELEPHONE.piece);
+      for (const d of definitions) {
+        const nom = d.nom === "lecture" ? null : d.nom;
+        poses.set(d.objet, !nom ? undefined : places ? aProfondeur(places[nom], PROFONDEURS_TELEPHONE[nom]) : PLACES_TELEPHONE[nom]);
+      }
+    } else {
+      const places = zones ? placerOrdinateur(zones) : null;
+      poses.set(pieceDeTroc, places ? aProfondeur(places.piece, 0.5) : undefined);
+      for (const d of definitions) {
+        const place = places?.[d.nom];
+        poses.set(d.objet, place ? aProfondeur(place, d.z) : undefined);
+      }
     }
     for (const [objet, pose] of poses) {
       objet.visible = pose !== undefined;

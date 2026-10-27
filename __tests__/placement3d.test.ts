@@ -5,7 +5,10 @@ import {
   FLOTTEMENT_TELEPHONE,
   GABARITS,
   PLACES_TELEPHONE,
+  PROFONDEURS_TELEPHONE,
+  enPortrait,
   placerOrdinateur,
+  placerTelephone,
   type Boite,
   type Zones,
 } from "../src/components/placement3d";
@@ -163,5 +166,123 @@ describe("placement des objets 3D sur téléphone", () => {
       };
       expect(touche(disque, boite), nom).toBe(false);
     }
+  });
+});
+
+// Zones réelles mesurées en portrait : téléphones (hauteur visible réduite par les barres du navigateur) et
+// tablettes. Sur téléphone, les boutons sont sous la zone 3D ; sur tablette, ils sont dedans.
+const portraits: [string, Zones][] = [
+  ["390 × 844", { demiLargeur: 2.1, demiHauteur: 3.15, mot: { gauche: -1.66, droite: 1.66, haut: 0.83, bas: -0.4 }, accroche: { gauche: -1.15, droite: 1.15, haut: -0.57, bas: -1.02 }, actions: { gauche: -1.88, droite: 1.88, haut: -3.15, bas: -4.49 } }],
+  ["402 × 874", { demiLargeur: 2.06, demiHauteur: 3.15, mot: { gauche: -1.62, droite: 1.62, haut: 0.81, bas: -0.39 }, accroche: { gauche: -1.09, droite: 1.09, haut: -0.56, bas: -0.99 }, actions: { gauche: -1.85, droite: 1.85, haut: -3.15, bas: -4.42 } }],
+  ["402 × 760", { demiLargeur: 2.52, demiHauteur: 3.15, mot: { gauche: -1.99, droite: 1.99, haut: 0.99, bas: -0.48 }, accroche: { gauche: -1.34, droite: 1.34, haut: -0.68, bas: -1.21 }, actions: { gauche: -2.27, droite: 2.27, haut: -3.15, bas: -4.71 } }],
+  ["402 × 700", { demiLargeur: 2.87, demiHauteur: 3.15, mot: { gauche: -2.26, droite: 2.26, haut: 1.12, bas: -0.55 }, accroche: { gauche: -1.53, droite: 1.53, haut: -0.77, bas: -1.37 }, actions: { gauche: -2.58, droite: 2.58, haut: -3.15, bas: -4.92 } }],
+  ["402 × 630", { demiLargeur: 3.41, demiHauteur: 3.15, mot: { gauche: -2.69, droite: 2.69, haut: 1.34, bas: -0.65 }, accroche: { gauche: -1.81, droite: 1.81, haut: -0.92, bas: -1.63 }, actions: { gauche: -3.07, droite: 3.07, haut: -3.15, bas: -5.25 } }],
+  ["375 × 667", { demiLargeur: 2.89, demiHauteur: 3.15, mot: { gauche: -2.28, droite: 2.28, haut: 1.14, bas: -0.54 }, accroche: { gauche: -1.65, droite: 1.65, haut: -0.79, bas: -1.44 }, actions: { gauche: -2.58, droite: 2.58, haut: -3.15, bas: -5.06 } }],
+  ["375 × 553", { demiLargeur: 4.01, demiHauteur: 3.15, mot: { gauche: -3.16, droite: 3.16, haut: 1.58, bas: -0.75 }, accroche: { gauche: -2.29, droite: 2.29, haut: -1.09, bas: -1.99 }, actions: { gauche: -3.58, droite: 3.58, haut: -3.15, bas: -5.8 } }],
+  ["360 × 640", { demiLargeur: 2.97, demiHauteur: 3.15, mot: { gauche: -2.35, droite: 2.35, haut: 1.18, bas: -0.55 }, accroche: { gauche: -1.77, droite: 1.77, haut: -0.81, bas: -1.51 }, actions: { gauche: -2.64, droite: 2.64, haut: -3.15, bas: -5.2 } }],
+  ["820 × 1180", { demiLargeur: 2.32, demiHauteur: 3.15, mot: { gauche: -1.91, droite: 1.91, haut: 1.46, bas: 0.04 }, accroche: { gauche: -0.73, droite: 0.73, haut: -0.04, bas: -0.33 }, actions: { gauche: -1.44, droite: 1.44, haut: -0.66, bas: -1.04 } }],
+  ["768 × 1024", { demiLargeur: 2.58, demiHauteur: 3.15, mot: { gauche: -2.13, droite: 2.13, haut: 1.66, bas: 0.1 }, accroche: { gauche: -0.87, droite: 0.87, haut: -0.01, bas: -0.35 }, actions: { gauche: -1.71, droite: 1.71, haut: -0.74, bas: -1.2 } }],
+  ["1024 × 1366", { demiLargeur: 2.47, demiHauteur: 3.15, mot: { gauche: -2.01, droite: 2.01, haut: 1.43, bas: -0.05 }, accroche: { gauche: -0.75, droite: 0.75, haut: -0.13, bas: -0.43 }, actions: { gauche: -1.22, droite: 1.22, haut: -0.7, bas: -1.03 } }],
+];
+
+describe("placement des objets 3D en portrait (téléphone, tablette)", () => {
+  type Autre = Exclude<Nom, "lecture" | "piece">;
+  const objets: Autre[] = ["appareilPhoto", "cle", "ordinateur", "voiture"];
+  // La scène pose chaque objet à sa profondeur : vu de la caméra, son flottement est un peu agrandi ou réduit
+  const vu = (nom: Autre | "piece") => 10 / (10 - PROFONDEURS_TELEPHONE[nom]);
+  const disquePiece = (z: Zones): Disque => {
+    const p = placerTelephone(z).piece;
+    return { x: p.x, y: p.y, r: GABARITS.piece.l * p.s + BALANCEMENT_PIECE.telephone * vu("piece") };
+  };
+  const boiteObjet = (nom: Autre, z: Zones): Boite => {
+    const p = placerTelephone(z)[nom];
+    const g = GABARITS[nom];
+    const fx = FLOTTEMENT_TELEPHONE.x * vu(nom);
+    const fy = FLOTTEMENT_TELEPHONE.y * vu(nom);
+    return { gauche: p.x - g.l * p.s - fx, droite: p.x + g.l * p.s + fx, haut: p.y + g.h * p.s + fy, bas: p.y - g.h * p.s - fy };
+  };
+  const lettres = (z: Zones): Boite => ({ ...z.mot, haut: z.mot.haut - 0.3 * (z.mot.haut - z.mot.bas) });
+  // Même zone d'accent que sur ordinateur : le haut de la boîte du mot, au-dessus du É (5e lettre sur 6)
+  const accent = (z: Zones): Boite => {
+    const largeur = z.mot.droite - z.mot.gauche;
+    return { gauche: z.mot.gauche + 0.66 * largeur, droite: z.mot.gauche + 0.84 * largeur, haut: z.mot.haut, bas: z.mot.haut - 0.4 * (z.mot.haut - z.mot.bas) };
+  };
+  // Les boutons ne comptent que s'ils sont dans la zone 3D (tablette)
+  const textes = (z: Zones) => [lettres(z), accent(z), z.accroche, ...(z.actions.bas > -z.demiHauteur ? [z.actions] : [])];
+  // Place validée sur l'écran de référence (390 × 844), vue de la caméra
+  const reference = (nom: Autre | "piece") => {
+    const pose = PLACES_TELEPHONE[nom]!;
+    const k = 10 / (10 - pose.p[2]);
+    return { x: pose.p[0] * k, y: pose.p[1] * k, s: pose.s * k };
+  };
+
+  test("la disposition en portrait sert sur téléphone, même si la zone 3D est plus large que haute, et sur une tablette en portrait", () => {
+    expect(enPortrait(false, 1.08)).toBe(true);
+    expect(enPortrait(false, 0.66)).toBe(true);
+    expect(enPortrait(true, 0.74)).toBe(true);
+    expect(enPortrait(true, 1.86)).toBe(false);
+  });
+
+  test("sur l'écran de référence (390 × 844), les places validées sont gardées", () => {
+    const places = placerTelephone(portraits[0][1]);
+    for (const nom of ["piece", ...objets] as (Autre | "piece")[]) {
+      const attendu = reference(nom);
+      expect(places[nom].x, `${nom} x`).toBeCloseTo(attendu.x, 1);
+      expect(places[nom].y, `${nom} y`).toBeCloseTo(attendu.y, 1);
+      expect(places[nom].s / attendu.s, `${nom} taille`).toBeGreaterThan(0.98);
+      expect(places[nom].s / attendu.s, `${nom} taille`).toBeLessThan(1.02);
+    }
+  });
+
+  // Hypothèse corrigée après le premier essai : à 402 × 760, la pièce passe déjà à 93 % pour s'écarter de l'accent
+  // (même zone d'accent que sur ordinateur). Seul l'écran sans barres de navigateur (402 × 874) est « assez haut ».
+  test.each(portraits.slice(1, 2))("%s : sur un écran assez haut, aucun objet ne rétrécit (taille suivant celle du mot)", (_e, z) => {
+    const f = (z.mot.droite - z.mot.gauche) / (portraits[0][1].mot.droite - portraits[0][1].mot.gauche);
+    const places = placerTelephone(z);
+    for (const nom of ["piece", ...objets] as (Autre | "piece")[]) {
+      expect(places[nom].s / (reference(nom).s * f), nom).toBeGreaterThan(0.97);
+    }
+  });
+
+  test.each(portraits)("%s : la pièce de troc ne touche ni les lettres, ni l'accent du É, ni l'accroche, ni les boutons", (_e, z) => {
+    for (const texte of textes(z)) expect(touche(disquePiece(z), texte)).toBe(false);
+  });
+
+  test.each(portraits)("%s : aucun autre objet ne touche le mot, l'accroche ni les boutons", (_e, z) => {
+    for (const nom of objets) {
+      expect(chevauchement(boiteObjet(nom, z), z.mot), nom).toBe(0);
+      for (const texte of textes(z)) expect(chevauchement(boiteObjet(nom, z), texte), nom).toBe(0);
+    }
+  });
+
+  test.each(portraits)("%s : aucun objet ne touche la pièce de troc", (_e, z) => {
+    for (const nom of objets) expect(touche(disquePiece(z), boiteObjet(nom, z)), nom).toBe(false);
+  });
+
+  test.each(portraits)("%s : la pièce de troc domine, au moins 1,8 fois la taille du plus gros autre objet", (_e, z) => {
+    const places = placerTelephone(z);
+    const rayon = GABARITS.piece.l * places.piece.s;
+    for (const nom of objets) {
+      expect(rayon / (Math.max(GABARITS[nom].l, GABARITS[nom].h) * places[nom].s), nom).toBeGreaterThanOrEqual(1.8 - 1e-9);
+    }
+  });
+
+  test.each(portraits)("%s : tous les objets restent dans la zone 3D", (_e, z) => {
+    const d = disquePiece(z);
+    expect(d.x - d.r).toBeGreaterThanOrEqual(-z.demiLargeur);
+    expect(d.x + d.r).toBeLessThanOrEqual(z.demiLargeur);
+    expect(d.y + d.r).toBeLessThanOrEqual(z.demiHauteur);
+    for (const nom of objets) {
+      const b = boiteObjet(nom, z);
+      expect(b.gauche, nom).toBeGreaterThanOrEqual(-z.demiLargeur);
+      expect(b.droite, nom).toBeLessThanOrEqual(z.demiLargeur);
+      expect(b.bas, nom).toBeGreaterThanOrEqual(-z.demiHauteur);
+      expect(b.haut, nom).toBeLessThanOrEqual(z.demiHauteur);
+    }
+  });
+
+  test.each(portraits)("%s : même sur un écran très peu haut, la pièce garde au moins la moitié de sa taille", (_e, z) => {
+    const f = (z.mot.droite - z.mot.gauche) / (portraits[0][1].mot.droite - portraits[0][1].mot.gauche);
+    expect(placerTelephone(z).piece.s / (reference("piece").s * f)).toBeGreaterThanOrEqual(0.5);
   });
 });
