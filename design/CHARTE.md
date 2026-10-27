@@ -85,6 +85,7 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Agencement sur téléphone :**
   - le premier écran montre TROKÉO, l'accroche, les 2 boutons et « J'ai déjà un compte » (souligné) ;
   - en faisant défiler : « Comment ça marche », avec les 3 étapes expliquées chacune en une phrase dans un cadre en verre, puis le pied de page ;
+  - sur ordinateur, les étapes « 01 Publie · 02 Demande · 03 Échange » et le lien « Comment ça marche » de l'en-tête sont retirés : seul le bouton pause reste en bas à droite ;
   - les lumières de la carte restent calées sur le premier écran.
 - **Mention « Coordonnées cachées jusqu'à ton accord » retirée de l'accueil** (téléphone et ordinateur). Elle n'est pas obligatoire, et l'étape 03 dit déjà la même chose. L'avertissement exigé reste dans le formulaire de demande de contact (lot C).
 - **Mot TROKÉO :** la zone de remplissage brillant monte de 0,2 em au-dessus des lettres, pour que l'accent du É soit entièrement rempli.
@@ -98,14 +99,18 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Vignettes des listes :** objets foncés (`#3B6145`, olive `#4F6409`, `#1F3B2A`) sur les vignettes pastel, contraste d'au moins 3:1. Elles sont calculées une seule fois en image.
 - **Si la 3D ne charge pas :** la page reste complète sans elle.
 - **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre` et `--color-citron`).
-- **Placement sur ordinateur :**
-  - la pièce de troc se pose sur le O, pour que le É et son accent restent visibles ;
-  - appareil photo et ordinateur portable à gauche, clé et bouton lecture en haut, voiture en bas à droite ;
-  - aucun objet derrière un texte ou un bouton.
-- **Placement sur téléphone :** comme la maquette `AccueilMobile` : la pièce au-dessus du mot, l'appareil photo et l'ordinateur en haut, la clé et la voiture sous l'accroche.
+- **Placement sur ordinateur :** calculé à partir des vraies zones du mot, de l'accroche et des boutons (`src/components/placement3d.ts`), pour qu'aucun objet ne passe sur un texte, à toutes les tailles d'écran.
+  - La pièce de troc se pose sous la fin du mot, à droite des boutons, sans toucher le texte.
+  - L'appareil photo et la voiture se placent dans les marges, à gauche et à droite du mot ; ils rétrécissent si la marge est étroite.
+  - La clé et le bouton lecture se placent au-dessus des lettres, loin de l'accent du É. Sur un écran peu haut, la clé passe à gauche entre le mot et les boutons, et le bouton lecture dans la marge droite.
+  - L'ordinateur portable se place à gauche des boutons.
+- **Placement sur téléphone :** d'après la maquette `AccueilMobile`, ajustée.
+  - La pièce de troc est remontée au-dessus du mot, et le mot et l'accroche sont descendus de 20 px.
+  - L'appareil photo et l'ordinateur sont écartés vers les bords ; la clé et la voiture restent sous l'accroche.
+  - La 3D va jusqu'aux bords de l'écran.
 - **Effets lumineux retenus :** le reflet qui traverse TROKÉO (7 s) et les 2 bulles qui dérivent (16 et 20 s). Le faisceau et l'éclat de la maquette sont écartés.
 - **Bouton pause :**
-  - placé en haut à gauche sur téléphone, en bas à droite après les étapes sur ordinateur ;
+  - placé en haut à gauche sur téléphone, seul en bas à droite sur ordinateur ;
   - il arrête la 3D et les effets CSS, et le choix est mémorisé sur l'appareil ;
   - il est caché quand l'appareil demande moins de mouvement : tout est alors figé.
 - **Économies :**

@@ -169,3 +169,14 @@ Petit lexique :
   - Hors écran, la 3D s'arrête.
   - Pas de défilement horizontal à 320 px, et tout est utilisable au clavier.
 - **Limite :** ma machine de test n'a pas de carte graphique. La fluidité réelle se vérifie sur ton téléphone.
+- **Retouche après relecture :**
+  - **Ordinateur :**
+    - La pièce de troc ne touche plus le mot. Les objets sont placés à partir de la position réelle du mot, de l'accroche et des boutons, et un test vérifie ce placement à 4 tailles d'écran.
+    - Les étapes « 01 Publie · 02 Demande · 03 Échange » sont retirées, avec le lien « Comment ça marche » de l'en-tête. Le bouton pause reste seul en bas à droite.
+  - **Téléphone :**
+    - La pièce de troc est remontée, et le mot et la phrase descendus.
+    - L'appareil photo et l'ordinateur sont écartés vers les bords, et la 3D va jusqu'aux bords de l'écran.
+  - **Vérifié :**
+    - 71 tests passent.
+    - Pixels d'objets mesurés à l'écran, à 6 tailles et 3 instants : 0 sur l'accroche, les boutons, l'accent et le bouton pause. Sur le mot, 0 sauf à 1 280 × 720 (0,05 % de sa zone).
+    - Contraste au-dessus de 5:1 ; tous les contrôles d'A2 repassés.

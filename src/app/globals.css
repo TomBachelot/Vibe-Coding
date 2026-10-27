@@ -402,6 +402,12 @@
 
   /* Téléphone seulement : « Comment ça marche » en cadre de verre */
   @media (max-width: 47.99rem) {
+    /* La 3D va jusqu'aux bords de l'écran (la carte a 20 px de marge intérieure) */
+    .fond-3d {
+      left: -20px;
+      width: calc(100% + 40px);
+    }
+
     .etapes-liste {
       margin-top: 16px;
       padding: 4px 20px;

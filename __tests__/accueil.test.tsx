@@ -98,6 +98,17 @@ describe("page d'accueil", () => {
     expect(adresse(within(pied).getByRole("link", { name: "Confidentialité" }))).toBe("/confidentialite");
   });
 
+  test("les étapes « Comment ça marche » sont réservées au téléphone", () => {
+    render(<Home />);
+    expect(screen.getByRole("region", { name: "Comment ça marche" }).className).toContain("md:hidden");
+  });
+
+  test("la navigation de l'ordinateur ne pointe plus vers les étapes (elles n'y sont plus)", () => {
+    render(<Home />);
+    const navOrdinateur = screen.getAllByRole("navigation", { name: "Navigation principale" }).find((n) => n.className.includes("md:flex"));
+    expect(within(navOrdinateur as HTMLElement).getAllByRole("link").map((l) => l.textContent)).toEqual(["Annonces"]);
+  });
+
   test("propose un bouton pause des animations et un fond 3D décoratif", () => {
     const { container } = render(<Home />);
     expect(screen.getAllByRole("button", { name: "Mettre les animations en pause" }).length).toBeGreaterThan(0);

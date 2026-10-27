@@ -19,13 +19,11 @@ export default function Home() {
             <div className="md:hidden">
               <BoutonPause />
             </div>
+            {/* Ordinateur : pas de lien « Comment ça marche », les étapes ne sont affichées que sur téléphone */}
             <nav aria-label="Navigation principale" className="hidden flex-wrap gap-6 md:flex">
               <Link href="/annonces" className="lien inline-flex min-h-11 items-center text-base">
                 Annonces
               </Link>
-              <a href="#comment-ca-marche" className="lien inline-flex min-h-11 items-center text-base">
-                Comment ça marche
-              </a>
             </nav>
           </div>
           <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
@@ -40,7 +38,7 @@ export default function Home() {
         </header>
 
         {/* Plans de la carte, de l'arrière vers l'avant : mot géant (1), objets 3D (2), textes et boutons (3). */}
-        <main className="relative z-[1] flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,1fr)_auto_auto] md:grid-rows-[1fr_auto] md:gap-x-[22px]">
+        <main className="relative z-[1] flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[1fr_auto]">
           {/* Téléphone : le premier écran s'arrête à « J’ai déjà un compte » (hauteur de l'écran moins l'en-tête de 62 px).
               Ordinateur : ce bloc s'efface (display: contents) et la grille range tout sur un seul écran. */}
           <div className="flex flex-col pb-4 max-md:min-h-[calc(100svh-62px)] md:contents">
@@ -48,13 +46,14 @@ export default function Home() {
               {/* La 3D couvre ce bloc sur téléphone, et toute la zone principale sur ordinateur. */}
               <div className="relative flex flex-1 flex-col items-center justify-center py-6 md:static md:flex-none md:py-0">
                 <Fond3D />
-                <h1 className="halo apparition z-[1]">
+                {/* Téléphone : le mot et l'accroche descendent de 20 px, sous la pièce de troc */}
+                <h1 className="halo apparition z-[1] max-md:translate-y-5">
                   <span className="sr-only">Trokéo</span>
                   <span aria-hidden="true" className="mot-geant">
                     TROKÉO
                   </span>
                 </h1>
-                <p className="accroche apparition apparition-2 relative z-[3] mt-4 md:mt-[14px]">Troque tes talents.</p>
+                <p className="accroche apparition apparition-2 relative z-[3] mt-4 max-md:translate-y-5 md:mt-[14px]">Troque tes talents.</p>
               </div>
 
               <div className="apparition apparition-2 relative z-[3] flex flex-col gap-3 md:mt-[52px] md:flex-row md:flex-wrap md:justify-center">
@@ -75,38 +74,38 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Téléphone : sous le premier écran. Ordinateur : en bas à droite, sans les phrases. */}
-          <section aria-labelledby="titre-etapes" className="apparition apparition-3 relative z-[3] pt-10 md:col-start-2 md:mt-[22px] md:self-center md:pt-0">
-            <h2 id="titre-etapes" className="titre-section md:sr-only">
+          {/* Téléphone seulement : sous le premier écran (retirées de l'ordinateur à ta demande). */}
+          <section aria-labelledby="titre-etapes" className="apparition apparition-3 relative z-[3] pt-10 md:hidden">
+            <h2 id="titre-etapes" className="titre-section">
               Comment ça marche
             </h2>
-            <ol id="comment-ca-marche" aria-label="Comment ça marche" className="etapes-liste scroll-mt-16 text-[15px] md:flex md:scroll-mt-6 md:gap-[22px]">
+            <ol id="comment-ca-marche" aria-label="Comment ça marche" className="etapes-liste scroll-mt-16 text-[15px]">
               <li>
                 <span aria-hidden="true" className="etape-numero">01</span>
                 <span className="etape-corps">
                   <span className="etape-titre">Publie</span>
-                  <span className="etape-texte md:hidden">Ce que tu sais faire, ou ce que tu cherches.</span>
+                  <span className="etape-texte">Ce que tu sais faire, ou ce que tu cherches.</span>
                 </span>
               </li>
               <li>
                 <span aria-hidden="true" className="etape-numero">02</span>
                 <span className="etape-corps">
                   <span className="etape-titre">Demande</span>
-                  <span className="etape-texte md:hidden">Demande le contact sur une annonce qui t’intéresse.</span>
+                  <span className="etape-texte">Demande le contact sur une annonce qui t’intéresse.</span>
                 </span>
               </li>
               <li>
                 <span aria-hidden="true" className="etape-numero">03</span>
                 <span className="etape-corps">
                   <span className="etape-titre">Échange</span>
-                  <span className="etape-texte md:hidden">Après accord, chacun voit les coordonnées de l’autre.</span>
+                  <span className="etape-texte">Après accord, chacun voit les coordonnées de l’autre.</span>
                 </span>
               </li>
             </ol>
           </section>
 
-          {/* Ordinateur : bouton pause en bas à droite, après les étapes (maquette Main). */}
-          <div className="relative z-[3] hidden md:col-start-3 md:row-start-2 md:mt-[22px] md:flex md:self-center">
+          {/* Ordinateur : bouton pause seul, en bas à droite */}
+          <div className="relative z-[3] hidden md:col-start-2 md:row-start-2 md:mt-[22px] md:flex md:self-center">
             <BoutonPause />
           </div>
         </main>

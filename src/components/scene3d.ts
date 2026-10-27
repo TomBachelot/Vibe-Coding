@@ -24,6 +24,7 @@ import {
   WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { FLOTTEMENT, placerOrdinateur, type Place, type PlacesOrdinateur, type Zones } from "./placement3d";
 
 export type Scene3D = {
   pret: Promise<void>;
@@ -37,8 +38,10 @@ const IMAGE_TROP_LENTE_MS = 50;
 type Options = { mouvementReduit: boolean; enPause: boolean };
 type Pose = { p: [number, number, number]; s: number };
 
-// Un objet qui flotte : sa place sur ordinateur et sur téléphone (absente = caché sur téléphone).
-type Flottant = { objet: Object3D; ordinateur: Pose; telephone?: Pose; phase: number; vitesse: number; rx: number; ry: number };
+// Un objet qui flotte : son nom (pour le placement sur ordinateur), sa profondeur, sa place sur téléphone
+// (absente = caché sur téléphone) et son rythme propre.
+type NomObjet = Exclude<keyof PlacesOrdinateur, "piece">;
+type Definition = { nom: NomObjet; objet: Object3D; z: number; telephone?: Pose };
 
 export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPause }: Options): Scene3D {
   // failIfMajorPerformanceCaveat : refus si l'appareil n'a qu'un rendu logiciel (sans carte graphique)
@@ -209,21 +212,48 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   const pieceDeTroc = creerPiece();
   scene.add(pieceDeTroc);
 
-  // Places reprises des maquettes. Sur ordinateur, la zone 3D commence sous l'en-tête : les objets
-  // sont remontés pour rester autour du mot géant, loin de l'accroche et des boutons (contraste).
-  const places: Pick<Flottant, "objet" | "ordinateur" | "telephone">[] = [
-    { objet: creerAppareilPhoto(), ordinateur: { s: 0.56, p: [-4.4, 0.4, 0] }, telephone: { s: 0.48, p: [-1.3, 2.25, 0] } },
-    { objet: creerCle(), ordinateur: { s: 0.5, p: [-2.3, 2.55, -0.6] }, telephone: { s: 0.46, p: [-1.4, -2.0, 0] } },
-    { objet: creerLecture(), ordinateur: { s: 0.41, p: [0.9, 2.55, -0.6] } },
-    { objet: creerOrdinateur(), ordinateur: { s: 0.5, p: [-3.9, -1.3, -0.3] }, telephone: { s: 0.44, p: [1.35, 2.15, -0.3] } },
-    { objet: creerVoiture(), ordinateur: { s: 0.48, p: [4.35, -1.2, 0.2] }, telephone: { s: 0.4, p: [1.3, -2.05, 0.2] } },
+  // Sur téléphone : places de la maquette AccueilMobile (pièce remontée, appareil photo et ordinateur écartés).
+  // Sur ordinateur : places calculées à partir des vraies zones du texte (placement3d.ts).
+  const PIECE_TELEPHONE: Pose = { p: [0, 1.6, 0.5], s: 0.56 };
+  const definitions: Definition[] = [
+    { nom: "appareilPhoto", objet: creerAppareilPhoto(), z: 0, telephone: { s: 0.48, p: [-1.5, 2.25, 0] } },
+    { nom: "cle", objet: creerCle(), z: -0.6, telephone: { s: 0.46, p: [-1.4, -2.0, 0] } },
+    { nom: "lecture", objet: creerLecture(), z: -0.6 },
+    { nom: "ordinateur", objet: creerOrdinateur(), z: -0.3, telephone: { s: 0.44, p: [1.55, 2.15, -0.3] } },
+    { nom: "voiture", objet: creerVoiture(), z: 0.2, telephone: { s: 0.4, p: [1.3, -2.05, 0.2] } },
   ];
-  const flottants: Flottant[] = places.map((d, i) => ({ ...d, phase: i * 1.1, vitesse: 0.45 + 0.12 * (i % 3), rx: 0.25 * Math.sin(i), ry: (i % 2 ? -1 : 1) * 0.5 }));
-  for (const f of flottants) scene.add(f.objet);
+  const flottants = definitions.map((d, i) => ({ objet: d.objet, phase: i * 1.1, vitesse: 0.45 + 0.12 * (i % 3), rx: 0.25 * Math.sin(i), ry: (i % 2 ? -1 : 1) * 0.5 }));
+  for (const d of definitions) scene.add(d.objet);
 
-  // Mise en page selon la forme du canvas : portrait = téléphone (maquette AccueilMobile)
+  // Zones du mot, de l'accroche et des boutons, en unités de la scène (plan z = 0, y vers le haut)
+  const mesurerZones = (): Zones | null => {
+    const c = canvas.getBoundingClientRect();
+    const mot = document.querySelector(".mot-geant")?.getBoundingClientRect();
+    const accroche = document.querySelector(".accroche")?.getBoundingClientRect();
+    const boutons = [...document.querySelectorAll("main .btn-citron, main .btn-contour")].map((b) => b.getBoundingClientRect()).filter((r) => r.width > 0);
+    if (!mot || !accroche || boutons.length === 0 || c.height === 0) return null;
+    const u = (2 * camera.position.z * Math.tan(((camera.fov / 2) * Math.PI) / 180)) / c.height;
+    const cx = c.left + c.width / 2;
+    const cy = c.top + c.height / 2;
+    const boite = (r: { left: number; right: number; top: number; bottom: number }) => ({ gauche: (r.left - cx) * u, droite: (r.right - cx) * u, haut: -(r.top - cy) * u, bas: -(r.bottom - cy) * u });
+    const actions = {
+      left: Math.min(...boutons.map((r) => r.left)),
+      right: Math.max(...boutons.map((r) => r.right)),
+      top: Math.min(...boutons.map((r) => r.top)),
+      bottom: Math.max(...boutons.map((r) => r.bottom)),
+    };
+    return { mot: boite(mot), accroche: boite(accroche), actions: boite(actions), demiLargeur: (c.width / 2) * u, demiHauteur: (c.height / 2) * u };
+  };
+
+  // Une place calculée au plan z = 0 est ramenée à la profondeur de l'objet (perspective de la caméra)
+  const aProfondeur = (place: Place, z: number): Pose => {
+    const r = (camera.position.z - z) / camera.position.z;
+    return { p: [place.x * r, place.y * r, z], s: place.s * r };
+  };
+
+  // Mise en page selon la forme du canvas : portrait = téléphone
   let telephone = false;
-  let k = 1;
+  const poses = new Map<Object3D, Pose | undefined>();
   const mettreEnPage = () => {
     const w = canvas.clientWidth || 1;
     const h = canvas.clientHeight || 1;
@@ -231,12 +261,13 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     telephone = camera.aspect < 1;
-    k = Math.min(1, camera.aspect / 1.75);
-    pieceDeTroc.scale.setScalar(telephone ? 0.56 : 0.8 * Math.max(0.75, k));
-    for (const f of flottants) {
-      const pose = telephone ? f.telephone : f.ordinateur;
-      f.objet.visible = pose !== undefined;
-      if (pose) f.objet.scale.setScalar(pose.s);
+    const zones = telephone ? null : mesurerZones();
+    const places = zones ? placerOrdinateur(zones) : null;
+    poses.set(pieceDeTroc, telephone ? PIECE_TELEPHONE : places ? aProfondeur(places.piece, 0.5) : undefined);
+    for (const d of definitions) poses.set(d.objet, telephone ? d.telephone : places ? aProfondeur(places[d.nom], d.z) : undefined);
+    for (const [objet, pose] of poses) {
+      objet.visible = pose !== undefined;
+      if (pose) objet.scale.setScalar(pose.s);
     }
   };
 
@@ -254,20 +285,20 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     regard.x += ((suivi ? souris.x * 0.8 : 0) - regard.x) * 0.05;
     regard.y += ((suivi ? -souris.y * 0.5 : 0) - regard.y) * 0.05;
     camera.position.set(regard.x, regard.y, 10);
-    camera.lookAt(0, telephone ? 0 : 0.2, 0);
+    camera.lookAt(0, 0, 0);
 
-    if (telephone) pieceDeTroc.position.set(0, 1.3 + Math.sin(t * 0.9) * 0.06, 0.5);
-    // Ordinateur : la pièce se pose sur le O, pour laisser le É (et son accent) visible
-    else pieceDeTroc.position.set(3.9 * k, 1.0 + Math.sin(t * 0.9) * 0.1, 0.5);
+    const piece = poses.get(pieceDeTroc);
+    if (piece) pieceDeTroc.position.set(piece.p[0], piece.p[1] + Math.sin(t * 0.9) * (telephone ? 0.06 : 0.1), piece.p[2]);
     pieceDeTroc.rotation.set(-0.28 + Math.sin(t * 0.5) * 0.06, Math.sin(t * 0.55) * 0.55, 0.16);
 
-    const ampleurX = telephone ? 0.08 : 0.12;
-    const ampleurY = telephone ? 0.16 : 0.22;
+    // Flottement : mêmes ampleurs que celles prévues par placement3d.ts (FLOTTEMENT) sur ordinateur
+    const ampleurX = telephone ? 0.08 : FLOTTEMENT.x;
+    const ampleurY = telephone ? 0.16 : FLOTTEMENT.y;
     for (const f of flottants) {
-      const pose = telephone ? f.telephone : f.ordinateur;
+      const pose = poses.get(f.objet);
       if (!pose) continue;
       const [x, y, z] = pose.p;
-      f.objet.position.set((telephone ? x : x * k) + Math.sin(t * f.vitesse + f.phase) * ampleurX, y + Math.sin(t * f.vitesse * 1.2 + f.phase) * ampleurY, z);
+      f.objet.position.set(x + Math.sin(t * f.vitesse + f.phase) * ampleurX, y + Math.sin(t * f.vitesse * 1.2 + f.phase) * ampleurY, z);
       f.objet.rotation.set(f.rx + Math.sin(t * 0.4 + f.phase) * 0.25, f.ry + Math.sin(t * 0.35 + f.phase) * 0.45, Math.sin(t * 0.3 + f.phase) * 0.12);
     }
   };
@@ -282,6 +313,7 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
   let visible = true;
   let tropLent = false;
   let pret = false;
+  let arretee = false;
   const mesures: number[] = [];
 
   const image = (maintenant: number) => {
@@ -334,9 +366,18 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
 
   mettreEnPage();
 
+  // Les places dépendent de la taille réelle du mot : on les recalcule une fois les polices chargées
+  // et l'apparition du mot terminée (moins d'une seconde).
+  const recaler = () => {
+    if (arretee) return;
+    mettreEnPage();
+    if (pret && !enMarche) dessinerUneFois();
+  };
+  document.fonts?.ready.then(recaler);
+  const recalage = setTimeout(recaler, 1200);
+
   // Les effets de lumière (shaders) sont préparés sans bloquer la page, puis une image d'essai
   // est chronométrée : trop lente, la scène reste figée ; sinon l'animation démarre.
-  let arretee = false;
   const preparation = renderer.compileAsync(scene, camera).then(() => {
     if (arretee) return;
     const debut = performance.now();
@@ -355,6 +396,7 @@ export function demarrerScene(canvas: HTMLCanvasElement, { mouvementReduit, enPa
     },
     arreter() {
       arretee = true;
+      clearTimeout(recalage);
       stopper();
       redimensionnement.disconnect();
       visibilite.disconnect();
