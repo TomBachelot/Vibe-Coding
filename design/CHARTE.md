@@ -53,7 +53,7 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 |---|---|
 | Fond extérieur | `#24452F → #0F1F16` |
 | Carte d'accueil (dégradé radial) | `#4F7957 → #4A7552 → #436A4B → #3F6447 → #2E4E36` (lumière adoucie après A2) |
-| Mot TROKÉO en verre vert d'eau irisé | `#E8F6E3 → #C4E5BC → #B0DBA8`, reflet fixe en biais, reflets irisés (bleuté, citron), bord blanc lumineux de 2 px, et le reflet blanc et citron qui passe (le vert sur vert de la maquette était à 1,7:1) |
+| Mot TROKÉO en verre vert d'eau irisé | `#E8F6E3 → #C4E5BC → #B0DBA8`, reflet fixe en biais, reflets irisés (bleuté, citron), bord blanc lumineux de 2 px, et le rayon blanc et vert d'eau qui passe, sans jaune (le vert sur vert de la maquette était à 1,7:1) |
 | Texte sur fond vert | `#FFFFFF` |
 | Bouton contour | bord blanc 85 %, fond `rgba(15,31,22,0.22)` |
 | Barre du bas (téléphone) | `#13231A`, liens inactifs `#C9D8C6` |

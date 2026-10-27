@@ -186,6 +186,14 @@ describe("charte unique (src/app/globals.css)", () => {
     expect(charte).toMatch(/--mot-irise:\s*linear-gradient/);
   });
 
+  test("le rayon qui traverse le mot n'est pas jaune : blanc et vert d'eau seulement", () => {
+    const rayon = charte.match(/--mot-reflet:\s*([^;]*);/)?.[1] ?? "";
+    const teintes = [...rayon.matchAll(/rgb\((\d+) (\d+) (\d+)/g)].map((m) => m.slice(1, 4).map(Number));
+    expect(teintes.length).toBeGreaterThan(0);
+    // Une teinte jaune a beaucoup moins de bleu que de rouge (citron : 232, 255, 140)
+    for (const [r, , b] of teintes) expect(b, `rgb(${r} … ${b})`).toBeGreaterThanOrEqual(r);
+  });
+
   test("montre le focus clavier comme le veut la charte", () => {
     expect(charte).toMatch(
       /:focus-visible\s*\{[^}]*outline:\s*3px solid var\(--color-citron\);[^}]*outline-offset:\s*3px;[^}]*box-shadow:\s*0 0 0 7px var\(--color-encre\);/,

@@ -206,3 +206,4 @@ Petit lexique :
   - **Cause :** la 3D mesurait la position du texte pendant son apparition, quand il est encore 18 px plus bas. Les objets étaient donc placés trop bas, puis remontaient au recalage.
   - **Correction :** la 3D attend que le texte soit à sa place définitive (apparition terminée, polices chargées) avant de placer et de montrer les objets, et suit ensuite la taille du mot.
   - **Vérifié :** reproduit avant la correction (l'appareil photo passait de y = 347 à y = 328). Après, il apparaît directement à y = 328. Les 104 tests passent, et toujours aucun objet sur les textes, à 6 tailles d'écran.
+- **Rayon du titre sans jaune :** le rayon qui traverse TROKÉO passe du blanc et citron au blanc et vert d'eau, assorti au verre. Un test refuse désormais toute teinte jaune dans ce rayon. Contraste inchangé : au moins 3,81:1 à l'intérieur des lettres.
