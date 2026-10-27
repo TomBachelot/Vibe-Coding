@@ -67,6 +67,18 @@ describe("charte unique (src/app/globals.css)", () => {
     }
   });
 
+  test("définit les couleurs des objets 3D (thème sombre de design/CHARTE.md)", () => {
+    const attendues: [string, string][] = [
+      ["3d-nacre", "#F5F8F2"],
+      ["3d-sauge", "#8FB592"],
+      ["3d-profond", "#24472F"],
+      ["3d-verre", "#14281B"],
+    ];
+    for (const [nom, valeur] of attendues) {
+      expect(couleur(nom), nom).toBe(valeur);
+    }
+  });
+
   test("le calcul de contraste suit la formule WCAG", () => {
     expect(contraste("#FFFFFF", "#000000")).toBeCloseTo(21, 1);
     expect(contraste("#13231A", "#DDF450")).toBeCloseTo(13.35, 1);
@@ -128,6 +140,25 @@ describe("charte unique (src/app/globals.css)", () => {
 
   test("coupe les animations si l'appareil demande moins de mouvement", () => {
     expect(charte).toMatch(/@media \(prefers-reduced-motion: reduce\)/);
+  });
+
+  test("le reflet du mot géant et les bulles s'arrêtent si l'appareil demande moins de mouvement", () => {
+    const bloc = charte.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+    expect(bloc).toMatch(/\.mot-geant/);
+    expect(bloc).toMatch(/\.bulle/);
+    expect(bloc).toMatch(/animation:\s*none/);
+  });
+
+  test("le bouton pause arrête toutes les animations CSS", () => {
+    expect(charte).toMatch(/:root\[data-mouvement="pause"\][^{]*\{[^}]*animation-play-state:\s*paused/);
+  });
+
+  test("la pause ne fige pas l'apparition de la page (sinon les textes resteraient transparents)", () => {
+    const selecteurs = charte.match(/((?::root\[data-mouvement="pause"\][^,{]*,?\s*)+)\{/)?.[1] ?? "";
+    expect(selecteurs).toMatch(/\.mot-geant/);
+    expect(selecteurs).toMatch(/\.bulle/);
+    expect(selecteurs).not.toMatch(/\*/);
+    expect(selecteurs).not.toMatch(/apparition/);
   });
 
   test("aucun écran n'écrit de couleur en dur : tout passe par la charte", () => {

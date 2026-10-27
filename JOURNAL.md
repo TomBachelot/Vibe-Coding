@@ -143,3 +143,29 @@ Petit lexique :
   - **Accent du É réparé :** il n'était rempli qu'à moitié. Le mot a des lignes très serrées, et le remplissage brillant s'arrêtait en haut du mot, sous le haut de l'accent. La zone de remplissage monte maintenant un peu plus haut, sans déplacer le mot.
   - **Vérifié :** 29 tests passent. Sur ordinateur, seuls l'accent, le brillant voisin et la ligne retirée changent ; les 3 étapes restent en bas à droite.
 - **Validé :** accueil accepté en ligne, sur téléphone et sur ordinateur (sauvegarde `3e5931f`). C'est le nouvel élément validé n° 1 de la fiche.
+
+### 11. Les objets 3D de l'accueil (A2)
+- **Quoi :**
+  - La pièce de troc et un objet par catégorie flottent en 3D autour du mot géant (appareil photo, clé, bouton lecture, ordinateur portable, voiture).
+  - Le reflet traverse TROKÉO et les bulles de lumière dérivent.
+  - Un bouton pause arrête tout, et le choix est mémorisé.
+- **Pourquoi :** c'est la direction visuelle validée. Une animation de plus de 5 s doit pouvoir s'arrêter (WCAG 2.2.2).
+- **Dépendance ajoutée, avec ton accord :** `three` (la 3D) et `@types/three` (vérification du code). Ce dernier installe 6 sous-paquets qui ne servent qu'au développement et ne sont jamais envoyés aux visiteurs.
+- **Problèmes rencontrés :**
+  - Sur ordinateur, la pièce de troc passait derrière « talents. » et derrière le bouton « Voir les annonces » (contraste 1:1). Puis, une fois remontée, elle cachait le É. Elle se pose maintenant sur le O.
+  - Le bouton lecture cachait l'accent du É. Il est passé au-dessus du K.
+  - Avec le processeur ralenti, la 3D pouvait bloquer la page. Plusieurs protections ont été ajoutées :
+    - pas de 3D sans carte graphique ;
+    - démarrage quand la page est au repos ;
+    - scène figée si elle est trop lente.
+- **Point de retour :** la sauvegarde `96acc48`, avec l'accueil validé en A1.
+- **Vérifié :**
+  - 48 tests passent.
+  - Le premier chargement ne prend que 0,9 Ko de plus ; Three.js arrive ensuite.
+  - Contraste au-dessus de 5:1, mesuré sur 10 instants de l'animation.
+  - La pause fige tout, est mémorisée après rechargement, puis tout repart.
+  - En mode « mouvement réduit », l'image est fixe et le bouton pause est caché.
+  - Sans WebGL, sans carte graphique, avec le fichier 3D bloqué ou en économie de données, la page reste complète et sans erreur.
+  - Hors écran, la 3D s'arrête.
+  - Pas de défilement horizontal à 320 px, et tout est utilisable au clavier.
+- **Limite :** ma machine de test n'a pas de carte graphique. La fluidité réelle se vérifie sur ton téléphone.

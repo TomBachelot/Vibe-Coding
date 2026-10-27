@@ -98,6 +98,19 @@ describe("page d'accueil", () => {
     expect(adresse(within(pied).getByRole("link", { name: "Confidentialité" }))).toBe("/confidentialite");
   });
 
+  test("propose un bouton pause des animations et un fond 3D décoratif", () => {
+    const { container } = render(<Home />);
+    expect(screen.getAllByRole("button", { name: "Mettre les animations en pause" }).length).toBeGreaterThan(0);
+    expect(container.querySelector("canvas.fond-3d")?.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  test("les bulles de lumière sont décoratives", () => {
+    const { container } = render(<Home />);
+    const bulles = container.querySelector(".bulles");
+    expect(bulles?.getAttribute("aria-hidden")).toBe("true");
+    expect(bulles?.children).toHaveLength(2);
+  });
+
   test("le pied de page est dans la carte verte, qui occupe tout l'écran", () => {
     const { container } = render(<Home />);
     const pied = screen.getByRole("contentinfo");

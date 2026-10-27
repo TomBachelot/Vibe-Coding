@@ -91,12 +91,28 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Lumière de la carte :** un halo centré sur le mot géant, pour que l'accroche reste sur le vert foncé (5,5:1 au lieu de 2,6:1 sur téléphone).
 - **Écrans de l'appli sur téléphone :** la feuille blanche descend jusqu'en bas de l'écran, seuls les coins du haut sont arrondis (comme les maquettes `Annonces` et `Demande`).
 
-## 3D (Three.js, dépendance à valider au lot A)
+## 3D (Three.js 0.186, morceau A2)
 - **Matériaux brillants** (`MeshPhysicalMaterial` avec vernis et irisation) et éclairage d'ambiance `RoomEnvironment`.
 - **Thème sombre :** corps nacrés `#F5F8F2`, accents sauge `#8FB592`, citron `#DDF450`, vert foncé `#24472F`, verre `#14281B`.
 - **Thème clair :** corps `#3B6145` et accents nacrés, pour rester lisibles sur fond clair.
 - **Vignettes des listes :** objets foncés (`#3B6145`, olive `#4F6409`, `#1F3B2A`) sur les vignettes pastel, contraste d'au moins 3:1. Elles sont calculées une seule fois en image.
 - **Si la 3D ne charge pas :** la page reste complète sans elle.
+- **Couleurs :** lues dans la charte (`--color-3d-nacre`, `--color-3d-sauge`, `--color-3d-profond`, `--color-3d-verre` et `--color-citron`).
+- **Placement sur ordinateur :**
+  - la pièce de troc se pose sur le O, pour que le É et son accent restent visibles ;
+  - appareil photo et ordinateur portable à gauche, clé et bouton lecture en haut, voiture en bas à droite ;
+  - aucun objet derrière un texte ou un bouton.
+- **Placement sur téléphone :** comme la maquette `AccueilMobile` : la pièce au-dessus du mot, l'appareil photo et l'ordinateur en haut, la clé et la voiture sous l'accroche.
+- **Effets lumineux retenus :** le reflet qui traverse TROKÉO (7 s) et les 2 bulles qui dérivent (16 et 20 s). Le faisceau et l'éclat de la maquette sont écartés.
+- **Bouton pause :**
+  - placé en haut à gauche sur téléphone, en bas à droite après les étapes sur ordinateur ;
+  - il arrête la 3D et les effets CSS, et le choix est mémorisé sur l'appareil ;
+  - il est caché quand l'appareil demande moins de mouvement : tout est alors figé.
+- **Économies :**
+  - la 3D est chargée après l'affichage, quand la page est au repos ;
+  - elle n'est jamais chargée sans carte graphique, sans WebGL ou en mode « économie de données » ;
+  - elle s'arrête hors écran ;
+  - elle se fige si une image dépasse 50 ms.
 
 ## Accessibilité (vérifiée sur les maquettes)
 - **Contrastes mesurés :**

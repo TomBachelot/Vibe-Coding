@@ -1,14 +1,24 @@
 import Link from "next/link";
+import BoutonPause from "../components/BoutonPause";
+import Fond3D from "../components/Fond3D";
 import MenuMobile from "../components/MenuMobile";
 
 // Accueil, thème sombre (maquettes design/maquettes/Main et AccueilMobile).
-// La 3D, le reflet animé et le bouton pause arrivent en A2, le thème clair en A3.
+// A2 : objets 3D, reflet et bulles animés, bouton pause. Le thème clair arrive en A3.
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col md:p-4">
       <div className="carte-accueil plein-ecran flex flex-1 flex-col px-5 pt-[18px] pb-2 md:px-[clamp(18px,3.5vw,44px)] md:pt-[26px] md:pb-3">
+        <div aria-hidden="true" className="bulles">
+          <span className="bulle bulle-1" />
+          <span className="bulle bulle-2" />
+        </div>
+
         <header className="relative z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 md:gap-4">
-          <div>
+          <div className="flex">
+            <div className="md:hidden">
+              <BoutonPause />
+            </div>
             <nav aria-label="Navigation principale" className="hidden flex-wrap gap-6 md:flex">
               <Link href="/annonces" className="lien inline-flex min-h-11 items-center text-base">
                 Annonces
@@ -29,22 +39,25 @@ export default function Home() {
           </div>
         </header>
 
-        <main className="relative z-[1] flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[1fr_auto] md:gap-x-4">
+        {/* Plans de la carte, de l'arrière vers l'avant : mot géant (1), objets 3D (2), textes et boutons (3). */}
+        <main className="relative z-[1] flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,1fr)_auto_auto] md:grid-rows-[1fr_auto] md:gap-x-[22px]">
           {/* Téléphone : le premier écran s'arrête à « J’ai déjà un compte » (hauteur de l'écran moins l'en-tête de 62 px).
               Ordinateur : ce bloc s'efface (display: contents) et la grille range tout sur un seul écran. */}
           <div className="flex flex-col pb-4 max-md:min-h-[calc(100svh-62px)] md:contents">
-            <div className="flex flex-1 flex-col justify-center md:col-span-2">
-              <div className="flex flex-1 flex-col items-center justify-center py-6 md:flex-none md:py-0">
-                <h1 className="halo apparition">
+            <div className="flex flex-1 flex-col justify-center md:col-span-full">
+              {/* La 3D couvre ce bloc sur téléphone, et toute la zone principale sur ordinateur. */}
+              <div className="relative flex flex-1 flex-col items-center justify-center py-6 md:static md:flex-none md:py-0">
+                <Fond3D />
+                <h1 className="halo apparition z-[1]">
                   <span className="sr-only">Trokéo</span>
                   <span aria-hidden="true" className="mot-geant">
                     TROKÉO
                   </span>
                 </h1>
-                <p className="accroche apparition apparition-2 mt-4 md:mt-[14px]">Troque tes talents.</p>
+                <p className="accroche apparition apparition-2 relative z-[3] mt-4 md:mt-[14px]">Troque tes talents.</p>
               </div>
 
-              <div className="apparition apparition-2 flex flex-col gap-3 md:mt-[52px] md:flex-row md:flex-wrap md:justify-center">
+              <div className="apparition apparition-2 relative z-[3] flex flex-col gap-3 md:mt-[52px] md:flex-row md:flex-wrap md:justify-center">
                 <Link href="/inscription" className="btn btn-citron">
                   Créer mon compte
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -63,7 +76,7 @@ export default function Home() {
           </div>
 
           {/* Téléphone : sous le premier écran. Ordinateur : en bas à droite, sans les phrases. */}
-          <section aria-labelledby="titre-etapes" className="apparition apparition-3 pt-10 md:col-start-2 md:mt-[22px] md:self-center md:pt-0">
+          <section aria-labelledby="titre-etapes" className="apparition apparition-3 relative z-[3] pt-10 md:col-start-2 md:mt-[22px] md:self-center md:pt-0">
             <h2 id="titre-etapes" className="titre-section md:sr-only">
               Comment ça marche
             </h2>
@@ -91,6 +104,11 @@ export default function Home() {
               </li>
             </ol>
           </section>
+
+          {/* Ordinateur : bouton pause en bas à droite, après les étapes (maquette Main). */}
+          <div className="relative z-[3] hidden md:col-start-3 md:row-start-2 md:mt-[22px] md:flex md:self-center">
+            <BoutonPause />
+          </div>
         </main>
 
         <footer className="pied-carte relative z-[1] mt-10 flex flex-col items-center pt-4 text-[13px] text-sur-fond-doux md:mt-[22px] md:flex-row md:justify-between md:pt-1 md:text-sm">
