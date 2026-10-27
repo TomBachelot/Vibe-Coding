@@ -1,0 +1,139 @@
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+
+// L'action serveur (Supabase) n'est pas lancée ici : on teste l'écran
+vi.mock("../src/app/inscription/actions", () => ({ sInscrire: vi.fn() }));
+
+import * as page from "../src/app/inscription/page";
+import FormulaireInscription from "../src/app/inscription/FormulaireInscription";
+import type { EtatInscription } from "../src/lib/inscription";
+
+type Action = (etat: EtatInscription, donnees: FormData) => Promise<EtatInscription>;
+
+beforeEach(() => {
+  delete document.documentElement.dataset.theme;
+});
+afterEach(cleanup);
+
+async function envoyer(action: Action, champs: { prenom?: string; email?: string; motDePasse?: string } = {}) {
+  render(<FormulaireInscription action={action} />);
+  if (champs.prenom !== undefined) fireEvent.change(screen.getByLabelText("Prénom"), { target: { value: champs.prenom } });
+  if (champs.email !== undefined) fireEvent.change(screen.getByLabelText("Email"), { target: { value: champs.email } });
+  if (champs.motDePasse !== undefined) fireEvent.change(screen.getByLabelText("Mot de passe"), { target: { value: champs.motDePasse } });
+  await act(async () => {
+    fireEvent.submit(screen.getByRole("button", { name: "Créer mon compte" }).closest("form")!);
+  });
+}
+
+describe("page d'inscription", () => {
+  test("titre « Créer mon compte », titre d'onglet « Inscription », logo et bouton soleil/lune", () => {
+    const Page = page.default;
+    render(<Page />);
+    expect(screen.getByRole("heading", { level: 1, name: "Créer mon compte" })).toBeDefined();
+    expect(page.metadata.title).toBe("Inscription");
+    expect(screen.getByRole("link", { name: "Trokéo, accueil" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("button", { name: /Passer en thème/ })).toBeDefined();
+  });
+
+  test("trois champs avec un libellé visible et l'aide de saisie du navigateur (gestionnaire de mots de passe)", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    const attendus: [string, string, string][] = [
+      ["Prénom", "text", "given-name"],
+      ["Email", "email", "email"],
+      ["Mot de passe", "password", "new-password"],
+    ];
+    for (const [libelle, type, autocomplete] of attendus) {
+      const champ = screen.getByLabelText(libelle);
+      expect(champ.getAttribute("type"), libelle).toBe(type);
+      expect(champ.getAttribute("autocomplete"), libelle).toBe(autocomplete);
+      expect(champ.hasAttribute("required"), libelle).toBe(true);
+    }
+    // Messages en français de l'appli plutôt que les bulles du navigateur
+    expect(screen.getByRole("button", { name: "Créer mon compte" }).closest("form")!.noValidate).toBe(true);
+  });
+
+  test("le prénom est annoncé visible de tous, l'email jamais affiché, avec un lien vers la confidentialité", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    expect(screen.getByText(/visible de tous/)).toBeDefined();
+    expect(screen.getByText(/jamais affiché/)).toBeDefined();
+    expect(screen.getByRole("link", { name: "Confidentialité" }).getAttribute("href")).toBe("/confidentialite");
+  });
+
+  test("une seule action citron, et un lien vers la connexion", () => {
+    const { container } = render(<FormulaireInscription action={vi.fn()} />);
+    expect(container.querySelectorAll(".btn-citron")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "J’ai déjà un compte" }).getAttribute("href")).toBe("/connexion");
+  });
+
+  test("les 5 règles du mot de passe se cochent pendant la saisie", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    const liste = screen.getByRole("list", { name: "Ton mot de passe contient" });
+    const coches = () => within(liste).getAllByRole("listitem").map((li) => li.getAttribute("data-ok"));
+    expect(coches()).toEqual(["false", "false", "false", "false", "false"]);
+    fireEvent.change(screen.getByLabelText("Mot de passe"), { target: { value: "motdepasse12" } });
+    expect(coches()).toEqual(["true", "true", "false", "true", "false"]);
+  });
+
+  test("« Afficher » montre puis cache le mot de passe", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    const bouton = screen.getByRole("button", { name: "Afficher le mot de passe" });
+    expect(bouton.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(bouton);
+    expect(screen.getByLabelText("Mot de passe").getAttribute("type")).toBe("text");
+    expect(bouton.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(bouton);
+    expect(screen.getByLabelText("Mot de passe").getAttribute("type")).toBe("password");
+  });
+
+  test("les erreurs s'affichent sous leur champ, reliées à lui, et le curseur va sur la première", async () => {
+    const action: Action = async () => ({
+      statut: "saisie",
+      valeurs: { prenom: "Léa", email: "lea.exemple.fr" },
+      erreurs: { email: "Ton email doit contenir un @, par exemple prenom@exemple.fr.", motDePasse: "Il manque : une majuscule." },
+    });
+    await envoyer(action, { motDePasse: "motdepasse12" });
+    const email = screen.getByLabelText("Email");
+    expect(email.getAttribute("aria-invalid")).toBe("true");
+    const aide = document.getElementById(email.getAttribute("aria-describedby")!.split(" ").find((id) => id.includes("erreur"))!);
+    expect(aide?.textContent).toContain("doit contenir un @");
+    expect(screen.getByLabelText("Mot de passe").getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByLabelText("Prénom").getAttribute("aria-invalid")).toBe("false");
+    expect(document.activeElement).toBe(email);
+    // Le prénom et l'email saisis restent, le mot de passe aussi (il n'a jamais quitté l'écran)
+    expect((screen.getByLabelText("Prénom") as HTMLInputElement).value).toBe("Léa");
+    expect((email as HTMLInputElement).value).toBe("lea.exemple.fr");
+    expect((screen.getByLabelText("Mot de passe") as HTMLInputElement).value).toBe("motdepasse12");
+  });
+
+  test("un message général (réseau, trop de demandes) s'affiche en alerte", async () => {
+    await envoyer(async () => ({ statut: "saisie", message: "Connexion impossible : vérifie ta connexion, puis réessaie." }));
+    expect(screen.getByRole("alert").textContent).toContain("Connexion impossible");
+  });
+
+  test("si le serveur ne répond pas du tout (réseau coupé), l'écran affiche un message au lieu de planter", async () => {
+    await envoyer(async () => {
+      throw new TypeError("Failed to fetch");
+    }, { prenom: "Léa", email: "lea@exemple.fr", motDePasse: "Trokeo-2026!" });
+    expect(screen.getByRole("alert").textContent).toContain("réessaie");
+    expect((screen.getByLabelText("Prénom") as HTMLInputElement).value).toBe("Léa");
+  });
+
+  test("pendant l'envoi, le bouton est désactivé et l'attente est annoncée", async () => {
+    let terminer: (etat: EtatInscription) => void = () => {};
+    render(<FormulaireInscription action={() => new Promise((r) => (terminer = r))} />);
+    await act(async () => {
+      fireEvent.submit(screen.getByRole("button", { name: "Créer mon compte" }).closest("form")!);
+    });
+    const bouton = screen.getByRole("button", { name: /Création du compte/ });
+    expect(bouton.hasAttribute("disabled")).toBe(true);
+    await act(async () => terminer({ statut: "envoye", email: "lea@exemple.fr" }));
+  });
+
+  test("après l'envoi : « Vérifie ta boîte mail » avec l'adresse, et le formulaire disparaît", async () => {
+    await envoyer(async () => ({ statut: "envoye", email: "lea@exemple.fr" }));
+    const titre = screen.getByRole("heading", { name: "Vérifie ta boîte mail" });
+    expect(document.activeElement).toBe(titre);
+    expect(screen.getByText("lea@exemple.fr")).toBeDefined();
+    expect(screen.queryByLabelText("Mot de passe")).toBeNull();
+  });
+});

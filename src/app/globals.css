@@ -22,6 +22,8 @@
   --color-bordure: #E3E9E1;
   --color-bordure-forte: #DDE5DA;
   --color-blanc: #FFFFFF;
+  --color-champ-bord: #5B7A60;    /* bord des champs de formulaire (3,61:1 sur blanc) */
+  --color-erreur: #B42318;        /* messages d'erreur, toujours avec un texte et une icône (6,6:1 sur blanc) */
 
   /* Couleurs par rôle : thème sombre */
   --color-fond-haut: #24452F;     /* fond extérieur, centre */
@@ -564,6 +566,103 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
+  }
+
+  /* Formulaires, posés sur la feuille blanche : libellé visible, aide, champ, message d'erreur sous le champ */
+  .libelle {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .aide-champ {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-texte-doux);
+  }
+
+  .champ {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1.5px solid var(--color-champ-bord);
+    border-radius: var(--radius-vignette);
+    background: var(--color-blanc);
+    color: var(--color-encre);
+    font-size: 16px;
+  }
+
+  .champ[aria-invalid="true"] {
+    border-color: var(--color-erreur);
+    border-width: 2px;
+  }
+
+  .erreur-champ {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-erreur);
+  }
+
+  .message-erreur {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-left: 4px solid var(--color-erreur);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-erreur) 7%, var(--color-blanc));
+    color: var(--color-encre);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  /* Règles du mot de passe, cochées pendant la saisie */
+  .regles-mdp {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    color: var(--color-texte-doux);
+  }
+
+  .regles-mdp > li {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .regles-mdp > li[data-ok="true"] {
+    color: var(--color-vert);
+    font-weight: 500;
+  }
+
+  /* « Afficher » le mot de passe : bouton discret, cible de 44 px */
+  .bouton-afficher {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    color: var(--color-vert);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* Lien posé sur la feuille blanche */
+  .lien-feuille {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-vert);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .lien-feuille:hover {
+    color: var(--color-encre);
   }
 
   /* Fenêtre « Comment ça marche » (ordinateur) : feuille blanche au-dessus de l'accueil assombri.
