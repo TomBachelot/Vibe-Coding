@@ -211,12 +211,17 @@ En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On
 Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA de rédaction → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, coordonnées visibles → conversation → avis.
 
 ## Éléments validés (protégés)
-1. La page d'accueil en ligne (A1) :
+1. La page d'accueil en ligne (A1 et A2) :
    - thème sombre, carte verte plein écran (bord à bord sur téléphone, toute la fenêtre sur ordinateur) ;
    - sur téléphone, un premier écran épuré, puis « Comment ça marche » et le pied de page en faisant défiler ;
+   - sur ordinateur, « Annonces » et « Comment ça marche » en haut à gauche, ce dernier ouvrant les 3 étapes dans une fenêtre ; bouton pause seul en bas à droite ;
    - sans la mention « Coordonnées cachées » ;
-   - détail dans `design/CHARTE.md`, section « Accueil plein écran ».
+   - titre TROKÉO en verre vert d'eau irisé (au moins 3:1), rayon blanc et vert d'eau qui le traverse, bulles de lumière ;
+   - objets 3D (Three.js) placés hors du texte, apparus directement à leur place ; pièce de troc dominante en vert profond laqué ; bouton pause mémorisé ; page complète sans 3D ;
+   - favicon : la pièce de troc dessinée à plat, identique à la 3D ;
+   - détail dans `design/CHARTE.md`, sections « Accueil plein écran », « 3D » et « Favicon ».
 2. La chaîne GitHub ↔ Vercel ↔ Supabase et ses réglages (accès limité au dépôt, variables Production, migrations auto depuis `main`, protection Vercel désactivée).
 3. La direction visuelle : `design/CHARTE.md` et les 8 maquettes de `design/maquettes/` (thème sombre et thème clair, bouton soleil/lune, espacements de l'accueil). Base de la charte unique du lot A.
 4. La charte unique `src/app/globals.css` (couleurs, polices hébergées avec le site, boutons, focus clavier) et ses tests `__tests__/charte.test.ts`.
+6. La 3D de l'accueil et ses règles, avec leurs tests : placement (`placement3d.ts`), mesures de la pièce partagées avec le favicon (`piece.ts`), rendu sans clignement ni remontée (`rendu3d.ts`), scène (`scene3d.ts`).
 5. Les pages « Bientôt » (`/inscription`, `/connexion`, `/annonces`, `/mentions-legales`, `/confidentialite`) : provisoires, chacune remplacée par son morceau à la même adresse.
