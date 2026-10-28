@@ -34,11 +34,12 @@ describe("charte : champs de formulaire et erreurs (A4)", () => {
     expect(contraste(couleur("erreur"), couleur("blanc"))).toBeGreaterThanOrEqual(4.5);
   });
 
-  test("un champ est assez haut pour le doigt (44 px au moins) et utilise les couleurs de la charte", () => {
+  test("un champ est assez haut pour le doigt (44 px au moins) et utilise les couleurs de la feuille (selon le thème)", () => {
     const champ = charte.match(/\.champ\s*\{([^}]*)\}/)?.[1] ?? "";
     expect(Number(champ.match(/min-height:\s*(\d+)px/)?.[1])).toBeGreaterThanOrEqual(44);
-    expect(champ).toMatch(/border:\s*1\.5px solid var\(--color-champ-bord\)/);
-    expect(champ).toMatch(/color:\s*var\(--color-encre\)/);
+    // En clair, feuille-trait = champ-bord et sur-feuille = encre (vérifié dans charte-feuille.test.ts)
+    expect(champ).toMatch(/border:\s*1\.5px solid var\(--color-feuille-trait\)/);
+    expect(champ).toMatch(/color:\s*var\(--color-sur-feuille\)/);
   });
 
   test("formulaire compact : les espacements suivent la hauteur visible, et un champ garde 44 px au moins", () => {
@@ -54,6 +55,32 @@ describe("charte : champs de formulaire et erreurs (A4)", () => {
   });
 
   test("un champ en erreur change de bord (en plus du message, jamais la couleur seule)", () => {
-    expect(charte).toMatch(/\.champ\[aria-invalid="true"\]\s*\{[^}]*border-color:\s*var\(--color-erreur\)/);
+    // En clair, feuille-erreur = erreur (vérifié dans charte-feuille.test.ts)
+    expect(charte).toMatch(/\.champ\[aria-invalid="true"\]\s*\{[^}]*border-color:\s*var\(--color-feuille-erreur\)/);
+  });
+
+  test("téléphone : les liens du bas descendent en bas de la feuille, à distance du bouton", () => {
+    const compact = charte.match(/\.form-compact\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(compact).toMatch(/flex-grow:\s*1/);
+    const liens = charte.match(/\.liens-bas\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(liens).toMatch(/margin-top:\s*auto/);
+    expect(liens).toMatch(/padding-top:\s*clamp\(/);
+  });
+
+  test("sur téléphone, la place libre écarte davantage les blocs (jusqu'à 36 px) ; avec des erreurs, ils se resserrent", () => {
+    const telephone = charte.match(/@media \(max-width: 47\.99rem\)\s*\{\s*\.form-compact\s*\{([^}]*)\}/)?.[1] ?? "";
+    const ecart = telephone.match(/gap:\s*clamp\((\d+)px,.*svh.*,\s*(\d+)px\)/);
+    expect(Number(ecart?.[1])).toBeGreaterThanOrEqual(8);
+    expect(Number(ecart?.[2])).toBeGreaterThanOrEqual(32);
+    const erreurs = charte.match(/\.form-compact:has\(\.erreur-champ, \.message-erreur\)\s*\{([^}]*)\}/)?.[1] ?? "";
+    const serre = erreurs.match(/gap:\s*clamp\((\d+)px,.*,\s*(\d+)px\)/);
+    expect(Number(serre?.[2])).toBeLessThanOrEqual(24);
+  });
+
+  test("les blocs du formulaire s'écartent quand l'écran est plus haut (jusqu'à 24 px), sans jamais se coller (8 px)", () => {
+    const compact = charte.match(/\.form-compact\s*\{([^}]*)\}/)?.[1] ?? "";
+    const ecart = compact.match(/gap:\s*clamp\((\d+)px,.*svh.*,\s*(\d+)px\)/);
+    expect(Number(ecart?.[1])).toBeGreaterThanOrEqual(8);
+    expect(Number(ecart?.[2])).toBeGreaterThanOrEqual(24);
   });
 });

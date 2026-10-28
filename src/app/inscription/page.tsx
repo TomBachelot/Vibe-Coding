@@ -7,8 +7,8 @@ import { sInscrire } from "./actions";
 
 export const metadata: Metadata = { title: "Inscription" };
 
-// Inscription (A4) : toute la page, sans défilement. Téléphone : la feuille blanche descend jusqu'en bas.
-// Ordinateur : écran partagé, panneau vert de l'accueil à gauche, formulaire sur la feuille blanche à droite.
+// Inscription (A4) : toute la page, sans défilement. Téléphone : la feuille descend jusqu'en bas, les liens
+// secondaires tout en bas. Ordinateur : écran partagé, panneau vert de l'accueil à gauche, formulaire à droite.
 export default function Page() {
   return (
     <div className="relative flex min-h-svh flex-1 flex-col md:grid md:grid-cols-2">
@@ -23,8 +23,8 @@ export default function Page() {
         </div>
       </header>
 
-      <main className="feuille flex flex-1 flex-col rounded-b-none px-[22px] pt-[clamp(12px,2.5svh,28px)] pb-[clamp(8px,2svh,24px)] md:col-start-2 md:row-start-1 md:items-center md:justify-center md:rounded-none md:px-8 md:pt-[clamp(64px,10svh,96px)] md:pb-[clamp(20px,6svh,96px)]">
-        <div className="w-full md:max-w-[440px]">
+      <main className="feuille flex flex-1 flex-col rounded-b-none px-[22px] pt-[clamp(12px,2.5svh,28px)] pb-[clamp(8px,2svh,24px)] md:col-start-2 md:row-start-1 md:items-center md:justify-center md:rounded-none md:px-8 md:shadow-none md:pt-[clamp(64px,10svh,96px)] md:pb-[clamp(20px,6svh,96px)]">
+        <div className="flex w-full flex-1 flex-col md:block md:max-w-[440px] md:flex-none">
           <FormulaireInscription action={sInscrire} />
         </div>
       </main>

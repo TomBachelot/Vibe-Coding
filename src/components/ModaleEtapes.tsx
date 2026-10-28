@@ -43,7 +43,7 @@ export default function ModaleEtapes() {
               <h2 id={titre} className="titre-fiche">
                 Comment ça marche
               </h2>
-              <button type="button" onClick={() => fenetre.current?.close()} className="btn-rond border-bordure-forte bg-surface-douce text-encre">
+              <button type="button" onClick={() => fenetre.current?.close()} className="btn-rond border-feuille-bord bg-feuille-surface text-sur-feuille">
                 <span className="sr-only">Fermer</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                   <path d="M6 6l12 12" />
@@ -53,13 +53,13 @@ export default function ModaleEtapes() {
             </div>
             <ol className="flex flex-col">
               {ETAPES.map((etape) => (
-                <li key={etape.numero} className="flex items-start gap-4 border-t border-bordure py-4 first:border-t-0 first:pt-0">
-                  <span aria-hidden="true" className="etape-numero min-w-[34px] text-[28px] leading-none text-vert">
+                <li key={etape.numero} className="flex items-start gap-4 border-t border-feuille-filet py-4 first:border-t-0 first:pt-0">
+                  <span aria-hidden="true" className="etape-numero min-w-[34px] text-[28px] leading-none text-feuille-accent">
                     {etape.numero}
                   </span>
                   <span className="flex flex-col gap-1">
                     <span className="text-[17px] font-semibold">{etape.titre}</span>
-                    <span className="text-[15px] leading-snug text-texte-doux">{etape.texte}</span>
+                    <span className="text-[15px] leading-snug text-sur-feuille-doux">{etape.texte}</span>
                   </span>
                 </li>
               ))}

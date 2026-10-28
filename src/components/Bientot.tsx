@@ -13,7 +13,7 @@ export default function Bientot({ titre }: { titre: string }) {
       {/* Sur téléphone, la feuille descend jusqu'en bas (maquettes Annonces et Demande) */}
       <main className="feuille mt-2 flex w-full flex-1 flex-col gap-5 rounded-b-none px-[22px] pt-7 pb-6 md:mx-auto md:mt-4 md:max-w-xl md:flex-none md:rounded-b-feuille">
         <h1 className="titre-fiche">{titre}</h1>
-        <p className="text-base text-texte-doux">Cette page arrive bientôt.</p>
+        <p className="text-base text-sur-feuille-doux">Cette page arrive bientôt.</p>
         <Link href="/" className="btn btn-citron">
           Retour à l’accueil
         </Link>

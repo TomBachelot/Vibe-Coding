@@ -30,6 +30,18 @@
   --color-fond-bas: #0F1F16;      /* fond extérieur, bords */
   --color-sur-fond: #FFFFFF;      /* texte posé sur le fond vert */
   --color-sur-fond-doux: #C9D8C6; /* liens discrets sur le fond vert foncé */
+  /* Feuille (le contenu : formulaires, fiches, fenêtres) : vert nuit en sombre, blanche en clair */
+  --color-feuille: #182D20;          /* fond de la feuille */
+  --color-sur-feuille: #F3F6F1;      /* texte principal (13,4:1) */
+  --color-sur-feuille-doux: #B3C6B1; /* texte secondaire (8,1:1) */
+  --color-feuille-accent: #C4E5BC;   /* liens, « Afficher », numéros des étapes (10,7:1) */
+  --color-feuille-ok: #DDF450;       /* règle du mot de passe remplie (11,9:1) */
+  --color-feuille-erreur: #FF9A8B;   /* messages d'erreur (7,1:1) */
+  --color-feuille-champ: #0F1F16;    /* fond des champs, creusé dans la feuille */
+  --color-feuille-trait: #6E9472;    /* bord des champs (4,3:1) */
+  --color-feuille-filet: #2A4433;    /* filets entre les lignes */
+  --color-feuille-bord: #3A5A45;     /* bord des boutons ronds posés sur la feuille */
+  --color-feuille-surface: #223B2B;  /* fond des boutons ronds posés sur la feuille */
   --color-carte-1: #4F7957;       /* carte d'accueil, du centre vers les bords */
   --color-carte-2: #4A7552;
   --color-carte-3: #436A4B;
@@ -94,6 +106,10 @@
   --contour-survol: var(--color-citron);
   --lien-survol: var(--color-citron);
   --lien-survol-trait: none;
+  /* Logo survolé à la souris */
+  --logo-survol: var(--color-citron);
+  /* Liseré clair qui dessine le bord de la feuille vert nuit sur le fond sombre */
+  --feuille-reflet: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.06);
   /* Filets (pied de page, étapes) et cadre en verre des étapes sur téléphone */
   --filet: rgb(255 255 255 / 0.15);
   --etapes-bord: rgb(255 255 255 / 0.28);
@@ -145,6 +161,20 @@
   /* Survol d'un lien : souligné (le citron serait illisible sur la carte claire) */
   --lien-survol: var(--color-encre);
   --lien-survol-trait: underline;
+  --logo-survol: var(--color-vert);
+  /* Feuille blanche, comme validée en A1-A4 */
+  --color-feuille: var(--color-blanc);
+  --color-sur-feuille: var(--color-encre);
+  --color-sur-feuille-doux: var(--color-texte-doux);
+  --color-feuille-accent: var(--color-vert);
+  --color-feuille-ok: var(--color-vert);
+  --color-feuille-erreur: var(--color-erreur);
+  --color-feuille-champ: var(--color-blanc);
+  --color-feuille-trait: var(--color-champ-bord);
+  --color-feuille-filet: var(--color-bordure);
+  --color-feuille-bord: var(--color-bordure-forte);
+  --color-feuille-surface: var(--color-surface-douce);
+  --feuille-reflet: 0 0 #0000;
   --filet: rgb(19 35 26 / 0.15);
   --etapes-bord: rgb(255 255 255 / 0.9);
   --etapes-fond: rgb(255 255 255 / 0.45);
@@ -174,6 +204,24 @@
   .lien:hover {
     color: var(--lien-survol);
     text-decoration-line: var(--lien-survol-trait);
+  }
+
+  /* Logo (lien vers l'accueil) : jamais souligné. Sur écran tactile, aucun effet : un toucher le laisserait affiché */
+  .logo.lien:hover {
+    color: inherit;
+    text-decoration-line: none;
+  }
+
+  /* Avec une souris : le logo change de couleur et grossit légèrement */
+  @media (hover: hover) {
+    .logo.lien {
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+
+    .logo.lien:hover {
+      color: var(--logo-survol);
+      transform: scale(1.04);
+    }
   }
 
   /* Boutons : pilule, 56 px sur téléphone, 60 px sur ordinateur */
@@ -251,11 +299,12 @@
     cursor: pointer;
   }
 
-  /* Feuille blanche : le contenu est toujours posé dessus, dans les deux thèmes */
+  /* Feuille : le contenu est toujours posé dessus (vert nuit en sombre, blanche en clair) */
   .feuille {
     border-radius: var(--radius-feuille);
-    background: var(--color-blanc);
-    color: var(--color-encre);
+    background: var(--color-feuille);
+    color: var(--color-sur-feuille);
+    box-shadow: var(--feuille-reflet);
   }
 
   /* Titres en Barlow Condensed majuscules */
@@ -577,22 +626,22 @@
   .aide-champ {
     font-size: 14px;
     line-height: 1.4;
-    color: var(--color-texte-doux);
+    color: var(--color-sur-feuille-doux);
   }
 
   .champ {
     width: 100%;
     min-height: 52px;
     padding: 0 16px;
-    border: 1.5px solid var(--color-champ-bord);
+    border: 1.5px solid var(--color-feuille-trait);
     border-radius: var(--radius-vignette);
-    background: var(--color-blanc);
-    color: var(--color-encre);
+    background: var(--color-feuille-champ);
+    color: var(--color-sur-feuille);
     font-size: 16px;
   }
 
   .champ[aria-invalid="true"] {
-    border-color: var(--color-erreur);
+    border-color: var(--color-feuille-erreur);
     border-width: 2px;
   }
 
@@ -603,7 +652,7 @@
     font-size: 14px;
     font-weight: 500;
     line-height: 1.4;
-    color: var(--color-erreur);
+    color: var(--color-feuille-erreur);
   }
 
   .message-erreur {
@@ -611,10 +660,10 @@
     gap: 10px;
     align-items: flex-start;
     padding: 14px 16px;
-    border-left: 4px solid var(--color-erreur);
+    border-left: 4px solid var(--color-feuille-erreur);
     border-radius: 12px;
-    background: color-mix(in srgb, var(--color-erreur) 7%, var(--color-blanc));
-    color: var(--color-encre);
+    background: color-mix(in srgb, var(--color-feuille-erreur) 7%, var(--color-feuille));
+    color: var(--color-sur-feuille);
     font-size: 15px;
     line-height: 1.45;
   }
@@ -624,7 +673,7 @@
     display: grid;
     gap: 4px;
     font-size: 14px;
-    color: var(--color-texte-doux);
+    color: var(--color-sur-feuille-doux);
   }
 
   .regles-mdp > li {
@@ -634,7 +683,7 @@
   }
 
   .regles-mdp > li[data-ok="true"] {
-    color: var(--color-vert);
+    color: var(--color-feuille-ok);
     font-weight: 500;
   }
 
@@ -645,7 +694,7 @@
     align-items: center;
     min-height: 44px;
     padding: 0 4px;
-    color: var(--color-vert);
+    color: var(--color-feuille-accent);
     font-size: 15px;
     font-weight: 500;
   }
@@ -655,14 +704,14 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: var(--color-vert);
+    color: var(--color-feuille-accent);
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
   .lien-feuille:hover {
-    color: var(--color-encre);
+    color: var(--color-sur-feuille);
   }
 
   /* Fenêtre « Comment ça marche » (ordinateur) : feuille blanche au-dessus de l'accueil assombri.
@@ -674,9 +723,9 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-feuille);
-    background: var(--color-blanc);
-    color: var(--color-encre);
-    box-shadow: 0 40px 100px rgb(0 0 0 / 0.45);
+    background: var(--color-feuille);
+    color: var(--color-sur-feuille);
+    box-shadow: var(--feuille-reflet), 0 40px 100px rgb(0 0 0 / 0.45);
     overflow: auto;
   }
 
@@ -707,8 +756,21 @@
      Les espacements suivent la hauteur visible (svh) ; un champ garde 44 px au moins pour le doigt. */
   .form-compact {
     display: flex;
+    flex-grow: 1;
     flex-direction: column;
-    gap: clamp(8px, 1.6svh, 20px);
+    gap: clamp(8px, calc(4svh - 14px), 24px);
+  }
+
+  /* Téléphone : la place libre écarte davantage les blocs (8 px sur un petit écran, jusqu'à 36 px) */
+  @media (max-width: 47.99rem) {
+    .form-compact {
+      gap: clamp(8px, calc(16.6svh - 86px), 36px);
+    }
+  }
+
+  /* Avec des messages d'erreur, les blocs se resserrent pour que tout reste visible */
+  .form-compact:has(.erreur-champ, .message-erreur) {
+    gap: clamp(8px, 1.4svh, 20px);
   }
 
   .titre-compact {
@@ -785,11 +847,18 @@
     line-height: 1.3;
   }
 
+  /* Liens secondaires : tout en bas de la feuille sur téléphone, à distance du bouton */
   .liens-bas {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     column-gap: 12px;
+    margin-top: auto;
+    padding-top: clamp(4px, calc(3svh - 12px), 16px);
+  }
+
+  .form-compact:has(.erreur-champ, .message-erreur) .liens-bas {
+    padding-top: 4px;
   }
 
   .liens-bas .lien-feuille {
@@ -806,9 +875,9 @@
   /* Ordinateur : le bouton soleil/lune est posé sur la feuille blanche, il en prend les couleurs */
   @media (min-width: 48rem) {
     .entete-inscription .btn-rond {
-      border-color: var(--color-bordure-forte);
-      background: var(--color-surface-douce);
-      color: var(--color-encre);
+      border-color: var(--color-feuille-bord);
+      background: var(--color-feuille-surface);
+      color: var(--color-sur-feuille);
     }
   }
 }
@@ -889,6 +958,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo.lien {
+    transition: none;
+  }
+
+  .logo.lien:hover {
+    transform: none;
+  }
+
   .apparition,
   .mot-geant,
   .bulle,

@@ -61,6 +61,14 @@ describe("page d'inscription", () => {
     expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Créer mon compte"]);
   });
 
+  test("sur téléphone, le formulaire occupe toute la hauteur de la feuille (les liens du bas descendent) ; sur ordinateur, il reste centré", () => {
+    const Page = page.default;
+    const { container } = render(<Page />);
+    const enveloppe = container.querySelector("main")!.firstElementChild as HTMLElement;
+    expect(enveloppe.contains(screen.getByRole("button", { name: "Créer mon compte" }))).toBe(true);
+    for (const classe of ["flex", "flex-1", "flex-col", "md:flex-none", "md:block"]) expect(enveloppe.classList.contains(classe), classe).toBe(true);
+  });
+
   test("trois champs avec un libellé visible et l'aide de saisie du navigateur (gestionnaire de mots de passe)", () => {
     render(<FormulaireInscription action={vi.fn()} />);
     const attendus: [string, string, string][] = [

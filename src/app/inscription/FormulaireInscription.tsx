@@ -49,7 +49,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         <p className="text-base">
           Un lien de confirmation part vers <strong className="break-all">{etat.email}</strong>. Clique dessus pour activer ton compte.
         </p>
-        <p className="text-[15px] text-texte-doux">Si cette adresse a déjà un compte, aucun email n’est envoyé : connecte-toi plutôt. Pense aussi à regarder dans les indésirables.</p>
+        <p className="text-[15px] text-sur-feuille-doux">Si cette adresse a déjà un compte, aucun email n’est envoyé : connecte-toi plutôt. Pense aussi à regarder dans les indésirables.</p>
         <Link href="/" className="btn btn-citron mt-2">
           Retour à l’accueil
         </Link>
