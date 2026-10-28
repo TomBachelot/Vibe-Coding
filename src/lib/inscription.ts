@@ -40,6 +40,21 @@ const PRENOM = /^\p{L}[\p{L}\p{M} '’.-]*$/u;
 
 const texte = (v: unknown) => (typeof v === "string" ? v : "");
 
+// Adresse de l'école : la même règle pour l'inscription et le renvoi de l'email d'activation
+function erreurAdresse(email: string): string | undefined {
+  if (!email) return "Indique ton email.";
+  if (!email.includes("@")) return `Ton email doit contenir un @, par exemple prenom@${DOMAINE_ECOLE}.`;
+  if (email.length > EMAIL_MAX) return `Ton email doit faire ${EMAIL_MAX} caractères au plus.`;
+  if (!EMAIL.test(email)) return `Cet email n’est pas valide, par exemple prenom@${DOMAINE_ECOLE}.`;
+  // Domaine exact, après le seul @ : ni sous-domaine, ni adresse piège (…@mail-esd.com.pirate.fr)
+  if (email.split("@")[1] !== DOMAINE_ECOLE) return MESSAGE_ECOLE;
+}
+
+export function validerEmail(brut: unknown): { email: string; erreur?: string } {
+  const email = texte(brut).trim().toLowerCase();
+  return { email, erreur: erreurAdresse(email) };
+}
+
 export function validerInscription(brut: { prenom: unknown; email: unknown; motDePasse: unknown }) {
   const valeurs: ChampsInscription = {
     prenom: texte(brut.prenom).trim().replace(/\s+/g, " "),
@@ -52,12 +67,8 @@ export function validerInscription(brut: { prenom: unknown; email: unknown; motD
   else if ([...valeurs.prenom].length > PRENOM_MAX) erreurs.prenom = `Ton prénom doit faire ${PRENOM_MAX} caractères au plus.`;
   else if (!PRENOM.test(valeurs.prenom)) erreurs.prenom = "Ton prénom ne peut contenir que des lettres, des espaces, des tirets et des apostrophes.";
 
-  if (!valeurs.email) erreurs.email = "Indique ton email.";
-  else if (!valeurs.email.includes("@")) erreurs.email = `Ton email doit contenir un @, par exemple prenom@${DOMAINE_ECOLE}.`;
-  else if (valeurs.email.length > EMAIL_MAX) erreurs.email = `Ton email doit faire ${EMAIL_MAX} caractères au plus.`;
-  else if (!EMAIL.test(valeurs.email)) erreurs.email = `Cet email n’est pas valide, par exemple prenom@${DOMAINE_ECOLE}.`;
-  // Domaine exact, après le seul @ : ni sous-domaine, ni adresse piège (…@mail-esd.com.pirate.fr)
-  else if (valeurs.email.split("@")[1] !== DOMAINE_ECOLE) erreurs.email = MESSAGE_ECOLE;
+  const erreurEmail = erreurAdresse(valeurs.email);
+  if (erreurEmail) erreurs.email = erreurEmail;
 
   if (!valeurs.motDePasse) erreurs.motDePasse = "Choisis un mot de passe.";
   else if (new TextEncoder().encode(valeurs.motDePasse).length > MOT_DE_PASSE_MAX_OCTETS) erreurs.motDePasse = "Ton mot de passe est trop long : 72 caractères au plus (un accent compte double).";
