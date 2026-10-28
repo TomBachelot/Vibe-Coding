@@ -4,7 +4,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 
 ## Ce qu'on construit
 - **Objectif :** une appli finie et complète, réellement ouverte aux étudiants du campus après le module.
-- **Pour qui :** les étudiants du campus. Un seul compte : la même personne propose et cherche.
+- **Pour qui :** les élèves de l'école, avec leur adresse `@mail-esd.com` (obligatoire pour tout le monde, vérifiée par la base). Un seul compte : la même personne propose et cherche.
 - **Problème :** chacun publie ce qu'il sait faire (« Je propose ») ou ce dont il a besoin (« Je cherche »), obtient le contact de l'autre après accord, puis échange avec lui.
 - **Stack :** Next.js 16 (TypeScript, Tailwind, Vitest) · GitHub (`main`) · Vercel · Supabase (base, Auth, Storage, Realtime) · API Anthropic (modèle Haiku) · Brevo (emails d'Auth, offre gratuite) · Vercel Web Analytics.
 - **Adresse :** https://vibe-coding-virid-five.vercel.app — interface en français, pas de domaine payant.
@@ -58,7 +58,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 
 ## Critères de fini (chacun vérifié en ligne, sur l'adresse Vercel)
 **Comptes**
-- L'inscription refuse une adresse sans arobase, et un mot de passe de moins de 12 caractères ou sans minuscule, majuscule, chiffre et caractère spécial (`motdepasse12` refusé).
+- L'inscription refuse une adresse sans arobase ou hors `@mail-esd.com` (même par requête directe), et un mot de passe de moins de 12 caractères ou sans minuscule, majuscule, chiffre et caractère spécial (`motdepasse12` refusé).
 - Un compte n'est actif qu'après clic sur l'email de confirmation ; ce lien, comme celui de mot de passe oublié, ouvre l'adresse Vercel, jamais localhost.
 - Je crée un compte, je me déconnecte, je me reconnecte : il existe toujours.
 - « Supprimer mon compte » efface profil, coordonnées, annonces, photos, demandes, invitations, messages et avis ; je ne peux plus me reconnecter.
@@ -125,11 +125,11 @@ Chaque lot est découpé en petits morceaux (A1, A2…). On construit **un seul 
 - A1 Charte (un seul fichier : couleurs, polices, boutons) + nouvelle page d'accueil en thème sombre, sans 3D (remplace l'accueil validé : accord à redemander).
 - A2 Objets 3D de l'accueil (Three.js, accord à demander) : bouton pause, mouvement réduit, page complète si la 3D ne charge pas.
 - A3 Thème clair + bouton soleil/lune (suit le réglage de l'appareil, choix mémorisé).
-- A4 Inscription : prénom, email avec arobase, mot de passe 12 car. et 4 types (`motdepasse12` refusé).
+- A4 Inscription : prénom, email `@mail-esd.com`, mot de passe 12 car. et 4 types (`motdepasse12` refusé).
 - A5 Emails via Brevo : compte actif seulement après clic de confirmation, lien vers l'adresse Vercel.
 - A6 Connexion, déconnexion, reconnexion : le compte existe toujours.
 - A7 Mot de passe oublié (lien vers l'adresse Vercel).
-- A8 Comptes de test Sam, Léa et Intrus.
+- A8 Comptes de test Sam, Léa et Intrus (adresses `@mail-esd.com`).
 
 **Lot B (séance 2) : annonces**
 - B1 Table des annonces et sa RLS (lisible si ouverte, modifiable par son auteur seul), tests Sam et Intrus.
@@ -231,3 +231,10 @@ Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV �
    - palette claire dans le bloc `:root[data-theme="clair"]` de la charte : titre en verre vert profond (au moins 3:1 sur toute la course du rayon), liens soulignés au survol, menu du téléphone foncé ;
    - objets 3D verts à accents nacrés en clair, recolorés sans clignement ; pièce de troc inchangée ;
    - thème sombre identique à celui validé en A2.
+8. L'inscription (A4), avec ses tests (`inscription-*.test.*`, `migration-profils.test.ts`, `migration-ecole.test.ts`, `charte-feuille.test.ts`, `charte-formulaires.test.ts`, `logo.test.ts`) :
+   - page `/inscription` : prénom, adresse `@mail-esd.com`, mot de passe de 12 caractères et 4 types ; messages en français sous chaque champ, « Afficher », « Vérifie ta boîte mail » ; compte actif après le clic sur le lien, qui ouvre l'adresse Vercel ;
+   - sans défilement au repos. Ordinateur : écran partagé bord à bord, panneau vert de l'accueil à gauche, formulaire à droite. Téléphone : feuille jusqu'en bas, 16 px sous l'en-tête, « J'ai déjà un compte » sous le bouton, « Confidentialité » en bas ;
+   - feuille vert nuit en thème sombre pour toutes les feuilles (rôles `--color-feuille…` de la charte), blanche et inchangée en clair ;
+   - logo jamais souligné, reflet de verre au survol de la souris, rien au toucher ;
+   - base : profil public créé à l'inscription avec le prénom seul (RLS) ; inscription réservée à `@mail-esd.com` par le déclencheur `refuser_adresse_hors_ecole` et la fonction `verifier_adresse_ecole` ;
+   - détail dans `design/CHARTE.md`, section « Inscription et formulaires (A4) ».

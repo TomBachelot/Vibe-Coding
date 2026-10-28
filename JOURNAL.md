@@ -246,3 +246,33 @@ Petit lexique :
   - **Un test corrigé :** écrit avant le code, il supposait qu'à 402 × 760 rien ne rétrécit. La pièce y passe à 93 % pour s'écarter de l'accent : c'était l'hypothèse du test qui était fausse. Il ne porte plus que sur l'écran vraiment haut (402 × 874), et l'écran 402 × 760 reste couvert par tous les autres tests de placement.
   - **Vérifié :** 214 tests passent, dont 69 nouveaux sur 11 écrans mesurés (téléphones et tablettes) : aucun objet sur une lettre, sur l'accent ou sur un texte, tout dans l'écran. L'ordinateur est identique au pixel près, dans les deux thèmes, et le téléphone de référence garde ses places validées (à 0,2 % près).
 - **Validé :** A3 accepté en ligne, sur téléphone et sur ordinateur (sauvegarde `1ee8989`).
+
+### 13. L'inscription (A4)
+- **Quoi :**
+  - La page `/inscription` remplace sa page « Bientôt ». On y entre son prénom, son adresse de l'école et un mot de passe, puis l'écran « Vérifie ta boîte mail » s'affiche. Le compte n'est actif qu'après le clic sur le lien de confirmation.
+  - Chaque erreur s'affiche en français sous son champ, et le curseur va sur la première. Les règles du mot de passe se cochent pendant la saisie, et « Afficher » montre le mot de passe.
+  - À l'inscription, la base crée le profil public du compte, avec le prénom seul : jamais l'email.
+  - Sur ordinateur, la page prend tout l'écran : le panneau vert de l'accueil à gauche, le formulaire à droite. Sur téléphone, la feuille descend jusqu'en bas. Dans les deux cas, rien ne défile.
+  - L'inscription est réservée aux adresses `@mail-esd.com`, et c'est la base elle-même qui refuse les autres.
+- **Pourquoi :** c'est la porte d'entrée de l'appli, réservée aux élèves de l'école. La règle est protégée dans la base, pas seulement à l'écran, comme l'exige la fiche.
+- **Réglages faits par toi dans Supabase :** mot de passe de 12 caractères avec les 4 types, confirmation par email, et adresse du site (Site URL) sur l'adresse Vercel officielle.
+- **Problèmes rencontrés :**
+  - **La page défilait** et laissait des bords vides sur ordinateur. Elle passe en écran partagé sur ordinateur et en formulaire compact, dont les espacements suivent la hauteur visible.
+  - **Le formulaire restait blanc en thème sombre.** Toutes les feuilles (formulaires, pages « Bientôt », fenêtre « Comment ça marche ») passent en vert nuit en sombre, et restent blanches en clair. Chaque couleur posée dessus est vérifiée : texte à 4,5:1 au moins, bord des champs à 3:1.
+  - **Trait sous le logo :** sur téléphone, un toucher laissait le soulignement affiché. Le logo n'est plus jamais souligné. Avec une souris, il prend le verre vert d'eau du grand titre, et un rayon de lumière le traverse une fois. L'agrandissement essayé d'abord rendait le texte flou, il a été retiré.
+  - **Formulaire trop serré sur téléphone :** plus d'air entre les blocs, un libellé à 8 px de son champ, 16 px sous le bouton soleil/lune, « J'ai déjà un compte » juste sous le bouton et « Confidentialité » tout en bas. Sur un écran très court, ou quand des erreurs s'affichent, tout se resserre pour ne pas défiler.
+  - **Le lien de confirmation menait à une autre adresse du projet Vercel :** il marchait, mais ce n'était pas l'adresse officielle. Tu as corrigé le réglage « Site URL ».
+  - **N'importe quelle adresse pouvait s'inscrire :** ton essai avec une autre adresse a reçu l'email. La règle passe à « adresse de l'école obligatoire, pour tout le monde » (fiche F-01 de `FAILLES.md`). Le formulaire l'explique, et un déclencheur dans la base refuse toute création de compte, ou tout changement d'adresse, hors `@mail-esd.com`. Le compte d'essai non confirmé a été supprimé.
+- **Tests modifiés, parce que la règle a changé :**
+  - les adresses d'exemple des tests passent en `@mail-esd.com` ;
+  - deux tests de la charte des formulaires exigent maintenant les couleurs de la feuille du thème, et un nouveau test garantit que le thème clair reste exactement celui validé ;
+  - le test du logo décrit le reflet de verre au lieu de l'agrandissement refusé.
+- **Point de retour :** la sauvegarde `7427364`, avant A4.
+- **Vérifié :**
+  - 363 tests passent, dont ceux de la base : profil créé avec le prénom seul, RLS, refus d'une adresse hors de l'école même en écrivant directement dans la base, création de compte avec le rôle que Supabase utilise en production.
+  - Saisies bizarres, code dans les champs, réseau coupé : messages clairs, rien ne plante, et le navigateur n'envoie jamais rien directement à Supabase.
+  - Aucun défilement au repos sur 15 tailles d'écran, de 320 × 568 à 1 920 × 1 080, dans les 2 thèmes. Parcours complet au clavier, cibles de 44 px, texte le moins contrasté à 4,7:1.
+  - L'accueil, les pages « Bientôt » et la version PC validée sont identiques au pixel près là où rien ne devait changer.
+  - En ligne : ton inscription a été créée, confirmée par le lien, et ton profil ne contient que ton prénom. Le déclencheur et ses droits ont été vérifiés dans la base de production.
+- **Reste à faire :** refaire en ligne l'attaque « requête directe » de F-01, que je n'ai pas pu lancer, faute d'accès réseau dans ma session. Les inscriptions hors de l'équipe Supabase attendent Brevo (A5).
+- **Validé :** A4 accepté en ligne, sur téléphone et sur ordinateur (sauvegarde `2649c0d`).

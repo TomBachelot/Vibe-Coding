@@ -10,7 +10,7 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 - Inspiration Crush : grand mot TROKÉO en verre, fond en verre dépoli, objets 3D flottants en temps réel.
 - Les objets 3D parlent de l'appli : une pièce de troc (deux flèches) au centre, puis un objet par catégorie. Appareil photo = Photo, ordinateur = Dev, clé = Logement/coloc, voiture = Covoiturage, bouton lecture = Vidéo.
 - Peu de texte. Une seule action principale par écran, en citron.
-- Le contenu (listes, fiches, formulaires) est toujours posé sur une feuille blanche, dans les deux thèmes.
+- Le contenu (listes, fiches, formulaires) est toujours posé sur une feuille : blanche en thème clair, vert nuit en thème sombre (changement demandé en A4 ; les maquettes montrent une feuille blanche dans les deux thèmes).
 
 ## Deux thèmes
 - **Au premier lancement :** le thème suit le réglage de l'appareil (`prefers-color-scheme`), même s'il change pendant la visite.
@@ -61,6 +61,10 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 | Bouton contour | bord blanc 85 %, fond `rgba(15,31,22,0.22)` |
 | Barre du bas (téléphone) | `#13231A`, liens inactifs `#C9D8C6` |
 | Bouton « Laisser un avis » | `#13231A` |
+| Feuille (A4) | fond `#182D20` (vert nuit, un peu plus clair que le fond, bordé d'un liseré blanc à 14 % en haut et 6 % autour), texte `#F3F6F1` (13,4:1), texte secondaire `#B3C6B1` (8,1:1), liens et « Afficher » `#C4E5BC` (10,7:1), règle remplie citron (11,9:1), erreurs `#FF9A8B` (7,1:1) |
+| Champs sur la feuille (A4) | fond `#0F1F16` (creusé), bord `#6E9472` de 1,5 px (4,3:1), texte `#F3F6F1` |
+| Bouton rond posé sur la feuille | fond `#223B2B`, bord `#3A5A45`, icône `#F3F6F1` |
+| Logo survolé à la souris | verre vert d'eau du mot TROKÉO, traversé une fois par un rayon blanc et vert d'eau (0,8 s), légère lueur |
 
 ## Thème clair
 | Rôle | Valeur |
@@ -79,6 +83,8 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 | Pastille de la cloche | `#3B6145`, texte blanc |
 | Barre du bas (téléphone) | blanc 82 % en verre, bord `#C6D6C2`, liens inactifs `#3F5046`, bouton + citron bordé `#13231A` |
 | Flèches « Voir l'annonce », bouton « Laisser un avis » | `#3B6145` |
+| Feuille | inchangée : blanche, texte `#13231A`, texte secondaire `#4A5A4E`, liens `#3B6145`, erreurs `#B42318`, bord des champs `#5B7A60` |
+| Logo survolé à la souris | verre vert profond du mot TROKÉO, rayon adouci (blanc 20 %), sans lueur ; jamais souligné |
 
 ## Formes
 - **Boutons principaux :** pilule (`border-radius: 999px`), 56 px de haut sur téléphone, 60 px sur ordinateur.
@@ -93,12 +99,33 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Agencement sur téléphone :**
   - le premier écran montre TROKÉO, l'accroche, les 2 boutons et « J'ai déjà un compte » (souligné) ;
   - en faisant défiler : « Comment ça marche », avec les 3 étapes expliquées chacune en une phrase dans un cadre en verre, puis le pied de page ;
-  - sur ordinateur, les étapes « 01 Publie · 02 Demande · 03 Échange » ne sont pas sur l'accueil : seul le bouton pause reste en bas à droite. « Comment ça marche », en haut à gauche après « Annonces », ouvre les 3 étapes dans une fenêtre (feuille blanche de 560 px au-dessus de l'accueil assombri, bouton « Fermer », puis « Créer mon compte ») ;
+  - sur ordinateur, les étapes « 01 Publie · 02 Demande · 03 Échange » ne sont pas sur l'accueil : seul le bouton pause reste en bas à droite. « Comment ça marche », en haut à gauche après « Annonces », ouvre les 3 étapes dans une fenêtre (feuille de 560 px au-dessus de l'accueil assombri, bouton « Fermer », puis « Créer mon compte ») ;
   - les lumières de la carte restent calées sur le premier écran.
 - **Mention « Coordonnées cachées jusqu'à ton accord » retirée de l'accueil** (téléphone et ordinateur). Elle n'est pas obligatoire, et l'étape 03 dit déjà la même chose. L'avertissement exigé reste dans le formulaire de demande de contact (lot C).
 - **Mot TROKÉO :** la zone de remplissage brillant monte de 0,2 em au-dessus des lettres, pour que l'accent du É soit entièrement rempli.
 - **Lumière de la carte :** une lumière douce centrée sur le mot géant. Elle reste assez foncée pour que le mot nacré se détache (au moins 3:1 à l'intérieur des lettres) et que tout texte blanc reste lisible, même au centre (4,5:1).
-- **Écrans de l'appli sur téléphone :** la feuille blanche descend jusqu'en bas de l'écran, seuls les coins du haut sont arrondis (comme les maquettes `Annonces` et `Demande`).
+- **Écrans de l'appli sur téléphone :** la feuille descend jusqu'en bas de l'écran, seuls les coins du haut sont arrondis (comme les maquettes `Annonces` et `Demande`).
+
+## Inscription et formulaires (A4)
+- **Ordinateur :** écran partagé bord à bord, sans marge.
+  - À gauche, le panneau vert de l'accueil : le mot TROKÉO immobile (pas de bouton pause sur cette page), « Troque tes talents. » et les 3 étapes.
+  - À droite, la feuille et le formulaire, dans une colonne de 440 px centrée.
+  - Le logo est en haut à gauche, sur le panneau. Le bouton soleil/lune est en haut à droite, sur la feuille, dont il prend les couleurs.
+- **Téléphone :**
+  - en-tête puis 16 px, puis la feuille jusqu'en bas ;
+  - « J'ai déjà un compte » centré à 24 px sous le bouton, « Confidentialité » seul tout en bas ;
+  - sur un écran trop court (moins de 600 px de haut, ou moins de 360 px de large et 660 px de haut), ou quand des erreurs s'affichent, les deux liens sont côte à côte sous le bouton.
+- **Aucun défilement au repos,** de 320 × 568 à 1 920 × 1 080, dans les deux thèmes.
+- **Formulaire compact (`.form-compact`) :**
+  - l'aide est sur la même ligne que le libellé, en 13 px (« visible de tous sur ton profil », « @mail-esd.com, jamais affiché ») ;
+  - un libellé est à 8 px de son champ (6 px sur un très petit écran) ;
+  - entre les blocs, 8 px plus un espace élastique qui prend la place libre, jusqu'à 32 px sur téléphone ; sur ordinateur, l'écart suit la hauteur visible (8 à 24 px) ;
+  - les champs font 44 à 54 px de haut, le bouton 44 à 60 px ;
+  - les règles du mot de passe sont sur 2 colonnes, et sur 1 colonne sous 360 px pour ne pas couper « (a-z) » ;
+  - « Afficher » garde une cible de 44 px, sans agrandir la ligne du libellé ;
+  - avec des erreurs, les blocs se resserrent.
+- **Erreurs :** sous le champ, avec une icône, et le bord du champ passe en couleur d'erreur (jamais la couleur seule).
+- **Logo (toutes les pages) :** jamais souligné. Avec une souris, il prend le verre du mot TROKÉO et un rayon le traverse une fois. Rien au toucher (`@media (hover: hover)`), pas de rayon si l'appareil demande moins de mouvement, jamais d'agrandissement (texte flou).
 
 ## 3D (Three.js 0.186, morceau A2)
 - **Matériaux brillants** (`MeshPhysicalMaterial` avec vernis et irisation) et éclairage d'ambiance `RoomEnvironment`.
