@@ -6,12 +6,13 @@ import { PGlite } from "@electric-sql/pglite";
 
 const dossierMigrations = join(__dirname, "../../supabase/migrations");
 
-// Comme Supabase : les rôles de l'API, le schéma auth, auth.uid(), et les droits donnés par défaut sur toute
+// Comme Supabase : les rôles de l'API et celui de Supabase Auth (supabase_auth_admin), le schéma auth, auth.uid(), et les droits donnés par défaut sur toute
 // nouvelle table de public (une migration doit donc retirer elle-même ce qu'elle ne veut pas autoriser).
 const SOCLE_SUPABASE = `
   create role anon nologin;
   create role authenticated nologin;
   create role service_role nologin bypassrls;
+  create role supabase_auth_admin nologin;
   create schema auth;
   create table auth.users (
     id uuid primary key default gen_random_uuid(),

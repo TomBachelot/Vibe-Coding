@@ -11,7 +11,7 @@ const formulaire = (champs: Record<string, string>) => {
   for (const [nom, valeur] of Object.entries(champs)) f.set(nom, valeur);
   return f;
 };
-const valide = { prenom: " Léa ", email: " Lea@Exemple.fr ", motDePasse: "Trokeo-2026!" };
+const valide = { prenom: " Léa ", email: " Lea@Mail-ESD.com ", motDePasse: "Trokeo-2026!" };
 const erreurSupabase = (code: string, status = 400) => Object.assign(new Error(code), { name: "AuthApiError", code, status, __isAuthError: true });
 
 beforeEach(() => {
@@ -23,7 +23,7 @@ describe("action serveur d'inscription", () => {
   test("une saisie refusée n'appelle jamais Supabase, renvoie les erreurs et garde prénom et email", async () => {
     const etat = await sInscrire({ statut: "saisie" }, formulaire({ ...valide, motDePasse: "motdepasse12" }));
     expect(signUp).not.toHaveBeenCalled();
-    expect(etat).toMatchObject({ statut: "saisie", valeurs: { prenom: "Léa", email: "lea@exemple.fr" } });
+    expect(etat).toMatchObject({ statut: "saisie", valeurs: { prenom: "Léa", email: "lea@mail-esd.com" } });
     expect(etat.statut === "saisie" && etat.erreurs?.motDePasse).toContain("une majuscule");
   });
 
@@ -35,13 +35,26 @@ describe("action serveur d'inscription", () => {
   test("une saisie correcte crée le compte avec les valeurs nettoyées et le prénom pour le profil", async () => {
     const etat = await sInscrire({ statut: "saisie" }, formulaire(valide));
     expect(signUp).toHaveBeenCalledTimes(1);
-    expect(signUp).toHaveBeenCalledWith({ email: "lea@exemple.fr", password: "Trokeo-2026!", options: { data: { prenom: "Léa" } } });
-    expect(etat).toEqual({ statut: "envoye", email: "lea@exemple.fr" });
+    expect(signUp).toHaveBeenCalledWith({ email: "lea@mail-esd.com", password: "Trokeo-2026!", options: { data: { prenom: "Léa" } } });
+    expect(etat).toEqual({ statut: "envoye", email: "lea@mail-esd.com" });
   });
 
   test("une adresse déjà inscrite donne exactement la même réponse (personne ne peut savoir qui est inscrit)", async () => {
     signUp.mockResolvedValue({ data: { user: { id: "faux", identities: [] }, session: null }, error: null });
-    expect(await sInscrire({ statut: "saisie" }, formulaire(valide))).toEqual({ statut: "envoye", email: "lea@exemple.fr" });
+    expect(await sInscrire({ statut: "saisie" }, formulaire(valide))).toEqual({ statut: "envoye", email: "lea@mail-esd.com" });
+  });
+
+  test("une adresse hors de l'école n'est jamais envoyée à Supabase", async () => {
+    const etat = await sInscrire({ statut: "saisie" }, formulaire({ ...valide, email: "lea@gmail.com" }));
+    expect(signUp).not.toHaveBeenCalled();
+    expect(etat.statut === "saisie" && etat.erreurs?.email).toBe("Utilise ton adresse de l’école, en @mail-esd.com.");
+  });
+
+  test("si la base refuse l'adresse (crochet d'inscription), le message de l'école s'affiche sous le champ", async () => {
+    const refus = Object.assign(new Error("Inscription réservée aux adresses @mail-esd.com."), { name: "AuthApiError", status: 403, __isAuthError: true });
+    signUp.mockResolvedValue({ data: { user: null, session: null }, error: refus });
+    const etat = await sInscrire({ statut: "saisie" }, formulaire(valide));
+    expect(etat.statut === "saisie" && etat.erreurs?.email).toBe("Utilise ton adresse de l’école, en @mail-esd.com.");
   });
 
   test("avant Brevo, une adresse hors de l'équipe Supabase reçoit un message clair", async () => {
@@ -71,7 +84,7 @@ describe("action serveur d'inscription", () => {
   test("Supabase injoignable : message clair, rien ne plante", async () => {
     signUp.mockRejectedValue(new TypeError("fetch failed"));
     const etat = await sInscrire({ statut: "saisie" }, formulaire(valide));
-    expect(etat).toMatchObject({ statut: "saisie", valeurs: { prenom: "Léa", email: "lea@exemple.fr" } });
+    expect(etat).toMatchObject({ statut: "saisie", valeurs: { prenom: "Léa", email: "lea@mail-esd.com" } });
     expect(etat.statut === "saisie" && etat.message).toContain("réessaie");
   });
 

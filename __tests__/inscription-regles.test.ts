@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
-import { SYMBOLES, reglesMotDePasse, validerInscription } from "../src/lib/inscription";
+import { DOMAINE_ECOLE, SYMBOLES, reglesMotDePasse, validerInscription } from "../src/lib/inscription";
 
-const valide = { prenom: "Léa", email: "lea@exemple.fr", motDePasse: "Trokeo-2026!" };
+// Inscription réservée aux élèves : une adresse valide est en @mail-esd.com
+const valide = { prenom: "Léa", email: "lea@mail-esd.com", motDePasse: "Trokeo-2026!" };
 const erreurs = (champs: Partial<typeof valide>) => validerInscription({ ...valide, ...champs }).erreurs;
 
 describe("règles de l'inscription (écran et serveur)", () => {
@@ -84,15 +85,27 @@ describe("règles de l'inscription (écran et serveur)", () => {
     });
 
     test("l'adresse est nettoyée : espaces retirés, en minuscules", () => {
-      expect(validerInscription({ ...valide, email: "  Lea.Martin@Exemple.FR " }).valeurs.email).toBe("lea.martin@exemple.fr");
+      const r = validerInscription({ ...valide, email: "  Lea.Martin@Mail-ESD.com " });
+      expect(r.valeurs.email).toBe("lea.martin@mail-esd.com");
+      expect(r.erreurs.email).toBeUndefined();
     });
 
     test("254 caractères au plus (RFC 5321)", () => {
       // Chaque partie du domaine fait 63 caractères au plus : 64 + 1 + 189 = 254
       const domaine = (fin: number) => `${"b".repeat(63)}.${"c".repeat(63)}.${"d".repeat(fin)}.fr`;
-      expect(erreurs({ email: `${"a".repeat(64)}@${domaine(58)}` }).email).toBeUndefined();
       expect(erreurs({ email: `${"a".repeat(64)}@${domaine(59)}` }).email).toContain("254");
     });
+
+    test("le domaine de l'école est mail-esd.com", () => {
+      expect(DOMAINE_ECOLE).toBe("mail-esd.com");
+    });
+
+    test.each(["lea@gmail.com", "lea@exemple.fr", "lea@mail-esd.fr", "lea@etu.mail-esd.com", "lea@mail-esd.com.pirate.fr", "lea@pirate-mail-esd.com", "lea@mailesd.com"])(
+      "« %s » est refusé : l'inscription est réservée aux adresses de l'école",
+      (email) => {
+        expect(erreurs({ email }).email).toBe("Utilise ton adresse de l’école, en @mail-esd.com.");
+      },
+    );
 
     test("vide : on demande l'email", () => {
       expect(erreurs({ email: " " }).email).toBe("Indique ton email.");

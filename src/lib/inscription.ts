@@ -11,6 +11,9 @@ export type EtatInscription =
 
 export const PRENOM_MAX = 40;
 export const EMAIL_MAX = 254; // RFC 5321
+// Inscription réservée aux élèves de l'école. La base applique la même règle (migration *_inscription_ecole.sql).
+export const DOMAINE_ECOLE = "mail-esd.com";
+export const MESSAGE_ECOLE = `Utilise ton adresse de l’école, en @${DOMAINE_ECOLE}.`;
 export const MOT_DE_PASSE_MIN = 12;
 export const MOT_DE_PASSE_MAX_OCTETS = 72; // bcrypt, utilisé par Supabase, ignore la suite
 // Les caractères spéciaux reconnus par Supabase Auth (documentation « Password security »)
@@ -50,9 +53,11 @@ export function validerInscription(brut: { prenom: unknown; email: unknown; motD
   else if (!PRENOM.test(valeurs.prenom)) erreurs.prenom = "Ton prénom ne peut contenir que des lettres, des espaces, des tirets et des apostrophes.";
 
   if (!valeurs.email) erreurs.email = "Indique ton email.";
-  else if (!valeurs.email.includes("@")) erreurs.email = "Ton email doit contenir un @, par exemple prenom@exemple.fr.";
+  else if (!valeurs.email.includes("@")) erreurs.email = `Ton email doit contenir un @, par exemple prenom@${DOMAINE_ECOLE}.`;
   else if (valeurs.email.length > EMAIL_MAX) erreurs.email = `Ton email doit faire ${EMAIL_MAX} caractères au plus.`;
-  else if (!EMAIL.test(valeurs.email)) erreurs.email = "Cet email n’est pas valide, par exemple prenom@exemple.fr.";
+  else if (!EMAIL.test(valeurs.email)) erreurs.email = `Cet email n’est pas valide, par exemple prenom@${DOMAINE_ECOLE}.`;
+  // Domaine exact, après le seul @ : ni sous-domaine, ni adresse piège (…@mail-esd.com.pirate.fr)
+  else if (valeurs.email.split("@")[1] !== DOMAINE_ECOLE) erreurs.email = MESSAGE_ECOLE;
 
   if (!valeurs.motDePasse) erreurs.motDePasse = "Choisis un mot de passe.";
   else if (new TextEncoder().encode(valeurs.motDePasse).length > MOT_DE_PASSE_MAX_OCTETS) erreurs.motDePasse = "Ton mot de passe est trop long : 72 caractères au plus (un accent compte double).";

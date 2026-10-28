@@ -1,13 +1,14 @@
 "use server";
 
 import { creerClientServeur } from "../../lib/supabase/serveur";
-import { validerInscription, type EtatInscription } from "../../lib/inscription";
+import { DOMAINE_ECOLE, MESSAGE_ECOLE, validerInscription, type EtatInscription } from "../../lib/inscription";
 
 const MESSAGE_RESEAU = "Connexion impossible pour le moment : vérifie ta connexion, puis réessaie.";
 const MESSAGE_INATTENDU = "Une erreur est survenue. Réessaie dans un instant.";
 
 // Création du compte. Les règles sont vérifiées ici, sur le serveur, avant tout appel à Supabase ; le mot de
-// passe n'est jamais renvoyé à l'écran. Supabase Auth applique aussi la règle du mot de passe, et la base celle du prénom.
+// passe n'est jamais renvoyé à l'écran. Supabase Auth applique aussi la règle du mot de passe, et la base celles du
+// prénom et de l'adresse de l'école.
 export async function sInscrire(_precedent: EtatInscription, donnees: FormData): Promise<EtatInscription> {
   const { valeurs, erreurs, valide } = validerInscription({
     prenom: donnees.get("prenom"),
@@ -26,6 +27,9 @@ export async function sInscrire(_precedent: EtatInscription, donnees: FormData):
     });
     // Adresse déjà inscrite : Supabase répond comme pour une nouvelle, et nous aussi (personne ne peut savoir qui est inscrit)
     if (!error) return { statut: "envoye", email: valeurs.email };
+
+    // Adresse refusée par la base (crochet d'inscription réservé à l'école), si elle a échappé au formulaire
+    if (error.message?.includes(`@${DOMAINE_ECOLE}`)) return { statut: "saisie", valeurs: saisie, erreurs: { email: MESSAGE_ECOLE } };
 
     const code = "code" in error ? error.code : undefined;
     switch (code) {

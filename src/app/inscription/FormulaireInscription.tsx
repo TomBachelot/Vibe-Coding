@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
-import { reglesMotDePasse, type ChampsInscription, type EtatInscription } from "../../lib/inscription";
+import { DOMAINE_ECOLE, reglesMotDePasse, type ChampsInscription, type EtatInscription } from "../../lib/inscription";
 
 type Action = (etat: EtatInscription, donnees: FormData) => Promise<EtatInscription>;
 
@@ -114,7 +114,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
             Email
           </label>
           <p id={`${id}-email-aide`} className="aide-champ">
-            jamais affiché, pour te connecter
+            @{DOMAINE_ECOLE}, jamais affiché
           </p>
         </div>
         <input

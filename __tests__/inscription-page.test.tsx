@@ -104,6 +104,8 @@ describe("page d'inscription", () => {
     render(<FormulaireInscription action={vi.fn()} />);
     expect(screen.getByText(/visible de tous/)).toBeDefined();
     expect(screen.getByText(/jamais affiché/)).toBeDefined();
+    // Réservée aux élèves : le domaine de l'école est annoncé avant la saisie
+    expect(screen.getByText(/jamais affiché/).textContent).toContain("@mail-esd.com");
     expect(screen.getByRole("link", { name: "Confidentialité" }).getAttribute("href")).toBe("/confidentialite");
   });
 
