@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, test } from "vitest";
 import type { PGlite } from "@electric-sql/pglite";
-import { creerBase } from "./outils/base";
+import { creerBase, inscrire } from "./outils/base";
 import { DOMAINE_ECOLE } from "../src/lib/inscription";
 
 // Inscription réservée aux élèves : le crochet « Before User Created » de Supabase Auth appelle cette fonction
@@ -67,5 +67,73 @@ describe("migration : inscription réservée aux adresses de l'école (base de d
     const sql = readFileSync(join(dossier, migration!), "utf8");
     expect(sql).toContain(`@${DOMAINE_ECOLE.replace(".", "\\.")}$`);
     expect(sql).toContain(`'Inscription réservée aux adresses @${DOMAINE_ECOLE}.'`);
+  });
+});
+
+describe("migration : la base elle-même refuse tout compte hors de l'école (déclencheur, sans réglage à activer)", () => {
+  let b: PGlite;
+  const comptes = async () => (await b.query<{ n: number }>("select count(*)::int as n from auth.users")).rows[0].n;
+
+  beforeAll(async () => {
+    b = await creerBase();
+  });
+
+  test("une adresse de l'école crée le compte et son profil", async () => {
+    const avant = await comptes();
+    await inscrire(b, "Lea.Martin@Mail-ESD.com", { prenom: "Léa" });
+    expect(await comptes()).toBe(avant + 1);
+  });
+
+  test.each(["pirate@gmail.com", "lea@mail-esd.com.pirate.fr", "lea@etu.mail-esd.com"])(
+    "« %s » ne peut pas créer de compte, même en écrivant directement dans la base",
+    async (email) => {
+      const avant = await comptes();
+      await expect(inscrire(b, email, { prenom: "Pirate" })).rejects.toThrow("Inscription réservée aux adresses @mail-esd.com.");
+      expect(await comptes()).toBe(avant);
+      expect((await b.query("select count(*)::int as n from public.profils where prenom = 'Pirate'")).rows).toEqual([{ n: 0 }]);
+    },
+  );
+
+  test("un compte ne peut pas changer son adresse pour une adresse hors de l'école", async () => {
+    const id = await inscrire(b, "sam@mail-esd.com", { prenom: "Sam" });
+    await expect(b.query("update auth.users set email = 'sam@gmail.com' where id = $1", [id])).rejects.toThrow("Inscription réservée");
+    await b.query("update auth.users set email = 'sam.durand@mail-esd.com' where id = $1", [id]);
+    expect((await b.query("select email from auth.users where id = $1", [id])).rows).toEqual([{ email: "sam.durand@mail-esd.com" }]);
+  });
+
+  test("avec le rôle de Supabase Auth (comme en production), un compte de l'école est créé et un autre refusé", async () => {
+    const r = await creerBase();
+    // En production, supabase_auth_admin possède auth.users : c'est lui qui crée les comptes et change les adresses
+    await r.exec("alter table auth.users owner to supabase_auth_admin; grant usage on schema auth to supabase_auth_admin; set role supabase_auth_admin;");
+    await r.query(`insert into auth.users (email, raw_user_meta_data) values ('lea@mail-esd.com', '{"prenom": "Léa"}')`);
+    await expect(r.query(`insert into auth.users (email, raw_user_meta_data) values ('pirate@gmail.com', '{"prenom": "Pirate"}')`)).rejects.toThrow("Inscription réservée");
+    await r.query("update auth.users set email = 'lea.m@mail-esd.com' where email = 'lea@mail-esd.com'");
+    await r.exec("reset role");
+    expect((await r.query("select u.email, p.prenom from auth.users u join public.profils p on p.id = u.id")).rows).toEqual([{ email: "lea.m@mail-esd.com", prenom: "Léa" }]);
+  });
+
+  test("le nettoyage supprime les comptes d'essai non confirmés hors de l'école, et rien d'autre", async () => {
+    const n = await creerBase();
+    // Comptes créés avant la règle (le déclencheur est suspendu le temps de les écrire)
+    await n.exec("alter table auth.users disable trigger refuser_adresse_hors_ecole");
+    await n.query(
+      `insert into auth.users (email, email_confirmed_at, raw_user_meta_data) values
+        ('tom@mail-esd.com', now(), '{"prenom": "Tom"}'),
+        ('essai@gmail.com', null, '{"prenom": "Tom"}'),
+        ('lea@mail-esd.com', null, '{"prenom": "Léa"}')`,
+    );
+    await n.exec("alter table auth.users enable trigger refuser_adresse_hors_ecole");
+    const dossier = join(__dirname, "../supabase/migrations");
+    const nettoyage = readdirSync(dossier).find((f) => f.endsWith("_comptes_hors_ecole.sql"));
+    expect(nettoyage).toBeDefined();
+    await n.exec(readFileSync(join(dossier, nettoyage!), "utf8"));
+    const { rows } = await n.query<{ email: string; prenom: string }>(
+      "select u.email, p.prenom from auth.users u join public.profils p on p.id = u.id order by u.email",
+    );
+    expect(rows).toEqual([
+      { email: "lea@mail-esd.com", prenom: "Léa" },
+      { email: "tom@mail-esd.com", prenom: "Tom" },
+    ]);
+    expect((await n.query("select count(*)::int as n from public.profils")).rows).toEqual([{ n: 2 }]);
   });
 });

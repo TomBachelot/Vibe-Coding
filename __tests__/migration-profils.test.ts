@@ -19,9 +19,10 @@ async function essayer(sql: string) {
   }
 }
 
+// Comptes en @mail-esd.com : la base refuse toute autre adresse (voir migration-ecole.test.ts)
 describe("migration des profils (base de données)", () => {
   test("une inscription crée le profil public, avec le prénom nettoyé", async () => {
-    const id = await inscrire(base, "lea@exemple.fr", { prenom: "  Léa  " });
+    const id = await inscrire(base, "lea@mail-esd.com", { prenom: "  Léa  " });
     const { rows } = await base.query<{ id: string; prenom: string }>("select id, prenom from public.profils");
     expect(rows).toEqual([{ id, prenom: "Léa" }]);
   });
@@ -29,17 +30,17 @@ describe("migration des profils (base de données)", () => {
   test.each(["06 12 34 56 78", "sam@mail.fr", "Léa https://site.fr", "<script>", "Léa\u0007", "", "   ", "A".repeat(41)])(
     "un prénom interdit (« %s ») bloque l'inscription dans la base, même sans passer par l'appli",
     async (prenom) => {
-      await expect(inscrire(base, "pirate@exemple.fr", { prenom })).rejects.toThrow();
+      await expect(inscrire(base, "pirate@mail-esd.com", { prenom })).rejects.toThrow();
       expect((await base.query("select count(*)::int as n from auth.users")).rows).toEqual([{ n: 0 }]);
     },
   );
 
   test("un prénom absent bloque aussi l'inscription", async () => {
-    await expect(inscrire(base, "pirate@exemple.fr", {})).rejects.toThrow();
+    await expect(inscrire(base, "pirate@mail-esd.com", {})).rejects.toThrow();
   });
 
   test("le profil public est lisible par un visiteur et par un compte (exception prévue par la fiche)", async () => {
-    const sam = await inscrire(base, "sam@exemple.fr", { prenom: "Sam" });
+    const sam = await inscrire(base, "sam@mail-esd.com", { prenom: "Sam" });
     await commeVisiteur(base);
     expect((await base.query("select prenom from public.profils")).rows).toEqual([{ prenom: "Sam" }]);
     await commeCompte(base, sam);
@@ -47,7 +48,7 @@ describe("migration des profils (base de données)", () => {
   });
 
   test("un visiteur ne peut ni créer, ni modifier, ni supprimer un profil", async () => {
-    const sam = await inscrire(base, "sam@exemple.fr", { prenom: "Sam" });
+    const sam = await inscrire(base, "sam@mail-esd.com", { prenom: "Sam" });
     await commeVisiteur(base);
     expect(await essayer("insert into public.profils (id, prenom) values (gen_random_uuid(), 'Pirate')")).toMatchObject({ refuse: true });
     expect(await essayer(`update public.profils set prenom = 'Pirate' where id = '${sam}'`)).toMatchObject({ refuse: true });
@@ -57,8 +58,8 @@ describe("migration des profils (base de données)", () => {
   });
 
   test("Intrus ne peut ni créer, ni modifier, ni supprimer le profil de Sam, ni le sien en direct", async () => {
-    const sam = await inscrire(base, "sam@exemple.fr", { prenom: "Sam" });
-    const intrus = await inscrire(base, "intrus@exemple.fr", { prenom: "Intrus" });
+    const sam = await inscrire(base, "sam@mail-esd.com", { prenom: "Sam" });
+    const intrus = await inscrire(base, "intrus@mail-esd.com", { prenom: "Intrus" });
     await commeCompte(base, intrus);
     expect(await essayer(`insert into public.profils (id, prenom) values ('${intrus}', 'Double')`)).toMatchObject({ refuse: true });
     expect(await essayer(`update public.profils set prenom = 'Pirate' where id = '${sam}'`)).toMatchObject({ refuse: true });
@@ -69,7 +70,7 @@ describe("migration des profils (base de données)", () => {
   });
 
   test("le déclencheur ne peut pas être appelé directement par un visiteur ou un compte", async () => {
-    const sam = await inscrire(base, "sam@exemple.fr", { prenom: "Sam" });
+    const sam = await inscrire(base, "sam@mail-esd.com", { prenom: "Sam" });
     for (const qui of [() => commeVisiteur(base), () => commeCompte(base, sam)]) {
       await qui();
       expect(await essayer("select public.creer_profil()")).toMatchObject({ refuse: true });
@@ -77,7 +78,7 @@ describe("migration des profils (base de données)", () => {
   });
 
   test("supprimer le compte supprime son profil (préparation de « Supprimer mon compte »)", async () => {
-    const sam = await inscrire(base, "sam@exemple.fr", { prenom: "Sam" });
+    const sam = await inscrire(base, "sam@mail-esd.com", { prenom: "Sam" });
     await base.query("delete from auth.users where id = $1", [sam]);
     expect((await base.query("select count(*)::int as n from public.profils")).rows).toEqual([{ n: 0 }]);
   });
