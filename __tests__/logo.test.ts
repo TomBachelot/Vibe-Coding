@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-// Logo TROKÉO (lien vers l'accueil) : jamais souligné ; un effet au survol de la souris seulement
+// Logo TROKÉO (lien vers l'accueil) : jamais souligné ; reflet de verre au survol de la souris seulement
 const charte = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
 const blocClair = charte.match(/\n:root\[data-theme="clair"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 const blocSombre = charte.match(/\n:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
@@ -40,26 +40,45 @@ describe("logo TROKÉO", () => {
     expect(base).toMatch(/color:\s*inherit/);
   });
 
-  test("avec une souris, il change de couleur et grossit légèrement, en douceur", () => {
+  test("avec une souris, il prend le verre vert d'eau du grand titre, traversé une fois par un rayon de lumière", () => {
     const souris = charte.match(/@media \(hover: hover\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
-    expect(souris).toMatch(/\.logo\.lien\s*\{[^}]*transition:[^}]*transform/);
-    expect(souris).toMatch(/\.logo\.lien:hover\s*\{[^}]*color:\s*var\(--logo-survol\)/);
-    const echelle = Number(souris.match(/\.logo\.lien:hover\s*\{[^}]*transform:\s*scale\(([\d.]+)\)/)?.[1]);
-    expect(echelle).toBeGreaterThan(1);
-    expect(echelle).toBeLessThanOrEqual(1.06);
+    const survol = souris.match(/\.logo\.lien:hover\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(survol).toMatch(/background-image:\s*var\(--logo-reflet\),\s*var\(--logo-verre\)/);
+    expect(survol).toMatch(/background-clip:\s*text/);
+    expect(survol).toMatch(/color:\s*transparent/);
+    // Un seul passage du rayon, en 0,8 s
+    expect(survol).toMatch(/animation:\s*reflet-logo 0\.8s [\w-]+ 1 both/);
+    expect(charte).toMatch(/@keyframes reflet-logo\s*\{/);
   });
 
-  test("couleur au survol : citron en sombre, vert lisible en clair (grand texte, 3:1 minimum)", () => {
-    expect(variable(blocSombre, "--logo-survol")).toBe("var(--color-citron)");
-    const survol = renvoi(variable(blocClair, "--logo-survol"));
-    expect(survol).not.toBe("");
-    for (const fond of ["carte-1", "carte-2", "carte-3", "carte-4", "carte-5", "fond-haut", "fond-bas"]) {
-      expect(contraste(couleur(survol), clair(fond)), fond).toBeGreaterThanOrEqual(3);
+  test("le logo ne grossit pas (un texte qui change d'échelle devient flou)", () => {
+    const logo = [...charte.matchAll(/\.logo[^{]*\{([^}]*)\}/g)].map((m) => m[1]).join("");
+    expect(logo).not.toMatch(/scale|transform/);
+  });
+
+  test("le verre du logo reste lisible, même sous le rayon (grand texte, 3:1 minimum)", () => {
+    // Thème sombre : verre vert d'eau sur le fond et la carte vert foncé (le rayon ne fait que l'éclaircir)
+    expect(variable(blocSombre, "--logo-verre")).toMatch(/var\(--color-verre-1\)/);
+    for (const verre of ["verre-1", "verre-2", "verre-3"]) {
+      for (const fond of ["carte-1", "carte-3", "carte-5", "fond-haut", "fond-bas"]) {
+        expect(contraste(couleur(verre), couleur(fond)), `sombre ${verre} sur ${fond}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+    // Thème clair : verre vert profond, éclairci par le rayon à son opacité la plus forte
+    const reflet = variable(blocClair, "--logo-reflet");
+    const opacite = Math.max(...[...reflet.matchAll(/rgb\(255 255 255 \/ ([\d.]+)\)/g)].map((m) => Number(m[1])));
+    expect(opacite).toBeGreaterThan(0);
+    const eclairci = (hex: string) =>
+      "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - opacite) + 255 * opacite).toString(16).padStart(2, "0")).join("");
+    for (const verre of ["verre-1", "verre-2", "verre-3"]) {
+      for (const fond of ["carte-1", "carte-2", "carte-3", "carte-4", "carte-5", "fond-haut", "fond-bas"]) {
+        expect(contraste(eclairci(clair(verre)), clair(fond)), `clair ${verre} sur ${fond}`).toBeGreaterThanOrEqual(3);
+      }
     }
   });
 
-  test("il ne grossit pas si l'appareil demande moins de mouvement", () => {
+  test("sans rayon si l'appareil demande moins de mouvement (le verre reste)", () => {
     const bloc = charte.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
-    expect(bloc).toMatch(/\.logo\.lien:hover\s*\{[^}]*transform:\s*none/);
+    expect(bloc).toMatch(/\.logo\.lien:hover\s*\{[^}]*animation:\s*none/);
   });
 });

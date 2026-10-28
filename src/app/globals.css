@@ -106,8 +106,10 @@
   --contour-survol: var(--color-citron);
   --lien-survol: var(--color-citron);
   --lien-survol-trait: none;
-  /* Logo survolé à la souris */
-  --logo-survol: var(--color-citron);
+  /* Logo survolé à la souris : verre vert d'eau (les couleurs du verre suivent le thème), rayon blanc et vert d'eau, lueur */
+  --logo-verre: linear-gradient(180deg, var(--color-verre-1) 30%, var(--color-verre-2) 55%, var(--color-verre-3) 75%);
+  --logo-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.9) 47%, rgb(214 247 236 / 0.8) 51%, rgb(255 255 255 / 0) 60%);
+  --logo-lueur: drop-shadow(0 0 10px rgb(214 247 236 / 0.45));
   /* Liseré clair qui dessine le bord de la feuille vert nuit sur le fond sombre */
   --feuille-reflet: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.06);
   /* Filets (pied de page, étapes) et cadre en verre des étapes sur téléphone */
@@ -161,7 +163,9 @@
   /* Survol d'un lien : souligné (le citron serait illisible sur la carte claire) */
   --lien-survol: var(--color-encre);
   --lien-survol-trait: underline;
-  --logo-survol: var(--color-vert);
+  /* Rayon adouci sur le verre vert profond : 3:1 gardé sur toute sa course */
+  --logo-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.2) 47%, rgb(255 255 255 / 0.2) 51%, rgb(255 255 255 / 0) 60%);
+  --logo-lueur: none;
   /* Feuille blanche, comme validée en A1-A4 */
   --color-feuille: var(--color-blanc);
   --color-sur-feuille: var(--color-encre);
@@ -212,15 +216,22 @@
     text-decoration-line: none;
   }
 
-  /* Avec une souris : le logo change de couleur et grossit légèrement */
+  /* Avec une souris : le logo prend le verre vert d'eau du grand titre, traversé une fois par un rayon de lumière
+     (pas d'agrandissement : un texte qui change d'échelle devient flou) */
   @media (hover: hover) {
     .logo.lien {
-      transition: color 0.15s ease, transform 0.15s ease;
+      transition: filter 0.3s ease;
     }
 
     .logo.lien:hover {
-      color: var(--logo-survol);
-      transform: scale(1.04);
+      background-image: var(--logo-reflet), var(--logo-verre);
+      background-size: 250% 100%, 100% 100%;
+      background-position: -10% 0, 0 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: var(--logo-lueur);
+      animation: reflet-logo 0.8s ease-in-out 1 both;
     }
   }
 
@@ -761,16 +772,14 @@
     gap: clamp(8px, calc(4svh - 14px), 24px);
   }
 
-  /* Téléphone : la place libre écarte davantage les blocs (8 px sur un petit écran, jusqu'à 36 px) */
-  @media (max-width: 47.99rem) {
-    .form-compact {
-      gap: clamp(8px, calc(16.6svh - 86px), 36px);
-    }
-  }
-
   /* Avec des messages d'erreur, les blocs se resserrent pour que tout reste visible */
   .form-compact:has(.erreur-champ, .message-erreur) {
     gap: clamp(8px, 1.4svh, 20px);
+  }
+
+  /* Espaces élastiques entre les blocs : seulement sur téléphone (voir plus bas) */
+  .espace-tel {
+    display: none;
   }
 
   .titre-compact {
@@ -818,8 +827,8 @@
     grid-column: 1 / -1;
   }
 
-  /* Écran étroit (moins de 375 px) : une règle par ligne, pour ne pas couper « (a-z) » */
-  @media (max-width: 23.4rem) {
+  /* Écran étroit (moins de 360 px) : une règle par ligne, pour ne pas couper « (a-z) » */
+  @media (max-width: 22.49rem) {
     .form-compact .regles-mdp {
       grid-template-columns: 1fr;
       row-gap: 0;
@@ -832,9 +841,9 @@
     margin-block: -6px;
   }
 
-  /* Bouton d'envoi : 48 px au moins, la hauteur de la charte dès que l'écran le permet */
+  /* Bouton d'envoi : 44 px au moins (écran très court), la hauteur de la charte dès que l'écran le permet */
   .form-compact .btn {
-    min-height: clamp(48px, 8svh, 56px);
+    min-height: clamp(44px, 8svh, 56px);
   }
 
   @media (min-width: 48rem) {
@@ -863,6 +872,74 @@
 
   .liens-bas .lien-feuille {
     font-size: 15px;
+  }
+
+  /* Téléphone : formulaire aéré. Entre les blocs, 8 px et un espace élastique qui prend la place libre (24 px au plus) ;
+     un libellé est à 8 px de son champ ; « J'ai déjà un compte » à 24 px du bouton, « Confidentialité » tout en bas. */
+  @media (max-width: 47.99rem) {
+    .form-compact {
+      gap: 8px;
+    }
+
+    .espace-tel {
+      display: block;
+      flex: 2 1 0;
+      max-height: 24px;
+      /* Annule l'écart de 8 px qu'ajoute l'espace lui-même : 8 px entre les blocs quand la place manque */
+      margin-top: -8px;
+    }
+
+    .champ-bloc {
+      gap: clamp(6px, calc(2svh - 5px), 8px);
+    }
+
+    .form-compact .regles-mdp {
+      row-gap: clamp(0px, calc(1svh - 4px), 4px);
+    }
+
+    .liens-bas {
+      flex-direction: column;
+      flex-grow: 1;
+      align-items: center;
+      margin-top: 0;
+      padding-top: 4px;
+    }
+
+    .liens-bas > :last-child {
+      margin-top: auto;
+    }
+
+    /* Avec des messages d'erreur : blocs resserrés et liens côte à côte, pour que tout reste visible */
+    .form-compact:has(.erreur-champ, .message-erreur) .champ-bloc {
+      gap: 4px;
+    }
+
+    .form-compact:has(.erreur-champ, .message-erreur) .liens-bas {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .form-compact:has(.erreur-champ, .message-erreur) .liens-bas > :last-child {
+      margin-top: 0;
+    }
+  }
+
+  /* Téléphone trop court pour empiler les liens : côte à côte sous le bouton, sans défilement */
+  @media (max-width: 47.99rem) and (max-height: 599.98px), (max-width: 22.49rem) and (max-height: 659.98px) {
+    .form-compact .regles-mdp {
+      row-gap: 0;
+    }
+
+    .liens-bas {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .liens-bas > :last-child {
+      margin-top: 0;
+    }
   }
 
   /* Panneau vert de l'inscription (ordinateur) : le mot TROKÉO à la taille du panneau, immobile
@@ -903,6 +980,17 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Rayon qui traverse le logo une fois, de gauche à droite */
+@keyframes reflet-logo {
+  from {
+    background-position: 110% 0, 0 0;
+  }
+
+  to {
+    background-position: -10% 0, 0 0;
   }
 }
 
@@ -963,7 +1051,7 @@
   }
 
   .logo.lien:hover {
-    transform: none;
+    animation: none;
   }
 
   .apparition,

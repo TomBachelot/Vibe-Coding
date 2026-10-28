@@ -35,6 +35,12 @@ describe("page d'inscription", () => {
     expect(screen.getByRole("button", { name: /Passer en thème/ })).toBeDefined();
   });
 
+  test("sur téléphone, 16 px entre l'en-tête (bouton soleil/lune) et le haut de la feuille", () => {
+    const Page = page.default;
+    const { container } = render(<Page />);
+    expect(container.querySelector("header")!.classList.contains("pb-4")).toBe(true);
+  });
+
   test("un seul logo et un seul bouton soleil/lune dans la page (ils se placent selon l'écran)", () => {
     const Page = page.default;
     render(<Page />);
@@ -67,6 +73,14 @@ describe("page d'inscription", () => {
     const enveloppe = container.querySelector("main")!.firstElementChild as HTMLElement;
     expect(enveloppe.contains(screen.getByRole("button", { name: "Créer mon compte" }))).toBe(true);
     for (const classe of ["flex", "flex-1", "flex-col", "md:flex-none", "md:block"]) expect(enveloppe.classList.contains(classe), classe).toBe(true);
+  });
+
+  test("sur téléphone, un espace élastique précède chaque champ et le bouton (décoratif, ignoré des lecteurs d'écran)", () => {
+    const { container } = render(<FormulaireInscription action={vi.fn()} />);
+    const espaces = [...container.querySelectorAll(".espace-tel")];
+    expect(espaces).toHaveLength(4);
+    for (const e of espaces) expect(e.getAttribute("aria-hidden")).toBe("true");
+    expect(espaces[3].nextElementSibling?.tagName === "NOSCRIPT" || espaces[3].nextElementSibling?.getAttribute("type") === "submit").toBe(true);
   });
 
   test("trois champs avec un libellé visible et l'aide de saisie du navigateur (gestionnaire de mots de passe)", () => {

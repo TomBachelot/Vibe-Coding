@@ -79,6 +79,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         </p>
       ) : null}
 
+      <span aria-hidden="true" className="espace-tel" />
       <div className="champ-bloc">
         <div className="ligne-libelle">
           <label htmlFor={`${id}-prenom`} className="libelle">
@@ -106,6 +107,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         {erreur("prenom")}
       </div>
 
+      <span aria-hidden="true" className="espace-tel" />
       <div className="champ-bloc">
         <div className="ligne-libelle">
           <label htmlFor={`${id}-email`} className="libelle">
@@ -135,6 +137,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         {erreur("email")}
       </div>
 
+      <span aria-hidden="true" className="espace-tel" />
       <div className="champ-bloc">
         <div className="ligne-libelle">
           <label htmlFor={`${id}-motDePasse`} className="libelle">
@@ -175,6 +178,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         {erreur("motDePasse")}
       </div>
 
+      <span aria-hidden="true" className="espace-tel" />
       <noscript>
         <p className="message-erreur">Active JavaScript dans ton navigateur pour créer ton compte.</p>
       </noscript>
