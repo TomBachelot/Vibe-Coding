@@ -41,6 +41,18 @@ describe("charte : champs de formulaire et erreurs (A4)", () => {
     expect(champ).toMatch(/color:\s*var\(--color-encre\)/);
   });
 
+  test("formulaire compact : les espacements suivent la hauteur visible, et un champ garde 44 px au moins", () => {
+    const compact = charte.match(/\.form-compact\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(compact).toMatch(/gap:\s*clamp\([^)]*svh[^)]*\)/);
+    const champ = charte.match(/\.form-compact \.champ\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(Number(champ.match(/min-height:\s*clamp\((\d+)px/)?.[1])).toBeGreaterThanOrEqual(44);
+  });
+
+  test("le mot TROKÉO du panneau d'inscription est immobile (pas de bouton pause sur cette page, WCAG 2.2.2)", () => {
+    const mot = charte.match(/\.mot-panneau\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(mot).toMatch(/animation:\s*none/);
+  });
+
   test("un champ en erreur change de bord (en plus du message, jamais la couleur seule)", () => {
     expect(charte).toMatch(/\.champ\[aria-invalid="true"\]\s*\{[^}]*border-color:\s*var\(--color-erreur\)/);
   });

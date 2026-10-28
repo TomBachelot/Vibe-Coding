@@ -10,7 +10,8 @@ const MESSAGE_RESEAU = "Connexion impossible pour le moment : vérifie ta connex
 const ORDRE: (keyof ChampsInscription)[] = ["prenom", "email", "motDePasse"];
 
 // Formulaire d'inscription : messages en français sous chaque champ (reliés au champ pour les lecteurs d'écran),
-// curseur sur la première erreur, règles du mot de passe cochées pendant la saisie.
+// curseur sur la première erreur, règles du mot de passe cochées pendant la saisie. Compact : il tient sans
+// défiler, du petit téléphone au grand écran (espacements qui suivent la hauteur visible, voir la charte).
 export default function FormulaireInscription({ action }: { action: Action }) {
   const [etat, envoyer, enCours] = useActionState<EtatInscription, FormData>(
     async (precedent, donnees) => {
@@ -68,8 +69,8 @@ export default function FormulaireInscription({ action }: { action: Action }) {
   const regles = reglesMotDePasse(motDePasse);
 
   return (
-    <form action={envoyer} noValidate className="flex flex-col gap-5">
-      <h1 className="titre-fiche">Créer mon compte</h1>
+    <form action={envoyer} noValidate className="form-compact">
+      <h1 className="titre-fiche titre-compact">Créer mon compte</h1>
 
       {etat.message ? (
         <p role="alert" className="message-erreur">
@@ -78,13 +79,15 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         </p>
       ) : null}
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-prenom`} className="libelle">
-          Prénom
-        </label>
-        <p id={`${id}-prenom-aide`} className="aide-champ">
-          Il sera visible de tous sur ton profil.
-        </p>
+      <div className="champ-bloc">
+        <div className="ligne-libelle">
+          <label htmlFor={`${id}-prenom`} className="libelle">
+            Prénom
+          </label>
+          <p id={`${id}-prenom-aide`} className="aide-champ">
+            visible de tous sur ton profil
+          </p>
+        </div>
         <input
           ref={(e) => {
             champs.current.prenom = e;
@@ -103,13 +106,15 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         {erreur("prenom")}
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${id}-email`} className="libelle">
-          Email
-        </label>
-        <p id={`${id}-email-aide`} className="aide-champ">
-          Il n’est jamais affiché : il sert à te connecter.
-        </p>
+      <div className="champ-bloc">
+        <div className="ligne-libelle">
+          <label htmlFor={`${id}-email`} className="libelle">
+            Email
+          </label>
+          <p id={`${id}-email-aide`} className="aide-champ">
+            jamais affiché, pour te connecter
+          </p>
+        </div>
         <input
           ref={(e) => {
             champs.current.email = e;
@@ -130,8 +135,8 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         {erreur("email")}
       </div>
 
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-3">
+      <div className="champ-bloc">
+        <div className="ligne-libelle">
           <label htmlFor={`${id}-motDePasse`} className="libelle">
             Mot de passe
           </label>
@@ -186,15 +191,14 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         {enCours ? "Création du compte en cours…" : ""}
       </p>
 
-      <p className="text-center text-[15px] text-texte-doux">
-        Ce que nous gardons et pourquoi :{" "}
+      <div className="liens-bas">
+        <Link href="/connexion" className="lien-feuille">
+          J’ai déjà un compte
+        </Link>
         <Link href="/confidentialite" className="lien-feuille">
           Confidentialité
         </Link>
-      </p>
-      <Link href="/connexion" className="lien-feuille self-center">
-        J’ai déjà un compte
-      </Link>
+      </div>
     </form>
   );
 }

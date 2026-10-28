@@ -702,6 +702,115 @@
   .apparition-3 {
     animation-delay: 0.2s;
   }
+
+  /* Formulaire compact (inscription) : il tient sans défiler, du petit téléphone au grand écran.
+     Les espacements suivent la hauteur visible (svh) ; un champ garde 44 px au moins pour le doigt. */
+  .form-compact {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 1.6svh, 20px);
+  }
+
+  .titre-compact {
+    font-size: clamp(26px, 4.4svh, 38px);
+  }
+
+  .champ-bloc {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(4px, 0.8svh, 8px);
+  }
+
+  /* Libellé et aide sur la même ligne (l'aide passe dessous si la place manque) */
+  .ligne-libelle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 12px;
+  }
+
+  .ligne-libelle .aide-champ {
+    font-size: 13px;
+  }
+
+  /* Ligne « Mot de passe · Afficher » : libellé et bouton centrés l'un sur l'autre */
+  .ligne-libelle:has(.bouton-afficher) {
+    align-items: center;
+  }
+
+  .form-compact .champ {
+    min-height: clamp(44px, 6.4svh, 54px);
+  }
+
+  .form-compact .regles-mdp {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+    row-gap: 2px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  /* La dernière règle (caractère spécial) prend toute la largeur */
+  .form-compact .regles-mdp > li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Écran étroit (moins de 375 px) : une règle par ligne, pour ne pas couper « (a-z) » */
+  @media (max-width: 23.4rem) {
+    .form-compact .regles-mdp {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+    }
+  }
+
+  /* « Afficher » garde sa cible de 44 px, mais n'occupe que 32 px dans la ligne du libellé */
+  .form-compact .bouton-afficher {
+    align-self: center;
+    margin-block: -6px;
+  }
+
+  /* Bouton d'envoi : 48 px au moins, la hauteur de la charte dès que l'écran le permet */
+  .form-compact .btn {
+    min-height: clamp(48px, 8svh, 56px);
+  }
+
+  @media (min-width: 48rem) {
+    .form-compact .btn {
+      min-height: clamp(48px, 8svh, 60px);
+    }
+  }
+
+  .form-compact .erreur-champ {
+    line-height: 1.3;
+  }
+
+  .liens-bas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 12px;
+  }
+
+  .liens-bas .lien-feuille {
+    font-size: 15px;
+  }
+
+  /* Panneau vert de l'inscription (ordinateur) : le mot TROKÉO à la taille du panneau, immobile
+     (pas de bouton pause sur cette page) */
+  .mot-panneau {
+    font-size: min(9.5vw, 18svh);
+    animation: none;
+  }
+
+  /* Ordinateur : le bouton soleil/lune est posé sur la feuille blanche, il en prend les couleurs */
+  @media (min-width: 48rem) {
+    .entete-inscription .btn-rond {
+      border-color: var(--color-bordure-forte);
+      background: var(--color-surface-douce);
+      color: var(--color-encre);
+    }
+  }
 }
 
 @keyframes apparition {

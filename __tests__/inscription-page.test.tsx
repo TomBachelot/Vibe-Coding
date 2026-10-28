@@ -35,6 +35,32 @@ describe("page d'inscription", () => {
     expect(screen.getByRole("button", { name: /Passer en thème/ })).toBeDefined();
   });
 
+  test("un seul logo et un seul bouton soleil/lune dans la page (ils se placent selon l'écran)", () => {
+    const Page = page.default;
+    render(<Page />);
+    expect(screen.getAllByRole("link", { name: "Trokéo, accueil" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: /Passer en thème/ })).toHaveLength(1);
+  });
+
+  test("sur ordinateur, un panneau vert rappelle Trokéo : accroche et 3 étapes, mot géant décoratif et immobile", () => {
+    const Page = page.default;
+    const { container } = render(<Page />);
+    const panneau = container.querySelector("aside.panneau-inscription") as HTMLElement;
+    expect(panneau).not.toBeNull();
+    expect(within(panneau).getByText("Troque tes talents.")).toBeDefined();
+    const etapes = within(panneau).getByRole("list", { name: "Comment ça marche" });
+    expect(within(etapes).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+      expect.stringContaining("Publie"),
+      expect.stringContaining("Demande"),
+      expect.stringContaining("Échange"),
+    ]);
+    const mot = panneau.querySelector(".mot-geant");
+    expect(mot?.getAttribute("aria-hidden")).toBe("true");
+    expect(mot?.classList.contains("mot-panneau")).toBe(true);
+    // Le titre de la page reste « Créer mon compte » : le mot géant n'est pas un titre
+    expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Créer mon compte"]);
+  });
+
   test("trois champs avec un libellé visible et l'aide de saisie du navigateur (gestionnaire de mots de passe)", () => {
     render(<FormulaireInscription action={vi.fn()} />);
     const attendus: [string, string, string][] = [
