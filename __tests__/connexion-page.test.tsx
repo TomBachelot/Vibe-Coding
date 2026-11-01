@@ -68,6 +68,18 @@ describe("page de connexion", () => {
     expect(screen.getByRole("link", { name: "Confidentialité" }).getAttribute("href")).toBe("/confidentialite");
   });
 
+  test("en revenant d'un changement de mot de passe : « Ton mot de passe est changé », annoncé", () => {
+    render(<FormulaireConnexion action={vi.fn()} renvoyer={vi.fn()} suite="/" motDePasseChange />);
+    expect(screen.getByRole("status").textContent).toContain("Ton mot de passe est changé");
+    cleanup();
+    afficher();
+    expect(screen.queryByText(/Ton mot de passe est changé/)).toBeNull();
+  });
+
+  test("la page lit le retour d'un changement de mot de passe dans l'adresse", () => {
+    expect(readFileSync(join(__dirname, "../src/app/connexion/page.tsx"), "utf8")).toMatch(/"mot-de-passe"\] === "change"/);
+  });
+
   test("la page d'origine part avec le formulaire, sans être affichée", () => {
     const { container } = afficher(vi.fn(), vi.fn(), "/annonces");
     const cache = container.querySelector('input[type="hidden"][name="suite"]') as HTMLInputElement;

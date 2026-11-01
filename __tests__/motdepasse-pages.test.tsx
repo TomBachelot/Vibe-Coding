@@ -99,16 +99,6 @@ describe("page « Nouveau mot de passe » (lien de l'email)", () => {
     expect(changer).not.toHaveBeenCalled();
   });
 
-  test("mot de passe changé : titre annoncé, connecté, et le bouton mène à l'accueil", async () => {
-    render(<NouveauMotDePasse tokenHash={jeton} changer={async () => ({ statut: "change" })} demander={vi.fn()} />);
-    fireEvent.change(screen.getByLabelText("Nouveau mot de passe"), { target: { value: "Trokeo-2026!" } });
-    await soumettre("Enregistrer");
-    const titre = screen.getByRole("heading", { name: "Ton mot de passe est changé" });
-    expect(document.activeElement).toBe(titre);
-    expect(screen.getByText(/autres appareils/)).toBeDefined();
-    expect(screen.getByRole("link", { name: "Aller à l’accueil" }).getAttribute("href")).toBe("/");
-  });
-
   test("mot de passe refusé : message sous le champ, relié à lui", async () => {
     render(<NouveauMotDePasse tokenHash={jeton} changer={async () => ({ statut: "saisie", erreur: "Choisis un mot de passe différent de l’ancien." })} demander={vi.fn()} />);
     await soumettre("Enregistrer");

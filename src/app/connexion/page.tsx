@@ -10,7 +10,8 @@ export const metadata: Metadata = { title: "Connexion" };
 
 type Recherche = Promise<Record<string, string | string[] | undefined>>;
 
-// Connexion (A6) : même cadre que l'inscription. ?suite=/chemin ramène à la page d'origine après la connexion.
+// Connexion (A6) : même cadre que l'inscription. ?suite=/chemin ramène à la page d'origine après la connexion ;
+// ?mot-de-passe=change confirme un mot de passe qui vient d'être changé (A7).
 export default function Page({ searchParams }: { searchParams: Recherche }) {
   return (
     <EcranCompte>
@@ -23,6 +24,9 @@ export default function Page({ searchParams }: { searchParams: Recherche }) {
 }
 
 async function Formulaire({ searchParams }: { searchParams: Recherche }) {
-  const suite = cheminSuite((await searchParams).suite);
-  return <FormulaireConnexion action={seConnecter} renvoyer={renvoyerEmail} suite={suite} />;
+  const params = await searchParams;
+  const suite = cheminSuite(params.suite);
+  // Retour d'un changement de mot de passe (A7) : le formulaire le confirme
+  const motDePasseChange = params["mot-de-passe"] === "change";
+  return <FormulaireConnexion action={seConnecter} renvoyer={renvoyerEmail} suite={suite} motDePasseChange={motDePasseChange} />;
 }

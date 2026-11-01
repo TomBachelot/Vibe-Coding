@@ -789,6 +789,20 @@
     line-height: 1.45;
   }
 
+  /* Message de réussite (mot de passe changé) : même forme que le message d'erreur, couleur « bon » */
+  .message-ok {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 14px 16px;
+    border-left: 4px solid var(--color-feuille-ok);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-feuille-ok) 7%, var(--color-feuille));
+    color: var(--color-sur-feuille);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
   /* Règles du mot de passe, cochées pendant la saisie */
   .regles-mdp {
     display: grid;

@@ -8,7 +8,8 @@ export const MESSAGE_LIEN_ENVOYE = "Si un compte existe pour cette adresse, un l
 export const MESSAGE_MEME_MOT_DE_PASSE = "Choisis un mot de passe différent de l’ancien.";
 
 export type EtatDemande = { statut: "saisie"; email?: string; erreur?: string; message?: string } | { statut: "envoye"; message: string };
-export type EtatNouveau = { statut: "saisie"; erreur?: string; message?: string } | { statut: "change" } | { statut: "expire" };
+// Mot de passe changé : l'action ramène à la connexion (/connexion?mot-de-passe=change), sans état à afficher ici
+export type EtatNouveau = { statut: "saisie"; erreur?: string; message?: string } | { statut: "expire" };
 
 // Paramètres de l'adresse de la page : le jeton, s'il est complet et du type « recovery », sinon null
 export function lireLienRecuperation(params: Record<string, string | string[] | undefined>): string | null {

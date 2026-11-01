@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { MESSAGE_RESEAU } from "../../../lib/activation";
 import { reglesMotDePasse } from "../../../lib/inscription";
@@ -11,13 +11,16 @@ type Changer = (etat: EtatNouveau, donnees: FormData) => Promise<EtatNouveau>;
 type Demander = (etat: EtatDemande, donnees: FormData) => Promise<EtatDemande>;
 
 // Nouveau mot de passe : le lien de l'email ouvre cette page, et rien ne change avant l'appui sur « Enregistrer »
-// (un antivirus de messagerie qui ouvre le lien ne l'utilise pas). Lien expiré ou déjà utilisé : nouveau lien.
+// (un antivirus de messagerie qui ouvre le lien ne l'utilise pas). Mot de passe changé : retour à la connexion.
+// Lien expiré ou déjà utilisé : nouveau lien.
 export default function NouveauMotDePasse({ tokenHash, changer, demander }: { tokenHash: string | null; changer: Changer; demander: Demander }) {
   const [etat, envoyer, enCours] = useActionState<EtatNouveau, FormData>(
     async (precedent, donnees) => {
       try {
         return await changer(precedent, donnees);
-      } catch {
+      } catch (e) {
+        // Mot de passe changé : la redirection vers la connexion passe par une exception de Next
+        unstable_rethrow(e);
         // Serveur injoignable (réseau coupé) : on l'explique, jamais de page blanche
         return { statut: "saisie", message: MESSAGE_RESEAU };
       }
@@ -31,7 +34,7 @@ export default function NouveauMotDePasse({ tokenHash, changer, demander }: { to
   const champ = useRef<HTMLInputElement>(null);
   const reponse = useRef(false);
 
-  // Après une réponse du serveur : le curseur va sur le nouveau titre, ou sur le champ refusé
+  // Après une réponse du serveur : le curseur va sur le champ refusé, ou sur le titre « Ce lien ne marche plus »
   useEffect(() => {
     if (!reponse.current) {
       reponse.current = true;
@@ -41,24 +44,6 @@ export default function NouveauMotDePasse({ tokenHash, changer, demander }: { to
       if (etat.erreur) champ.current?.focus();
     } else titre.current?.focus();
   }, [etat]);
-
-  if (etat.statut === "change") {
-    return (
-      <div className="flex flex-col gap-5">
-        <h1 ref={titre} tabIndex={-1} className="titre-fiche">
-          Ton mot de passe est changé
-        </h1>
-        <p className="text-base">Tu es connecté avec ton nouveau mot de passe. Par sécurité, tes autres appareils ont été déconnectés.</p>
-        <Link href="/" className="btn btn-citron mt-2">
-          Aller à l’accueil
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m13 6 6 6-6 6" />
-          </svg>
-        </Link>
-      </div>
-    );
-  }
 
   if (etat.statut === "expire") {
     return (
