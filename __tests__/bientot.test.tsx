@@ -2,7 +2,6 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
-import * as motDePasseOublie from "../src/app/mot-de-passe-oublie/page";
 import * as annonces from "../src/app/annonces/page";
 import * as mentionsLegales from "../src/app/mentions-legales/page";
 import * as confidentialite from "../src/app/confidentialite/page";
@@ -11,9 +10,8 @@ afterEach(cleanup);
 
 type PageBientot = { default: ComponentType; metadata: Metadata };
 
-// /inscription et /connexion ont été remplacées par leur vraie page (A4, A6) : voir inscription-page et connexion-page
+// /inscription, /connexion et /mot-de-passe-oublie ont été remplacées par leur vraie page (A4, A6, A7)
 const pages: [string, string, PageBientot][] = [
-  ["/mot-de-passe-oublie", "Mot de passe oublié", motDePasseOublie],
   ["/annonces", "Annonces", annonces],
   ["/mentions-legales", "Mentions légales", mentionsLegales],
   ["/confidentialite", "Confidentialité", confidentialite],

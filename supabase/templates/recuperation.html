@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<title>Ton nouveau mot de passe Trokéo</title>
+</head>
+<body style="margin:0; padding:0; background-color:#0F1F16;">
+<div style="display:none; max-height:0; overflow:hidden; opacity:0; color:#0F1F16;">Un lien pour choisir un nouveau mot de passe, et tu reprends où tu en étais.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0F1F16" style="background-color:#0F1F16;">
+<tr>
+<td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+
+<tr>
+<td align="center" style="padding:0 0 24px; font-family:'Barlow Condensed','Arial Narrow','Roboto Condensed',Arial,sans-serif; font-size:30px; font-weight:700; letter-spacing:2px; color:#C4E5BC;">TROKÉO</td>
+</tr>
+
+<tr>
+<td bgcolor="#182D20" style="background-color:#182D20; border:1px solid #3A5A45; border-radius:30px; padding:40px 32px; font-family:'Inter Tight',Inter,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#F3F6F1;">
+<h1 style="margin:0 0 16px; font-family:'Barlow Condensed','Arial Narrow','Roboto Condensed',Arial,sans-serif; font-size:36px; line-height:1.1; font-weight:700; color:#E8F6E3;">Mot de passe oublié ? Ça arrive aux meilleurs.</h1>
+<p style="margin:0 0 16px; font-size:17px; line-height:1.55; color:#F3F6F1;">Pas de panique&nbsp;: tu as demandé à changer ton mot de passe Trokéo. Appuie sur le bouton, choisis-en un nouveau, et c’est reparti.</p>
+<p style="margin:0 0 28px; font-size:17px; line-height:1.55; color:#F3F6F1;">Promis, c’est plus rapide que de retrouver le code du Wi-Fi de l’école.</p>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+<tr>
+<td bgcolor="#DDF450" style="background-color:#DDF450; border-radius:999px;">
+<a href="{{ .SiteURL }}/auth/nouveau-mot-de-passe?token_hash={{ .TokenHash }}&type=recovery" style="display:inline-block; padding:16px 32px; background-color:#DDF450; border-radius:999px; font-family:'Inter Tight',Inter,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:17px; font-weight:600; color:#13231A; text-decoration:none;">Choisir mon nouveau mot de passe&nbsp;&rarr;</a>
+</td>
+</tr>
+</table>
+
+<p style="margin:28px 0 0; font-size:15px; line-height:1.55; color:#B3C6B1;">Le bouton ouvre une page Trokéo&nbsp;: rien ne change tant que tu n’as pas appuyé sur «&nbsp;Enregistrer&nbsp;». Une fois le mot de passe changé, tes autres appareils sont déconnectés, par sécurité.</p>
+<p style="margin:12px 0 0; font-size:15px; line-height:1.55; color:#B3C6B1;">Le lien marche 24 heures, une seule fois. Trop tard&nbsp;? La page t’en renvoie un nouveau.</p>
+
+<p style="margin:28px 0 0; padding-top:20px; border-top:1px solid #2A4433; font-size:14px; line-height:1.55; color:#B3C6B1;">Le bouton ne s’affiche pas&nbsp;? Copie cette adresse dans ton navigateur&nbsp;:<br><span style="word-break:break-all; color:#C4E5BC;">{{ .SiteURL }}/auth/nouveau-mot-de-passe?token_hash={{ .TokenHash }}&amp;type=recovery</span></p>
+</td>
+</tr>
+
+<tr>
+<td align="center" style="padding:24px 16px 0; font-family:'Inter Tight',Inter,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:13px; line-height:1.55; color:#B3C6B1;">
+Pas toi&nbsp;? Alors ignore simplement cet email&nbsp;: ton mot de passe ne change pas.<br>
+<strong style="color:#F3F6F1;">Trokéo</strong>, l’entraide du campus. Troque tes talents.
+</td>
+</tr>
+
+</table>
+</td>
+</tr>
+</table>
+</body>
+</html>
