@@ -368,3 +368,15 @@ Petit lexique :
   - Aucun défilement sur 150 cas, texte le moins contrasté à 5,3:1.
   - En ligne, par toi : demande du lien, email Trokéo reçu par Brevo, mot de passe changé, sessions fermées, connexion avec le nouveau (journaux Supabase de 17 h 53).
 - **Validé :** A7 accepté en ligne (sauvegarde `c17cee7`).
+
+### 18. Les comptes de test Sam, Léa et Intrus (A8)
+- **Quoi :** Sam (propose), Léa (cherche) et Intrus (essaie de lire ce qui ne le regarde pas) sont créés d'un coup dans la base de test, à chaque test. Ils sont inscrits comme par l'appli, avec un prénom qui crée leur profil, puis activés.
+- **Pourquoi :** tu ne voulais pas t'inscrire trois fois à la main pour des comptes qui ne servent qu'à vérifier les règles. Les tests automatiques prouvent ces règles avec les mêmes protections que la vraie base, et ils se rejouent à chaque changement. Aucun compte de test n'existe en production.
+- **Vérifié :** 5 nouveaux tests passent :
+  - trois comptes distincts, activés, en `@mail-esd.com` ;
+  - chacun avec son profil et son prénom seul ;
+  - Intrus lit les profils publics, mais jamais les adresses ;
+  - Intrus ne peut ni modifier ni supprimer le profil de Sam ;
+  - chaque test repart d'une base neuve.
+- **À savoir :** la démo en direct (I3) demandera quand même deux comptes en ligne, et le critère « compte actif seulement après le clic » d'A5 attend toujours une inscription réelle.
+- **Validé :** A8 accepté (comptes simulés, ta décision).

@@ -18,7 +18,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 6. Après 2 corrections ratées, reviens à la dernière version qui marchait et propose une autre approche.
 7. Si on bloque plus de 20 minutes, prépare-moi le message pour le mur des blocages : ce que j'ai fait, ce que j'attendais, ce qui s'est passé, l'erreur complète.
 - Tu écris et testes tout le code : je ne code pas sur mon ordinateur. Tout se fait sur `main`.
-- Comptes de test : **Sam** (propose), **Léa** (cherche), **Intrus** (essaie de lire ce qui ne le regarde pas).
+- Comptes de test : **Sam** (propose), **Léa** (cherche), **Intrus** (essaie de lire ce qui ne le regarde pas), simulés dans la base de test (`comptesDeTest()`), jamais créés en production.
 
 ## Les 3 règles d'or (protégées par la RLS dans la base, jamais seulement à l'écran)
 1. Mes coordonnées ne sont visibles qu'après mon accord.
@@ -129,7 +129,7 @@ Chaque lot est découpé en petits morceaux (A1, A2…). On construit **un seul 
 - A5 Emails via Brevo : compte actif seulement après clic de confirmation, lien vers l'adresse Vercel.
 - A6 Connexion, déconnexion, reconnexion : le compte existe toujours.
 - A7 Mot de passe oublié (lien vers l'adresse Vercel).
-- A8 Comptes de test Sam, Léa et Intrus (adresses `@mail-esd.com`).
+- A8 Comptes de test Sam, Léa et Intrus simulés dans la base de test (adresses `@mail-esd.com` fictives), jamais en production : les règles entre comptes sont prouvées par les tests automatiques.
 
 **Lot B (séance 2) : annonces**
 - B1 Table des annonces et sa RLS (lisible si ouverte, modifiable par son auteur seul), tests Sam et Intrus.
@@ -248,3 +248,4 @@ Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV �
    - page `/mot-de-passe-oublie` : adresse de l'école, « Recevoir le lien », toujours la même réponse ;
    - page `/auth/nouveau-mot-de-passe`, ouverte par le lien de l'email : rien à l'ouverture ; au clic sur « Enregistrer », lien vérifié, mot de passe changé (règles de l'inscription, ancien refusé), toutes les sessions fermées, retour à la connexion ; nouvel essai possible avec le même lien (marque `trokeo-recuperation`, 15 minutes) ; lien expiré ou utilisé : « Ce lien ne marche plus » et nouveau lien ;
    - modèles d'email de Supabase rangés dans `supabase/templates/` (activation et mot de passe oublié), envoyés par Brevo ; réglage Site URL sur l'adresse officielle, sans barre finale.
+11. Les comptes de test simulés (A8) : `comptesDeTest()` dans `__tests__/outils/base.ts` crée Sam, Léa et Intrus, activés, avec leur profil public (prénom seul), dans la base de test ; testés par `comptes-test.test.ts`. Aucun compte de test en production.

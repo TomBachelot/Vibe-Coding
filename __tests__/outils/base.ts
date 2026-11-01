@@ -57,3 +57,17 @@ export async function commeCompte(base: PGlite, id: string) {
 export async function commeAdministrateur(base: PGlite) {
   await base.exec("reset role; select set_config('request.jwt.claim.sub', '', false);");
 }
+
+// Comptes de test (A8) : Sam (propose), Léa (cherche) et Intrus (essaie de lire ce qui ne le regarde pas).
+// Simulés ici seulement, jamais en production : inscrits comme par l'appli (le prénom crée le profil) puis
+// activés, comme après le clic sur le lien de l'email. Adresses fictives de l'école, propres à la base de test.
+export type ComptesDeTest = { sam: string; lea: string; intrus: string };
+
+export async function comptesDeTest(base: PGlite): Promise<ComptesDeTest> {
+  await commeAdministrateur(base);
+  const sam = await inscrire(base, "sam.test@mail-esd.com", { prenom: "Sam" });
+  const lea = await inscrire(base, "lea.test@mail-esd.com", { prenom: "Léa" });
+  const intrus = await inscrire(base, "intrus.test@mail-esd.com", { prenom: "Intrus" });
+  await base.query("update auth.users set email_confirmed_at = now() where id = any($1::uuid[])", [[sam, lea, intrus]]);
+  return { sam, lea, intrus };
+}
