@@ -104,6 +104,11 @@
   --contour-bord: rgb(255 255 255 / 0.85);
   --contour-fond: rgb(15 31 22 / 0.22);
   --contour-survol: var(--color-citron);
+  /* Survol des boutons : remplissage et texte posé dessus */
+  --contour-remplissage: var(--contour-survol);
+  --contour-texte-survol: var(--color-encre);
+  --citron-survol: #EEFA9C;
+  --vert-survol: var(--color-encre);
   --lien-survol: var(--color-citron);
   --lien-survol-trait: none;
   /* Logo survolé à la souris : verre vert d'eau (les couleurs du verre suivent le thème), rayon blanc et vert d'eau, lueur */
@@ -160,6 +165,7 @@
   --contour-bord: var(--color-encre);
   --contour-fond: rgb(255 255 255 / 0.5);
   --contour-survol: var(--color-vert);
+  --contour-texte-survol: var(--color-blanc);
   /* Survol d'un lien : souligné (le citron serait illisible sur la carte claire) */
   --lien-survol: var(--color-encre);
   --lien-survol-trait: underline;
@@ -235,7 +241,9 @@
     }
   }
 
-  /* Boutons : pilule, 56 px sur téléphone, 60 px sur ordinateur */
+  /* Boutons : pilule, 56 px sur téléphone, 60 px sur ordinateur. Chaque bouton porte un remplissage replié à
+     gauche (background-image) : au survol de la souris ou au focus du clavier, il se déplie de gauche à droite
+     et la flèche glisse ; à l'appui, le bouton s'enfonce légèrement. */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -248,6 +256,14 @@
     font-weight: 500;
     text-decoration: none;
     cursor: pointer;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
+    transition: background-size 220ms cubic-bezier(0.2, 0, 0, 1), color 180ms ease, border-color 180ms ease, transform 120ms ease;
+  }
+
+  .btn > svg:last-child {
+    transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
   }
 
   @media (min-width: 48rem) {
@@ -264,38 +280,33 @@
     font-size: 16px;
   }
 
-  /* Action principale : une seule par écran */
+  /* Action principale : une seule par écran. Survol : un citron plus lumineux la remplit */
   .btn-citron {
-    background: var(--color-citron);
+    background-color: var(--color-citron);
+    background-image: linear-gradient(var(--citron-survol), var(--citron-survol));
     color: var(--color-encre);
     font-weight: 600;
     box-shadow: var(--ombre-citron);
   }
 
-  .btn-citron:hover {
-    background: color-mix(in srgb, var(--color-citron) 88%, var(--color-blanc));
-  }
-
-  /* Bouton contour, en verre, posé sur le fond vert */
+  /* Bouton contour, en verre, posé sur le fond vert. Survol : il se remplit (citron en sombre, vert en clair) */
   .btn-contour {
     border: 1.5px solid var(--contour-bord);
-    background: var(--contour-fond);
+    background-color: var(--contour-fond);
+    background-image: linear-gradient(var(--contour-remplissage), var(--contour-remplissage));
     color: var(--color-sur-fond);
     backdrop-filter: blur(10px);
   }
 
-  .btn-contour:hover {
-    border-color: var(--contour-survol);
-  }
-
-  /* Bouton secondaire plein */
+  /* Bouton secondaire plein. Survol : il se remplit d'un vert plus profond */
   .btn-vert {
-    background: var(--color-vert);
+    background-color: var(--color-vert);
+    background-image: linear-gradient(var(--vert-survol), var(--vert-survol));
     color: var(--color-blanc);
     font-weight: 600;
   }
 
-  /* Bouton rond : pause, thème, menu, cloche, retour, flèches */
+  /* Bouton rond : pause, thème, menu, cloche, retour, flèches. Survol : il se remplit comme le bouton contour */
   .btn-rond {
     display: flex;
     flex-shrink: 0;
@@ -305,9 +316,53 @@
     height: 44px;
     border: 1.5px solid var(--contour-bord);
     border-radius: var(--radius-pilule);
-    background: var(--contour-fond);
+    background-color: var(--contour-fond);
+    background-image: linear-gradient(var(--contour-remplissage), var(--contour-remplissage));
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 0% 100%;
     color: var(--color-sur-fond);
     cursor: pointer;
+    transition: background-size 220ms cubic-bezier(0.2, 0, 0, 1), color 180ms ease, border-color 180ms ease, transform 120ms ease;
+  }
+
+  @media (hover: hover) {
+    .btn:hover,
+    .btn-rond:hover {
+      background-size: 100% 100%;
+    }
+
+    .btn-contour:hover,
+    .btn-rond:hover {
+      border-color: var(--contour-remplissage);
+      color: var(--contour-texte-survol);
+    }
+
+    .btn:hover > svg:last-child {
+      transform: translateX(4px);
+    }
+  }
+
+  /* Au clavier : le même remplissage qu'à la souris (en plus de l'anneau de focus) */
+  .btn:focus-visible,
+  .btn-rond:focus-visible {
+    background-size: 100% 100%;
+  }
+
+  .btn-contour:focus-visible,
+  .btn-rond:focus-visible {
+    border-color: var(--contour-remplissage);
+    color: var(--contour-texte-survol);
+  }
+
+  .btn:focus-visible > svg:last-child {
+    transform: translateX(4px);
+  }
+
+  /* À l'appui (doigt ou clic) : le bouton s'enfonce légèrement */
+  .btn:active,
+  .btn-rond:active {
+    transform: scale(0.97);
   }
 
   /* Feuille : le contenu est toujours posé dessus (vert nuit en sombre, blanche en clair) */
@@ -869,6 +924,72 @@
     min-height: clamp(44px, 6.4svh, 54px);
   }
 
+  /* Formulaire qui évolue pendant la saisie : coche posée dans le champ quand il est bon, bord qui passe à la
+     couleur « bon », aide de l'email qui change de couleur à l'adresse de l'école */
+  .champ-coche {
+    position: relative;
+    display: block;
+  }
+
+  .champ-coche .champ {
+    padding-right: 44px;
+  }
+
+  .coche-champ {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    color: var(--color-feuille-ok);
+    opacity: 0;
+    transform: translateY(-50%) scale(0.6);
+    transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    pointer-events: none;
+  }
+
+  .champ-bloc[data-ok="true"] .coche-champ {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  .champ-bloc[data-ok="true"] .champ:not([aria-invalid="true"]) {
+    border-color: var(--color-feuille-ok);
+  }
+
+  /* Mot de passe bon et erreurs dans d'autres champs : ses règles se replient (la coche suffit), pour que le
+     formulaire tienne sans défiler même sur un petit téléphone */
+  .form-compact:has(.erreur-champ, .message-erreur) .champ-bloc[data-ok="true"] .regles-mdp {
+    display: none;
+  }
+
+  .aide-evolutive[data-ok="true"] {
+    color: var(--color-feuille-ok);
+    font-weight: 600;
+  }
+
+  /* Bouton d'envoi éteint tant que le formulaire n'est pas bon (toujours cliquable : il affiche les erreurs),
+     puis allumé en citron, traversé une fois par un reflet */
+  .btn-citron[data-pret="false"] {
+    background-color: var(--color-feuille-surface);
+    background-image: none;
+    color: var(--color-sur-feuille);
+    box-shadow: inset 0 0 0 1.5px var(--color-feuille-bord);
+  }
+
+  .btn-citron[data-pret="true"] {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-citron[data-pret="true"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.7) 50%, transparent 65%);
+    transform: translateX(-110%);
+    animation: allumage 700ms ease-out 1 both;
+    pointer-events: none;
+  }
+
   .form-compact .regles-mdp {
     grid-template-columns: 1fr 1fr;
     column-gap: 12px;
@@ -1008,7 +1129,7 @@
   @media (min-width: 48rem) {
     .entete-inscription .btn-rond {
       border-color: var(--color-feuille-bord);
-      background: var(--color-feuille-surface);
+      background-color: var(--color-feuille-surface);
       color: var(--color-sur-feuille);
     }
   }
@@ -1100,6 +1221,12 @@
   display: none;
 }
 
+@keyframes allumage {
+  to {
+    transform: translateX(110%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .logo.lien {
     transition: none;
@@ -1118,6 +1245,26 @@
 
   .fond-3d {
     transition: none;
+  }
+
+  /* Boutons : le remplissage apparaît d'un coup, sans glissement de la flèche ni enfoncement */
+  .btn,
+  .btn-rond,
+  .btn > svg:last-child,
+  .coche-champ {
+    transition: none;
+  }
+
+  .btn-citron[data-pret="true"]::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* Hors couche : passe devant les règles des boutons, survol et focus compris */
+  .btn:active,
+  .btn-rond:active,
+  .btn > svg:last-child {
+    transform: none;
   }
 }
 

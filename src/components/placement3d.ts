@@ -41,6 +41,11 @@ export const PLACES_TELEPHONE: Partial<Record<Nom, Pose>> = {
 };
 
 const HAUTEUR_MOT_REFERENCE = 3.23; // hauteur du mot à 1 440 × 900
+// Taille minimale d'un objet dans sa place habituelle (part de sa taille normale) : en dessous, il change de place
+export const TAILLE_MINIMALE = 0.8;
+const BORD = 0.1;
+// Bouton pause, en bas à droite de la zone 3D sur ordinateur (44 px, marge comprise) : rien ne se pose dessus
+const RESERVE_PAUSE = 0.6;
 const borne = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
 
 export function placerOrdinateur({ mot, accroche, actions, demiLargeur: L, demiHauteur: H }: Zones): PlacesOrdinateur {
@@ -74,11 +79,11 @@ export function placerOrdinateur({ mot, accroche, actions, demiLargeur: L, demiH
   // Appareil photo : dans la marge à gauche du mot, à mi-hauteur des lettres (écart de 0,15 avec le mot)
   const ECART = 0.15;
   const sPhoto = echelle("appareilPhoto", mot.gauche + L - ECART);
-  const appareilPhoto = { x: mot.gauche - ECART - GABARITS.appareilPhoto.l * sPhoto - FLOTTEMENT.x, y: (hautLettres + mot.bas) / 2, s: sPhoto };
+  let appareilPhoto = { x: mot.gauche - ECART - GABARITS.appareilPhoto.l * sPhoto - FLOTTEMENT.x, y: (hautLettres + mot.bas) / 2, s: sPhoto };
 
   // Voiture : dans la marge à droite du mot, en haut des lettres
   const sVoiture = echelle("voiture", L - mot.droite - ECART);
-  const voiture = { x: mot.droite + ECART + GABARITS.voiture.l * sVoiture + FLOTTEMENT.x, y: hautLettres - GABARITS.voiture.h * sVoiture - FLOTTEMENT.y, s: sVoiture };
+  let voiture = { x: mot.droite + ECART + GABARITS.voiture.l * sVoiture + FLOTTEMENT.x, y: hautLettres - GABARITS.voiture.h * sVoiture - FLOTTEMENT.y, s: sVoiture };
 
   // Clé et bouton lecture : dans la bande au-dessus des lettres (au-dessus du R et du K, loin de l'accent).
   // Si l'écran est trop peu haut pour cette bande, la clé passe à gauche entre le mot et les boutons,
@@ -99,11 +104,89 @@ export function placerOrdinateur({ mot, accroche, actions, demiLargeur: L, demiH
 
   // Ordinateur portable : à gauche des boutons, à leur hauteur
   const sOrdi = echelle("ordinateur");
-  const ordinateur = {
+  let ordinateur = {
     x: Math.max(actions.gauche - marge - GABARITS.ordinateur.l * sOrdi - FLOTTEMENT.x, -L + GABARITS.ordinateur.l * sOrdi + FLOTTEMENT.x),
     y: (actions.haut + actions.bas) / 2,
     s: sOrdi,
   };
+
+  // Tablette en paysage et petit ordinateur : le mot prend presque toute la largeur, et ses marges sont trop
+  // étroites. Un objet qui y perdrait plus d'un quart de sa taille normale (TAILLE_MINIMALE) va sous le mot :
+  // à gauche, dans la colonne de l'ordinateur (appareil photo au-dessus, ordinateur posé en bas, clé entre
+  // les deux si elle ne tient pas au-dessus du mot) ; à droite, sous la pièce de troc (voiture).
+  const petit = (nom: Nom, s: number) => s < TAILLE_MINIMALE * GABARITS[nom].s * f;
+  const colonneGauche = { gauche: -L + BORD, droite: Math.min(accroche.gauche, actions.gauche) - marge };
+  const largeurColonne = colonneGauche.droite - colonneGauche.gauche;
+  const dansColonne = (nom: Nom, s: number, x: number) => borne(x, colonneGauche.gauche + GABARITS[nom].l * s + FLOTTEMENT.x, colonneGauche.droite - GABARITS[nom].l * s - FLOTTEMENT.x);
+  const hautEncombre = (nom: Nom, p: Place) => p.y + GABARITS[nom].h * p.s + FLOTTEMENT.y;
+
+  // L'ordinateur descend au pied de la zone ; les objets déplacés à gauche se posent au-dessus de lui, jusqu'au
+  // bas du mot, l'un sur l'autre ou côte à côte : la disposition où le plus petit d'entre eux est le plus grand
+  const ordinateurEnBas = { ...ordinateur, y: Math.min(ordinateur.y, -H + BORD + GABARITS.ordinateur.h * ordinateur.s + FLOTTEMENT.y) };
+  const colonne = (noms: Nom[]): Partial<Record<Nom, Place>> => {
+    const zone = { bas: hautEncombre("ordinateur", ordinateurEnBas) + ECART, haut: mot.bas - ECART };
+    const hauteur = zone.haut - zone.bas;
+    const pile: Partial<Record<Nom, Place>> = {};
+    let bas = zone.bas;
+    for (const nom of noms) {
+      const s = echelle(nom, largeurColonne, (hauteur - ECART * (noms.length - 1)) / noms.length);
+      const y = bas + GABARITS[nom].h * s + FLOTTEMENT.y;
+      pile[nom] = { x: dansColonne(nom, s, ordinateur.x), y, s };
+      bas = y + GABARITS[nom].h * s + FLOTTEMENT.y + ECART;
+    }
+    const cote: Partial<Record<Nom, Place>> = {};
+    const total = noms.reduce((t, nom) => t + GABARITS[nom].l, 0);
+    let gauche = colonneGauche.gauche;
+    for (const nom of noms) {
+      const largeur = (largeurColonne - ECART * (noms.length - 1)) * (GABARITS[nom].l / total);
+      cote[nom] = { x: gauche + largeur / 2, y: (zone.bas + zone.haut) / 2, s: echelle(nom, largeur, hauteur) };
+      gauche += largeur + ECART;
+    }
+    return noms.length > 1 && plusPetit(cote, noms) > plusPetit(pile, noms) ? cote : pile;
+  };
+  // Part de sa taille normale gardée par l'objet le plus réduit
+  const plusPetit = (places: Partial<Record<Nom, Place>>, noms: Nom[]) => Math.min(...noms.map((nom) => places[nom]!.s / (GABARITS[nom].s * f)));
+
+  // Voiture : sous la pièce de troc (au-dessus du bouton pause, en bas à droite), ou sous les boutons
+  const voitureEnBas = () => {
+    let meilleure: Place = voiture;
+    const sousPiece = { gauche: Math.max(accroche.droite, actions.droite) + marge, droite: L - BORD, haut: piece.y - GABARITS.piece.l * piece.s - BALANCEMENT_PIECE.ordinateur - ECART, bas: -H + BORD + RESERVE_PAUSE };
+    const sousBoutons = { gauche: actions.gauche, droite: Math.min(actions.droite, piece.x - GABARITS.piece.l * piece.s - BALANCEMENT_PIECE.ordinateur - marge), haut: actions.bas - ECART, bas: -H + BORD };
+    for (const z of [sousPiece, sousBoutons]) {
+      const s = echelle("voiture", z.droite - z.gauche, z.haut - z.bas);
+      if (s <= meilleure.s) continue;
+      const x = borne(z === sousPiece ? piece.x : (z.gauche + z.droite) / 2, z.gauche + GABARITS.voiture.l * s + FLOTTEMENT.x, z.droite - GABARITS.voiture.l * s - FLOTTEMENT.x);
+      meilleure = { x, y: z.haut - GABARITS.voiture.h * s - FLOTTEMENT.y, s };
+    }
+    return meilleure;
+  };
+
+  const aGauche = [petit("appareilPhoto", sPhoto) ? "appareilPhoto" : null, assezDePlace("cle") ? null : "cle"].filter(Boolean) as Nom[];
+  const voiturePetite = petit("voiture", sVoiture);
+  if (aGauche.length || voiturePetite) {
+    // Deux essais : voiture à droite (sous la pièce ou les boutons), ou voiture dans la colonne de gauche
+    const essais: { places: Partial<Record<Nom, Place>>; noms: Nom[] }[] = [];
+    const droite = voiturePetite ? voitureEnBas() : voiture;
+    essais.push({ places: { ...(aGauche.length ? colonne(aGauche) : {}), voiture: droite }, noms: [...aGauche, "voiture"] });
+    if (voiturePetite) {
+      const noms = [...aGauche, "voiture"] as Nom[];
+      essais.push({ places: colonne(noms), noms });
+    }
+    const choix = essais.reduce((a, b) => (plusPetit(b.places, b.noms) > plusPetit(a.places, a.noms) ? b : a));
+    const p = choix.places;
+    let colonneOccupee = Boolean(p.cle);
+    if (p.cle) cle = p.cle;
+    if (p.appareilPhoto && p.appareilPhoto.s > appareilPhoto.s) {
+      appareilPhoto = p.appareilPhoto;
+      colonneOccupee = true;
+    }
+    if (p.voiture && p.voiture.s > voiture.s) {
+      voiture = p.voiture;
+      if (p.voiture !== droite) colonneOccupee = true;
+    }
+    // L'ordinateur ne descend que si un objet s'est posé au-dessus de lui
+    if (colonneOccupee) ordinateur = ordinateurEnBas;
+  }
 
   return { piece, appareilPhoto, cle, lecture, ordinateur, voiture };
 }

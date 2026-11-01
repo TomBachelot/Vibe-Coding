@@ -19,6 +19,13 @@ const ecrans: [string, Zones][] = [
   ["1280 × 720", { demiLargeur: 6.76, demiHauteur: 3.15, mot: { gauche: -5.47, droite: 5.47, haut: 3.93, bas: -0.11 }, accroche: { gauche: -2.05, droite: 2.05, haut: -0.27, bas: -1.08 }, actions: { gauche: -2.65, droite: 2.65, haut: -1.68, bas: -2.38 } }],
   ["1440 × 900", { demiLargeur: 5.85, demiHauteur: 3.15, mot: { gauche: -4.38, droite: 4.38, haut: 3.1, bas: -0.13 }, accroche: { gauche: -1.63, droite: 1.63, haut: -0.26, bas: -0.9 }, actions: { gauche: -2.01, droite: 2.01, haut: -1.36, bas: -1.89 } }],
   ["1920 × 1080", { demiLargeur: 6.37, demiHauteur: 3.15, mot: { gauche: -3.49, droite: 3.49, haut: 2.47, bas: -0.11 }, accroche: { gauche: -1.3, droite: 1.3, haut: -0.21, bas: -0.71 }, actions: { gauche: -1.61, droite: 1.61, haut: -1.08, bas: -1.51 } }],
+  // Tablettes en paysage et petits ordinateurs : le mot prend presque toute la largeur
+  ["1180 × 820", { demiLargeur: 5.32, demiHauteur: 3.15, mot: { gauche: -4.32, droite: 4.32, haut: 3.18, bas: -0.01 }, accroche: { gauche: -1.62, droite: 1.62, haut: -0.15, bas: -0.79 }, actions: { gauche: -2.27, droite: 2.27, haut: -1.31, bas: -1.91 } }],
+  ["1194 × 834", { demiLargeur: 5.27, demiHauteur: 3.15, mot: { gauche: -4.28, droite: 4.28, haut: 3.14, bas: -0.02 }, accroche: { gauche: -1.6, droite: 1.6, haut: -0.16, bas: -0.79 }, actions: { gauche: -2.22, droite: 2.22, haut: -1.3, bas: -1.88 } }],
+  ["1366 × 1024", { demiLargeur: 4.7, demiHauteur: 3.15, mot: { gauche: -3.73, droite: 3.73, haut: 2.64, bas: -0.11 }, accroche: { gauche: -1.38, droite: 1.38, haut: -0.22, bas: -0.76 }, actions: { gauche: -1.71, droite: 1.71, haut: -1.16, bas: -1.61 } }],
+  ["1280 × 800", { demiLargeur: 5.99, demiHauteur: 3.15, mot: { gauche: -4.84, droite: 4.84, haut: 3.48, bas: -0.1 }, accroche: { gauche: -1.82, droite: 1.82, haut: -0.24, bas: -0.95 }, actions: { gauche: -2.34, droite: 2.34, haut: -1.49, bas: -2.11 } }],
+  ["1366 × 768", { demiLargeur: 6.79, demiHauteur: 3.15, mot: { gauche: -5.37, droite: 5.37, haut: 3.8, bas: -0.16 }, accroche: { gauche: -2, droite: 2, haut: -0.32, bas: -1.1 }, actions: { gauche: -2.47, droite: 2.47, haut: -1.67, bas: -2.32 } }],
+  ["1536 × 864", { demiLargeur: 6.61, demiHauteur: 3.15, mot: { gauche: -4.61, droite: 4.61, haut: 3.26, bas: -0.14 }, accroche: { gauche: -1.71, droite: 1.71, haut: -0.27, bas: -0.94 }, actions: { gauche: -2.12, droite: 2.12, haut: -1.43, bas: -1.99 } }],
 ];
 
 type Nom = keyof typeof GABARITS;
@@ -131,6 +138,46 @@ describe("placement des objets 3D sur ordinateur", () => {
       expect(b.droite, nom).toBeLessThanOrEqual(z.demiLargeur + 0.001);
       expect(b.bas, nom).toBeGreaterThanOrEqual(-z.demiHauteur - 0.001);
       expect(b.haut, nom).toBeLessThanOrEqual(z.demiHauteur + 0.001);
+    }
+  });
+});
+
+describe("placement des objets 3D sur tablette en paysage et petit ordinateur", () => {
+  // Taille d'un objet par rapport à sa taille normale (celle qui suit la taille du mot)
+  const taille = (nom: Nom, z: Zones) => {
+    const place = placerOrdinateur(z)[nom];
+    const f = Math.min(Math.max((z.mot.haut - z.mot.bas) / 3.23, 0.75), 1.25);
+    return place ? place.s / (GABARITS[nom].s * f) : null;
+  };
+
+  // Tablettes en paysage (iPad 9,7", Air, Pro 11" et 12,9")
+  const tablettes = ecrans.filter(([e]) => ["1024 × 768", "1180 × 820", "1194 × 834", "1366 × 1024"].includes(e));
+  test.each(tablettes)("%s : l'appareil photo, la voiture, la clé et l'ordinateur gardent au moins 75 % de leur taille normale", (_e, z) => {
+    for (const nom of ["appareilPhoto", "voiture", "cle", "ordinateur"] as Nom[]) {
+      expect(taille(nom, z), nom).toBeGreaterThanOrEqual(0.75);
+    }
+  });
+
+  test.each(ecrans)("%s : les objets ne se touchent pas entre eux (flottement compris)", (_e, z) => {
+    for (let i = 0; i < autres.length; i++) {
+      for (let j = i + 1; j < autres.length; j++) {
+        const b = encombrement(autres[j], z);
+        if (b) expect(chevauchement(encombrement(autres[i], z), b), `${autres[i]} / ${autres[j]}`).toBe(0);
+      }
+    }
+  });
+
+  // Places validées sur ordinateur (A2) : sur ces écrans, rien ne bouge
+  const valides: [string, Record<string, { x: number; y: number; s: number } | null>][] = [
+    ["1440 × 900", { piece: { x: 4.137, y: -0.8037, s: 0.9 }, appareilPhoto: { x: -5.165, y: 1.0005, s: 0.4952 }, cle: { x: -2.19, y: 2.6155, s: 0.5 }, lecture: { x: 0.7884, y: 2.6155, s: 0.3306 }, ordinateur: { x: -2.94, y: -1.625, s: 0.5 }, voiture: { x: 5.165, y: 1.5526, s: 0.412 } }],
+    ["1920 × 1080", { piece: { x: 3.2959, y: -0.6731, s: 0.7189 }, appareilPhoto: { x: -4.2252, y: 0.793, s: 0.4473 }, cle: { x: -1.745, y: 2.083, s: 0.334 }, lecture: { x: 0.6282, y: 2.083, s: 0.2088 }, ordinateur: { x: -2.377, y: -1.295, s: 0.3994 }, voiture: { x: 4.2393, y: 1.1424, s: 0.3834 } }],
+    ["1536 × 864", { piece: { x: 4.3542, y: -0.8442, s: 0.9474 }, appareilPhoto: { x: -5.4931, y: 1.05, s: 0.5895 }, cle: { x: -2.305, y: 2.695, s: 0.47 }, lecture: { x: 0.8298, y: 2.695, s: 0.2938 }, ordinateur: { x: -3.0926, y: -1.71, s: 0.5263 }, voiture: { x: 5.5116, y: 1.5804, s: 0.5053 } }],
+  ];
+  test.each(valides)("%s : les places validées sur ordinateur ne changent pas", (nom, attendu) => {
+    const places = placerOrdinateur(ecrans.find(([e]) => e === nom)![1]);
+    for (const [objet, place] of Object.entries(attendu)) {
+      const reel = places[objet as Nom];
+      for (const k of ["x", "y", "s"] as const) expect(reel![k], `${objet}.${k}`).toBeCloseTo(place![k], 3);
     }
   });
 });

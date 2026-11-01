@@ -79,3 +79,20 @@ export function validerInscription(brut: { prenom: unknown; email: unknown; motD
 
   return { valeurs, erreurs, valide: Object.keys(erreurs).length === 0 };
 }
+
+// Pendant la saisie (écran seulement) : chaque champ est-il déjà bon ? Les mêmes règles que le serveur.
+export function champsBons(saisie: ChampsInscription): Record<keyof ChampsInscription, boolean> {
+  const { erreurs } = validerInscription(saisie);
+  return { prenom: !erreurs.prenom, email: !erreurs.email, motDePasse: !erreurs.motDePasse };
+}
+
+// Aide de l'email, qui suit la saisie jusqu'à l'adresse de l'école
+export function aideEmail(brut: string): { texte: string; ok: boolean } {
+  const email = brut.trim().toLowerCase();
+  if (!email) return { texte: "", ok: false };
+  if (!erreurAdresse(email)) return { texte: "Adresse de l’école", ok: true };
+  if (!email.includes("@")) return { texte: `Ajoute @${DOMAINE_ECOLE}`, ok: false };
+  const domaine = email.slice(email.lastIndexOf("@") + 1);
+  if (DOMAINE_ECOLE.startsWith(domaine)) return { texte: `Continue : @${DOMAINE_ECOLE}`, ok: false };
+  return { texte: `Seulement les adresses @${DOMAINE_ECOLE}`, ok: false };
+}

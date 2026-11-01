@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
-import { DOMAINE_ECOLE, reglesMotDePasse, type ChampsInscription, type EtatInscription } from "../../lib/inscription";
+import { aideEmail, champsBons, reglesMotDePasse, validerInscription, type ChampsInscription, type EtatInscription } from "../../lib/inscription";
 
 type Action = (etat: EtatInscription, donnees: FormData) => Promise<EtatInscription>;
 
@@ -10,22 +10,33 @@ const MESSAGE_RESEAU = "Connexion impossible pour le moment : vérifie ta connex
 const ORDRE: (keyof ChampsInscription)[] = ["prenom", "email", "motDePasse"];
 
 // Formulaire d'inscription : messages en français sous chaque champ (reliés au champ pour les lecteurs d'écran),
-// curseur sur la première erreur, règles du mot de passe cochées pendant la saisie. Compact : il tient sans
-// défiler, du petit téléphone au grand écran (espacements qui suivent la hauteur visible, voir la charte).
+// curseur sur la première erreur. Il évolue pendant la saisie : une coche dans chaque champ bon, l'aide de
+// l'email qui guide jusqu'à l'adresse de l'école, les règles du mot de passe cochées, et le bouton qui s'allume
+// quand tout est bon. Une erreur ne s'affiche jamais pendant la frappe : en quittant le champ, ou à l'envoi.
+// Compact : il tient sans défiler, du petit téléphone au grand écran (voir la charte).
 export default function FormulaireInscription({ action }: { action: Action }) {
+  const [saisie, setSaisie] = useState<ChampsInscription>({ prenom: "", email: "", motDePasse: "" });
+  // Champs quittés au moins une fois (leur erreur suit alors la saisie), et champs modifiés depuis la réponse du serveur
+  const [quittes, setQuittes] = useState<Set<keyof ChampsInscription>>(new Set());
+  const [modifies, setModifies] = useState<Set<keyof ChampsInscription>>(new Set());
   const [etat, envoyer, enCours] = useActionState<EtatInscription, FormData>(
     async (precedent, donnees) => {
+      let reponse: EtatInscription;
       try {
-        return await action(precedent, donnees);
+        reponse = await action(precedent, donnees);
       } catch {
         // Serveur injoignable (réseau coupé) : on garde la saisie et on l'explique, jamais de page blanche
         const lire = (nom: string) => String(donnees.get(nom) ?? "");
-        return { statut: "saisie", valeurs: { prenom: lire("prenom"), email: lire("email") }, message: MESSAGE_RESEAU };
+        reponse = { statut: "saisie", valeurs: { prenom: lire("prenom"), email: lire("email") }, message: MESSAGE_RESEAU };
       }
+      // La saisie nettoyée par le serveur revient dans les champs ; ses erreurs s'affichent jusqu'à la prochaine frappe
+      const valeurs = reponse.statut === "saisie" ? reponse.valeurs : undefined;
+      if (valeurs) setSaisie((s) => ({ ...s, prenom: valeurs.prenom, email: valeurs.email }));
+      setModifies(new Set());
+      return reponse;
     },
     { statut: "saisie" },
   );
-  const [motDePasse, setMotDePasse] = useState("");
   const [visible, setVisible] = useState(false);
   const id = useId();
   const champs = useRef<Partial<Record<keyof ChampsInscription, HTMLInputElement | null>>>({});
@@ -57,7 +68,27 @@ export default function FormulaireInscription({ action }: { action: Action }) {
     );
   }
 
-  const erreurs = etat.erreurs ?? {};
+  const bons = champsBons(saisie);
+  const pret = bons.prenom && bons.email && bons.motDePasse;
+  const erreursSaisie = validerInscription(saisie).erreurs;
+  // Erreur affichée : celle du serveur tant que le champ n'a pas changé, sinon celle de la saisie si le champ a été quitté
+  const erreurs: Partial<Record<keyof ChampsInscription, string>> = {};
+  for (const nom of ORDRE) {
+    const serveur = modifies.has(nom) ? undefined : etat.erreurs?.[nom];
+    const enDirect = quittes.has(nom) ? erreursSaisie[nom] : undefined;
+    const message = serveur ?? enDirect;
+    if (message) erreurs[nom] = message;
+  }
+  const changer = (nom: keyof ChampsInscription) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    const valeur = e.target.value;
+    setSaisie((s) => ({ ...s, [nom]: valeur }));
+    setModifies((m) => (m.has(nom) ? m : new Set(m).add(nom)));
+  };
+  // Un champ vide qu'on quitte sans rien taper n'est pas une erreur
+  const quitter = (nom: keyof ChampsInscription) => () => {
+    if (saisie[nom]) setQuittes((q) => (q.has(nom) ? q : new Set(q).add(nom)));
+  };
+  const aide = aideEmail(saisie.email);
   const decrit = (nom: keyof ChampsInscription, ...autres: string[]) => [...autres, erreurs[nom] ? `${id}-${nom}-erreur` : ""].filter(Boolean).join(" ") || undefined;
   const erreur = (nom: keyof ChampsInscription) =>
     erreurs[nom] ? (
@@ -66,7 +97,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
         {erreurs[nom]}
       </p>
     ) : null;
-  const regles = reglesMotDePasse(motDePasse);
+  const regles = reglesMotDePasse(saisie.motDePasse);
 
   return (
     <form action={envoyer} noValidate className="form-compact">
@@ -80,65 +111,73 @@ export default function FormulaireInscription({ action }: { action: Action }) {
       ) : null}
 
       <span aria-hidden="true" className="espace-tel" />
-      <div className="champ-bloc">
+      <div className="champ-bloc" data-ok={bons.prenom}>
         <div className="ligne-libelle">
           <label htmlFor={`${id}-prenom`} className="libelle">
             Prénom
           </label>
-          <p id={`${id}-prenom-aide`} className="aide-champ">
-            visible de tous sur ton profil
-          </p>
         </div>
-        <input
-          ref={(e) => {
-            champs.current.prenom = e;
-          }}
-          id={`${id}-prenom`}
-          name="prenom"
-          type="text"
-          autoComplete="given-name"
-          required
-          maxLength={60}
-          defaultValue={etat.valeurs?.prenom ?? ""}
-          aria-invalid={Boolean(erreurs.prenom)}
-          aria-describedby={decrit("prenom", `${id}-prenom-aide`)}
-          className="champ"
-        />
+        <span className="champ-coche">
+          <input
+            ref={(e) => {
+              champs.current.prenom = e;
+            }}
+            id={`${id}-prenom`}
+            name="prenom"
+            type="text"
+            autoComplete="given-name"
+            required
+            maxLength={60}
+            value={saisie.prenom}
+            onChange={changer("prenom")}
+            onBlur={quitter("prenom")}
+            aria-invalid={Boolean(erreurs.prenom)}
+            aria-describedby={decrit("prenom")}
+            className="champ"
+          />
+          <IconeCoche />
+        </span>
         {erreur("prenom")}
       </div>
 
       <span aria-hidden="true" className="espace-tel" />
-      <div className="champ-bloc">
+      <div className="champ-bloc" data-ok={bons.email}>
         <div className="ligne-libelle">
           <label htmlFor={`${id}-email`} className="libelle">
             Email
           </label>
-          <p id={`${id}-email-aide`} className="aide-champ">
-            @{DOMAINE_ECOLE}, jamais affiché
+          {/* Aide qui suit la saisie, annoncée sans interrompre */}
+          <p id={`${id}-email-aide`} aria-live="polite" data-ok={aide.ok} className="aide-champ aide-evolutive">
+            {aide.texte}
           </p>
         </div>
-        <input
-          ref={(e) => {
-            champs.current.email = e;
-          }}
-          id={`${id}-email`}
-          name="email"
-          type="email"
-          inputMode="email"
-          autoComplete="email"
-          autoCapitalize="none"
-          spellCheck={false}
-          required
-          defaultValue={etat.valeurs?.email ?? ""}
-          aria-invalid={Boolean(erreurs.email)}
-          aria-describedby={decrit("email", `${id}-email-aide`)}
-          className="champ"
-        />
+        <span className="champ-coche">
+          <input
+            ref={(e) => {
+              champs.current.email = e;
+            }}
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            required
+            value={saisie.email}
+            onChange={changer("email")}
+            onBlur={quitter("email")}
+            aria-invalid={Boolean(erreurs.email)}
+            aria-describedby={decrit("email", `${id}-email-aide`)}
+            className="champ"
+          />
+          <IconeCoche />
+        </span>
         {erreur("email")}
       </div>
 
       <span aria-hidden="true" className="espace-tel" />
-      <div className="champ-bloc">
+      <div className="champ-bloc" data-ok={bons.motDePasse}>
         <div className="ligne-libelle">
           <label htmlFor={`${id}-motDePasse`} className="libelle">
             Mot de passe
@@ -149,23 +188,27 @@ export default function FormulaireInscription({ action }: { action: Action }) {
             <span className="sr-only">le mot de passe</span>
           </button>
         </div>
-        <input
-          ref={(e) => {
-            champs.current.motDePasse = e;
-          }}
-          id={`${id}-motDePasse`}
-          name="motDePasse"
-          type={visible ? "text" : "password"}
-          autoComplete="new-password"
-          autoCapitalize="none"
-          spellCheck={false}
-          required
-          value={motDePasse}
-          onChange={(e) => setMotDePasse(e.target.value)}
-          aria-invalid={Boolean(erreurs.motDePasse)}
-          aria-describedby={decrit("motDePasse", `${id}-regles`)}
-          className="champ"
-        />
+        <span className="champ-coche">
+          <input
+            ref={(e) => {
+              champs.current.motDePasse = e;
+            }}
+            id={`${id}-motDePasse`}
+            name="motDePasse"
+            type={visible ? "text" : "password"}
+            autoComplete="new-password"
+            autoCapitalize="none"
+            spellCheck={false}
+            required
+            value={saisie.motDePasse}
+            onChange={changer("motDePasse")}
+            onBlur={quitter("motDePasse")}
+            aria-invalid={Boolean(erreurs.motDePasse)}
+            aria-describedby={decrit("motDePasse", `${id}-regles`)}
+            className="champ"
+          />
+          <IconeCoche />
+        </span>
         <ul id={`${id}-regles`} aria-label="Ton mot de passe contient" className="regles-mdp">
           {regles.map((r) => (
             <li key={r.id} data-ok={r.ok}>
@@ -182,7 +225,8 @@ export default function FormulaireInscription({ action }: { action: Action }) {
       <noscript>
         <p className="message-erreur">Active JavaScript dans ton navigateur pour créer ton compte.</p>
       </noscript>
-      <button type="submit" disabled={enCours} className="btn btn-citron">
+      {/* S'allume quand tout est bon ; avant, il reste cliquable pour afficher les erreurs */}
+      <button type="submit" disabled={enCours} data-pret={pret} className="btn btn-citron">
         {enCours ? "Création du compte…" : "Créer mon compte"}
         {enCours ? null : (
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -213,6 +257,15 @@ function IconeAlerte() {
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7.5v5.5" />
       <path d="M12 16.5h.01" />
+    </svg>
+  );
+}
+
+// Coche posée dans le champ, visible quand le champ est bon (décorative : la règle est dite par le texte)
+function IconeCoche() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="coche-champ">
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
     </svg>
   );
 }

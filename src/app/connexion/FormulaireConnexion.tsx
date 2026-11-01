@@ -5,7 +5,6 @@ import { unstable_rethrow } from "next/navigation";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { MESSAGE_RESEAU, type EtatRenvoi } from "../../lib/activation";
 import type { ChampsConnexion, EtatConnexion } from "../../lib/connexion";
-import { DOMAINE_ECOLE } from "../../lib/inscription";
 
 type Action = (etat: EtatConnexion, donnees: FormData) => Promise<EtatConnexion>;
 type Renvoyer = (etat: EtatRenvoi, donnees: FormData) => Promise<EtatRenvoi>;
@@ -89,9 +88,6 @@ export default function FormulaireConnexion({ action, renvoyer, suite }: { actio
           <label htmlFor={`${id}-email`} className="libelle">
             Email
           </label>
-          <p id={`${id}-email-aide`} className="aide-champ">
-            ton adresse @{DOMAINE_ECOLE}
-          </p>
         </div>
         <input
           ref={(e) => {
@@ -107,7 +103,7 @@ export default function FormulaireConnexion({ action, renvoyer, suite }: { actio
           required
           defaultValue={etat.email ?? ""}
           aria-invalid={Boolean(erreurs.email)}
-          aria-describedby={decrit("email", `${id}-email-aide`)}
+          aria-describedby={decrit("email")}
           className="champ"
         />
         {erreur("email")}

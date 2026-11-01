@@ -100,13 +100,69 @@ describe("page d'inscription", () => {
     expect(screen.getByRole("button", { name: "Créer mon compte" }).closest("form")!.noValidate).toBe(true);
   });
 
-  test("le prénom est annoncé visible de tous, l'email jamais affiché, avec un lien vers la confidentialité", () => {
+  test("plus d'indications permanentes sous les libellés (ni « visible de tous », ni « jamais affiché »), un lien vers la confidentialité", () => {
     render(<FormulaireInscription action={vi.fn()} />);
-    expect(screen.getByText(/visible de tous/)).toBeDefined();
-    expect(screen.getByText(/jamais affiché/)).toBeDefined();
-    // Réservée aux élèves : le domaine de l'école est annoncé avant la saisie
-    expect(screen.getByText(/jamais affiché/).textContent).toContain("@mail-esd.com");
+    expect(screen.queryByText(/visible de tous/)).toBeNull();
+    expect(screen.queryByText(/jamais affiché/)).toBeNull();
     expect(screen.getByRole("link", { name: "Confidentialité" }).getAttribute("href")).toBe("/confidentialite");
+  });
+
+  test("l'aide de l'email s'adapte pendant la saisie, jusqu'à l'adresse de l'école", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    const email = screen.getByLabelText("Email");
+    const aide = () => document.getElementById(email.getAttribute("aria-describedby")!.split(" ").find((id) => id.endsWith("-aide"))!)!;
+    expect(aide().textContent).toBe("");
+    expect(aide().getAttribute("aria-live")).toBe("polite");
+    fireEvent.change(email, { target: { value: "lea" } });
+    expect(aide().textContent).toBe("Ajoute @mail-esd.com");
+    fireEvent.change(email, { target: { value: "lea@mail-e" } });
+    expect(aide().textContent).toBe("Continue : @mail-esd.com");
+    fireEvent.change(email, { target: { value: "lea@gmail.com" } });
+    expect(aide().textContent).toBe("Seulement les adresses @mail-esd.com");
+    fireEvent.change(email, { target: { value: "lea@mail-esd.com" } });
+    expect(aide().textContent).toBe("Adresse de l’école");
+    expect(aide().getAttribute("data-ok")).toBe("true");
+  });
+
+  test("une coche apparaît dans chaque champ dès qu'il est bon, et disparaît s'il ne l'est plus", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    const coche = (libelle: string) => screen.getByLabelText(libelle).closest(".champ-bloc")!.getAttribute("data-ok");
+    expect([coche("Prénom"), coche("Email"), coche("Mot de passe")]).toEqual(["false", "false", "false"]);
+    fireEvent.change(screen.getByLabelText("Prénom"), { target: { value: "Léa" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "lea@mail-esd.com" } });
+    fireEvent.change(screen.getByLabelText("Mot de passe"), { target: { value: "Trokeo-2026!" } });
+    expect([coche("Prénom"), coche("Email"), coche("Mot de passe")]).toEqual(["true", "true", "true"]);
+    fireEvent.change(screen.getByLabelText("Prénom"), { target: { value: "Léa 06" } });
+    expect(coche("Prénom")).toBe("false");
+  });
+
+  test("le bouton s'allume quand tout est bon ; avant, il reste cliquable (pour afficher les erreurs)", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    const bouton = screen.getByRole("button", { name: "Créer mon compte" });
+    expect(bouton.getAttribute("data-pret")).toBe("false");
+    expect(bouton.hasAttribute("disabled")).toBe(false);
+    fireEvent.change(screen.getByLabelText("Prénom"), { target: { value: "Léa" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "lea@mail-esd.com" } });
+    fireEvent.change(screen.getByLabelText("Mot de passe"), { target: { value: "Trokeo-2026!" } });
+    expect(bouton.getAttribute("data-pret")).toBe("true");
+  });
+
+  test("une erreur ne s'affiche jamais pendant la frappe : seulement en quittant le champ, puis elle suit la correction", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    const prenom = screen.getByLabelText("Prénom");
+    fireEvent.change(prenom, { target: { value: "Léa06" } });
+    expect(prenom.getAttribute("aria-invalid")).toBe("false");
+    fireEvent.blur(prenom);
+    expect(prenom.getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByText(/ne peut contenir que des lettres/)).toBeDefined();
+    fireEvent.change(prenom, { target: { value: "Léa" } });
+    expect(prenom.getAttribute("aria-invalid")).toBe("false");
+    expect(screen.queryByText(/ne peut contenir que des lettres/)).toBeNull();
+    // Un champ vide qu'on quitte sans rien taper n'est pas une erreur
+    const email = screen.getByLabelText("Email");
+    fireEvent.focus(email);
+    fireEvent.blur(email);
+    expect(email.getAttribute("aria-invalid")).toBe("false");
   });
 
   test("une seule action citron, et un lien vers la connexion", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { DOMAINE_ECOLE, SYMBOLES, reglesMotDePasse, validerInscription } from "../src/lib/inscription";
+import { DOMAINE_ECOLE, SYMBOLES, reglesMotDePasse, validerInscription, aideEmail, champsBons } from "../src/lib/inscription";
 
 // Inscription réservée aux élèves : une adresse valide est en @mail-esd.com
 const valide = { prenom: "Léa", email: "lea@mail-esd.com", motDePasse: "Trokeo-2026!" };
@@ -140,5 +140,26 @@ describe("règles de l'inscription (écran et serveur)", () => {
     const r = validerInscription({ prenom: null, email: 42, motDePasse: undefined });
     expect(r.valide).toBe(false);
     expect(Object.keys(r.erreurs).sort()).toEqual(["email", "motDePasse", "prenom"]);
+  });
+});
+
+describe("aide de l'email pendant la saisie", () => {
+  test.each([
+    ["", { texte: "", ok: false }],
+    ["lea", { texte: "Ajoute @mail-esd.com", ok: false }],
+    ["lea@", { texte: "Continue : @mail-esd.com", ok: false }],
+    ["Lea@Mail-E", { texte: "Continue : @mail-esd.com", ok: false }],
+    ["lea@gmail.com", { texte: "Seulement les adresses @mail-esd.com", ok: false }],
+    ["lea@mail-esd.com.pirate.fr", { texte: "Seulement les adresses @mail-esd.com", ok: false }],
+    [" Lea@mail-esd.com ", { texte: "Adresse de l’école", ok: true }],
+  ])("« %s »", (email, attendu) => {
+    expect(aideEmail(email)).toEqual(attendu);
+  });
+});
+
+describe("champs bons pendant la saisie (coches)", () => {
+  test("chaque champ est jugé avec les règles du serveur", () => {
+    expect(champsBons({ prenom: "Léa", email: "lea@mail-esd.com", motDePasse: "Trokeo-2026!" })).toEqual({ prenom: true, email: true, motDePasse: true });
+    expect(champsBons({ prenom: "06 12", email: "lea@gmail.com", motDePasse: "motdepasse12" })).toEqual({ prenom: false, email: false, motDePasse: false });
   });
 });

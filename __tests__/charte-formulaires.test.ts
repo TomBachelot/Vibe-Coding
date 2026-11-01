@@ -124,3 +124,10 @@ describe("charte : champs de formulaire et erreurs (A4)", () => {
     expect(Number(ecart?.[2])).toBeGreaterThanOrEqual(24);
   });
 });
+
+describe("formulaire qui évolue", () => {
+  const charteForm = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
+  test("mot de passe bon et erreurs ailleurs : ses règles se replient (la coche suffit), pour tenir sans défiler", () => {
+    expect(charteForm).toMatch(/\.form-compact:has\(\.erreur-champ, \.message-erreur\) \.champ-bloc\[data-ok="true"\] \.regles-mdp\s*\{[^}]*display:\s*none/);
+  });
+});
