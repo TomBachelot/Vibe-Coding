@@ -386,3 +386,19 @@ Petit lexique :
 
 ### Bilan du lot A
 Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails par Brevo (A5), connexion (A6), mot de passe oublié (A7) et comptes de test simulés (A8). Seul point jamais vu en ligne : l'email d'activation (voir l'étape 14).
+
+### 19. La table des annonces et ses règles (B1)
+- **Quoi :** la base a maintenant sa table des annonces (« Je propose » / « Je cherche »), avec ses règles RLS dans la même migration :
+  - une annonce **ouverte** est lisible par tous, même sans compte ; une annonce **pourvue** ou **masquée** n'est lisible que par son auteur ;
+  - seul l'auteur publie, modifie, clôt, rouvre ou supprime son annonce ; « masquée » est réservée à la modération (lot F) ;
+  - la base refuse elle-même un titre hors 5–80 caractères, une description hors 20–1 000, une catégorie ou un type hors liste, toute coordonnée (email, numéro, lien, @pseudo) et une 11e annonce ouverte sur le même compte ;
+  - supprimer un compte supprime ses annonces (préparation de C7) ;
+  - les catégories et les limites sont partagées avec l'appli (`src/lib/annonces.ts`), et un test vérifie qu'elles restent identiques à la base.
+- **Pourquoi :** c'est la règle d'or 2 (« je ne modifie que mes propres contenus ») protégée dans la base, pas seulement à l'écran, et la fondation des écrans B2 à B6. Tes choix : liens et @pseudos refusés, réouverture permise, 10 annonces ouvertes au maximum.
+- **Problème rencontré :** le nouveau fichier de tests reconstruisait une base complète pour chaque test (150 s) et ralentissait les autres, au point que deux tests de `migration-ecole` dépassaient leur limite de 5 s. Chaque test tourne maintenant dans une transaction annulée à la fin : 4,9 s, mêmes vérifications, tests existants intacts.
+- **Vérifié :**
+  - 90 tests écrits d'abord, en échec, puis verts avec la migration ; deux versions volontairement abîmées de la migration sont repérées par les tests.
+  - 680 tests passent, lint et build sans erreur.
+  - En production : migration appliquée, table en « RLS enabled », règles et droits identiques à ceux des tests, aucune nouvelle alerte de sécurité.
+  - Pas encore fait : la requête directe sans compte (réseau de la session bloqué), à refaire à l'audit (E2).
+- **Validé :** B1 accepté (sauvegarde `b2514d7`).
