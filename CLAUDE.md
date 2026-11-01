@@ -222,9 +222,9 @@ Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV �
    - détail dans `design/CHARTE.md`, sections « Accueil plein écran », « 3D » et « Favicon ».
 2. La chaîne GitHub ↔ Vercel ↔ Supabase et ses réglages (accès limité au dépôt, variables Production, migrations auto depuis `main`, protection Vercel désactivée).
 3. La direction visuelle : `design/CHARTE.md` et les 8 maquettes de `design/maquettes/` (thème sombre et thème clair, bouton soleil/lune, espacements de l'accueil). Base de la charte unique du lot A.
-4. La charte unique `src/app/globals.css` (couleurs, polices hébergées avec le site, boutons, focus clavier) et ses tests `__tests__/charte.test.ts`.
-5. Les pages « Bientôt » (`/inscription`, `/connexion`, `/annonces`, `/mentions-legales`, `/confidentialite`) : provisoires, chacune remplacée par son morceau à la même adresse.
-6. La 3D de l'accueil et ses règles, avec leurs tests : placement (`placement3d.ts` : ordinateur, et portrait sur téléphone et tablette, adapté à la hauteur visible), mesures de la pièce partagées avec le favicon (`piece.ts`), rendu sans clignement ni remontée (`rendu3d.ts`), scène (`scene3d.ts`).
+4. La charte unique `src/app/globals.css` (couleurs, polices hébergées avec le site, boutons, focus clavier) et ses tests `__tests__/charte.test.ts`. Survol de tous les boutons (`survol-boutons.test.ts`) : remplissage de gauche à droite et flèche qui glisse, à la souris et au clavier ; enfoncement à l'appui ; couleur seule si le mouvement est réduit.
+5. Les pages « Bientôt » (`/annonces`, `/mentions-legales`, `/confidentialite`, `/mot-de-passe-oublie`) : provisoires, chacune remplacée par son morceau à la même adresse.
+6. La 3D de l'accueil et ses règles, avec leurs tests : placement (`placement3d.ts` : ordinateur ; en paysage, un objet trop réduit dans les marges du mot passe dessous, au moins 75 % de sa taille sur iPad ; portrait sur téléphone et tablette, adapté à la hauteur visible), mesures de la pièce partagées avec le favicon (`piece.ts`), rendu sans clignement ni remontée (`rendu3d.ts`), scène (`scene3d.ts`).
 7. Le thème clair et le bouton soleil/lune (A3), avec leurs tests (`theme.test.ts`, `theme-clair.test.ts`, `bouton-theme.test.tsx`) :
    - thème posé avant le premier affichage par le script de `src/lib/theme.ts` (dans `layout.tsx`) : réglage de l'appareil à la première visite, puis choix mémorisé sur l'appareil, sans cookie ;
    - bouton soleil/lune (`BoutonTheme.tsx`) à gauche de « Se connecter » sur ordinateur, à côté du menu sur téléphone ;
@@ -233,8 +233,13 @@ Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV �
    - thème sombre identique à celui validé en A2.
 8. L'inscription (A4), avec ses tests (`inscription-*.test.*`, `migration-profils.test.ts`, `migration-ecole.test.ts`, `charte-feuille.test.ts`, `charte-formulaires.test.ts`, `logo.test.ts`) :
    - page `/inscription` : prénom, adresse `@mail-esd.com`, mot de passe de 12 caractères et 4 types ; messages en français sous chaque champ, « Afficher », « Vérifie ta boîte mail » ; compte actif après le clic sur le lien, qui ouvre l'adresse Vercel ;
+   - formulaire qui évolue : sans indications permanentes, coche dans chaque champ bon, aide de l'email jusqu'à `@mail-esd.com`, bouton qui s'allume quand tout est bon, erreur seulement en quittant le champ, règles du mot de passe repliées s'il est bon et qu'un autre champ a une erreur ;
    - sans défilement au repos. Ordinateur : écran partagé bord à bord, panneau vert de l'accueil à gauche, formulaire à droite. Téléphone : feuille jusqu'en bas, 16 px sous l'en-tête, « J'ai déjà un compte » sous le bouton, « Confidentialité » en bas ;
    - feuille vert nuit en thème sombre pour toutes les feuilles (rôles `--color-feuille…` de la charte), blanche et inchangée en clair ;
    - logo jamais souligné, reflet de verre au survol de la souris, rien au toucher ;
    - base : profil public créé à l'inscription avec le prénom seul (RLS) ; inscription réservée à `@mail-esd.com` par le déclencheur `refuser_adresse_hors_ecole` et la fonction `verifier_adresse_ecole` ;
    - détail dans `design/CHARTE.md`, section « Inscription et formulaires (A4) ».
+9. La connexion (A6), avec ses tests (`connexion-*.test.*`, `compte.test.tsx`, `deconnexion.test.ts`, `proxy.test.ts`) :
+   - page `/connexion` dans le cadre de l'inscription : email, mot de passe, « Afficher », « Mot de passe oublié ? », « Créer mon compte » ; un seul message « Email ou mot de passe incorrect. » ; compte pas encore activé avec « Renvoyer l'email » ; retour à la page d'origine (`?suite=`), jamais vers un autre site ;
+   - en-tête de l'accueil : « Se connecter » pour un visiteur (identique au pixel près), prénom et menu « Se déconnecter » une fois connecté (ordinateur), prénom et « Se déconnecter » dans le menu du téléphone ;
+   - déconnexion par un envoi POST venu du site lui-même (`/auth/deconnexion`) ; session gardée par `src/proxy.ts`, qui n'appelle rien pour un visiteur ; prénom lu dans la session vérifiée (`src/lib/compte.ts`).

@@ -276,3 +276,68 @@ Petit lexique :
   - En ligne : ton inscription a été créée, confirmée par le lien, et ton profil ne contient que ton prénom. Le déclencheur et ses droits ont été vérifiés dans la base de production.
 - **Reste à faire :** refaire en ligne l'attaque « requête directe » de F-01, que je n'ai pas pu lancer, faute d'accès réseau dans ma session. Les inscriptions hors de l'équipe Supabase attendent Brevo (A5).
 - **Validé :** A4 accepté en ligne, sur téléphone et sur ordinateur (sauvegarde `2649c0d`).
+
+### 14. Les emails d'activation par Brevo (A5)
+- **Quoi :**
+  - Le lien de l'email ouvre la page Trokéo `/auth/confirmer`. Le compte n'est activé qu'au clic sur « Activer mon compte ».
+  - Lien expiré, déjà utilisé ou incomplet : « Ce lien ne marche plus », avec un champ pour recevoir un nouvel email. La réponse est la même que l'adresse ait un compte ou non.
+  - Nouvel email aux couleurs de Trokéo, sur un ton détendu : objet « Active ton compte Trokéo (promis, c'est rapide) », un seul lien, valable 24 heures, sans prénom ni image.
+  - Les emails partent par Brevo (offre gratuite, 300 par jour), avec l'expéditeur « Trokéo ».
+- **Pourquoi :**
+  - L'envoi intégré de Supabase n'écrit qu'aux membres de l'équipe du projet : les élèves ne recevaient rien.
+  - Les messageries d'école (antivirus, Microsoft Safe Links) ouvrent les liens toutes seules pour les analyser. Un lien qui active le compte dès son ouverture serait consommé avant le clic de l'élève : d'où la page avec un bouton.
+- **Réglages faits par toi :**
+  - Brevo : compte, expéditeur vérifié et clé SMTP. La première clé, collée dans la conversation, a été remplacée.
+  - Supabase : envoi par Brevo, modèle « Confirm signup » et lien valable 24 heures.
+- **Vérifié :**
+  - Ouvrir le lien comme le fait un antivirus n'active rien, en local comme en production : aucun appel d'activation dans les journaux de Supabase.
+  - Aucun défilement sur 60 cas, texte le moins contrasté à 5,3:1, et la page n'est jamais indexée par les moteurs de recherche.
+  - Côté Brevo, lu avec le connecteur : relais SMTP actif, expéditeur « Trokéo » actif.
+- **Reste à faire :** l'essai réel avec une nouvelle adresse `@mail-esd.com`. A5 sera validé après cet essai, avant A8.
+
+### 15. Connexion, déconnexion, reconnexion (A6)
+- **Quoi :**
+  - La page `/connexion`, dans le même cadre que l'inscription : email, mot de passe avec « Afficher », « Mot de passe oublié ? » (page « Bientôt » jusqu'à A7) et « Créer mon compte ».
+  - Une fois connecté, l'en-tête de l'accueil montre ton prénom :
+    - sur ordinateur, un petit menu qui s'ouvre sur « Se déconnecter » ;
+    - sur téléphone, le menu ☰ montre le prénom puis « Se déconnecter ».
+  - Après la connexion, retour à la page d'où l'on venait.
+  - La session reste ouverte d'une page à l'autre.
+- **Pourquoi :** c'est le critère « je crée un compte, je me déconnecte, je me reconnecte : il existe toujours », et la base de tout ce qui demande un compte (lot C).
+- **Sécurité :**
+  - Un seul message pour un mauvais email ou un mauvais mot de passe : personne ne peut savoir qui est inscrit.
+  - Le retour à la page d'origine n'accepte que les adresses du site, jamais un autre site.
+  - La déconnexion ne marche que par un envoi venu du site lui-même : un lien ouvert, préchargé ou posé sur un autre site ne déconnecte pas.
+  - L'en-tête lit la session vérifiée par Supabase, et n'en affiche que le prénom.
+- **Problème rencontré :** le prénom ne s'affichait pas en local. Next 16 préparait la page en refusant la lecture de l'heure, dont la vérification de session a besoin. La lecture attend maintenant la vraie visite.
+- **Vérifié :**
+  - 462 tests passent.
+  - L'accueil et l'inscription, déconnectés, sont identiques au pixel près (38 cas).
+  - Parcours complet avec un Supabase imité en local, déconnexion depuis un autre site refusée (403), adresse piégée dans `?suite` ignorée, aucun défilement sur 60 cas.
+  - En ligne, par toi : connexion, rechargement, déconnexion, reconnexion.
+- **Validé :** A6 accepté en ligne (sauvegarde `b3c59dc`).
+
+### 16. Retouches : 3D sur tablette, survol des boutons, inscription qui évolue
+- **Quoi :**
+  - **Tablette en paysage :** l'appareil photo, la voiture et la clé étaient minuscules (43 à 53 % de leur taille), coincés dans les marges étroites du mot. Quand un objet perdrait plus d'un quart de sa taille, il va maintenant sous le mot : à gauche dans la colonne de l'ordinateur, ou sous la pièce, ou sous les boutons. La disposition retenue est celle où le plus petit objet reste le plus grand. Sur les iPad, chaque objet garde au moins 76 % de sa taille.
+  - **Survol de tous les boutons :** le bouton se remplit de gauche à droite et sa flèche glisse ; le focus au clavier fait de même. Au toucher, un léger enfoncement à l'appui. Si l'appareil demande moins de mouvement, seule la couleur change.
+  - **Inscription :**
+    - plus d'indications permanentes sous les libellés ;
+    - une coche dans chaque champ bon ;
+    - l'aide de l'email guide jusqu'à `@mail-esd.com` ;
+    - le bouton s'allume quand tout est bon ;
+    - une erreur s'affiche seulement en quittant le champ.
+  - **Connexion :** l'indication sous l'email est retirée.
+- **Corrigé en route :**
+  - Sur les petits ordinateurs (1280 × 720, 1366 × 768), la clé touchait l'ordinateur.
+  - Sur un petit téléphone, l'inscription défilait de 49 px quand le mot de passe était bon et qu'un autre champ avait une erreur. Dans ce cas, les règles du mot de passe se replient : la coche suffit.
+- **Tests modifiés, parce que la demande a changé :**
+  - le test qui exigeait « visible de tous » et « jamais affiché » est remplacé par les tests du formulaire qui évolue ;
+  - la règle des 75 % de taille ne vise que les tablettes iPad.
+- **Vérifié :**
+  - 541 tests passent.
+  - Ordinateur (1440, 1536, 1920), téléphone et tablette en portrait identiques à la version en ligne, à 1/255 près sur le bord arrondi des boutons.
+  - Texte lisible pendant le survol (7 à 14,6:1).
+  - Aucun défilement sur l'inscription et la connexion, 15 tailles, 2 thèmes, dans tous leurs états.
+- **Limite :** sur les ordinateurs larges et peu hauts (1280 × 720, 1366 × 768), l'appareil photo et la voiture restent à 57–70 % : le mot prend toute la hauteur.
+- **Validé :** retouches acceptées sur captures (sauvegarde `f4787df`).

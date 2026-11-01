@@ -127,6 +127,17 @@ Remplace la carte flottante des maquettes `Main` et `AccueilMobile` :
 - **Erreurs :** sous le champ, avec une icône, et le bord du champ passe en couleur d'erreur (jamais la couleur seule).
 - **Logo (toutes les pages) :** jamais souligné. Avec une souris, il prend le verre du mot TROKÉO et un rayon le traverse une fois. Rien au toucher (`@media (hover: hover)`), pas de rayon si l'appareil demande moins de mouvement, jamais d'agrandissement (texte flou).
 
+## Survol des boutons et formulaire qui évolue (retouches après A6)
+- **Survol (souris et focus clavier) :** chaque bouton porte un remplissage replié à gauche, qui se déplie en 220 ms ; la flèche glisse de 4 px.
+  - Citron : un citron plus lumineux (`--citron-survol`).
+  - Contour et rond : citron en sombre, vert en clair (`--contour-remplissage`), texte encre ou blanc (`--contour-texte-survol`).
+  - Vert : encre (`--vert-survol`).
+  - À l'appui : `scale(0.97)`. Rien au toucher en dehors de l'appui ; couleur seule si le mouvement est réduit.
+- **Formulaire :**
+  - coche à droite du champ bon, et son bord prend la couleur « bon » (`--color-feuille-ok`) ;
+  - aide de l'email sur la ligne du libellé, en couleur « bon » à l'adresse de l'école ;
+  - bouton d'envoi éteint (surface de la feuille, texte de la feuille), puis allumé en citron et traversé une fois par un reflet.
+
 ## 3D (Three.js 0.186, morceau A2)
 - **Matériaux brillants** (`MeshPhysicalMaterial` avec vernis et irisation) et éclairage d'ambiance `RoomEnvironment`.
 - **Thème sombre :** corps nacrés `#F5F8F2`, accents sauge `#8FB592`, citron `#DDF450`, vert foncé `#24472F`, verre `#14281B`.
