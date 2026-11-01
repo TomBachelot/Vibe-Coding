@@ -1,0 +1,32 @@
+import { creerClientServeur } from "../../../lib/supabase/serveur";
+
+export type Annonce = {
+  id: string;
+  type: string;
+  categorie: string;
+  titre: string;
+  description: string;
+  statut: string;
+  cree_le: string;
+  profils: { prenom: string } | null;
+};
+export type Lecture = { statut: "ok"; annonce: Annonce } | { statut: "introuvable" } | { statut: "erreur" };
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// Seules les colonnes affichées, et le prénom de l'auteur (profil public) : jamais une coordonnée
+const COLONNES = "id, type, categorie, titre, description, statut, cree_le, profils(prenom)";
+
+// Lit une annonce telle que la RLS la montre au visiteur : ouverte pour tous, ou à son auteur dans tous les cas.
+// Rien de lisible (absente, supprimée, ou réservée à un autre) : « introuvable », sans dire pourquoi.
+export async function lireAnnonce(id: string): Promise<Lecture> {
+  if (!UUID.test(id)) return { statut: "introuvable" };
+  try {
+    const supabase = await creerClientServeur();
+    const { data, error } = await supabase.from("annonces").select(COLONNES).eq("id", id).maybeSingle();
+    if (error) return { statut: "erreur" };
+    if (!data) return { statut: "introuvable" };
+    return { statut: "ok", annonce: data as unknown as Annonce };
+  } catch {
+    return { statut: "erreur" };
+  }
+}

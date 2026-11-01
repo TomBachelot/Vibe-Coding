@@ -1,0 +1,75 @@
+// Règles du formulaire « Publier une annonce » (B2), les mêmes à l'écran (aide pendant la saisie) et sur le
+// serveur. La base applique les mêmes règles (migration *_annonces.sql, B1) : c'est elle qui protège ; un test
+// vérifie que l'appli et la base rendent le même verdict.
+import { CATEGORIES, DESCRIPTION_MAX, DESCRIPTION_MIN, TITRE_MAX, TITRE_MIN, TYPES_ANNONCE } from "./annonces";
+
+export type ChampsAnnonce = { type: string; categorie: string; titre: string; description: string };
+export type ErreursAnnonce = Partial<Record<keyof ChampsAnnonce, string>>;
+// État de l'écran, renvoyé par l'action serveur quand l'annonce n'est pas publiée (sinon : la fiche s'ouvre)
+export type EtatPublication = { statut: "saisie"; valeurs?: ChampsAnnonce; erreurs?: ErreursAnnonce; message?: string };
+
+export const MESSAGE_COORDONNEES = "Pas de coordonnées dans l’annonce (email, numéro, lien, @pseudo) : elles ne sont partagées qu’après ton accord.";
+
+// Longueur en caractères, comme la base (char_length) : un accent ou un emoji compte pour un
+export const longueur = (texte: string) => [...texte].length;
+
+// Mêmes motifs que public.contient_coordonnees (B1) : @pseudo ou email, numéro (9 chiffres ou plus, séparés au
+// plus par 2 espaces, points, tirets ou parenthèses), lien (http://, www., site.fr, site.xx/…)
+const MOTIFS_COORDONNEES = [
+  /@[\p{L}\p{N}_]/u,
+  /[0-9](?:[ .()-]{0,2}[0-9]){8,}/,
+  /(?:https?|ftp):\/\/|www\./i,
+  /[\p{L}\p{N}-]\.(?:com|fr|net|org|io|ee|ly|gg|tv|eu|info|xyz)(?![\p{L}\p{N}_])/iu,
+  /[\p{L}\p{N}-]\.\p{L}{2,6}\//u,
+];
+
+export function contientCoordonnees(texte: string): boolean {
+  return MOTIFS_COORDONNEES.some((motif) => motif.test(texte));
+}
+
+const texte = (v: unknown) => (typeof v === "string" ? v : "");
+const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+// Titre : une seule ligne, espaces en trop retirés. Description : retours à la ligne gardés (format Unix), aucun
+// autre caractère de contrôle. Les accents tapés en deux morceaux sont réunis (Unicode NFC) avant de compter.
+function nettoyerTitre(brut: unknown) {
+  return texte(brut).normalize("NFC").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function nettoyerDescription(brut: unknown) {
+  return texte(brut)
+    .normalize("NFC")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+    .trim();
+}
+
+function erreurLongueur(valeur: string, min: number, max: number, nom: string): string | undefined {
+  const n = longueur(valeur);
+  if (n < min) return `${nom} doit faire ${nombre(min)} caractères au moins (${nombre(n)} pour l’instant).`;
+  if (n > max) return `${nom} doit faire ${nombre(max)} caractères au plus (${nombre(n)} pour l’instant).`;
+}
+
+export function validerAnnonce(brut: { type: unknown; categorie: unknown; titre: unknown; description: unknown }) {
+  const valeurs: ChampsAnnonce = {
+    type: texte(brut.type),
+    categorie: texte(brut.categorie),
+    titre: nettoyerTitre(brut.titre),
+    description: nettoyerDescription(brut.description),
+  };
+  const erreurs: ErreursAnnonce = {};
+
+  if (!TYPES_ANNONCE.some((t) => t.id === valeurs.type)) erreurs.type = "Choisis « Je propose » ou « Je cherche ».";
+  if (!CATEGORIES.some((c) => c.id === valeurs.categorie)) erreurs.categorie = "Choisis une catégorie.";
+
+  if (!valeurs.titre) erreurs.titre = "Donne un titre à ton annonce.";
+  else erreurs.titre = erreurLongueur(valeurs.titre, TITRE_MIN, TITRE_MAX, "Ton titre") ?? (contientCoordonnees(valeurs.titre) ? MESSAGE_COORDONNEES : undefined);
+
+  if (!valeurs.description) erreurs.description = "Décris ton annonce.";
+  else
+    erreurs.description =
+      erreurLongueur(valeurs.description, DESCRIPTION_MIN, DESCRIPTION_MAX, "Ta description") ?? (contientCoordonnees(valeurs.description) ? MESSAGE_COORDONNEES : undefined);
+
+  for (const nom of Object.keys(erreurs) as (keyof ChampsAnnonce)[]) if (!erreurs[nom]) delete erreurs[nom];
+  return { valeurs, erreurs, valide: Object.keys(erreurs).length === 0 };
+}
