@@ -618,6 +618,61 @@
     color: var(--color-citron);
   }
 
+  /* Menu du compte (A6) : prénom dans l'en-tête sur ordinateur, « Se déconnecter » dans le panneau foncé */
+  .menu-compte > summary {
+    list-style: none;
+  }
+
+  .menu-compte > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .prenom-compte {
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .menu-panneau button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    color: var(--color-blanc);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .menu-panneau button:hover {
+    color: var(--color-citron);
+  }
+
+  .menu-prenom {
+    margin: 4px 14px 0;
+    padding: 8px 0;
+    border-top: 1px solid rgb(255 255 255 / 0.18);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--color-blanc);
+  }
+
+  /* Connexion : « Mot de passe oublié ? » sous le champ, à droite */
+  .lien-oubli {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-size: 14px;
+  }
+
   /* Bouton qui a l'allure d'un lien : il ouvre une fenêtre au lieu de changer de page */
   .lien-bouton {
     border: 0;

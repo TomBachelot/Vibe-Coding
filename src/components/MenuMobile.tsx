@@ -1,7 +1,11 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import type { Compte } from "../lib/compte";
+import { CompteMenuMobile } from "./MenuCompte";
 
 // Menu du téléphone : un <details> natif, utilisable au clavier et sans JavaScript.
-export default function MenuMobile() {
+// A6 : la dernière entrée suit le compte (« Se connecter », ou le prénom et « Se déconnecter »).
+export default function MenuMobile({ compte }: { compte?: Promise<Compte | null> }) {
   return (
     <details className="menu-mobile relative md:hidden">
       <summary className="btn-rond">
@@ -14,7 +18,13 @@ export default function MenuMobile() {
       <nav aria-label="Navigation principale" className="menu-panneau">
         <Link href="/annonces">Annonces</Link>
         <a href="#comment-ca-marche">Comment ça marche</a>
-        <Link href="/connexion">Se connecter</Link>
+        {compte ? (
+          <Suspense fallback={<Link href="/connexion">Se connecter</Link>}>
+            <CompteMenuMobile compte={compte} />
+          </Suspense>
+        ) : (
+          <Link href="/connexion">Se connecter</Link>
+        )}
       </nav>
     </details>
   );

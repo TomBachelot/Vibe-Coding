@@ -1,14 +1,19 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import BoutonPause from "../components/BoutonPause";
 import BoutonTheme from "../components/BoutonTheme";
 import Fond3D from "../components/Fond3D";
+import { CompteEntete, LienConnexion } from "../components/MenuCompte";
 import MenuMobile from "../components/MenuMobile";
 import ModaleEtapes from "../components/ModaleEtapes";
 import { ETAPES } from "../components/etapes";
+import { lireCompte } from "../lib/compte";
 
 // Accueil (maquettes design/maquettes/Main et AccueilMobile, et leurs versions …Clair).
 // A2 : objets 3D, reflet et bulles animés, bouton pause. A3 : thème clair et bouton soleil/lune.
+// A6 : le compte est lu au moment de la visite ; la page s'affiche d'abord avec « Se connecter », puis le prénom.
 export default function Home() {
+  const compte = lireCompte();
   return (
     <div className="flex flex-1 flex-col md:p-4">
       <div className="carte-accueil plein-ecran flex flex-1 flex-col px-5 pt-[18px] pb-2 md:px-[clamp(18px,3.5vw,44px)] md:pt-[26px] md:pb-3">
@@ -37,10 +42,10 @@ export default function Home() {
               (8 px d'écart : l'en-tête tient à 320 px sans toucher le logo) */}
           <div className="flex items-center justify-end gap-2 md:gap-3">
             <BoutonTheme />
-            <Link href="/connexion" className="btn btn-contour btn-petit hidden md:inline-flex">
-              Se connecter
-            </Link>
-            <MenuMobile />
+            <Suspense fallback={<LienConnexion />}>
+              <CompteEntete compte={compte} />
+            </Suspense>
+            <MenuMobile compte={compte} />
           </div>
         </header>
 
