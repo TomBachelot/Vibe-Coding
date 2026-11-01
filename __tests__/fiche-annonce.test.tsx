@@ -67,16 +67,19 @@ describe("lire une annonce dans la base", () => {
 });
 
 describe("fiche d'une annonce", () => {
-  test("titre d'onglet, cadre des écrans du compte, annonce lue dans un Suspense", () => {
+  test("titre d'onglet, cadre de l'appli (pleine largeur), annonce lue dans un Suspense", () => {
     expect(page.metadata.title).toBe("Annonce");
     const code = readFileSync(join(__dirname, "../src/app/annonces/[id]/page.tsx"), "utf8");
-    expect(code).toMatch(/<EcranCompte>/);
+    expect(code).toMatch(/<CadreAppli>/);
     expect(code).toMatch(/<Suspense/);
   });
 
   test("affiche type, catégorie, titre, description, auteur et date", async () => {
     await afficher();
-    expect(screen.getByText("Je cherche · Photo")).toBeDefined();
+    // Deux pastilles : le type et la catégorie (lues « Je cherche · Photo »)
+    const pastilles = document.querySelector(".pastilles-annonce")!;
+    expect(pastilles.textContent).toBe("Je cherche · Photo");
+    expect(screen.getByText("Je cherche").getAttribute("data-type")).toBe("cherche");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(ANNONCE.titre);
     expect(screen.getByText(/Je cherche un photographe pour le gala/).textContent).toBe(ANNONCE.description);
     expect(screen.getByText("Publiée par Léa le 1 novembre 2026")).toBeDefined();
@@ -89,9 +92,18 @@ describe("fiche d'une annonce", () => {
     expect(container.textContent).toContain("Soirée à l'École, « déjà » prévue !");
   });
 
-  test("juste après la publication : « Annonce publiée »", async () => {
-    await afficher(ID, { publiee: "1" });
+  test("juste après la publication : « Annonce publiée », en premier, avec une pluie de confettis décorative", async () => {
+    const { container } = render(await FicheAnnonce({ params: Promise.resolve({ id: ID }), searchParams: Promise.resolve({ publiee: "1" }) }));
     expect(screen.getByRole("status").textContent).toContain("Annonce publiée");
+    expect(container.querySelector("article")?.firstElementChild?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelectorAll(".confettis span").length).toBeGreaterThan(10);
+  });
+
+  test("la vignette porte l'objet de la catégorie (icône à plat tant que la 3D n'est pas prête), sur le fond de son type", async () => {
+    const { container } = render(await FicheAnnonce({ params: Promise.resolve({ id: ID }), searchParams: Promise.resolve({}) }));
+    expect(container.querySelector("article")?.getAttribute("data-type")).toBe("cherche");
+    expect(container.querySelector(".vignette-fiche svg[data-categorie='photo']")).not.toBeNull();
+    expect(container.querySelector(".vignette-fiche canvas")?.getAttribute("aria-hidden")).toBe("true");
   });
 
   test("sans ce retour, pas de message de publication", async () => {

@@ -8,5 +8,5 @@ import { publierAnnonce } from "./actions";
 export default async function AccesPublier() {
   const compte = await lireCompte();
   if (!compte) redirect(`/connexion?suite=${encodeURIComponent("/annonces/publier")}`);
-  return <FormulairePublier action={publierAnnonce} />;
+  return <FormulairePublier action={publierAnnonce} prenom={compte.prenom} />;
 }

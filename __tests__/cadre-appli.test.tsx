@@ -1,0 +1,61 @@
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
+
+// Le compte est simulé : on teste le cadre des écrans de l'appli (bandeau pleine largeur, navigation, feuille)
+vi.mock("../src/lib/compte", () => ({ lireCompte: async () => ({ prenom: "Léa" }) }));
+
+import CadreAppli from "../src/components/CadreAppli";
+
+afterEach(cleanup);
+
+async function rendre(props: Partial<React.ComponentProps<typeof CadreAppli>> = {}) {
+  let r!: ReturnType<typeof render>;
+  await act(async () => {
+    r = render(
+      <CadreAppli {...props}>
+        <p>contenu</p>
+      </CadreAppli>,
+    );
+  });
+  return r;
+}
+
+describe("cadre des écrans de l'appli", () => {
+  test("un bandeau sur toute la largeur (logo, navigation, soleil/lune, compte), puis le contenu sur la feuille", async () => {
+    const { container } = await rendre({ titre: "Publier une annonce", sousTitre: "Lance-toi.", actif: "publier" });
+    expect(screen.getByRole("link", { name: "Trokéo, accueil" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("heading", { level: 1, name: "Publier une annonce" })).toBeDefined();
+    expect(screen.getByText("Lance-toi.")).toBeDefined();
+    const feuille = container.querySelector("main.feuille")!;
+    expect(within(feuille as HTMLElement).getByText("contenu")).toBeDefined();
+    // Plus d'écran partagé : rien n'est rangé en deux colonnes égales
+    expect(container.innerHTML).not.toMatch(/grid-cols-2|panneau-inscription/);
+  });
+
+  test("la page active est signalée dans la navigation (aria-current), sur ordinateur comme sur téléphone", async () => {
+    await rendre({ actif: "publier" });
+    const liens = screen.getAllByRole("link", { name: "Publier une annonce" });
+    expect(liens.length).toBe(2);
+    expect(liens[0].getAttribute("aria-current")).toBe("page");
+    expect(screen.getAllByRole("link", { name: "Annonces" })[0].getAttribute("aria-current")).toBeNull();
+  });
+
+  test("le menu du téléphone mène à l'accueil, aux annonces, à la publication, et montre le compte", async () => {
+    const { container } = await rendre();
+    const menu = container.querySelector("details.menu-mobile nav")!;
+    expect([...menu.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/", "/annonces", "/annonces/publier"]);
+    expect(within(menu as HTMLElement).getByText("Léa")).toBeDefined();
+    expect(within(menu as HTMLElement).getByRole("button", { name: "Se déconnecter" })).toBeDefined();
+  });
+
+  test("sans titre (fiche), pas de grand titre dans le bandeau : le titre est celui de l'annonce", async () => {
+    await rendre();
+    expect(screen.queryByRole("heading", { level: 1 })).toBeNull();
+  });
+
+  test("décor 3D facultatif, décoratif et réservé à l'ordinateur", async () => {
+    const { container } = await rendre({ decor: [{ nom: "piece", x: 0, y: 0, taille: 0.5 }] });
+    const decor = container.querySelector(".decor-bandeau")!;
+    expect(decor.querySelector("canvas")?.getAttribute("aria-hidden")).toBe("true");
+  });
+});

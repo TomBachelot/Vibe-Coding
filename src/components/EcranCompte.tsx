@@ -1,13 +1,28 @@
 import Link from "next/link";
 import BoutonTheme from "./BoutonTheme";
 import { ETAPES } from "./etapes";
+import Objets3D from "./Objets3D";
+import type { ObjetPlace } from "./objets-noms";
 
-// Cadre des écrans du compte (activation…) : le même que l'inscription validée en A4. Toute la page, sans
-// défilement. Téléphone : la feuille descend jusqu'en bas, 16 px sous l'en-tête. Ordinateur : écran partagé,
-// panneau vert de l'accueil à gauche, contenu sur la feuille à droite.
+// Décor de l'ordinateur : un objet dans chaque coin et deux au milieu, loin du logo, du texte et de la feuille
+const DECOR: ObjetPlace[] = [
+  { nom: "piece", x: -0.9, y: -0.72, taille: 0.13 },
+  { nom: "voiture", x: -0.86, y: 0.5, taille: 0.1, angle: 0.5 },
+  { nom: "appareilPhoto", x: -0.04, y: -0.8, taille: 0.1, angle: 0.4 },
+  { nom: "cle", x: 0.02, y: 0.76, taille: 0.08, angle: -0.3 },
+  { nom: "bulle", x: 0.93, y: 0.62, taille: 0.09, angle: -0.2 },
+  { nom: "ordinateur", x: 0.92, y: -0.64, taille: 0.11, angle: -0.5 },
+];
+
+// Cadre des écrans du compte (activation…) : le même que l'inscription. Toute la page, sans défilement.
+// Téléphone (validé en A4) : la feuille descend jusqu'en bas, 16 px sous l'en-tête. Ordinateur : une seule scène
+// verte en verre sur toute la largeur, le rappel de Trokéo à gauche, la feuille posée à droite comme une carte,
+// et les objets 3D qui flottent autour.
 export default function EcranCompte({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative flex min-h-svh flex-1 flex-col md:grid md:grid-cols-2">
+    <div className="scene-compte relative flex min-h-svh flex-1 flex-col md:flex-row md:items-center md:justify-center md:gap-[clamp(32px,6vw,120px)] md:px-[clamp(28px,5vw,96px)] md:pt-[clamp(84px,12svh,120px)] md:pb-[clamp(28px,6svh,72px)]">
+      {/* Ordinateur : objets 3D qui flottent autour de la feuille (décor, jamais chargé sur téléphone) */}
+      <Objets3D objets={DECOR} className="decor-compte" media="(min-width: 48rem)" />
       <header className="entete-inscription grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-5 pt-[clamp(2px,calc(2svh-8px),8px)] pb-4 md:pointer-events-none md:absolute md:inset-x-0 md:top-0 md:z-10 md:flex md:justify-between md:px-[clamp(28px,4vw,64px)] md:pt-[clamp(12px,3svh,32px)]">
         <span aria-hidden="true" className="md:hidden" />
         <Link href="/" aria-label="Trokéo, accueil" className="logo lien pointer-events-auto inline-flex min-h-11 items-center">
@@ -18,12 +33,12 @@ export default function EcranCompte({ children }: { children: React.ReactNode })
         </div>
       </header>
 
-      <main className="feuille flex flex-1 flex-col rounded-b-none px-[22px] pt-[clamp(20px,4svh,36px)] pb-[clamp(16px,3svh,24px)] md:col-start-2 md:row-start-1 md:items-center md:justify-center md:rounded-none md:px-8 md:shadow-none md:pt-[clamp(64px,10svh,96px)] md:pb-[clamp(20px,6svh,96px)]">
+      <main className="feuille feuille-compte flex flex-1 flex-col rounded-b-none px-[22px] pt-[clamp(20px,4svh,36px)] pb-[clamp(16px,3svh,24px)] md:order-2 md:w-[min(480px,100%)] md:rounded-b-[var(--radius-feuille)] md:flex-none md:items-center md:justify-center md:px-10 md:py-[clamp(28px,5svh,48px)]">
         <div className="flex w-full flex-1 flex-col md:block md:max-w-[440px] md:flex-none">{children}</div>
       </main>
 
-      {/* Ordinateur seulement : le rappel de l'accueil (décor et texte, rien à cliquer) */}
-      <aside className="carte-accueil panneau-inscription hidden md:col-start-1 md:row-start-1 md:flex md:flex-col md:items-center md:justify-center md:gap-[2svh] md:rounded-none md:px-[clamp(28px,4vw,64px)] md:py-[clamp(64px,10svh,96px)] md:shadow-none">
+      {/* Ordinateur seulement : le rappel de l'accueil (texte, rien à cliquer), posé sur la scène verte */}
+      <aside className="panneau-inscription hidden md:order-1 md:flex md:max-w-[560px] md:flex-1 md:flex-col md:items-center md:justify-center md:gap-[2svh]">
         <div className="halo">
           <span aria-hidden="true" className="mot-geant mot-panneau">
             TROKÉO

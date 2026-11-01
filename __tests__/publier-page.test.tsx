@@ -34,10 +34,11 @@ const publier = async () => {
 };
 
 describe("accès à la page « Publier une annonce »", () => {
-  test("titre d'onglet, cadre des écrans du compte, compte lu dans un Suspense (au moment de la visite)", () => {
+  test("titre d'onglet, cadre de l'appli (pleine largeur, titre dans le bandeau), compte lu dans un Suspense", () => {
     expect(page.metadata.title).toBe("Publier une annonce");
     const code = readFileSync(join(__dirname, "../src/app/annonces/publier/page.tsx"), "utf8");
-    expect(code).toMatch(/<EcranCompte>/);
+    expect(code).toMatch(/<CadreAppli\s+titre="Publier une annonce"/);
+    expect(code).toMatch(/actif="publier"/);
     expect(code).toMatch(/<Suspense/);
     expect(code).toMatch(/<AccesPublier/);
   });
@@ -51,7 +52,9 @@ describe("accès à la page « Publier une annonce »", () => {
   test("avec un compte : le formulaire s'affiche", async () => {
     lireCompte.mockResolvedValue({ prenom: "Léa" });
     render(await AccesPublier());
-    expect(screen.getByRole("heading", { level: 1, name: "Publier une annonce" })).toBeDefined();
+    // Le titre de la page est dans le bandeau du cadre ; l'aperçu porte le prénom du compte
+    expect(screen.getByRole("button", { name: "Publier" })).toBeDefined();
+    expect(document.querySelector(".auteur-carte")?.textContent).toBe("LLéa");
     expect(redirect).not.toHaveBeenCalled();
   });
 });
@@ -198,6 +201,47 @@ describe("formulaire « Publier une annonce »", () => {
     expect(bouton.disabled).toBe(true);
     expect(screen.getByText("Publication de ton annonce en cours…")).toBeDefined();
     await act(async () => finir({ statut: "saisie" }));
+  });
+
+  test("chaque consigne n'est dite qu'une fois (les compteurs donnent les limites)", () => {
+    afficher();
+    expect(screen.getAllByText(/Pas de coordonnées/)).toHaveLength(1);
+    expect(screen.queryByText(/De 5 à 80 caractères|De 20 à 1 000 caractères/)).toBeNull();
+    expect(screen.getByText("0 / 80")).toBeDefined();
+    expect(screen.getByText("0 / 1 000")).toBeDefined();
+  });
+
+  test("aperçu en direct : la carte de l'annonce suit la saisie (masquée aux lecteurs d'écran, qui lisent les champs)", () => {
+    afficher();
+    const apercu = document.querySelector(".apercu") as HTMLElement;
+    expect(apercu.getAttribute("aria-hidden")).toBe("true");
+    expect(apercu.textContent).toContain("Ton titre apparaîtra ici");
+    fireEvent.click(screen.getByRole("radio", { name: "Je cherche" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Covoiturage" }));
+    fireEvent.change(titre(), { target: { value: "<script>alert(1)</script> Lyon 🚗" } });
+    fireEvent.change(description(), { target: { value: "Je cherche un covoit' pour Lyon vendredi soir." } });
+    expect(apercu.querySelector(".titre-carte")?.textContent).toBe("<script>alert(1)</script> Lyon 🚗");
+    expect(apercu.querySelector("script")).toBeNull();
+    expect(apercu.querySelector(".description-carte")?.textContent).toBe("Je cherche un covoit' pour Lyon vendredi soir.");
+    expect(apercu.querySelector(".pastille-type")?.textContent).toBe("Je cherche");
+    expect(apercu.querySelector(".pastille-categorie")?.textContent).toBe("Covoiturage");
+    expect(apercu.querySelector(".carte-annonce")?.getAttribute("data-type")).toBe("cherche");
+    // L'objet de la catégorie (ici la voiture), en icône à plat tant que la 3D n'est pas prête
+    expect(apercu.querySelector("svg[data-categorie='covoiturage']")).not.toBeNull();
+  });
+
+  test("progression : les 4 étapes se cochent, puis « Tout est bon »", () => {
+    afficher();
+    expect(screen.getByText("Encore 4 étapes avant de publier")).toBeDefined();
+    fireEvent.click(screen.getByRole("radio", { name: "Je propose" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Dev" }));
+    expect(screen.getByText("Encore 2 étapes avant de publier")).toBeDefined();
+    fireEvent.change(titre(), { target: { value: "Je code ton site vitrine" } });
+    fireEvent.change(description(), { target: { value: "Next.js et React, pour le site de ton asso." } });
+    expect(screen.getByText("Tout est bon : à toi de jouer !")).toBeDefined();
+    const etapes = screen.getByRole("list", { name: "Étapes de l’annonce" });
+    expect([...etapes.querySelectorAll("li")].map((li) => li.getAttribute("data-ok"))).toEqual(["true", "true", "true", "true"]);
+    expect(screen.getByRole("button", { name: "Publier" }).getAttribute("data-pret")).toBe("true");
   });
 
   test("un lien permet de renoncer et de revenir à l'accueil", () => {
