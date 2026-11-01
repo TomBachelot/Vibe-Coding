@@ -341,3 +341,30 @@ Petit lexique :
   - Aucun défilement sur l'inscription et la connexion, 15 tailles, 2 thèmes, dans tous leurs états.
 - **Limite :** sur les ordinateurs larges et peu hauts (1280 × 720, 1366 × 768), l'appareil photo et la voiture restent à 57–70 % : le mot prend toute la hauteur.
 - **Validé :** retouches acceptées sur captures (sauvegarde `f4787df`).
+
+### 17. Mot de passe oublié (A7)
+- **Quoi :**
+  - La page `/mot-de-passe-oublie` remplace sa page « Bientôt ». On y donne son adresse de l'école, et la réponse est toujours la même, que l'adresse ait un compte ou non.
+  - L'email « Ton nouveau mot de passe Trokéo », aux couleurs de Trokéo, part par Brevo. Son lien ouvre `/auth/nouveau-mot-de-passe` sur l'adresse du site.
+  - Rien ne change à l'ouverture du lien. Au clic sur « Enregistrer », Supabase vérifie le lien, puis le mot de passe est changé, avec les règles de l'inscription ; l'ancien est refusé.
+  - Ensuite, toutes les sessions sont fermées, et l'on revient à la connexion avec le message « Ton mot de passe est changé : connecte-toi avec le nouveau. ».
+  - Lien expiré ou déjà utilisé : « Ce lien ne marche plus », avec un champ pour en recevoir un nouveau.
+- **Pourquoi :** c'est le critère « le lien de mot de passe oublié ouvre l'adresse Vercel ». Les choix sont les mêmes qu'en A5 : un bouton contre les antivirus de messagerie, et la même réponse pour tout le monde.
+- **Problèmes rencontrés :**
+  - **Le modèle d'email n'était pas enregistré** dans Supabase : la saisie restait à l'écran comme un brouillon, sans clic sur « Save changes ». Les emails partaient bien par Brevo, mais avec le modèle par défaut, dont le lien ramenait à l'accueil. Les journaux de Brevo et de Supabase l'ont montré.
+  - **Réglage « Site URL » :** il pointait sur une autre adresse du projet Vercel. Tu l'as corrigé.
+  - **Le second essai affichait à tort « Ce lien ne marche plus » :**
+    - Le premier essai était refusé, car le mot de passe était identique à l'ancien. Le lien avait déjà servi à ce moment-là.
+    - Pour réessayer, je reconnaissais la session du lien à la mention « recovery ». Supabase écrit en réalité « otp » : les journaux de production le montrent.
+    - Le premier passage du lien pose maintenant une marque réservée au serveur, valable 15 minutes et liée à ce lien. Avec la session ouverte par le lien, elle permet de réessayer sans redemander d'email.
+  - **Ta demande :** après un changement réussi, retour à la connexion plutôt qu'à l'accueil.
+- **Tests modifiés, parce que la règle a changé :**
+  - les tests du nouvel essai décrivent le vrai comportement de Supabase (« otp ») et la marque du lien ;
+  - après un changement réussi, ils attendent le retour à la connexion, avec toutes les sessions fermées ;
+  - la page `/mot-de-passe-oublie` sort de la liste des pages « Bientôt ».
+- **Vérifié :**
+  - 581 tests passent.
+  - Ton parcours exact a été rejoué en local, avec un lien à usage unique et l'ancien mot de passe d'abord.
+  - Aucun défilement sur 150 cas, texte le moins contrasté à 5,3:1.
+  - En ligne, par toi : demande du lien, email Trokéo reçu par Brevo, mot de passe changé, sessions fermées, connexion avec le nouveau (journaux Supabase de 17 h 53).
+- **Validé :** A7 accepté en ligne (sauvegarde `c17cee7`).
