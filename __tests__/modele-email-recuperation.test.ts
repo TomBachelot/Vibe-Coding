@@ -16,7 +16,10 @@ describe("email « mot de passe oublié » (modèle Supabase)", () => {
 
   test("un seul lien, vers la page « Nouveau mot de passe » de l'adresse du site (jamais localhost)", () => {
     const liens = [...modele.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
-    expect(liens).toEqual(["{{ .SiteURL }}/auth/nouveau-mot-de-passe?token_hash={{ .TokenHash }}&type=recovery"]);
+    expect(liens).toEqual(["https://vibe-coding-virid-five.vercel.app/auth/nouveau-mot-de-passe?token_hash={{ .TokenHash }}&type=recovery"]);
+    // L'adresse officielle est écrite en dur : le réglage « Site URL » de Supabase, réécrit par l'intégration
+    // Vercel à chaque mise en ligne, n'a plus d'effet sur les liens
+    expect(modele).not.toContain("SiteURL");
     expect(modele).not.toMatch(/localhost|127\.0\.0\.1|http:\/\/|ConfirmationURL/);
   });
 
@@ -35,7 +38,7 @@ describe("email « mot de passe oublié » (modèle Supabase)", () => {
     const couleurs = new Set([...modele.matchAll(/#[0-9a-fA-F]{6}\b/g)].map((m) => m[0].toUpperCase()));
     const charteCouleurs = new Set([...charte.matchAll(/--color-[\w-]+:\s*(#[0-9a-fA-F]{6})/g)].map((m) => m[1].toUpperCase()));
     for (const c of couleurs) expect(charteCouleurs.has(c), c).toBe(true);
-    const bouton = modele.match(/<a [^>]*href="\{\{ \.SiteURL \}\}[^"]*"[^>]*>/)?.[0] ?? "";
+    const bouton = modele.match(/<a [^>]*href="https:\/\/vibe-coding-virid-five\.vercel\.app[^"]*"[^>]*>/)?.[0] ?? "";
     expect(bouton).toMatch(/background(-color)?:\s*#DDF450/i);
     expect(bouton).toMatch(/color:\s*#13231A/i);
     expect(modele).toMatch(/<meta name="color-scheme" content="dark"/);

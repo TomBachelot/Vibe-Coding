@@ -16,7 +16,10 @@ describe("email d'activation (modèle Supabase)", () => {
 
   test("un seul lien, vers la page « Activer mon compte » de l'adresse du site (jamais localhost)", () => {
     const liens = [...modele.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
-    expect(liens).toEqual(["{{ .SiteURL }}/auth/confirmer?token_hash={{ .TokenHash }}&type=email"]);
+    expect(liens).toEqual(["https://vibe-coding-virid-five.vercel.app/auth/confirmer?token_hash={{ .TokenHash }}&type=email"]);
+    // L'adresse officielle est écrite en dur : le réglage « Site URL » de Supabase, réécrit par l'intégration
+    // Vercel à chaque mise en ligne, n'a plus d'effet sur les liens
+    expect(modele).not.toContain("SiteURL");
     expect(modele).not.toMatch(/localhost|127\.0\.0\.1|http:\/\//);
     // Le lien de Supabase s'activerait à la simple ouverture (antivirus de messagerie) : il n'est pas utilisé
     expect(modele).not.toContain("ConfirmationURL");
@@ -43,7 +46,7 @@ describe("email d'activation (modèle Supabase)", () => {
   test("thème sombre de l'accueil : fond vert nuit, logo TROKÉO, bouton citron au texte encre", () => {
     expect(modele).toMatch(/bgcolor="#0F1F16"/i);
     expect(modele).toContain("TROKÉO");
-    const bouton = modele.match(/<a [^>]*href="\{\{ \.SiteURL \}\}[^"]*"[^>]*>/)?.[0] ?? "";
+    const bouton = modele.match(/<a [^>]*href="https:\/\/vibe-coding-virid-five\.vercel\.app[^"]*"[^>]*>/)?.[0] ?? "";
     expect(bouton).toMatch(/background(-color)?:\s*#DDF450/i);
     expect(bouton).toMatch(/color:\s*#13231A/i);
     // Les messageries qui inversent les couleurs sont prévenues que l'email est déjà sombre
