@@ -294,6 +294,9 @@ Petit lexique :
   - Aucun défilement sur 60 cas, texte le moins contrasté à 5,3:1, et la page n'est jamais indexée par les moteurs de recherche.
   - Côté Brevo, lu avec le connecteur : relais SMTP actif, expéditeur « Trokéo » actif.
 - **Reste à faire :** l'essai réel avec une nouvelle adresse `@mail-esd.com`. A5 sera validé après cet essai, avant A8.
+- **Validé (1ᵉʳ novembre), sur ta décision, sans cet essai :**
+  - **Prouvé en ligne :** l'envoi par Brevo (5 emails délivrés), les modèles Trokéo de Supabase et les liens vers l'adresse officielle, le tout avec le mot de passe oublié (A7), qui utilise le même mécanisme de lien vérifié au clic.
+  - **Pas encore vu en ligne :** l'email « Active ton compte Trokéo » et la page « Activer mon compte ». Ton compte date du 28 octobre, avant A5. On les verra à la première vraie inscription.
 
 ### 15. Connexion, déconnexion, reconnexion (A6)
 - **Quoi :**
@@ -380,3 +383,6 @@ Petit lexique :
   - chaque test repart d'une base neuve.
 - **À savoir :** la démo en direct (I3) demandera quand même deux comptes en ligne, et le critère « compte actif seulement après le clic » d'A5 attend toujours une inscription réelle.
 - **Validé :** A8 accepté (comptes simulés, ta décision).
+
+### Bilan du lot A
+Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails par Brevo (A5), connexion (A6), mot de passe oublié (A7) et comptes de test simulés (A8). Seul point jamais vu en ligne : l'email d'activation (voir l'étape 14).
