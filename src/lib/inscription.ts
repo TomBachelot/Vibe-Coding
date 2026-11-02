@@ -13,7 +13,9 @@ export const PRENOM_MAX = 40;
 export const EMAIL_MAX = 254; // RFC 5321
 // Inscription réservée aux élèves de l'école. La base applique la même règle (migration *_inscription_ecole.sql).
 export const DOMAINE_ECOLE = "mail-esd.com";
-export const MESSAGE_ECOLE = `Utilise ton adresse de l’école, en @${DOMAINE_ECOLE}.`;
+// Les deux adresses de l'école (la base applique la même liste : migration *_domaine_mail_esp.sql)
+export const DOMAINES_ECOLE = [DOMAINE_ECOLE, "mail-esp.com"] as const;
+export const MESSAGE_ECOLE = `Utilise ton adresse de l’école, en @${DOMAINES_ECOLE[0]} ou @${DOMAINES_ECOLE[1]}.`;
 export const MOT_DE_PASSE_MIN = 12;
 export const MOT_DE_PASSE_MAX_OCTETS = 72; // bcrypt, utilisé par Supabase, ignore la suite
 // Les caractères spéciaux reconnus par Supabase Auth (documentation « Password security »)
@@ -47,7 +49,7 @@ function erreurAdresse(email: string): string | undefined {
   if (email.length > EMAIL_MAX) return `Ton email doit faire ${EMAIL_MAX} caractères au plus.`;
   if (!EMAIL.test(email)) return `Cet email n’est pas valide, par exemple prenom@${DOMAINE_ECOLE}.`;
   // Domaine exact, après le seul @ : ni sous-domaine, ni adresse piège (…@mail-esd.com.pirate.fr)
-  if (email.split("@")[1] !== DOMAINE_ECOLE) return MESSAGE_ECOLE;
+  if (!(DOMAINES_ECOLE as readonly string[]).includes(email.split("@")[1])) return MESSAGE_ECOLE;
 }
 
 export function validerEmail(brut: unknown): { email: string; erreur?: string } {
@@ -91,8 +93,9 @@ export function aideEmail(brut: string): { texte: string; ok: boolean } {
   const email = brut.trim().toLowerCase();
   if (!email) return { texte: "", ok: false };
   if (!erreurAdresse(email)) return { texte: "Adresse de l’école", ok: true };
-  if (!email.includes("@")) return { texte: `Ajoute @${DOMAINE_ECOLE}`, ok: false };
+  if (!email.includes("@")) return { texte: `Ajoute @${DOMAINES_ECOLE[0]} ou @${DOMAINES_ECOLE[1]}`, ok: false };
   const domaine = email.slice(email.lastIndexOf("@") + 1);
-  if (DOMAINE_ECOLE.startsWith(domaine)) return { texte: `Continue : @${DOMAINE_ECOLE}`, ok: false };
-  return { texte: `Seulement les adresses @${DOMAINE_ECOLE}`, ok: false };
+  const possibles = DOMAINES_ECOLE.filter((d) => d.startsWith(domaine));
+  if (possibles.length) return { texte: `Continue : ${possibles.map((d) => `@${d}`).join(" ou ")}`, ok: false };
+  return { texte: `Seulement les adresses @${DOMAINES_ECOLE[0]} et @${DOMAINES_ECOLE[1]}`, ok: false };
 }

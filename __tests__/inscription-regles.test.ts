@@ -103,7 +103,7 @@ describe("règles de l'inscription (écran et serveur)", () => {
     test.each(["lea@gmail.com", "lea@exemple.fr", "lea@mail-esd.fr", "lea@etu.mail-esd.com", "lea@mail-esd.com.pirate.fr", "lea@pirate-mail-esd.com", "lea@mailesd.com"])(
       "« %s » est refusé : l'inscription est réservée aux adresses de l'école",
       (email) => {
-        expect(erreurs({ email }).email).toBe("Utilise ton adresse de l’école, en @mail-esd.com.");
+        expect(erreurs({ email }).email).toBe("Utilise ton adresse de l’école, en @mail-esd.com ou @mail-esp.com.");
       },
     );
 
@@ -146,11 +146,11 @@ describe("règles de l'inscription (écran et serveur)", () => {
 describe("aide de l'email pendant la saisie", () => {
   test.each([
     ["", { texte: "", ok: false }],
-    ["lea", { texte: "Ajoute @mail-esd.com", ok: false }],
-    ["lea@", { texte: "Continue : @mail-esd.com", ok: false }],
-    ["Lea@Mail-E", { texte: "Continue : @mail-esd.com", ok: false }],
-    ["lea@gmail.com", { texte: "Seulement les adresses @mail-esd.com", ok: false }],
-    ["lea@mail-esd.com.pirate.fr", { texte: "Seulement les adresses @mail-esd.com", ok: false }],
+    ["lea", { texte: "Ajoute @mail-esd.com ou @mail-esp.com", ok: false }],
+    ["lea@", { texte: "Continue : @mail-esd.com ou @mail-esp.com", ok: false }],
+    ["Lea@Mail-E", { texte: "Continue : @mail-esd.com ou @mail-esp.com", ok: false }],
+    ["lea@gmail.com", { texte: "Seulement les adresses @mail-esd.com et @mail-esp.com", ok: false }],
+    ["lea@mail-esd.com.pirate.fr", { texte: "Seulement les adresses @mail-esd.com et @mail-esp.com", ok: false }],
     [" Lea@mail-esd.com ", { texte: "Adresse de l’école", ok: true }],
   ])("« %s »", (email, attendu) => {
     expect(aideEmail(email)).toEqual(attendu);

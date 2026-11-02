@@ -47,14 +47,14 @@ describe("action serveur d'inscription", () => {
   test("une adresse hors de l'école n'est jamais envoyée à Supabase", async () => {
     const etat = await sInscrire({ statut: "saisie" }, formulaire({ ...valide, email: "lea@gmail.com" }));
     expect(signUp).not.toHaveBeenCalled();
-    expect(etat.statut === "saisie" && etat.erreurs?.email).toBe("Utilise ton adresse de l’école, en @mail-esd.com.");
+    expect(etat.statut === "saisie" && etat.erreurs?.email).toBe("Utilise ton adresse de l’école, en @mail-esd.com ou @mail-esp.com.");
   });
 
   test("si la base refuse l'adresse (crochet d'inscription), le message de l'école s'affiche sous le champ", async () => {
-    const refus = Object.assign(new Error("Inscription réservée aux adresses @mail-esd.com."), { name: "AuthApiError", status: 403, __isAuthError: true });
+    const refus = Object.assign(new Error("Inscription réservée aux adresses @mail-esd.com et @mail-esp.com."), { name: "AuthApiError", status: 403, __isAuthError: true });
     signUp.mockResolvedValue({ data: { user: null, session: null }, error: refus });
     const etat = await sInscrire({ statut: "saisie" }, formulaire(valide));
-    expect(etat.statut === "saisie" && etat.erreurs?.email).toBe("Utilise ton adresse de l’école, en @mail-esd.com.");
+    expect(etat.statut === "saisie" && etat.erreurs?.email).toBe("Utilise ton adresse de l’école, en @mail-esd.com ou @mail-esp.com.");
   });
 
   test("avant Brevo, une adresse hors de l'équipe Supabase reçoit un message clair", async () => {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef } from "react";
-import { DOMAINE_ECOLE } from "../../../lib/inscription";
+import { DOMAINES_ECOLE } from "../../../lib/inscription";
 import { MESSAGE_RESEAU, type EtatActivation, type EtatRenvoi } from "../../../lib/activation";
 
 type Activer = (etat: EtatActivation, donnees: FormData) => Promise<EtatActivation>;
@@ -109,7 +109,7 @@ function Renvoi({ titre, renvoyer }: { titre: React.RefObject<HTMLHeadingElement
             Email
           </label>
           <p id={`${id}-email-aide`} className="aide-champ">
-            ton adresse @{DOMAINE_ECOLE}
+            ton adresse @{DOMAINES_ECOLE[0]} ou @{DOMAINES_ECOLE[1]}
           </p>
         </div>
         <input

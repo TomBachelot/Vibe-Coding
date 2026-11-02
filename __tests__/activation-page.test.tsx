@@ -96,7 +96,7 @@ describe("page « Activer mon compte »", () => {
   });
 
   test("renvoi : l'adresse refusée s'affiche sous le champ, reliée à lui", async () => {
-    const renvoyer = vi.fn<Renvoyer>(async () => ({ statut: "saisie", email: "lea@gmail.com", erreur: "Utilise ton adresse de l’école, en @mail-esd.com." }));
+    const renvoyer = vi.fn<Renvoyer>(async () => ({ statut: "saisie", email: "lea@gmail.com", erreur: "Utilise ton adresse de l’école, en @mail-esd.com ou @mail-esp.com." }));
     afficher(null, vi.fn(), renvoyer);
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "lea@gmail.com" } });
     await act(async () => {

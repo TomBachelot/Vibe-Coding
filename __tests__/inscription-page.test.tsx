@@ -114,11 +114,11 @@ describe("page d'inscription", () => {
     expect(aide().textContent).toBe("");
     expect(aide().getAttribute("aria-live")).toBe("polite");
     fireEvent.change(email, { target: { value: "lea" } });
-    expect(aide().textContent).toBe("Ajoute @mail-esd.com");
+    expect(aide().textContent).toBe("Ajoute @mail-esd.com ou @mail-esp.com");
     fireEvent.change(email, { target: { value: "lea@mail-e" } });
-    expect(aide().textContent).toBe("Continue : @mail-esd.com");
+    expect(aide().textContent).toBe("Continue : @mail-esd.com ou @mail-esp.com");
     fireEvent.change(email, { target: { value: "lea@gmail.com" } });
-    expect(aide().textContent).toBe("Seulement les adresses @mail-esd.com");
+    expect(aide().textContent).toBe("Seulement les adresses @mail-esd.com et @mail-esp.com");
     fireEvent.change(email, { target: { value: "lea@mail-esd.com" } });
     expect(aide().textContent).toBe("Adresse de l’école");
     expect(aide().getAttribute("data-ok")).toBe("true");

@@ -70,7 +70,7 @@ describe("renvoyer l'email d'activation", () => {
     expect(await renvoyerEmail({ statut: "saisie" }, formulaire({ email: "lea@mail-esd.com" }))).toEqual({ statut: "envoye", message: MESSAGE_RENVOI });
   });
 
-  test.each([["", "Indique ton email."], ["lea@gmail.com", "Utilise ton adresse de l’école, en @mail-esd.com."]])(
+  test.each([["", "Indique ton email."], ["lea@gmail.com", "Utilise ton adresse de l’école, en @mail-esd.com ou @mail-esp.com."]])(
     "« %s » est refusé avant tout appel à Supabase",
     async (email, erreur) => {
       const etat = await renvoyerEmail({ statut: "saisie" }, formulaire({ email }));

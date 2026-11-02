@@ -40,7 +40,7 @@ describe("migration : inscription réservée aux adresses de l'école (base de d
     "lea @mail-esd.com",
     "",
   ])("« %s » est refusée, avec un message et le code 403", async (email) => {
-    expect(await verifier(email)).toEqual({ error: { http_code: 403, message: "Inscription réservée aux adresses @mail-esd.com." } });
+    expect(await verifier(email)).toEqual({ error: { http_code: 403, message: "Inscription réservée aux adresses @mail-esd.com et @mail-esp.com." } });
   });
 
   test("sans adresse du tout (autre moyen d'inscription), le compte est refusé", async () => {
@@ -88,7 +88,7 @@ describe("migration : la base elle-même refuse tout compte hors de l'école (d�
     "« %s » ne peut pas créer de compte, même en écrivant directement dans la base",
     async (email) => {
       const avant = await comptes();
-      await expect(inscrire(b, email, { prenom: "Pirate" })).rejects.toThrow("Inscription réservée aux adresses @mail-esd.com.");
+      await expect(inscrire(b, email, { prenom: "Pirate" })).rejects.toThrow("Inscription réservée aux adresses @mail-esd.com et @mail-esp.com.");
       expect(await comptes()).toBe(avant);
       expect((await b.query("select count(*)::int as n from public.profils where prenom = 'Pirate'")).rows).toEqual([{ n: 0 }]);
     },

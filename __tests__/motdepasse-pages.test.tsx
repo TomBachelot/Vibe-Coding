@@ -50,7 +50,7 @@ describe("page « Mot de passe oublié »", () => {
   });
 
   test("adresse refusée : message sous le champ, relié à lui, curseur dessus", async () => {
-    render(<DemandeLien demander={async () => ({ statut: "saisie", email: "lea@gmail.com", erreur: "Utilise ton adresse de l’école, en @mail-esd.com." })} />);
+    render(<DemandeLien demander={async () => ({ statut: "saisie", email: "lea@gmail.com", erreur: "Utilise ton adresse de l’école, en @mail-esd.com ou @mail-esp.com." })} />);
     await soumettre("Recevoir le lien");
     const email = screen.getByLabelText("Email");
     expect(email.getAttribute("aria-invalid")).toBe("true");
