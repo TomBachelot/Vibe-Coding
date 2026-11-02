@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 
 // Le compte est simulé : on teste le cadre des écrans de l'appli (bandeau pleine largeur, navigation, feuille)
@@ -65,5 +67,16 @@ describe("cadre des écrans de l'appli", () => {
     const { container } = await rendre({ decor: [{ nom: "piece", x: 0, y: 0, taille: 0.5 }] });
     const decor = container.querySelector(".decor-bandeau")!;
     expect(decor.querySelector("canvas")?.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+describe("transitions entre écrans", () => {
+  test("le contenu de la page glisse à l'entrée et à la sortie (ViewTransition), rien pour une simple mise à jour, mouvement réduit respecté", () => {
+    const code = readFileSync(join(__dirname, "../src/components/CadreAppli.tsx"), "utf8");
+    expect(code).toMatch(/<ViewTransition enter="glisse-entree" exit="glisse-sortie" default="none">/);
+    const charte = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
+    expect(charte).toMatch(/::view-transition-new\(\.glisse-entree\)/);
+    expect(charte).toMatch(/::view-transition-old\(\.glisse-sortie\)/);
+    expect(charte).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*::view-transition-new\(\*\)[\s\S]*animation: none !important/);
   });
 });

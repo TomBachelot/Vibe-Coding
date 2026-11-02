@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { lireCompte } from "../lib/compte";
 import BoutonTheme from "./BoutonTheme";
 import { CompteEntete, LienConnexion } from "./MenuCompte";
@@ -94,7 +94,11 @@ export default function CadreAppli({ titre, sousTitre, actif, action, decor, chi
         ) : null}
       </div>
       <main className="feuille feuille-appli">
-        <div className="conteneur-appli">{children}</div>
+        {/* Changement d'écran : l'ancien contenu s'efface vers le haut, le nouveau monte (React ViewTransition,
+            sans effet si le navigateur ne sait pas faire ou si le mouvement est réduit) */}
+        <ViewTransition enter="glisse-entree" exit="glisse-sortie" default="none">
+          <div className="conteneur-appli">{children}</div>
+        </ViewTransition>
       </main>
       {/* Téléphone : barre de navigation en bas de l'écran, à portée du pouce */}
       <nav aria-label="Navigation de l’appli" className="barre-bas">
