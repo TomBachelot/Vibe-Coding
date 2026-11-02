@@ -1,0 +1,33 @@
+import type { Filtres } from "../../lib/filtres";
+import { creerClientServeur } from "../../lib/supabase/serveur";
+
+export type CarteAnnonce = {
+  id: string;
+  type: string;
+  categorie: string;
+  titre: string;
+  description: string;
+  cree_le: string;
+  profils: { prenom: string } | null;
+};
+export type LectureListe = { statut: "ok"; annonces: CarteAnnonce[] } | { statut: "erreur" };
+
+export const LIMITE_LISTE = 60;
+// Colonnes affichées sur les cartes, et le prénom de l'auteur (profil public) : jamais une coordonnée
+export const COLONNES_LISTE = "id, type, categorie, titre, description, cree_le, profils(prenom)";
+
+// Les annonces ouvertes, les plus récentes d'abord (B3), filtrées par type et catégorie (B4). Le filtre
+// « ouverte » est explicite : l'auteur, qui voit aussi ses annonces pourvues (RLS), ne les retrouve pas ici.
+export async function lireAnnonces(filtres: Filtres): Promise<LectureListe> {
+  try {
+    const supabase = await creerClientServeur();
+    let requete = supabase.from("annonces").select(COLONNES_LISTE).eq("statut", "ouverte");
+    if (filtres.type) requete = requete.eq("type", filtres.type);
+    if (filtres.categorie) requete = requete.eq("categorie", filtres.categorie);
+    const { data, error } = await requete.order("cree_le", { ascending: false }).limit(LIMITE_LISTE);
+    if (error || !data) return { statut: "erreur" };
+    return { statut: "ok", annonces: data as unknown as CarteAnnonce[] };
+  } catch {
+    return { statut: "erreur" };
+  }
+}
