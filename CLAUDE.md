@@ -9,12 +9,12 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 - **Stack :** Next.js 16 (TypeScript, Tailwind, Vitest) · GitHub (`main`) · Vercel · Supabase (base, Auth, Storage, Realtime) · API Anthropic (modèle Haiku) · Brevo (emails d'Auth, offre gratuite) · Vercel Web Analytics.
 - **Adresse :** https://vibe-coding-virid-five.vercel.app — interface en français, pas de domaine payant.
 
-## Méthode (obligatoire pour chaque fonctionnalité)
-1. Propose un plan de 5 à 8 étapes, chacune avec son moyen de vérification. Attends ma validation : valider une étape du plan vaut accord pour sa mise en ligne.
-2. Écris le test d'abord, puis le code jusqu'à ce qu'il passe. Ne modifie jamais un test pour le faire passer.
-3. Lance tests et build, montre-moi le résultat, puis sauvegarde sur `main`.
-4. Vérifie en ligne : sur téléphone, avec un 2e compte, avec une saisie bizarre.
-5. Explique ce que tu as changé et pourquoi dans `JOURNAL.md`, rangé par séance du cours. N'y note que les étapes qui font avancer l'appli (mise en ligne, fonctionnalités, sécurité, IA), jamais le rangement ni l'organisation du projet. Ajoute tout choix structurant dans `DECISIONS.md`.
+## Méthode (obligatoire pour chaque passe de travail)
+1. Au début de chaque passe (en ce moment : tout un palier d'un coup), annonce un plan court et pose en un seul QCM les questions qui bloquent. Ensuite, construis toute la passe sans t'arrêter, sauf cas risqué (voir `.claude/rules/garde-fous.md`).
+2. Écris d'abord les tests de sécurité et de règles (RLS, règles d'or, Intrus, limites), puis le code jusqu'à ce qu'ils passent. Ne modifie jamais un test de sécurité pour le faire passer. Pas de preuves au pixel près, sauf pour l'accueil validé.
+3. Lance tests et build, puis sauvegarde sur `main` et mets en ligne. Montre-moi le résultat à la fin de la passe.
+4. À la fin de la passe, donne-moi une checklist à vérifier en ligne (ordinateur et téléphone, 2e compte, saisie bizarre) ; je valide la passe entière.
+5. À la fin de la passe, explique ce que tu as changé et pourquoi dans `JOURNAL.md`, rangé par séance du cours. N'y note que les étapes qui font avancer l'appli (mise en ligne, fonctionnalités, sécurité, IA), jamais le rangement ni l'organisation du projet. Ajoute tout choix structurant dans `DECISIONS.md`.
 6. Après 2 corrections ratées, reviens à la dernière version qui marchait et propose une autre approche.
 7. Si on bloque plus de 20 minutes, prépare-moi le message pour le mur des blocages : ce que j'ai fait, ce que j'attendais, ce qui s'est passé, l'erreur complète.
 - Tu écris et testes tout le code : je ne code pas sur mon ordinateur. Tout se fait sur `main`.
@@ -118,8 +118,13 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 - Aucune clé (`sk-ant`, `service_role`, clé Brevo) ni dans le dépôt, historique compris, ni dans les fichiers JavaScript du site en ligne.
 - Un appel quotidien automatique garde le projet Supabase actif.
 
+## Direction artistique
+- L'accueil validé donne l'ADN : verre vert d'eau, objets 3D nacrés, citron, vert profond, Barlow Condensed et Inter Tight.
+- Tous les autres écrans sont libres et ambitieux : animations, 3D, transitions, micro-interactions, effets « waouh », sans se limiter aux maquettes de `design/maquettes/`.
+- Toujours gardés : contraste 4,5:1, clavier, mouvement réduit respecté, 375 px sans défilement horizontal, chargement rapide (effets lourds chargés à part, version de secours).
+
 ## Ordre de construction (un lot ne s'ouvre que si le précédent tourne en ligne)
-Chaque lot est découpé en petits morceaux (A1, A2…). On construit **un seul morceau à la fois**, à fond : il est testé, mis en ligne et validé par moi (écran, téléphone, comptes de test) avant de passer au suivant. Une conversation par lot.
+Chaque lot est découpé en morceaux (A1, A2…), qui servent de liste de contrôle. On avance **par paliers entiers** (palier 1 = lots B et C d'un coup), testés et mis en ligne, puis validés par moi en une fois.
 
 **Lot A (séance 2) : charte, accueil, comptes**
 - A1 Charte (un seul fichier : couleurs, polices, boutons) + nouvelle page d'accueil en thème sombre, sans 3D (remplace l'accueil validé : accord à redemander).
@@ -205,7 +210,7 @@ En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On
 - Jamais de modification directe de la base : chaque changement est un fichier dans `supabase/migrations/`, sauvegardé sur `main`. Réglages Auth, SMTP, Storage, tâches planifiées et visibilité du dépôt : demandés à part.
 - Jamais de coordonnées dans les annonces, les photos, le profil public ou ce qui est envoyé à l'IA ; jamais de protection seulement à l'écran.
 - Jamais de contenu d'exemple sans l'étiquette « Exemple » ; jamais de faux avis.
-- Jamais de nouvelle dépendance sans me le demander.
+- Jamais de nouvelle dépendance sans me le demander, sauf les bibliothèques d'animation, de 3D et d'interface (ajoutées librement, annoncées, chargées à part).
 
 ## Démo (3 min, sur l'appli en ligne, en direct)
 Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA de rédaction → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, coordonnées visibles → conversation → avis.
