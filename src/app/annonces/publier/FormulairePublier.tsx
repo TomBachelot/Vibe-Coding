@@ -26,8 +26,19 @@ const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 // direct de l'annonce, avec l'objet 3D de sa catégorie, et la progression jusqu'au bouton « Publier ».
 // Comme l'inscription : libellé visible pour chaque champ, messages en français sous le champ (reliés pour les
 // lecteurs d'écran), erreur en quittant le champ ou à l'envoi, jamais pendant la frappe, curseur sur la première.
-export default function FormulairePublier({ action, prenom = "Toi" }: { action: Action; prenom?: string }) {
-  const [saisie, setSaisie] = useState<ChampsAnnonce>(VIDE);
+type Props = {
+  action: Action;
+  prenom?: string;
+  // Modifier une annonce (B5) : champs pré-remplis, identifiant caché, autres libellés
+  initial?: ChampsAnnonce;
+  annonce?: string;
+  bouton?: string;
+  enCoursTexte?: string;
+  annuler?: string;
+};
+
+export default function FormulairePublier({ action, prenom = "Toi", initial, annonce, bouton = "Publier", enCoursTexte = "Publication…", annuler = "/" }: Props) {
+  const [saisie, setSaisie] = useState<ChampsAnnonce>(initial ?? VIDE);
   const [quittes, setQuittes] = useState<Set<Champ>>(new Set());
   const [modifies, setModifies] = useState<Set<Champ>>(new Set());
   const [etat, envoyer, enCours] = useActionState<EtatPublication, FormData>(
@@ -137,6 +148,7 @@ export default function FormulairePublier({ action, prenom = "Toi" }: { action: 
       noValidate
       className="publier-grille"
     >
+      {annonce ? <input type="hidden" name="annonce" value={annonce} /> : null}
       <div className="publier-champs">
         {etat.message ? (
           <p role="alert" className="message-erreur">
@@ -240,7 +252,7 @@ export default function FormulairePublier({ action, prenom = "Toi" }: { action: 
         </noscript>
         {/* S'allume quand tout est bon ; avant, il reste cliquable pour afficher les erreurs */}
         <button type="submit" disabled={enCours} data-pret={verifie.valide} className="btn btn-citron w-full">
-          {enCours ? "Publication…" : "Publier"}
+          {enCours ? enCoursTexte : bouton}
           {enCours ? null : (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14" />
@@ -251,7 +263,7 @@ export default function FormulairePublier({ action, prenom = "Toi" }: { action: 
         <p aria-live="polite" className="sr-only">
           {enCours ? "Publication de ton annonce en cours…" : ""}
         </p>
-        <Link href="/" className="lien-feuille self-center">
+        <Link href={annuler} className="lien-feuille self-center">
           Annuler
         </Link>
       </div>

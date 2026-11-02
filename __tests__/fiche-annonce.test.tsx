@@ -25,6 +25,7 @@ const ANNONCE = {
   description: "Je cherche un photographe pour le gala de mon asso.\nSoirée à l'École, « déjà » prévue !",
   statut: "ouverte",
   cree_le: "2026-11-01T18:30:00+00:00",
+  auteur: "11111111-1111-4111-8111-111111111111",
   profils: { prenom: "Léa" },
 };
 
@@ -43,8 +44,9 @@ describe("lire une annonce dans la base", () => {
     expect(await lireAnnonce(ID)).toEqual({ statut: "ok", annonce: ANNONCE });
     expect(from).toHaveBeenCalledWith("annonces");
     const colonnes = select.mock.calls[0][0];
-    expect(colonnes).toBe("id, type, categorie, titre, description, statut, cree_le, profils(prenom)");
-    expect(colonnes).not.toMatch(/email|telephone|auteur/);
+    // L'identifiant de l'auteur sert à lui montrer ses actions (B5, B6) ; ce n'est pas une coordonnée
+    expect(colonnes).toBe("id, type, categorie, titre, description, statut, cree_le, auteur, profils(prenom)");
+    expect(colonnes).not.toMatch(/email|telephone|coordonnees/);
     expect(eq).toHaveBeenCalledWith("id", ID);
   });
 

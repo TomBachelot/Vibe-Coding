@@ -8,13 +8,15 @@ export type Annonce = {
   description: string;
   statut: string;
   cree_le: string;
+  auteur: string;
   profils: { prenom: string } | null;
 };
 export type Lecture = { statut: "ok"; annonce: Annonce } | { statut: "introuvable" } | { statut: "erreur" };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-// Seules les colonnes affichées, et le prénom de l'auteur (profil public) : jamais une coordonnée
-const COLONNES = "id, type, categorie, titre, description, statut, cree_le, profils(prenom)";
+// Seules les colonnes affichées, l'identifiant de l'auteur (pour lui montrer ses actions) et son prénom (profil
+// public) : jamais une coordonnée
+const COLONNES = "id, type, categorie, titre, description, statut, cree_le, auteur, profils(prenom)";
 
 // Lit une annonce telle que la RLS la montre au visiteur : ouverte pour tous, ou à son auteur dans tous les cas.
 // Rien de lisible (absente, supprimée, ou réservée à un autre) : « introuvable », sans dire pourquoi.
@@ -28,5 +30,18 @@ export async function lireAnnonce(id: string): Promise<Lecture> {
     return { statut: "ok", annonce: data as unknown as Annonce };
   } catch {
     return { statut: "erreur" };
+  }
+}
+
+export type MaDemande = { id: string; statut: string } | null;
+
+// La demande que j'ai envoyée pour cette annonce, s'il y en a une (C2 : pas deux fois, pas après un refus)
+export async function lireMaDemande(annonce: string, moi: string): Promise<MaDemande> {
+  try {
+    const supabase = await creerClientServeur();
+    const { data } = await supabase.from("demandes").select("id, statut").eq("annonce", annonce).eq("demandeur", moi).maybeSingle();
+    return (data as MaDemande) ?? null;
+  } catch {
+    return null;
   }
 }

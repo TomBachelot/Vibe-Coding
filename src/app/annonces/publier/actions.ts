@@ -51,3 +51,29 @@ export async function publierAnnonce(_precedent: EtatPublication, donnees: FormD
   // Hors du try : la redirection de Next passe par une exception, qui ne doit pas être prise pour une panne
   redirect(`/annonces/${id}?publiee=1`);
 }
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// B5 : modifier son annonce. Mêmes règles que la publication ; la RLS n'autorise que l'auteur, et jamais une
+// annonce masquée (décision du modérateur). Aucune ligne touchée : introuvable pour ce compte.
+export async function modifierAnnonce(_precedent: EtatPublication, donnees: FormData): Promise<EtatPublication> {
+  const id = String(donnees.get("annonce") ?? "");
+  const { valeurs, erreurs, valide } = validerAnnonce({
+    type: donnees.get("type"),
+    categorie: donnees.get("categorie"),
+    titre: donnees.get("titre"),
+    description: donnees.get("description"),
+  });
+  if (!UUID.test(id)) return { statut: "saisie", valeurs, message: "Cette annonce est introuvable." };
+  if (!valide) return { statut: "saisie", valeurs, erreurs };
+  try {
+    const supabase = await creerClientServeur();
+    const ligne: ChampsAnnonce = { type: valeurs.type, categorie: valeurs.categorie, titre: valeurs.titre, description: valeurs.description };
+    const { data, error } = await supabase.from("annonces").update(ligne).eq("id", id).select("id");
+    if (error) return { statut: "saisie", valeurs, message: traduire(error) };
+    if (!data?.length) return { statut: "saisie", valeurs, message: "Cette annonce est introuvable, ou tu ne peux pas la modifier." };
+  } catch {
+    return { statut: "saisie", valeurs, message: MESSAGE_RESEAU };
+  }
+  redirect(`/annonces/${id}?modifiee=1`);
+}
