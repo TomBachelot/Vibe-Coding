@@ -72,7 +72,7 @@ async function Detail({ params, searchParams }: Props) {
   const erreur = typeof recherche.erreur === "string";
 
   return (
-    <article className="fiche-demande apparition" data-type={d.type}>
+    <article className="fiche-demande apparition" data-type={d.type} data-univers={d.categorie}>
       {acceptee || envoyee ? (
         <div aria-hidden="true" className="confettis">
           {CONFETTIS.map((c, i) => (

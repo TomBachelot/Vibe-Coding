@@ -1,10 +1,12 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
+import CarteUnivers from "../../components/CarteUnivers";
 import IconeCategorie from "../../components/IconeCategorie";
 import Objets3D from "../../components/Objets3D";
-import { CATEGORIES, TYPES_ANNONCE, type Categorie } from "../../lib/annonces";
+import { CATEGORIES, TYPES_ANNONCE } from "../../lib/annonces";
 import { adresseFiltres, lireFiltres, type Filtres } from "../../lib/filtres";
 import { ilYa } from "../../lib/temps";
-import { lireAnnonces, type CarteAnnonce } from "./lire-liste";
+import { lireAnnonces } from "./lire-liste";
 
 type Recherche = Promise<Record<string, string | string[] | undefined>>;
 
@@ -40,7 +42,18 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
           <ul className="grille-annonces" aria-label="Annonces">
             {lecture.annonces.map((a, i) => (
               <li key={a.id} className="apparition" style={{ animationDelay: `${Math.min(i, 10) * 45}ms` }}>
-                <Carte annonce={a} />
+                <ViewTransition name={`annonce-${a.id}`} share="morph" default="none">
+                  <CarteUnivers
+                    type={a.type}
+                    categorie={a.categorie}
+                    titre={a.titre}
+                    description={a.description}
+                    prenom={a.profils?.prenom ?? "Un élève"}
+                    quand={ilYa(new Date(a.cree_le))}
+                    href={`/annonces/${a.id}`}
+                    className="carte-liste"
+                  />
+                </ViewTransition>
               </li>
             ))}
           </ul>
@@ -69,7 +82,9 @@ function BarreFiltres({ filtres }: { filtres: Filtres }) {
             filtres.categorie === c.id,
             adresseFiltres({ ...filtres, categorie: c.id }),
             <>
-              <IconeCategorie categorie={c.id} taille={16} />
+              <span className="pastille-icone" data-univers={c.id}>
+                <IconeCategorie categorie={c.id} taille={14} />
+              </span>
               {c.libelle}
             </>,
             c.id,
@@ -80,41 +95,6 @@ function BarreFiltres({ filtres }: { filtres: Filtres }) {
   );
 }
 
-function Carte({ annonce: a }: { annonce: CarteAnnonce }) {
-  const type = TYPES_ANNONCE.find((t) => t.id === a.type);
-  const categorie = CATEGORIES.find((c) => c.id === a.categorie);
-  const prenom = a.profils?.prenom ?? "Un élève";
-  return (
-    <article className="carte-liste" data-type={a.type}>
-      <div className="vignette-annonce vignette-liste" aria-hidden="true">
-        <IconeCategorie categorie={(categorie?.id ?? "autre") as Categorie} taille={58} className="icone-flottante" />
-      </div>
-      <div className="carte-annonce-corps">
-        <p className="pastilles-annonce">
-          <span className="pastille-type" data-type={a.type}>
-            {type?.libelle}
-          </span>
-          <span className="sr-only">{" · "}</span>
-          <span className="pastille-categorie">{categorie?.libelle}</span>
-        </p>
-        <h2 className="titre-carte">
-          {/* Le lien couvre toute la carte ; son nom dit où il mène */}
-          <Link href={`/annonces/${a.id}`} className="lien-carte">
-            <span className="sr-only">Voir l’annonce :</span> {a.titre}
-          </Link>
-        </h2>
-        <p className="description-carte description-courte">{a.description}</p>
-        <p className="auteur-carte">
-          <span aria-hidden="true" className="avatar">
-            {[...prenom][0]?.toUpperCase()}
-          </span>
-          {prenom}
-          <span className="date-carte">· {ilYa(new Date(a.cree_le))}</span>
-        </p>
-      </div>
-    </article>
-  );
-}
 
 function EtatVide({ filtre }: { filtre: boolean }) {
   return (

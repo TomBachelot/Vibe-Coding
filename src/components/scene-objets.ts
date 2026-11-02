@@ -78,20 +78,8 @@ export function demarrerObjets(canvas: HTMLCanvasElement, { objets, statique }: 
     debutAnimation = performance.now();
   };
 
-  // Suivi du pointeur : les objets se tournent un peu vers lui (jamais en mouvement réduit ou en pause)
-  const pointeur = { x: 0, y: 0 };
-  const regard = { x: 0, y: 0 };
-  const suivre = (e: PointerEvent) => {
-    pointeur.x = (e.clientX / window.innerWidth) * 2 - 1;
-    pointeur.y = (e.clientY / window.innerHeight) * 2 - 1;
-    reveiller();
-  };
-  if (!statique) window.addEventListener("pointermove", suivre);
-
   const dessiner = (maintenant: number) => {
     const t = (maintenant - debutAnimation) / 1000;
-    regard.x += (pointeur.x * 0.5 - regard.x) * 0.08;
-    regard.y += (pointeur.y * 0.35 - regard.y) * 0.08;
     const h = demiHauteur();
     const l = h * camera.aspect;
     for (const { objet, place, rang } of poses) {
@@ -99,12 +87,13 @@ export function demarrerObjets(canvas: HTMLCanvasElement, { objets, statique }: 
       const s = ((place.taille * 2 * h) / LARGEUR) * etat.echelle;
       objet.scale.setScalar(Math.max(s, 0.0001));
       objet.position.set(place.x * l, place.y * h + etat.dy, 0);
-      objet.rotation.set(-0.22 + regard.y, (rang % 2 ? -0.5 : 0.5) + (place.angle ?? 0) + etat.angle + regard.x, 0.06);
+      objet.rotation.set(-0.22, (rang % 2 ? -0.5 : 0.5) + (place.angle ?? 0) + etat.angle, 0.06);
     }
     renderer.render(scene, camera);
   };
 
-  // Boucle : elle tourne pendant l'animation d'entrée (moins de 5 s) et tant que le pointeur bouge, puis s'arrête
+  // Boucle : elle tourne pendant l'animation d'entrée (moins de 5 s), puis s'arrête. Les objets ne suivent pas
+  // la souris : ils apparaissent, flottent un instant et se posent.
   let boucle = 0;
   let enMarche = false;
   let calmeJusqua = 0;
@@ -113,8 +102,7 @@ export function demarrerObjets(canvas: HTMLCanvasElement, { objets, statique }: 
   const image = (maintenant: number) => {
     dessiner(maintenant);
     const animation = !statique && (maintenant - debutAnimation) / 1000 < DUREE_ANIMATION;
-    const regardBouge = Math.abs(pointeur.x * 0.5 - regard.x) + Math.abs(pointeur.y * 0.35 - regard.y) > 0.002;
-    if (animation || regardBouge || maintenant < calmeJusqua) boucle = requestAnimationFrame(image);
+    if (animation || maintenant < calmeJusqua) boucle = requestAnimationFrame(image);
     else enMarche = false;
   };
   function reveiller() {
@@ -169,7 +157,6 @@ export function demarrerObjets(canvas: HTMLCanvasElement, { objets, statique }: 
       arretee = true;
       cancelAnimationFrame(boucle);
       observateur.disconnect();
-      window.removeEventListener("pointermove", suivre);
       vider();
       Object.values(M).forEach((m) => m.dispose());
       environnement.dispose();

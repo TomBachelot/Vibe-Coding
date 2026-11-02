@@ -55,8 +55,17 @@ describe("charte : ajouts du formulaire « Publier une annonce » (B2)", () => {
     expect(charte).toMatch(/--color-feuille:\s*var\(--color-blanc\)/);
   });
 
-  test("le bloc ajouté n'utilise que les couleurs de la charte, jamais une valeur écrite en dur", () => {
-    expect(ajout).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|hsl\(/i);
+  test("les blocs ajoutés n'écrivent une couleur qu'une fois, dans la palette (@theme) ; ailleurs, des variables", () => {
+    const horsPalette = ajout.replace(/@theme\s*\{[^}]*\}/g, "");
+    expect(horsPalette).not.toMatch(/#[0-9a-f]{3,8}\b|rgb\(|hsl\(/i);
+  });
+
+  test("palette des univers : le texte posé sur chaque couleur se lit (4,5:1), blanc ou encre selon la couleur", () => {
+    const couleur = (nom: string) => charte.match(new RegExp(`--color-${nom}:\\s*(#[0-9a-fA-F]{6})`))![1];
+    const blanc = "#FFFFFF";
+    const encre = couleur("encre");
+    for (const nom of ["photo", "video", "dev"]) expect(contraste(blanc, couleur(`univers-${nom}`)), nom).toBeGreaterThanOrEqual(4.5);
+    for (const nom of ["community", "logement", "covoiturage", "autre"]) expect(contraste(encre, couleur(`univers-${nom}`)), nom).toBeGreaterThanOrEqual(4.5);
   });
 
   test.each([

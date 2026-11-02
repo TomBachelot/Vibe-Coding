@@ -114,7 +114,7 @@ async function Profil({ searchParams }: Props) {
             {profil.annonces.map((a) => (
               <li key={a.id}>
                 <article className="ligne-demande" data-statut={a.statut}>
-                  <span className="vignette-ronde" data-type={a.type} aria-hidden="true">
+                  <span className="vignette-ronde" data-univers={a.categorie} aria-hidden="true">
                     <IconeCategorie categorie={(CATEGORIES.find((c) => c.id === a.categorie)?.id ?? "autre") as Categorie} taille={24} />
                   </span>
                   <h3 className="titre-ligne min-w-0 flex-1">

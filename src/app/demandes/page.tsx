@@ -70,7 +70,7 @@ async function Demandes({ searchParams }: Props) {
           {liste.map((d, i) => (
             <li key={d.id} className="apparition" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
               <article className="ligne-demande" data-statut={d.statut} data-nouvelle={d.nouvelle}>
-                <span className="vignette-ronde" data-type={d.type} aria-hidden="true">
+                <span className="vignette-ronde" data-univers={d.categorie} aria-hidden="true">
                   <IconeCategorie categorie={(CATEGORIES.find((c) => c.id === d.categorie)?.id ?? "autre") as Categorie} taille={24} />
                 </span>
                 <div className="flex min-w-0 flex-1 flex-col gap-1">

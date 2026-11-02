@@ -1506,11 +1506,6 @@
     text-decoration: none;
   }
 
-  .lien-appli:hover {
-    color: var(--lien-survol);
-    text-decoration: var(--lien-survol-trait);
-  }
-
   /* Page active : un trait sous le lien (jamais la couleur seule) */
   .lien-appli[aria-current="page"]::after {
     position: absolute;
@@ -2781,4 +2776,420 @@
       transition: none;
     }
   }
+}
+
+/* === Palette des univers : une couleur vive par catégorie ===================================================
+   Déclarée une seule fois ici (charte unique), puis utilisée par variables. Contraste du texte posé dessus :
+   blanc sur Photo, Vidéo, Dev ; encre sur Community, Logement, Covoiturage, Autre (4,5:1 au moins, testé). */
+@theme {
+  --color-univers-photo: #D92A57;
+  --color-univers-video: #2F6FE0;
+  --color-univers-dev: #7B4DEB;
+  --color-univers-community: #FFC531;
+  --color-univers-logement: #22C3B0;
+  --color-univers-covoiturage: #FF8A3D;
+  --color-univers-autre: #5CC46E;
+}
+
+@layer components {
+  /* Chaque élément marqué data-univers prend sa couleur (--u) et la couleur du texte posé dessus (--u-texte) */
+  [data-univers] {
+    --u: var(--color-univers-autre);
+    --u-texte: var(--color-encre);
+  }
+
+  [data-univers="photo"] {
+    --u: var(--color-univers-photo);
+    --u-texte: var(--color-blanc);
+  }
+
+  [data-univers="video"] {
+    --u: var(--color-univers-video);
+    --u-texte: var(--color-blanc);
+  }
+
+  [data-univers="dev"] {
+    --u: var(--color-univers-dev);
+    --u-texte: var(--color-blanc);
+  }
+
+  [data-univers="community-management"] {
+    --u: var(--color-univers-community);
+  }
+
+  [data-univers="logement-coloc"] {
+    --u: var(--color-univers-logement);
+  }
+
+  [data-univers="covoiturage"] {
+    --u: var(--color-univers-covoiturage);
+  }
+
+  [data-univers="aucun"] {
+    --u: var(--color-feuille-surface);
+    --u-texte: var(--color-sur-feuille);
+  }
+
+  /* Fond d'univers : couleur pleine, lumière en haut à gauche, cercles concentriques très légers (inspiration) */
+  .fond-univers,
+  .carte-univers,
+  .heros-fiche {
+    background:
+      repeating-radial-gradient(circle at 80% 110%, transparent 0 46px, color-mix(in srgb, var(--color-blanc) 9%, transparent) 46px 47.5px),
+      radial-gradient(circle at 22% 12%, color-mix(in srgb, var(--u) 62%, var(--color-blanc)) 0%, var(--u) 46%, color-mix(in srgb, var(--u) 82%, var(--color-encre)) 100%);
+    color: var(--u-texte);
+  }
+
+  /* --- Carte d'annonce de couleur --- */
+  .carte-univers {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    border-radius: 34px;
+    box-shadow: 0 24px 50px color-mix(in srgb, var(--u) 28%, transparent);
+    transition: transform 320ms cubic-bezier(0.2, 0.9, 0.2, 1.15), box-shadow 320ms ease;
+  }
+
+  .carte-univers-haut {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 10px 0;
+  }
+
+  .pastilles-univers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pastille-univers {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-encre) 78%, transparent);
+    color: var(--color-blanc);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .pastille-univers-claire {
+    background: var(--color-blanc);
+    color: var(--color-encre);
+  }
+
+  .carte-univers-heros {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 170px;
+  }
+
+  .icone-heros {
+    width: 92px;
+    height: 92px;
+    stroke-width: 1.5;
+    filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--color-encre) 30%, transparent));
+    transform: rotate(-8deg);
+    transition: transform 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  .carte-univers-panneau {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 20px 18px;
+    border-radius: 26px;
+    background: var(--color-blanc);
+    color: var(--color-encre);
+  }
+
+  .carte-univers-titre {
+    font-family: var(--font-titre);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .carte-univers-texte {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: var(--color-texte-doux);
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .carte-univers-titre[data-vide="true"],
+  .carte-univers-texte[data-vide="true"] {
+    color: var(--color-indicatif);
+  }
+
+  .carte-univers-auteur {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .carte-univers-auteur .date-carte {
+    color: var(--color-texte-doux);
+  }
+
+  .carte-univers .avatar {
+    background: var(--u);
+    color: var(--u-texte);
+  }
+
+  .carte-univers:focus-within {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+
+  .carte-univers:focus-within .icone-heros {
+    transform: rotate(4deg) scale(1.12) translateY(-6px);
+  }
+
+  @media (hover: hover) {
+    .carte-univers:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 32px 60px color-mix(in srgb, var(--u) 40%, transparent);
+    }
+
+    .carte-univers:hover .icone-heros {
+      transform: rotate(4deg) scale(1.12) translateY(-6px);
+    }
+  }
+
+  .grille-annonces {
+    gap: 28px;
+  }
+
+  /* --- Fiche : héros de couleur --- */
+  .heros-fiche {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 320px;
+    padding: 18px;
+    overflow: hidden;
+    border-radius: 36px;
+    box-shadow: 0 30px 60px color-mix(in srgb, var(--u) 30%, transparent);
+  }
+
+  .heros-fiche-objet {
+    flex: 1;
+    min-height: 260px;
+    color: var(--u-texte);
+  }
+
+  .heros-fiche-objet .icone-heros {
+    width: 120px;
+    height: 120px;
+  }
+
+  @media (min-width: 64rem) {
+    .heros-fiche {
+      min-height: 460px;
+    }
+  }
+
+  .fiche-annonce .avatar,
+  .fiche-demande .avatar {
+    background: var(--u);
+    color: var(--u-texte);
+  }
+
+  /* --- Pastilles, vignettes et lignes aux couleurs de l'univers --- */
+  .pastille-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--u);
+    color: var(--u-texte);
+  }
+
+  .filtre[aria-current="true"]:has(.pastille-icone) {
+    border-color: var(--u-actif, var(--color-feuille-accent));
+  }
+
+  .vignette-ronde[data-univers],
+  .fiche-demande[data-univers] .vignette-ronde {
+    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--u) 60%, var(--color-blanc)), var(--u) 60%);
+    color: var(--u-texte);
+  }
+
+  .ligne-demande {
+    gap: 18px;
+    padding: 16px 20px;
+    border-radius: 24px;
+  }
+
+  .liste-demandes {
+    gap: 14px;
+  }
+
+  .carte-identite {
+    background:
+      repeating-radial-gradient(circle at 90% 120%, transparent 0 40px, color-mix(in srgb, var(--color-blanc) 10%, transparent) 40px 41.5px),
+      linear-gradient(135deg, var(--color-univers-dev), var(--color-univers-photo));
+    color: var(--color-blanc);
+  }
+
+  .carte-identite .text-sur-feuille-doux,
+  .carte-identite .break-all {
+    color: var(--color-blanc);
+  }
+
+  .carte-identite .avatar-geant {
+    background: var(--color-univers-community);
+    color: var(--color-encre);
+    transform: rotate(-6deg);
+  }
+
+  /* --- Plus d'air autour des boutons --- */
+  .btn-contour-feuille,
+  .btn-danger {
+    min-height: 52px;
+    padding: 0 28px;
+  }
+
+  .actions-fiche {
+    gap: 20px;
+    padding-top: 12px;
+  }
+
+  .actions-fiche .flex-wrap,
+  .fiche-demande .flex-wrap {
+    gap: 14px;
+  }
+
+  .carte-contact,
+  .carte-profil {
+    gap: 18px;
+    padding: 28px;
+    border-radius: 30px;
+  }
+
+  .grille-profil {
+    gap: 28px;
+  }
+
+  .fiche-corps {
+    gap: 20px;
+  }
+
+  .barre-filtres {
+    gap: 16px;
+  }
+
+  .filtres-ligne {
+    gap: 10px;
+  }
+
+  /* --- Liens de navigation : même survol dans les deux thèmes (la couleur d'accent, un trait qui se dessine) --- */
+  .lien-appli::after {
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    left: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--contour-survol);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .lien-appli[aria-current="page"]::after,
+  .lien-appli:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    .lien-appli:hover {
+      color: var(--lien-survol);
+      text-decoration: none;
+    }
+
+    .lien-appli:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* --- Transitions entre écrans (ViewTransition de React) --- */
+  ::view-transition-group(.morph) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+
+  ::view-transition-old(.glisse-sortie) {
+    animation: vt-sortie 220ms ease-in both;
+  }
+
+  ::view-transition-new(.glisse-entree) {
+    animation: vt-entree 360ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
+  }
+
+  @keyframes vt-sortie {
+    to {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes vt-entree {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carte-univers,
+    .icone-heros {
+      transition: none;
+    }
+
+    .carte-univers:hover,
+    .carte-univers:focus-within,
+    .carte-univers:hover .icone-heros,
+    .carte-univers:focus-within .icone-heros {
+      transform: none;
+    }
+
+    .icone-heros {
+      transform: none;
+    }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}
+
+/* Thème clair : un lien survolé prend la couleur d'accent, comme en sombre (vert profond ici, le citron serait
+   illisible sur la carte claire), sans soulignement. Placé après la charte, il l'emporte sur le réglage d'A3. */
+:root[data-theme="clair"] {
+  --lien-survol: var(--color-vert);
+  --lien-survol-trait: none;
 }

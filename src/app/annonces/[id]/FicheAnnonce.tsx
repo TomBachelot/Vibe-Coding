@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import IconeCategorie from "../../../components/IconeCategorie";
 import Objets3D from "../../../components/Objets3D";
 import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
@@ -68,7 +69,7 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
   const prenom = a.profils?.prenom ?? "Un élève";
 
   return (
-    <article className="fiche-annonce apparition" data-type={a.type}>
+    <article className="fiche-annonce apparition" data-type={a.type} data-univers={categorie?.id ?? "autre"}>
       {publiee ? (
         <div aria-hidden="true" className="confettis">
           {CONFETTIS.map((c, i) => (
@@ -93,22 +94,21 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
         </p>
       ) : null}
 
-      <Objets3D objets={[{ nom: categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece", x: 0, y: 0.03, taille: 0.62 }]} className="vignette-annonce vignette-fiche">
-        <IconeCategorie categorie={categorie?.id ?? "autre"} taille={88} />
-      </Objets3D>
+      <ViewTransition name={`annonce-${a.id}`} share="morph" default="none">
+        <div className="heros-fiche" data-univers={categorie?.id ?? "autre"}>
+          <p className="pastilles-univers">
+            <span className="pastille-univers">{type?.libelle}</span>
+            <span className="sr-only">{" · "}</span>
+            <span className="pastille-univers pastille-univers-claire">{categorie?.libelle}</span>
+          </p>
+          <Objets3D objets={[{ nom: categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece", x: 0, y: -0.02, taille: 0.66 }]} className="heros-fiche-objet">
+            <IconeCategorie categorie={categorie?.id ?? "autre"} taille={110} className="icone-heros" />
+          </Objets3D>
+        </div>
+      </ViewTransition>
 
       <div className="fiche-corps">
         {ETATS[a.statut] ? <p className="message-ok">{ETATS[a.statut]}</p> : null}
-        <p className="pastilles-annonce">
-          <span className="pastille-type" data-type={a.type}>
-            {type?.libelle ?? ""}
-          </span>
-          <span className="sr-only">{" · "}</span>
-          <span className="pastille-categorie">
-            {categorie ? <IconeCategorie categorie={categorie.id} taille={15} /> : null}
-            {categorie?.libelle ?? ""}
-          </span>
-        </p>
         <h1 className="titre-annonce">{a.titre}</h1>
         <p className="texte-annonce">{a.description}</p>
         <div className="auteur-fiche">
