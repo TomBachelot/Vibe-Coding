@@ -425,3 +425,31 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 
 ## Séance 3 — Le palier 1 en entier
 
+### 22. La méthode accélérée et le contrôle du sujet
+- **Quoi :** comparaison point par point du PDF du cours avec la fiche : rien n'a été retiré par nos consignes, et on est dans les temps (attendus du 5 novembre faits). Nouvelle méthode : un palier entier par passe, un QCM au début, une checklist et une validation à la fin, mais un commit et une entrée de journal par morceau (la méthode compte pour 30 % de la note).
+- **Pourquoi :** avancer plus vite sans perdre la trace des étapes que le cours note.
+
+### 23. La liste des annonces et ses filtres (B3, B4)
+- **Quoi :** `/annonces` remplace sa page « Bientôt » : les annonces ouvertes, les plus récentes d'abord, en cartes animées ; filtres type et catégorie dans l'adresse (`?type=cherche&categorie=photo`), qui marchent sans JavaScript et se partagent ; états vide, chargement et erreur.
+- **Sécurité :** une valeur bricolée dans l'adresse est ignorée ; le filtre « ouverte » est demandé explicitement à la base ; le texte est affiché par React, donc échappé.
+- **Vérifié :** tests des filtres et des cartes ; en ligne, sans compte, la liste s'affiche.
+
+### 24. Gérer mon annonce (B5, B6)
+- **Quoi :** sur sa fiche, l'auteur peut modifier (formulaire de la publication pré-rempli, avec son aperçu), marquer comme pourvue, rouvrir, et supprimer après confirmation. Une annonce pourvue quitte la liste.
+- **Sécurité :** la RLS de B1 (prouvée avec Intrus) décide ; la page de modification affiche « introuvable » à un autre compte.
+
+### 25. Coordonnées et profil (C1)
+- **Quoi :** table `coordonnees` à part (email du compte recopié par la base, téléphone facultatif : 06, 07 ou +33, `12345` refusé) et table `preferences` (« apparaître dans les suggestions », oui par défaut). Page « Mon profil » : identité, téléphone, suggestions, mes annonces, déconnexion.
+- **Sécurité :** coordonnées lisibles par leur propriétaire, ou par l'autre personne d'une demande acceptée, rien d'autre ; aucun droit pour un visiteur. Le profil public reste prénom seul.
+
+### 26. Demander le contact, répondre, voir les coordonnées (C2 à C5)
+- **Quoi :** sur la fiche, un compte demande le contact (500 caractères, sans coordonnées) ; il est prévenu de ce que l'autre verra s'il accepte. « Mes demandes » : reçues et envoyées, avec leur état ; une demande s'ouvre en détail, avec Accepter / Refuser pour le destinataire, puis les coordonnées des deux après accord.
+- **Sécurité (les 3 règles d'or, dans la base) :** une seule demande par personne et par annonce (même après un refus), jamais sur sa propre annonce, jamais sur une annonce pourvue ; seul le destinataire répond, une seule fois ; une demande n'est lisible que par ses deux participants (Intrus : 0 ligne, « introuvable ») ; aucune requête vers les coordonnées avant l'accord.
+- **Vérifié :** 40 tests de la base avec Sam, Léa et Intrus, écrits avant la migration ; trois versions volontairement abîmées de la migration sont repérées ; en ligne, sans compte, chaque table et chaque fonction refuse (erreur 42501).
+
+### 27. Notifications et suppression du compte (C6, C7)
+- **Quoi :** un badge citron (« Mes demandes » sur ordinateur, barre du bas sur téléphone) compte les demandes reçues et les acceptations pas encore ouvertes ; il disparaît à l'ouverture. « Supprimer mon compte » (taper SUPPRIMER) efface le compte, le profil, les coordonnées, les préférences, les annonces et les demandes, puis ferme la session.
+- **Sécurité :** chacun ne coche que ses propres notifications ; la suppression ne touche que le compte connecté (prouvé avec Intrus).
+- **Navigation :** barre du bas de la maquette sur téléphone (Annonces, +, Demandes, Profil) ; Mes demandes et Mon profil dans l'en-tête sur ordinateur.
+- **Vérifié :** 902 tests, lint et build ; écrans regardés en local (ordinateur, téléphone, sombre et clair), sans défilement de côté.
+
