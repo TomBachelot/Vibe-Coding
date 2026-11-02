@@ -453,3 +453,19 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Navigation :** barre du bas de la maquette sur téléphone (Annonces, +, Demandes, Profil) ; Mes demandes et Mon profil dans l'en-tête sur ordinateur.
 - **Vérifié :** 902 tests, lint et build ; écrans regardés en local (ordinateur, téléphone, sombre et clair), sans défilement de côté.
 
+### 28. Un deuxième domaine d'adresse : `@mail-esp.com`
+- **Quoi :** l'inscription accepte `@mail-esd.com` et `@mail-esp.com`, à l'écran (aide et messages) comme dans la base.
+- **Sécurité :** c'est la base qui décide (fonction `verifier_adresse_ecole`, nouvelle migration). Vérifié en production : les deux domaines passent, `@esp.com`, `@mail-esp.com.evil.fr` et une adresse sans arobase sont refusés.
+
+### 29. Plus de couleurs : un univers par catégorie
+- **Quoi :** chaque catégorie a sa couleur vive (Photo framboise, Vidéo bleu, Dev violet, Community jaune, Logement turquoise, Covoiturage orange, Autre vert). Les annonces deviennent des cartes de couleur avec leur objet en héros et un panneau blanc ; la fiche a un grand héros de couleur ; filtres, demandes et profil prennent aussi des couleurs. Plus d'espace autour des boutons ; même survol des liens dans les deux thèmes ; les objets 3D ne suivent plus la souris.
+- **Pourquoi :** tes retours : trop sobre, trop serré, survol différent en clair, 3D qui suit la souris pénible ; ton inspiration préférée (celle aux 3 couleurs).
+- **Accessibilité :** texte sur chaque couleur à 4,5:1 au moins (testé), nom de la catégorie toujours écrit.
+
+### 30. Publier en 4 étapes plein écran
+- **Quoi :** « Publier une annonce » devient un parcours : 1. Tu proposes ou tu cherches ? (deux grandes cartes) ; 2. Dans quel univers ? (7 tuiles de couleur) ; 3. Raconte-nous tout (titre, description, et la carte qui se remplit à chaque frappe) ; 4. Prêt à publier ? (l'aperçu en grand, des raccourcis pour corriger, « Publier mon annonce »). Barre de progression aux couleurs de l'univers, retour en arrière sans rien perdre. La page « Modifier » prend la carte de couleur en aperçu, sans la pastille « Aperçu en direct ».
+- **Règles inchangées :** les mêmes vérifications à l'écran, sur le serveur et dans la base ; une erreur du serveur ramène à la bonne étape ; réseau coupé : message clair, saisie gardée.
+- **Transitions :** en changeant de page, le contenu glisse (sortie vers le haut, entrée par le bas) ; coupé en mouvement réduit.
+- **Corrigé au passage :** sur téléphone, le « + » de la barre du bas disparaissait sur la page Publier (citron sur citron).
+- **Vérifié :** 916 tests, lint, types et build ; parcours regardé en local sur ordinateur et téléphone, sombre et clair, sans défilement de côté ni erreur.
+
