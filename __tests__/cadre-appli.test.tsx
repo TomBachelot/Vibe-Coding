@@ -34,18 +34,26 @@ describe("cadre des écrans de l'appli", () => {
 
   test("la page active est signalée dans la navigation (aria-current), sur ordinateur comme sur téléphone", async () => {
     await rendre({ actif: "publier" });
-    const liens = screen.getAllByRole("link", { name: "Publier une annonce" });
-    expect(liens.length).toBe(2);
+    const liens = within(screen.getByRole("navigation", { name: "Navigation principale" })).getAllByRole("link", { name: "Publier une annonce" });
+    expect(liens.length).toBe(1);
     expect(liens[0].getAttribute("aria-current")).toBe("page");
     expect(screen.getAllByRole("link", { name: "Annonces" })[0].getAttribute("aria-current")).toBeNull();
   });
 
-  test("le menu du téléphone mène à l'accueil, aux annonces, à la publication, et montre le compte", async () => {
-    const { container } = await rendre();
-    const menu = container.querySelector("details.menu-mobile nav")!;
-    expect([...menu.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/", "/annonces", "/annonces/publier"]);
-    expect(within(menu as HTMLElement).getByText("Léa")).toBeDefined();
-    expect(within(menu as HTMLElement).getByRole("button", { name: "Se déconnecter" })).toBeDefined();
+  test("téléphone : la barre du bas de la maquette (Annonces, +, Demandes, Profil), à portée du pouce", async () => {
+    await rendre({ actif: "demandes" });
+    const barre = screen.getByRole("navigation", { name: "Navigation de l’appli" });
+    const liens = within(barre).getAllByRole("link");
+    expect(liens.map((a) => a.getAttribute("href"))).toEqual(["/annonces", "/annonces/publier", "/demandes", "/profil"]);
+    expect(liens.map((a) => a.textContent?.trim())).toEqual(["Annonces", "Publier une annonce", "Demandes", "Profil"]);
+    expect(within(barre).getByRole("link", { name: "Demandes" }).getAttribute("aria-current")).toBe("page");
+  });
+
+  test("ordinateur : Mes demandes dans la navigation ; une action principale peut se placer à côté du titre", async () => {
+    await rendre({ titre: "Annonces", action: <button type="button">Publier</button> });
+    const nav = screen.getByRole("navigation", { name: "Navigation principale" });
+    expect(within(nav).getByRole("link", { name: "Mes demandes" }).getAttribute("href")).toBe("/demandes");
+    expect(screen.getByRole("button", { name: "Publier" }).closest(".action-bandeau")).not.toBeNull();
   });
 
   test("sans titre (fiche), pas de grand titre dans le bandeau : le titre est celui de l'annonce", async () => {

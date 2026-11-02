@@ -5,7 +5,7 @@ import { use } from "react";
 import type { Compte } from "../lib/compte";
 
 // Le compte de l'en-tête, lu au moment de la visite (la promesse vient du serveur). Visiteur : « Se connecter ».
-// Connecté : le prénom ouvre un petit menu (« Se déconnecter », puis le profil et les demandes plus tard).
+// Connecté : le prénom ouvre un petit menu (Mon profil, Mes demandes, Se déconnecter).
 // La déconnexion est un vrai envoi (POST) : un lien préchargé ne peut pas déconnecter tout seul.
 
 function Deconnexion({ className }: { className?: string }) {
@@ -31,6 +31,8 @@ export function CompteEntete({ compte }: { compte: Promise<Compte | null> }) {
         </svg>
       </summary>
       <div className="menu-panneau">
+        <Link href="/profil">Mon profil</Link>
+        <Link href="/demandes">Mes demandes</Link>
         <Deconnexion />
       </div>
     </details>

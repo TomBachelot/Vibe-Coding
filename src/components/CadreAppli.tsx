@@ -2,29 +2,58 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { lireCompte } from "../lib/compte";
 import BoutonTheme from "./BoutonTheme";
-import { CompteEntete, CompteMenuMobile, LienConnexion } from "./MenuCompte";
+import { CompteEntete, LienConnexion } from "./MenuCompte";
 import Objets3D from "./Objets3D";
+import BadgeNotifications from "./BadgeNotifications";
 import type { ObjetPlace } from "./objets-noms";
+
+export type PageActive = "annonces" | "publier" | "demandes" | "profil";
 
 type Props = {
   titre?: string;
   sousTitre?: string;
   // Page active dans la navigation (aria-current)
-  actif?: "annonces" | "publier";
+  actif?: PageActive;
+  // Action principale à côté du titre (un seul bouton citron par écran)
+  action?: React.ReactNode;
   // Objets 3D qui flottent dans le bandeau vert (ordinateur et tablette)
   decor?: ObjetPlace[];
   children: React.ReactNode;
 };
 
-// Cadre des écrans de l'appli (maquette Annonces) : un bandeau vert en verre sur toute la largeur (en-tête, grand
-// titre, objets 3D), puis la feuille du contenu, qui le recouvre en arrondi. Pleine largeur sur ordinateur.
-export default function CadreAppli({ titre, sousTitre, actif, decor, children }: Props) {
-  const compte = lireCompte();
-  const lien = (cle: Props["actif"], href: string, texte: string) => (
-    <Link href={href} aria-current={actif === cle ? "page" : undefined} className="lien-appli">
-      {texte}
-    </Link>
+const ICONES: Record<PageActive, React.ReactNode> = {
+  annonces: (
+    <>
+      <rect x="4" y="4" width="7" height="7" rx="2" />
+      <rect x="13" y="4" width="7" height="7" rx="2" />
+      <rect x="4" y="13" width="7" height="7" rx="2" />
+      <rect x="13" y="13" width="7" height="7" rx="2" />
+    </>
+  ),
+  publier: <path d="M12 5v14M5 12h14" />,
+  demandes: <path d="M5.5 4.5h13A2.5 2.5 0 0 1 21 7v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5v-3.5h-1A2.5 2.5 0 0 1 3 14V7a2.5 2.5 0 0 1 2.5-2.5z" />,
+  profil: (
+    <>
+      <circle cx="12" cy="8.5" r="3.5" />
+      <path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5" />
+    </>
+  ),
+};
+
+function Icone({ page }: { page: PageActive }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {ICONES[page]}
+    </svg>
   );
+}
+
+// Cadre des écrans de l'appli (maquette Annonces) : un bandeau vert en verre sur toute la largeur (en-tête, grand
+// titre, objets 3D), puis la feuille du contenu, qui le recouvre en arrondi. Ordinateur : navigation en haut.
+// Téléphone : la barre du bas de la maquette (Annonces, +, Demandes, Profil), avec le badge des notifications.
+export default function CadreAppli({ titre, sousTitre, actif, action, decor, children }: Props) {
+  const compte = lireCompte();
+  const courant = (page: PageActive) => (actif === page ? "page" : undefined);
   return (
     <div className="cadre-appli">
       <div className="bandeau-appli">
@@ -34,43 +63,65 @@ export default function CadreAppli({ titre, sousTitre, actif, decor, children }:
             TROKÉO
           </Link>
           <nav aria-label="Navigation principale" className="nav-appli">
-            {lien("annonces", "/annonces", "Annonces")}
-            {lien("publier", "/annonces/publier", "Publier une annonce")}
+            <Link href="/annonces" aria-current={courant("annonces")} className="lien-appli">
+              Annonces
+            </Link>
+            <Link href="/annonces/publier" aria-current={courant("publier")} className="lien-appli">
+              Publier une annonce
+            </Link>
+            <Link href="/demandes" aria-current={courant("demandes")} className="lien-appli">
+              Mes demandes
+              <Suspense fallback={null}>
+                <BadgeNotifications />
+              </Suspense>
+            </Link>
           </nav>
           <div className="flex items-center justify-end gap-2 md:gap-3">
             <BoutonTheme />
             <Suspense fallback={<LienConnexion />}>
               <CompteEntete compte={compte} />
             </Suspense>
-            <details className="menu-mobile relative md:hidden">
-              <summary className="btn-rond">
-                <span className="sr-only">Menu</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                  <path d="M4 8h16" />
-                  <path d="M4 16h16" />
-                </svg>
-              </summary>
-              <nav aria-label="Navigation principale" className="menu-panneau">
-                <Link href="/">Accueil</Link>
-                <Link href="/annonces">Annonces</Link>
-                <Link href="/annonces/publier">Publier une annonce</Link>
-                <Suspense fallback={<Link href="/connexion">Se connecter</Link>}>
-                  <CompteMenuMobile compte={compte} />
-                </Suspense>
-              </nav>
-            </details>
           </div>
         </header>
         {titre ? (
           <div className="bandeau-titre conteneur-appli">
-            <h1 className="titre-appli apparition">{titre}</h1>
-            {sousTitre ? <p className="sous-titre-appli apparition apparition-2">{sousTitre}</p> : null}
+            <div>
+              <h1 className="titre-appli apparition">{titre}</h1>
+              {sousTitre ? <p className="sous-titre-appli apparition apparition-2">{sousTitre}</p> : null}
+            </div>
+            {action ? <div className="action-bandeau apparition apparition-3">{action}</div> : null}
           </div>
         ) : null}
       </div>
       <main className="feuille feuille-appli">
         <div className="conteneur-appli">{children}</div>
       </main>
+      {/* Téléphone : barre de navigation en bas de l'écran, à portée du pouce */}
+      <nav aria-label="Navigation de l’appli" className="barre-bas">
+        <Link href="/annonces" aria-current={courant("annonces")} className="onglet-bas">
+          <Icone page="annonces" />
+          Annonces
+        </Link>
+        <Link href="/annonces/publier" aria-current={courant("publier")} className="onglet-bas onglet-publier">
+          <span className="rond-publier">
+            <Icone page="publier" />
+          </span>
+          <span className="sr-only">Publier une annonce</span>
+        </Link>
+        <Link href="/demandes" aria-current={courant("demandes")} className="onglet-bas">
+          <span className="relative">
+            <Icone page="demandes" />
+            <Suspense fallback={null}>
+              <BadgeNotifications />
+            </Suspense>
+          </span>
+          Demandes
+        </Link>
+        <Link href="/profil" aria-current={courant("profil")} className="onglet-bas">
+          <Icone page="profil" />
+          Profil
+        </Link>
+      </nav>
     </div>
   );
 }
