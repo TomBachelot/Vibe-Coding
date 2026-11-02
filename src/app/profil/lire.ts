@@ -1,0 +1,29 @@
+import { creerClientServeur } from "../../lib/supabase/serveur";
+
+export type MonProfil = {
+  email: string;
+  telephone: string | null;
+  suggestions: boolean;
+  annonces: { id: string; titre: string; statut: string; categorie: string; type: string; cree_le: string }[];
+};
+
+// Mon profil : mes coordonnées, mes préférences et mes annonces (tous statuts), lus avec mes droits (RLS)
+export async function lireMonProfil(moi: string): Promise<MonProfil | null> {
+  try {
+    const supabase = await creerClientServeur();
+    const [c, p, a] = await Promise.all([
+      supabase.from("coordonnees").select("email, telephone").eq("id", moi).maybeSingle(),
+      supabase.from("preferences").select("suggestions").eq("id", moi).maybeSingle(),
+      supabase.from("annonces").select("id, titre, statut, categorie, type, cree_le").eq("auteur", moi).order("cree_le", { ascending: false }),
+    ]);
+    if (c.error || a.error) return null;
+    return {
+      email: (c.data as { email: string } | null)?.email ?? "",
+      telephone: (c.data as { telephone: string | null } | null)?.telephone ?? null,
+      suggestions: (p.data as { suggestions: boolean } | null)?.suggestions ?? true,
+      annonces: (a.data ?? []) as MonProfil["annonces"],
+    };
+  } catch {
+    return null;
+  }
+}
