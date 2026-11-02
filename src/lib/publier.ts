@@ -73,3 +73,12 @@ export function validerAnnonce(brut: { type: unknown; categorie: unknown; titre:
   for (const nom of Object.keys(erreurs) as (keyof ChampsAnnonce)[]) if (!erreurs[nom]) delete erreurs[nom];
   return { valeurs, erreurs, valide: Object.keys(erreurs).length === 0 };
 }
+
+// Message pour les lecteurs d'écran, seulement près de la limite (10 caractères ou moins) ou au-delà
+export function annonceLimite(nom: string, n: number, max: number): string {
+  const reste = max - n;
+  if (reste > 10) return "";
+  if (reste > 0) return `${nom} : plus que ${reste} caractère${reste > 1 ? "s" : ""}.`;
+  if (reste === 0) return `${nom} : limite atteinte.`;
+  return `${nom} : ${-reste} caractère${-reste > 1 ? "s" : ""} de trop.`;
+}

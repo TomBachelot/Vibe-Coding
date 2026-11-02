@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
+import CarteUnivers from "../../../components/CarteUnivers";
 import IconeCategorie from "../../../components/IconeCategorie";
 import Objets3D from "../../../components/Objets3D";
 import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
 import { CATEGORIES, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, type Categorie } from "../../../lib/annonces";
-import { longueur, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
+import { annonceLimite, longueur, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
 
 type Action = (etat: EtatPublication, donnees: FormData) => Promise<EtatPublication>;
 type Champ = keyof ChampsAnnonce;
@@ -22,7 +23,7 @@ const ETAPES: { champ: Champ; nom: string }[] = [
 ];
 const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
-// Formulaire « Publier une annonce » (B2). Les champs à gauche ; à droite (dessous sur téléphone), l'aperçu en
+// Formulaire d'une annonce, utilisé pour la modifier (B5) ; la publication passe par ParcoursPublier. Les champs à gauche ; à droite (dessous sur téléphone), l'aperçu en
 // direct de l'annonce, avec l'objet 3D de sa catégorie, et la progression jusqu'au bouton « Publier ».
 // Comme l'inscription : libellé visible pour chaque champ, messages en français sous le champ (reliés pour les
 // lecteurs d'écran), erreur en quittant le champ ou à l'envoi, jamais pendant la frappe, curseur sur la première.
@@ -95,7 +96,7 @@ export default function FormulairePublier({ action, prenom = "Toi", initial, ann
 
   const nTitre = longueur(saisie.titre.normalize("NFC"));
   const nDescription = longueur(saisie.description.normalize("NFC"));
-  const annonceLimite = [limite("Titre", nTitre, TITRE_MAX), limite("Description", nDescription, DESCRIPTION_MAX)].filter(Boolean).join(" ");
+  const alerteLimite = [annonceLimite("Titre", nTitre, TITRE_MAX), annonceLimite("Description", nDescription, DESCRIPTION_MAX)].filter(Boolean).join(" ");
   const faits = ETAPES.filter((e) => !verifie.erreurs[e.champ]).length;
 
   const choix = (nom: "type" | "categorie", legende: string, options: readonly { id: string; libelle: string }[], icone: (id: string) => React.ReactNode, aide?: string) => (
@@ -224,7 +225,7 @@ export default function FormulairePublier({ action, prenom = "Toi", initial, ann
 
       {/* Limite approchée ou dépassée : annoncée sans interrompre */}
       <p aria-live="polite" className="sr-only">
-        {annonceLimite}
+        {alerteLimite}
       </p>
 
       <div className="publier-cote">
@@ -271,54 +272,30 @@ export default function FormulairePublier({ action, prenom = "Toi", initial, ann
   );
 }
 
-// L'annonce telle que les autres la verront, mise à jour à chaque frappe. Copie visuelle de la saisie :
-// masquée aux lecteurs d'écran, qui lisent déjà les champs.
+// L'annonce telle que les autres la verront, mise à jour à chaque frappe : la carte de couleur de la liste, avec
+// l'objet 3D de sa catégorie. Copie visuelle de la saisie : masquée aux lecteurs d'écran, qui lisent les champs.
 function Apercu({ saisie, prenom }: { saisie: ChampsAnnonce; prenom: string }) {
   const categorie = CATEGORIES.find((c) => c.id === saisie.categorie);
-  const type = TYPES_ANNONCE.find((t) => t.id === saisie.type);
   const objet = categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece";
-  const titre = saisie.titre.trim();
-  const description = saisie.description.trim();
   return (
     <div className="apercu" aria-hidden="true">
-      <p className="apercu-titre">
-        <span className="point-direct" />
-        Aperçu en direct
-      </p>
-      <div className="carte-annonce" data-type={type?.id ?? "aucun"}>
-        <Objets3D objets={[{ nom: objet, x: 0, y: 0.04, taille: 0.6 }]} className="vignette-annonce">
-          {categorie ? <IconeCategorie categorie={categorie.id} taille={64} /> : <IconeCategorie categorie="autre" taille={64} />}
-        </Objets3D>
-        <div className="carte-annonce-corps">
-          <p className="pastilles-annonce">
-            <span className="pastille-type" data-type={type?.id ?? "aucun"}>
-              {type?.libelle ?? "Je propose ou je cherche ?"}
-            </span>
-            {categorie ? <span className="pastille-categorie">{categorie.libelle}</span> : null}
-          </p>
-          <p className="titre-carte" data-vide={!titre}>
-            {titre || "Ton titre apparaîtra ici"}
-          </p>
-          <p className="description-carte" data-vide={!description}>
-            {description || "Et ta description, juste là. Raconte ce que tu proposes ou ce que tu cherches."}
-          </p>
-          <p className="auteur-carte">
-            <span className="avatar">{[...prenom][0]?.toUpperCase()}</span>
-            {prenom}
-          </p>
-        </div>
-      </div>
+      <CarteUnivers
+        type={saisie.type}
+        categorie={saisie.categorie}
+        titre={saisie.titre.trim()}
+        description={saisie.description.trim()}
+        prenom={prenom}
+        quand="à l’instant"
+        titreVide="Ton titre apparaîtra ici"
+        descriptionVide="Et ta description, juste là."
+        heros={
+          <Objets3D objets={[{ nom: objet, x: 0, y: 0, taille: 0.62 }]} className="parcours-objet">
+            <IconeCategorie categorie={(categorie?.id ?? "autre") as Categorie} taille={86} className="icone-heros" />
+          </Objets3D>
+        }
+      />
     </div>
   );
-}
-
-// Message pour les lecteurs d'écran, seulement près de la limite (10 caractères ou moins) ou au-delà
-function limite(nom: string, n: number, max: number): string {
-  const reste = max - n;
-  if (reste > 10) return "";
-  if (reste > 0) return `${nom} : plus que ${reste} caractère${reste > 1 ? "s" : ""}.`;
-  if (reste === 0) return `${nom} : limite atteinte.`;
-  return `${nom} : ${-reste} caractère${-reste > 1 ? "s" : ""} de trop.`;
 }
 
 function IconeType({ type }: { type: string }) {
