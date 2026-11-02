@@ -25,10 +25,10 @@ export default function Page({ searchParams }: Props) {
         </Link>
       }
       decor={[
-        { nom: "appareilPhoto", x: 0.58, y: 0.05, taille: 0.3, angle: 0.3 },
-        { nom: "voiture", x: 0.86, y: 0.32, taille: 0.22, angle: -0.4 },
-        { nom: "cle", x: 0.78, y: -0.42, taille: 0.18 },
-        { nom: "ordinateur", x: 0.36, y: -0.36, taille: 0.2, angle: 0.5 },
+        { nom: "appareilPhoto", x: 0.3, y: 0.18, taille: 0.28, angle: 0.3 },
+        { nom: "ordinateur", x: 0.1, y: -0.34, taille: 0.2, angle: 0.5 },
+        { nom: "cle", x: 0.6, y: 0.3, taille: 0.14 },
+        { nom: "voiture", x: 0.93, y: 0.12, taille: 0.2, angle: -0.4 },
       ]}
     >
       <Suspense
