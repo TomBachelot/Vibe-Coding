@@ -402,3 +402,26 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - En production : migration appliquée, table en « RLS enabled », règles et droits identiques à ceux des tests, aucune nouvelle alerte de sécurité.
   - Pas encore fait : la requête directe sans compte (réseau de la session bloqué), à refaire à l'audit (E2).
 - **Validé :** B1 accepté (sauvegarde `b2514d7`).
+
+### 20. Publier une annonce (B2)
+- **Quoi :** la page `/annonces/publier`, réservée aux comptes (un visiteur passe par la connexion, qui le ramène ici). Type et catégorie en pastilles, titre et description avec compteurs, erreurs en français sous chaque champ. Après « Publier », la fiche de l'annonce s'ouvre à son adresse `/annonces/<identifiant>`.
+- **Pourquoi :** c'est le critère « je publie une annonce et je la retrouve après avoir rechargé la page » (séance 2).
+- **Sécurité :** les règles sont vérifiées trois fois : à l'écran pour aider, sur le serveur, et dans la base (B1), qui est la vraie protection. 41 phrases d'essai passent dans l'appli et dans la base : même verdict à chaque fois. Seules les colonnes du formulaire partent : l'auteur est toujours le compte connecté.
+- **Vérifié :**
+  - 798 tests passent, lint et build sans erreur ;
+  - en ligne, par toi : formulaire vide refusé, `06 12 34 56 78` refusé, annonce publiée puis retrouvée après rechargement, visible sans compte, adresse bricolée « introuvable » ;
+  - en ligne, par moi : une écriture ou une suppression sans compte est refusée par la base (erreur 42501).
+- **Validé :** B2 accepté en ligne (fonctionnement).
+
+### 21. Des écrans vivants, en pleine largeur
+- **Quoi :**
+  - fin de l'écran coupé en deux sur ordinateur : les pages de l'appli ont un bandeau vert sur toute la largeur (navigation, grand titre, objets 3D) ; les pages du compte deviennent une seule scène verte, la feuille posée dessus, les objets 3D autour ;
+  - « Publier » : aperçu en direct de l'annonce avec l'objet 3D de sa catégorie, progression en 4 étapes, icônes dans les pastilles, chaque consigne dite une seule fois ;
+  - fiche : grande vignette illustrée, message de fête et confettis à la publication ;
+  - les objets 3D de l'accueil sont partagés (`objets3d.ts`) et une bulle de discussion représente Community management.
+- **Pourquoi :** ta demande : sur ordinateur l'écran était coupé en deux, une consigne était répétée, et l'appli manquait de vie pour des étudiants qui l'utiliseront souvent.
+- **Accessibilité :** mouvements de moins de 5 s, coupés en mouvement réduit ou en pause ; nouveaux textes contrastés à 5,7:1 au moins ; tout au clavier.
+- **Vérifié :** 816 tests ; accueil (3D comprise) et pages du compte sur téléphone identiques au pixel près (15 cas sur 16, le 16e diffère de 13 pixels d'un niveau de couleur sur 255, invisible).
+
+## Séance 3 — Le palier 1 en entier
+
