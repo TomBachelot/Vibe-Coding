@@ -1,0 +1,69 @@
+import { creerClientServeur } from "../../lib/supabase/serveur";
+
+export type Demande = {
+  id: string;
+  annonce: string;
+  titre: string;
+  categorie: string;
+  type: string;
+  statut_annonce: string;
+  recue: boolean;
+  autre: string;
+  prenom_autre: string;
+  message: string;
+  statut: "en_attente" | "acceptee" | "refusee";
+  nouvelle: boolean;
+  cree_le: string;
+  repondue_le: string | null;
+};
+export const STATUTS: Record<Demande["statut"], string> = { en_attente: "En attente", acceptee: "Acceptée", refusee: "Refusée" };
+
+export type Coordonnees = { email: string; telephone: string | null };
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Mes demandes (C3), reçues et envoyées : la base ne renvoie que celles dont je suis participant (mes_demandes)
+export async function lireMesDemandes(): Promise<Demande[] | null> {
+  try {
+    const supabase = await creerClientServeur();
+    const { data, error } = await supabase.rpc("mes_demandes");
+    return error || !data ? null : (data as Demande[]);
+  } catch {
+    return null;
+  }
+}
+
+// Une demande : « introuvable » si elle n'existe pas ou si je n'en suis pas participant (Intrus)
+export async function lireDemande(id: string): Promise<{ statut: "ok"; demande: Demande } | { statut: "introuvable" } | { statut: "erreur" }> {
+  if (!UUID.test(id)) return { statut: "introuvable" };
+  try {
+    const supabase = await creerClientServeur();
+    const { data, error } = await supabase.rpc("mes_demandes").eq("id", id).maybeSingle();
+    if (error) return { statut: "erreur" };
+    return data ? { statut: "ok", demande: data as Demande } : { statut: "introuvable" };
+  } catch {
+    return { statut: "erreur" };
+  }
+}
+
+// Coordonnées de l'autre (C5) : la base ne les renvoie qu'après accord. Avant, aucune requête n'est faite.
+export async function lireCoordonnees(personne: string): Promise<Coordonnees | null> {
+  try {
+    const supabase = await creerClientServeur();
+    const { data } = await supabase.from("coordonnees").select("email, telephone").eq("id", personne).maybeSingle();
+    return (data as Coordonnees) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// Ouvrir une demande la marque comme vue pour moi (C6 : le badge disparaît)
+export async function marquerVue(d: Demande) {
+  if (!d.nouvelle) return;
+  try {
+    const supabase = await creerClientServeur();
+    await supabase.from("demandes").update(d.recue ? { vue_par_destinataire: true } : { vue_par_demandeur: true }).eq("id", d.id);
+  } catch {
+    // Le badge restera jusqu'à la prochaine ouverture
+  }
+}
