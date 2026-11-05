@@ -10,15 +10,20 @@ export type Zones = { mot: Boite; accroche: Boite; actions: Boite; demiLargeur: 
 
 // Demi-largeur (l) et demi-hauteur (h) de chaque objet à l'échelle 1, rotation comprise (en tournant,
 // un objet montre sa profondeur et paraît plus large), et son échelle de base (maquette Main)
+// Retours du 05/11 : les objets autres que la pièce sont plus grands (la clé surtout), juste assez pour que la
+// pièce domine encore (1,8 fois le plus gros) ; la pièce ne change pas.
 export const GABARITS = {
   piece: { l: 1.35, h: 1.35, s: 0.6 },
-  appareilPhoto: { l: 1.04, h: 0.95, s: 0.56 },
-  cle: { l: 0.95, h: 0.5, s: 0.5 },
-  lecture: { l: 0.8, h: 0.8, s: 0.41 },
-  ordinateur: { l: 1.12, h: 0.85, s: 0.5 },
-  voiture: { l: 1.25, h: 0.87, s: 0.48 },
+  appareilPhoto: { l: 1.04, h: 0.95, s: 0.64 },
+  cle: { l: 0.95, h: 0.5, s: 0.7 },
+  lecture: { l: 0.8, h: 0.8, s: 0.5 },
+  ordinateur: { l: 1.12, h: 0.85, s: 0.6 },
+  voiture: { l: 1.25, h: 0.87, s: 0.535 },
 };
 type Nom = keyof typeof GABARITS;
+// Tailles validées en A2 : un objet ne descend jamais sous ces repères pour changer de place ou être caché,
+// pour que les dispositions validées (ordinateur, tablettes) restent les mêmes ; seule sa taille peut grandir.
+export const TAILLES_A2: Record<Nom, number> = { piece: 0.6, appareilPhoto: 0.56, cle: 0.5, lecture: 0.41, ordinateur: 0.5, voiture: 0.48 };
 // Le bouton lecture peut être caché (null) sur un écran trop peu haut
 export type PlacesOrdinateur = Record<Exclude<Nom, "lecture">, Place> & { lecture: Place | null };
 
@@ -34,10 +39,10 @@ export const BALANCEMENT_PIECE = { ordinateur: 0.1, telephone: 0.06 };
 // coins du haut pour ne pas la toucher sans sortir de l'écran, clé et voiture sous l'accroche, bouton lecture caché
 export const PLACES_TELEPHONE: Partial<Record<Nom, Pose>> = {
   piece: { p: [0, 1.72, 0.5], s: 0.67 },
-  appareilPhoto: { p: [-1.52, 2.5, 0], s: 0.4 },
-  cle: { p: [-1.4, -2.0, 0], s: 0.46 },
-  ordinateur: { p: [1.55, 2.45, -0.3], s: 0.36 },
-  voiture: { p: [1.3, -2.05, 0.2], s: 0.4 },
+  appareilPhoto: { p: [-1.55, 2.49, 0], s: 0.42 },
+  cle: { p: [-1.35, -2.05, 0], s: 0.54 },
+  ordinateur: { p: [1.56, 2.52, -0.3], s: 0.38 },
+  voiture: { p: [1.32, -2.1, 0.2], s: 0.41 },
 };
 
 const HAUTEUR_MOT_REFERENCE = 3.23; // hauteur du mot à 1 440 × 900
@@ -88,13 +93,16 @@ export function placerOrdinateur({ mot, accroche, actions, demiLargeur: L, demiH
   // Clé et bouton lecture : dans la bande au-dessus des lettres (au-dessus du R et du K, loin de l'accent).
   // Si l'écran est trop peu haut pour cette bande, la clé passe à gauche entre le mot et les boutons,
   // et le bouton lecture est caché : la pièce occupe le pied du mot à droite.
-  const bande = Math.min(mot.haut, H) - hautLettres;
+  // Bande : tout l'espace libre au-dessus des lettres, jusqu'au haut de la zone 3D (05/11 : la clé et le bouton
+  // lecture grandissent quand l'écran est haut, au lieu de rester serrés contre le mot)
+  const bande = Math.max(Math.min(mot.haut, H), H - BORD) - hautLettres;
   const yBande = hautLettres + bande / 2;
-  const assezDePlace = (nom: Nom) => echelle(nom, Infinity, bande) >= 0.6 * GABARITS[nom].s * f;
+  const assezDePlace = (nom: Nom) => echelle(nom, Infinity, bande) >= 0.6 * TAILLES_A2[nom] * f;
 
   let cle: Place;
   if (assezDePlace("cle")) {
-    cle = { x: mot.gauche + 0.25 * largeurMot, y: yBande, s: echelle("cle", Infinity, bande) };
+    // La clé s'écarte un peu vers la gauche (05/11), au-dessus du T et du R
+    cle = { x: mot.gauche + 0.2 * largeurMot, y: yBande, s: echelle("cle", Infinity, bande) };
   } else {
     const sCle = echelle("cle", Infinity, mot.bas - actions.haut);
     cle = { x: Math.min((-L + accroche.gauche) / 2, accroche.gauche - marge - GABARITS.cle.l * sCle - FLOTTEMENT.x), y: (mot.bas + actions.haut) / 2, s: sCle };
@@ -114,7 +122,7 @@ export function placerOrdinateur({ mot, accroche, actions, demiLargeur: L, demiH
   // étroites. Un objet qui y perdrait plus d'un quart de sa taille normale (TAILLE_MINIMALE) va sous le mot :
   // à gauche, dans la colonne de l'ordinateur (appareil photo au-dessus, ordinateur posé en bas, clé entre
   // les deux si elle ne tient pas au-dessus du mot) ; à droite, sous la pièce de troc (voiture).
-  const petit = (nom: Nom, s: number) => s < TAILLE_MINIMALE * GABARITS[nom].s * f;
+  const petit = (nom: Nom, s: number) => s < TAILLE_MINIMALE * TAILLES_A2[nom] * f;
   const colonneGauche = { gauche: -L + BORD, droite: Math.min(accroche.gauche, actions.gauche) - marge };
   const largeurColonne = colonneGauche.droite - colonneGauche.gauche;
   const dansColonne = (nom: Nom, s: number, x: number) => borne(x, colonneGauche.gauche + GABARITS[nom].l * s + FLOTTEMENT.x, colonneGauche.droite - GABARITS[nom].l * s - FLOTTEMENT.x);
@@ -145,7 +153,7 @@ export function placerOrdinateur({ mot, accroche, actions, demiLargeur: L, demiH
     return noms.length > 1 && plusPetit(cote, noms) > plusPetit(pile, noms) ? cote : pile;
   };
   // Part de sa taille normale gardée par l'objet le plus réduit
-  const plusPetit = (places: Partial<Record<Nom, Place>>, noms: Nom[]) => Math.min(...noms.map((nom) => places[nom]!.s / (GABARITS[nom].s * f)));
+  const plusPetit = (places: Partial<Record<Nom, Place>>, noms: Nom[]) => Math.min(...noms.map((nom) => places[nom]!.s / (TAILLES_A2[nom] * f)));
 
   // Voiture : sous la pièce de troc (au-dessus du bouton pause, en bas à droite), ou sous les boutons
   const voitureEnBas = () => {

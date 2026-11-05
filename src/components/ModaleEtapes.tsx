@@ -24,7 +24,7 @@ export default function ModaleEtapes() {
 
   return (
     <>
-      <button ref={bouton} type="button" aria-haspopup="dialog" onClick={() => setOuverte(true)} className="lien lien-bouton inline-flex min-h-11 items-center text-base">
+      <button ref={bouton} type="button" aria-haspopup="dialog" onClick={() => setOuverte(true)} className="pilule-nav">
         Comment ça marche
       </button>
       {ouverte && (

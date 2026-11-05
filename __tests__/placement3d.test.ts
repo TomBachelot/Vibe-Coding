@@ -4,6 +4,7 @@ import {
   FLOTTEMENT,
   FLOTTEMENT_TELEPHONE,
   GABARITS,
+  TAILLES_A2,
   PLACES_TELEPHONE,
   PROFONDEURS_TELEPHONE,
   enPortrait,
@@ -143,11 +144,12 @@ describe("placement des objets 3D sur ordinateur", () => {
 });
 
 describe("placement des objets 3D sur tablette en paysage et petit ordinateur", () => {
-  // Taille d'un objet par rapport à sa taille normale (celle qui suit la taille du mot)
+  // Taille d'un objet par rapport à sa taille validée en A2 (qui suit la taille du mot). Les objets ont grandi
+  // le 05/11 là où la place le permet ; sur tablette, ils gardent au moins 75 % de leur taille d'A2.
   const taille = (nom: Nom, z: Zones) => {
     const place = placerOrdinateur(z)[nom];
     const f = Math.min(Math.max((z.mot.haut - z.mot.bas) / 3.23, 0.75), 1.25);
-    return place ? place.s / (GABARITS[nom].s * f) : null;
+    return place ? place.s / (TAILLES_A2[nom] * f) : null;
   };
 
   // Tablettes en paysage (iPad 9,7", Air, Pro 11" et 12,9")
@@ -167,11 +169,12 @@ describe("placement des objets 3D sur tablette en paysage et petit ordinateur", 
     }
   });
 
-  // Places validées sur ordinateur (A2) : sur ces écrans, rien ne bouge
+  // Places validées sur ordinateur (A2), mises à jour le 05/11 : objets plus grands là où la place le permet
+  // (même disposition, aucun objet plus petit qu'en A2). Sur ces écrans, rien ne bouge plus.
   const valides: [string, Record<string, { x: number; y: number; s: number } | null>][] = [
-    ["1440 × 900", { piece: { x: 4.137, y: -0.8037, s: 0.9 }, appareilPhoto: { x: -5.165, y: 1.0005, s: 0.4952 }, cle: { x: -2.19, y: 2.6155, s: 0.5 }, lecture: { x: 0.7884, y: 2.6155, s: 0.3306 }, ordinateur: { x: -2.94, y: -1.625, s: 0.5 }, voiture: { x: 5.165, y: 1.5526, s: 0.412 } }],
-    ["1920 × 1080", { piece: { x: 3.2959, y: -0.6731, s: 0.7189 }, appareilPhoto: { x: -4.2252, y: 0.793, s: 0.4473 }, cle: { x: -1.745, y: 2.083, s: 0.334 }, lecture: { x: 0.6282, y: 2.083, s: 0.2088 }, ordinateur: { x: -2.377, y: -1.295, s: 0.3994 }, voiture: { x: 4.2393, y: 1.1424, s: 0.3834 } }],
-    ["1536 × 864", { piece: { x: 4.3542, y: -0.8442, s: 0.9474 }, appareilPhoto: { x: -5.4931, y: 1.05, s: 0.5895 }, cle: { x: -2.305, y: 2.695, s: 0.47 }, lecture: { x: 0.8298, y: 2.695, s: 0.2938 }, ordinateur: { x: -3.0926, y: -1.71, s: 0.5263 }, voiture: { x: 5.5116, y: 1.5804, s: 0.5053 } }],
+    ["1440 × 900", { piece: { x: 4.137, y: -0.8037, s: 0.9 }, appareilPhoto: { x: -5.165, y: 1.0005, s: 0.4952 }, cle: { x: -2.628, y: 2.6155, s: 0.529 }, lecture: { x: 0.7884, y: 2.6155, s: 0.3306 }, ordinateur: { x: -3.052, y: -1.625, s: 0.6 }, voiture: { x: 5.165, y: 1.5526, s: 0.412 } }],
+    ["1920 × 1080", { piece: { x: 3.2959, y: -0.6731, s: 0.7189 }, appareilPhoto: { x: -4.2917, y: 0.793, s: 0.5112 }, cle: { x: -2.094, y: 2.373, s: 0.5591 }, lecture: { x: 0.6282, y: 2.373, s: 0.3994 }, ordinateur: { x: -2.4665, y: -1.295, s: 0.4793 }, voiture: { x: 4.2942, y: 1.1042, s: 0.4273 } }],
+    ["1536 × 864", { piece: { x: 4.3542, y: -0.8442, s: 0.9474 }, appareilPhoto: { x: -5.5806, y: 1.05, s: 0.6737 }, cle: { x: -2.766, y: 2.695, s: 0.47 }, lecture: { x: 0.8298, y: 2.695, s: 0.2938 }, ordinateur: { x: -3.2105, y: -1.71, s: 0.6316 }, voiture: { x: 5.5839, y: 1.5301, s: 0.5632 } }],
   ];
   test.each(valides)("%s : les places validées sur ordinateur ne changent pas", (nom, attendu) => {
     const places = placerOrdinateur(ecrans.find(([e]) => e === nom)![1]);

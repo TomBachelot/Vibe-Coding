@@ -508,3 +508,20 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Accessibilité :** tout s'arrête si l'appareil demande moins de mouvement, ou avec le bouton pause.
 - **Vérifié :** 948 tests, lint, types et build ; tous les écrans regardés en local, sur ordinateur et téléphone, en sombre et en clair, sans défilement de côté ni erreur.
 
+### 34. L'accueil retravaillé, point par point
+- **Quoi :**
+  - **Campus :** la bande jaune qui défilait est remplacée par une ligne fixe « 6 campus ESP » (Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille). Sur ordinateur, elle est en bas à gauche, sur la ligne du bouton pause sans le toucher ; sur téléphone, sous « Comment ça marche ».
+  - **Marque :** la pastille « L'entraide des étudiants de l'ESP » est retirée. L'étiquette rouge « ESP » est collée au logo TROKÉO, comme dans l'appli.
+  - **Objets 3D :** ils grandissent là où la place le permet (la clé et l'ordinateur surtout, et tous sur grand écran), et la clé s'écarte vers la gauche. La pièce de troc et le mot ne changent pas.
+  - **Boutons :** « Créer mon compte » et « Voir les annonces » sont plus espacés.
+  - **Navigation :** « Annonces » et « Comment ça marche » deviennent des pilules, qu'on reconnaît comme des boutons.
+  - **Survol des boutons :** fini le remplissage jaune qui balayait le bouton en 0,2 s. Le bouton s'éclaire en fondu et se soulève de 3 px ; un reflet de lumière le traverse une fois, sans se presser (1,1 s) ; la flèche glisse. Le jaune garde sa couleur et s'entoure d'un halo.
+- **Pourquoi :** tes retours :
+  - la bande qui défile était peu accessible et passait sur le bouton pause ;
+  - la pastille faisait « bouton d'enregistrement » ;
+  - les objets étaient trop petits ;
+  - le survol était trop rapide ;
+  - on ne distinguait pas les liens des boutons.
+- **Accessibilité :** plus rien ne défile en continu. Tout mouvement est réservé à la souris (ou au focus du clavier) et s'arrête en mouvement réduit. Le reflet reste léger sous un texte clair. La pièce de troc domine toujours (1,8 fois le plus gros objet), et aucun objet ne touche un texte (testé sur 30 tailles d'écran).
+- **Vérifié :** 948 tests, lint et build ; l'accueil regardé en local à 1 440, 1 920 et 1 280 px, sur téléphone et à 320 px, en sombre et en clair, sans débordement.
+

@@ -3690,49 +3690,6 @@
    Les couleurs viennent de la charte (rouge, noir, jaune, lavande, ocre du site de l'ESP),
    toujours par variables. Chaque mouvement s'arrête si l'appareil demande moins de mouvement, ou en pause. */
 @layer components {
-  /* --- Signature de l'école, au-dessus du mot TROKÉO --- */
-  .signature-ecole {
-    display: inline-flex;
-    gap: 10px;
-    align-items: center;
-    align-self: center;
-    min-height: 36px;
-    padding: 0 16px 0 12px;
-    border: 1px solid color-mix(in srgb, var(--color-sur-fond) 28%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--color-fond-bas) 35%, transparent);
-    backdrop-filter: blur(10px);
-    color: var(--color-sur-fond);
-    font-size: 14px;
-    letter-spacing: 0.01em;
-  }
-
-  .signature-ecole strong {
-    font-family: var(--font-titre);
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-  }
-
-  .signature-point {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--color-univers-photo);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-univers-photo) 60%, transparent);
-    animation: point-ecole 2.4s ease-out infinite;
-  }
-
-  @keyframes point-ecole {
-    70% {
-      box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-univers-photo) 0%, transparent);
-    }
-
-    100% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-univers-photo) 0%, transparent);
-    }
-  }
-
   .tag-ecole {
     display: inline-flex;
     align-items: center;
@@ -3747,68 +3704,6 @@
     letter-spacing: 0.06em;
     white-space: nowrap;
     transform: rotate(-3deg);
-  }
-
-  /* --- Bande des 6 campus qui défile (jaune ESP, texte encre) --- */
-  .bande-campus {
-    position: relative;
-    margin-inline: -20px;
-    overflow: hidden;
-    background: var(--color-citron);
-    color: var(--color-encre);
-    transform: rotate(-1.5deg);
-    box-shadow: 0 12px 30px color-mix(in srgb, var(--color-encre) 30%, transparent);
-  }
-
-  .bande-campus-piste {
-    display: flex;
-    width: max-content;
-    animation: bande-defile 32s linear infinite;
-  }
-
-  .bande-campus-ligne {
-    display: flex;
-    flex-shrink: 0;
-  }
-
-  .bande-campus-nom {
-    display: inline-flex;
-    gap: 22px;
-    align-items: center;
-    padding: 9px 11px;
-    font-family: var(--font-titre);
-    font-size: 22px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .bande-campus-etoile {
-    color: var(--color-univers-photo);
-    font-size: 16px;
-  }
-
-  @keyframes bande-defile {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @media (hover: hover) {
-    .bande-campus:hover .bande-campus-piste {
-      animation-play-state: paused;
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .bande-campus {
-      margin-inline: calc(-1 * clamp(18px, 3.5vw, 44px));
-    }
-
-    .bande-campus-nom {
-      font-size: 26px;
-    }
   }
 
   /* --- Bandeau de l'appli : lumières de couleur de l'école qui dérivent lentement derrière le titre --- */
@@ -4099,8 +3994,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .signature-point,
-    .bande-campus-piste,
     .bandeau-appli::before,
     .titre-appli,
     .tuile-campus,
@@ -4123,23 +4016,252 @@
       transform: none;
     }
 
-    .bande-campus-piste {
-      flex-wrap: wrap;
-      width: auto;
-    }
-
-    .bande-campus-ligne[aria-hidden="true"] {
-      display: none;
-    }
   }
 }
 
-:root[data-mouvement="pause"] .signature-point,
-:root[data-mouvement="pause"] .bande-campus-piste,
 :root[data-mouvement="pause"] .bandeau-appli::before {
   animation-play-state: paused;
 }
 
 :root[data-theme="clair"] {
   --ombre-titre-appli: 0 0 0 transparent;
+}
+
+/* === Boutons, navigation de l'accueil et campus (retours du 05/11) ==========================================
+   Fini le remplissage qui balaie le bouton : au survol (ou au focus du clavier), le bouton s'éclaire en fondu
+   (halo jaune pour l'action principale, verre plus clair pour les autres) ; s'il peut bouger, il se soulève
+   doucement, un reflet de lumière le traverse une fois et la flèche glisse. À l'appui, il s'enfonce.
+   Mouvement réduit : la couleur seule. */
+@layer components {
+  .btn,
+  .btn-rond {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition:
+      transform 360ms cubic-bezier(0.2, 0.9, 0.3, 1.3),
+      box-shadow 360ms ease,
+      background-color 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease;
+  }
+
+  /* Reflet de lumière, caché à gauche au repos ; il ne traverse qu'à l'entrée de la souris ou du focus */
+  .btn::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 25%, color-mix(in srgb, var(--color-blanc) 75%, transparent) 48%, transparent 72%);
+    content: "";
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+
+  /* Sur un bouton à texte clair, le reflet reste léger : le texte garde son contraste quand il passe dessous */
+  .btn-contour::after,
+  .btn-vert::after {
+    opacity: 0.3;
+  }
+
+  .btn > svg:last-child {
+    transition: transform 360ms cubic-bezier(0.2, 0.9, 0.3, 1.6);
+  }
+
+  /* Plus de remplissage qui balaie : la couleur de fond change en fondu */
+  .btn:focus-visible,
+  .btn-rond:focus-visible,
+  .btn-contour-feuille:focus-visible {
+    background-size: 0% 100%;
+  }
+
+  .btn-citron:focus-visible {
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--color-citron) 38%, transparent);
+  }
+
+  .btn-contour:focus-visible,
+  .btn-rond:focus-visible {
+    border-color: var(--contour-survol);
+    background-color: color-mix(in srgb, var(--color-sur-fond) 14%, transparent);
+    color: var(--color-sur-fond);
+  }
+
+  .btn-contour-feuille:focus-visible {
+    border-color: var(--color-feuille-accent);
+    background-color: color-mix(in srgb, var(--color-feuille-accent) 14%, transparent);
+    color: var(--color-sur-feuille);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:focus-visible {
+      transform: translateY(-3px);
+    }
+
+    .btn:focus-visible::after {
+      transform: translateX(130%);
+      transition: transform 1100ms cubic-bezier(0.45, 0, 0.25, 1);
+    }
+  }
+
+  @media (hover: hover) {
+    .btn:hover,
+    .btn-rond:hover,
+    .btn-contour-feuille:hover {
+      background-size: 0% 100%;
+    }
+
+    .btn-citron:hover {
+      box-shadow: 0 18px 40px color-mix(in srgb, var(--color-citron) 38%, transparent);
+    }
+
+    .btn-contour:hover,
+    .btn-rond:hover {
+      border-color: var(--contour-survol);
+      background-color: color-mix(in srgb, var(--color-sur-fond) 14%, transparent);
+      color: var(--color-sur-fond);
+    }
+
+    .btn-contour-feuille:hover {
+      border-color: var(--color-feuille-accent);
+      background-color: color-mix(in srgb, var(--color-feuille-accent) 14%, transparent);
+      color: var(--color-sur-feuille);
+    }
+
+    .pilule-nav:hover {
+      border-color: var(--color-sur-fond);
+      background-color: color-mix(in srgb, var(--color-sur-fond) 16%, transparent);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn:hover::after {
+      transform: translateX(130%);
+      transition: transform 1100ms cubic-bezier(0.45, 0, 0.25, 1);
+    }
+
+    .btn-rond:hover {
+      transform: scale(1.06);
+    }
+
+    .pilule-nav:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .btn:active,
+  .btn-rond:active {
+    transform: scale(0.97);
+    transition-duration: 120ms;
+  }
+
+  /* --- Navigation de l'accueil : de vraies pilules, qu'on reconnaît comme des boutons --- */
+  .pilule-nav {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid color-mix(in srgb, var(--color-sur-fond) 45%, transparent);
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--color-sur-fond) 8%, transparent);
+    backdrop-filter: blur(10px);
+    color: var(--color-sur-fond);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 300ms ease, border-color 300ms ease, transform 360ms cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  }
+
+  .pilule-nav:focus-visible {
+    border-color: var(--color-sur-fond);
+    background-color: color-mix(in srgb, var(--color-sur-fond) 16%, transparent);
+  }
+
+  /* --- Les 6 campus de l'ESP, en ligne fixe (rien ne défile) --- */
+  .campus-ecole {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+  }
+
+  .campus-ecole-titre {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--color-sur-fond);
+    font-family: var(--font-titre);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .campus-ecole-nombre {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--color-vert);
+    color: var(--color-blanc);
+    font-size: 18px;
+    letter-spacing: 0;
+    transform: rotate(-6deg);
+  }
+
+  .campus-ecole-liste {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 8px 18px;
+    align-items: center;
+    color: var(--color-sur-fond-doux);
+    font-family: var(--font-titre);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .campus-ecole-liste li {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  @media (min-width: 48rem) {
+    .campus-ecole-liste {
+      display: flex;
+      gap: 6px 16px;
+    }
+  }
+
+  .campus-ecole-liste li::before {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-vert);
+    content: "";
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn::after {
+      display: none;
+    }
+
+    .btn,
+    .btn-rond,
+    .btn > svg:last-child,
+    .pilule-nav {
+      transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+
+    .btn:active,
+    .btn-rond:active {
+      transform: none;
+    }
+  }
 }

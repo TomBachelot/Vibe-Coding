@@ -24,7 +24,9 @@ Trokéo devient l'appli d'entraide des étudiants de l'ESP, sur ses 6 campus en 
 
 Gardés : le verre, les objets 3D, Barlow Condensed et Inter Tight, les contrastes (4,5:1 pour le texte, vérifiés par les tests).
 
-**Marque de l'école.** Une signature « L'entraide des étudiants de l'ESP » est posée sous « Troque tes talents. » sur l'accueil, et au-dessus du mot sur les pages du compte. L'étiquette rouge « ESP » est placée à côté du logo dans l'en-tête. Sur l'accueil, une bande jaune des 6 campus défile (Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille). Le pied de page dit « l'entraide des étudiants de l'ESP France ».
+**Marque de l'école.** L'étiquette rouge « ESP », inclinée, est collée au logo TROKÉO, sur l'accueil, l'appli et les pages du compte. Sur l'accueil, la ligne fixe « 6 campus ESP » énumère Paris, Lyon, Bordeaux, Toulouse, Nantes et Lille, avec des points rouges : en bas à gauche sur ordinateur (le bouton pause reste seul à droite), sous « Comment ça marche » sur téléphone. Le pied de page dit « l'entraide des étudiants de l'ESP France ».
+
+**Boutons (refaits le 05/11).** Au survol ou au focus, le bouton s'éclaire en fondu, se soulève de 3 px, et un reflet de lumière le traverse une fois en 1,1 s ; la flèche glisse. Le jaune garde sa couleur, avec un halo jaune. Sur un bouton à texte clair, le reflet est léger. À l'appui, il s'enfonce. En mouvement réduit, seule la couleur change. Sur l'accueil, la navigation (« Annonces », « Comment ça marche ») est en pilules de verre.
 
 **Plus de vie.** Les mouvements ajoutés :
 - des lumières rouge, lavande et jaune dérivent lentement dans le bandeau des pages ;

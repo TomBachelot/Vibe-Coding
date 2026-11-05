@@ -6,7 +6,7 @@ import Objets3D from "../../components/Objets3D";
 import type { ObjetPlace } from "../../components/objets-noms";
 import FormulaireInscription from "./FormulaireInscription";
 import { sInscrire } from "./actions";
-import { SignatureEcole, TagEcole } from "../../components/Ecole";
+import { TagEcole } from "../../components/Ecole";
 
 export const metadata: Metadata = { title: "Inscription" };
 
@@ -50,7 +50,6 @@ export default function Page() {
 
       {/* Ordinateur seulement : le rappel de l'accueil (texte, rien à cliquer), posé sur la scène verte */}
       <aside className="panneau-inscription hidden md:order-1 md:flex md:max-w-[560px] md:flex-1 md:flex-col md:items-center md:justify-center md:gap-[2svh]">
-        <SignatureEcole />
         <div className="halo">
           <span aria-hidden="true" className="mot-geant mot-panneau">
             TROKÉO

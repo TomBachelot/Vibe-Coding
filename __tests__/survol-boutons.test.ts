@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-// Survol des boutons (retouches après A6) : la flèche glisse, le bouton se remplit de gauche à droite.
-// À la souris seulement ; au toucher, le bouton s'enfonce à l'appui ; mouvement réduit : la couleur seule.
+// Survol des boutons : refait le 05/11 (le bouton s'éclaire en fondu, se soulève, un reflet le traverse, la
+// flèche glisse). À la souris seulement ; au toucher, le bouton s'enfonce à l'appui ; mouvement réduit : la couleur seule.
 const charte = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
 const blocClair = charte.match(/\n:root\[data-theme="clair"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 const blocSombre = charte.match(/\n:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
@@ -39,61 +39,65 @@ const contraste = (a: string, b: string) => {
   return (l1 + 0.05) / (l2 + 0.05);
 };
 const regle = (selecteur: string) => charte.match(new RegExp(`\\n\\s*${selecteur}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
-const souris = charte.match(/@media \(hover: hover\)\s*\{([\s\S]*?)\n  \}/g)?.join("\n") ?? "";
+// Bloc des boutons refait le 05/11 (à ta demande : le remplissage jaune qui balayait le bouton était trop rapide)
+const bloc = charte.slice(charte.indexOf("/* === Boutons, navigation de l'accueil et campus"));
+const sourisSeule = bloc.match(/@media \(hover: hover\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
+const sourisMouvement = bloc.match(/@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
+const clavierMouvement = bloc.match(/@media \(prefers-reduced-motion: no-preference\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
+const reduitBloc = bloc.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
 const reduit = charte.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 
-describe("survol des boutons", () => {
-  test("au repos, chaque bouton porte son remplissage replié à gauche, et l'animation dure de 150 à 250 ms", () => {
-    const base = regle("\\.btn");
-    expect(base).toMatch(/background-size:\s*0% 100%/);
-    expect(base).toMatch(/background-position:\s*left/);
-    expect(base).toMatch(/background-repeat:\s*no-repeat/);
-    const durees = [...(base.match(/transition:[^;]+/)?.[0] ?? "").matchAll(/(\d+)ms/g)].map((m) => Number(m[1]));
-    expect(durees.length).toBeGreaterThan(0);
-    for (const d of durees) expect(d).toBeGreaterThanOrEqual(100);
-    expect(Math.max(...durees)).toBeLessThanOrEqual(250);
-    for (const classe of ["btn-citron", "btn-contour", "btn-vert", "btn-rond"]) {
-      expect(regle(`\\.${classe}`), classe).toMatch(/background-image:\s*linear-gradient/);
-      // La couleur de fond est posée seule : un « background: » effacerait le remplissage
-      expect(regle(`\\.${classe}`), classe).not.toMatch(/(^|[\s;])background:/);
-    }
+describe("survol des boutons (refait le 05/11)", () => {
+  test("plus de remplissage qui balaie le bouton : à la souris et au clavier, la couleur change en fondu (300 ms)", () => {
+    expect(sourisSeule).toMatch(/\.btn:hover,[\s\S]*?background-size:\s*0% 100%/);
+    expect(bloc).toMatch(/\.btn:focus-visible,[\s\S]*?background-size:\s*0% 100%/);
+    expect(regle("\\.btn,\\s*\\.btn-rond")).toMatch(/background-color 300ms/);
+    // Action principale : elle garde son jaune (le reflet s'y voit) et s'entoure d'un halo jaune
+    expect(sourisSeule).toMatch(/\.btn-citron:hover\s*\{[^}]*box-shadow:[^;]*var\(--color-citron\)/);
+    expect(sourisSeule).toMatch(/\.btn-contour:hover,\s*\.btn-rond:hover\s*\{[^}]*border-color:\s*var\(--contour-survol\)/);
   });
 
-  test("à la souris, le bouton se remplit de gauche à droite et la flèche glisse vers la droite", () => {
-    expect(souris).toMatch(/\.btn:hover[\s\S]*?background-size:\s*100% 100%/);
-    expect(souris).toMatch(/\.btn-rond:hover/);
-    expect(souris).toMatch(/\.btn:hover > svg:last-child[^{]*\{[^}]*transform:\s*translateX\(4px\)/);
+  test("à la souris, s'il peut bouger, le bouton se soulève, un reflet le traverse une fois (sans se presser) et la flèche glisse", () => {
+    expect(sourisMouvement).toMatch(/\.btn:hover\s*\{[^}]*transform:\s*translateY\(-3px\)/);
+    const reflet = sourisMouvement.match(/\.btn:hover::after\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(reflet).toMatch(/translateX\(130%\)/);
+    expect(Number(reflet.match(/(\d+)ms/)?.[1])).toBeGreaterThanOrEqual(600);
+    expect(regle("\\.btn::after")).toMatch(/translateX\(-130%\)/);
+    expect(charte).toMatch(/\.btn:hover > svg:last-child[^{]*\{[^}]*transform:\s*translateX\(4px\)/);
   });
 
   test("le survol n'existe qu'avec une souris : au toucher, aucun effet ne reste affiché", () => {
-    const horsSouris = charte.replace(/@media \(hover: hover\)\s*\{[\s\S]*?\n  \}/g, "");
+    const horsSouris = charte.replace(/@media \(hover: hover\)[^{]*\{[\s\S]*?\n  \}/g, "");
     expect(horsSouris).not.toMatch(/\.btn[\w-]*:hover/);
   });
 
-  test("au clavier, le focus donne le même remplissage que la souris", () => {
-    expect(charte).toMatch(/\.btn:focus-visible[\s\S]*?background-size:\s*100% 100%/);
+  test("au clavier, le focus donne le même effet que la souris", () => {
+    expect(clavierMouvement).toMatch(/\.btn:focus-visible\s*\{[^}]*translateY\(-3px\)/);
+    expect(clavierMouvement).toMatch(/\.btn:focus-visible::after\s*\{[^}]*translateX\(130%\)/);
+    expect(bloc).toMatch(/\.btn-citron:focus-visible\s*\{[^}]*box-shadow:[^;]*var\(--color-citron\)/);
   });
 
   test("à l'appui (doigt ou clic), le bouton s'enfonce légèrement", () => {
     expect(charte).toMatch(/\.btn:active[^{]*\{[^}]*transform:\s*scale\(0\.97\)/);
   });
 
-  test("mouvement réduit : ni glissement ni enfoncement, la couleur change seule", () => {
+  test("mouvement réduit : ni reflet, ni soulèvement, ni enfoncement ; la couleur change seule", () => {
     expect(reduit).toMatch(/\.btn[^{]*\{[^}]*transition:\s*none/);
-    expect(reduit).toMatch(/transform:\s*none/);
+    expect(reduitBloc).toMatch(/\.btn::after\s*\{\s*display:\s*none/);
+    expect(reduitBloc).toMatch(/transform:\s*none/);
+    expect(reduitBloc).not.toMatch(/transform 360ms/);
   });
 
-  test("le texte reste contrasté sur le remplissage, dans les deux thèmes (4,5:1 minimum)", () => {
-    for (const bloc of [blocSombre, blocClair]) {
-      const theme = bloc === blocSombre ? "sombre" : "clair";
-      const fond = resoudre(variable(bloc, "--contour-remplissage") || variable(blocSombre, "--contour-remplissage"), bloc);
-      const texte = resoudre(variable(bloc, "--contour-texte-survol") || variable(blocSombre, "--contour-texte-survol"), bloc);
-      expect(contraste(texte, fond), `${theme} : bouton contour ou rond rempli`).toBeGreaterThanOrEqual(4.5);
-    }
-    // Bouton citron éclairci : texte encre ; bouton vert assombri : texte blanc
+  test("le texte reste contrasté sur le bouton éclairé, dans les deux thèmes (4,5:1 minimum)", () => {
     const citronSurvol = resoudre(variable(blocSombre, "--citron-survol"), blocSombre);
     expect(contraste(couleur("encre"), citronSurvol)).toBeGreaterThanOrEqual(4.5);
     const vertSurvol = resoudre(variable(blocSombre, "--vert-survol"), blocSombre);
     expect(contraste(couleur("blanc"), vertSurvol)).toBeGreaterThanOrEqual(4.5);
+    // Bouton contour éclairé : son texte garde la couleur posée sur le fond de la carte
+    for (const bloc of [blocSombre, blocClair]) {
+      const fond = resoudre(variable(bloc, "--color-carte-4") || "var(--color-carte-4)", bloc);
+      const texte = resoudre(variable(bloc, "--color-sur-fond") || "var(--color-sur-fond)", bloc);
+      expect(contraste(texte, fond)).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

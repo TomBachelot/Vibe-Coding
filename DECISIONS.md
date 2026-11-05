@@ -137,7 +137,17 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 
   Le jaune remplace le citron (presque identique), le rouge remplace le vert des boutons secondaires. Le texte posé sur chaque couleur est choisi pour atteindre 4,5:1 : noir sur le jaune, la lavande, l'ocre et le gris clair ; blanc sur le rouge, le noir et la lavande foncée (`#8457C4`, la lavande foncée du site un peu assombrie pour passer 4,5:1). Les deux nuances de lavande et d'ocre ont été un peu ajustées pour le contraste. Écartés : les couleurs de l'ESD (turquoise, magenta), essayées puis retirées ; les logos officiels (marques déposées) ; une simple mention.
 - **Pièce de troc rouge laqué (05/11).** La pièce et le favicon prennent le rouge de l'ESP, couleur la plus reconnaissable de l'école. La pièce reste l'objet dominant, et le favicon garde son dessin.
-- **Bande des campus qui défile (05/11).** Elle rappelle d'un coup d'œil que Trokéo couvre les 6 campus. Le lecteur d'écran lit la liste une seule fois. Elle s'arrête au survol, en pause et en mouvement réduit. Elle n'est que sur l'accueil : sur les pages du compte, elle était coupée par le panneau.
+- **Campus en ligne fixe, plus de bande qui défile (05/11).** Ton retour : la bande était peu accessible et passait sur le bouton pause. Un texte qui défile sans fin gêne la lecture et doit pouvoir s'arrêter (WCAG 2.2.2). Une liste fixe se lit d'un coup d'œil et ne demande aucun réglage. Sur ordinateur, elle est sur la ligne du bouton pause, dans sa propre colonne, ce qui empêche tout chevauchement. Écartées : la bande qui défile, et une bande fixe en travers de la carte.
+- **Étiquette « ESP » collée au logo, sans pastille de signature (05/11).** Ton retour : la pastille avec son point rouge faisait « bouton d'enregistrement ». L'étiquette rouge, inclinée, signe l'école sans gêner la lecture ; elle s'efface sous 360 px, où l'en-tête manque de place.
+- **Survol des boutons refait (05/11).** C'est ton retour sur l'élément validé n° 4 : le remplissage jaune en 220 ms était trop vif. Le nouveau survol :
+  - le bouton s'éclaire en fondu (300 ms) ;
+  - il se soulève de 3 px avec un ressort léger ;
+  - un reflet de lumière le traverse une fois en 1,1 s, sur une courbe douce ;
+  - la flèche glisse.
+
+  Les durées de plus de 500 ms sont réservées à un effet décoratif, qui ne retarde aucune action (Material Design 3, *Easing and duration*). Gardé : rien au toucher, le même effet au focus du clavier, l'enfoncement à l'appui, la couleur seule en mouvement réduit.
+- **Navigation de l'accueil en pilules (05/11).** « Annonces » et « Comment ça marche » ressemblaient à du texte. Une forme de bouton (contour, fond de verre) montre qu'on peut cliquer (NN/g, *Clickable elements*).
+- **Objets 3D plus grands, sans changer la composition (05/11).** Chaque objet a une taille de base plus grande. La disposition (quel objet va où, quand il change de place ou est caché) se décide toujours avec les tailles validées en A2 : rien ne bouge de place, et les objets grandissent là où il y a de la place. La clé et le bouton lecture peuvent monter jusqu'en haut de la zone. Gardés : la pièce domine (1,8 fois), et aucun objet ne touche un texte.
 - **Modèles d'email : à recopier dans Supabase.** Les fichiers de `supabase/templates/` sont à jour. Les réglages Auth ne passent pas par les migrations, donc le texte doit être recopié dans le tableau de bord de Supabase.
 
 ## Démo

@@ -3,7 +3,7 @@ import BoutonTheme from "./BoutonTheme";
 import { ETAPES } from "./etapes";
 import Objets3D from "./Objets3D";
 import type { ObjetPlace } from "./objets-noms";
-import { SignatureEcole, TagEcole } from "./Ecole";
+import { TagEcole } from "./Ecole";
 
 // Décor de l'ordinateur : un objet dans chaque coin et deux au milieu, loin du logo, du texte et de la feuille
 const DECOR: ObjetPlace[] = [
@@ -43,7 +43,6 @@ export default function EcranCompte({ children }: { children: React.ReactNode })
 
       {/* Ordinateur seulement : le rappel de l'accueil (texte, rien à cliquer), posé sur la scène verte */}
       <aside className="panneau-inscription hidden md:order-1 md:flex md:max-w-[560px] md:flex-1 md:flex-col md:items-center md:justify-center md:gap-[2svh]">
-        <SignatureEcole />
         <div className="halo">
           <span aria-hidden="true" className="mot-geant mot-panneau">
             TROKÉO

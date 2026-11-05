@@ -8,7 +8,7 @@ import MenuMobile from "../components/MenuMobile";
 import ModaleEtapes from "../components/ModaleEtapes";
 import { ETAPES } from "../components/etapes";
 import { lireCompte } from "../lib/compte";
-import { BandeCampus, SignatureEcole } from "../components/Ecole";
+import { CampusEcole, TagEcole } from "../components/Ecole";
 
 // Accueil (maquettes design/maquettes/Main et AccueilMobile, et leurs versions …Clair).
 // A2 : objets 3D, reflet et bulles animés, bouton pause. A3 : thème clair et bouton soleil/lune.
@@ -29,16 +29,20 @@ export default function Home() {
               <BoutonPause />
             </div>
             {/* Ordinateur : « Comment ça marche » ouvre les étapes dans une fenêtre (elles ne sont pas sur l'accueil) */}
-            <nav aria-label="Navigation principale" className="hidden flex-wrap gap-6 md:flex">
-              <Link href="/annonces" className="lien inline-flex min-h-11 items-center text-base">
+            <nav aria-label="Navigation principale" className="hidden flex-wrap gap-3 md:flex">
+              <Link href="/annonces" className="pilule-nav">
                 Annonces
               </Link>
               <ModaleEtapes />
             </nav>
           </div>
-          <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
-            TROKÉO
-          </Link>
+          <span className="flex items-center gap-2">
+            <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
+              TROKÉO
+            </Link>
+            {/* Sous 360 px, l'en-tête n'a plus la place : l'étiquette s'efface */}
+            <TagEcole className="max-[359px]:hidden" />
+          </span>
           {/* Bouton soleil/lune : à gauche de « Se connecter » sur ordinateur, à côté du menu sur téléphone
               (8 px d'écart : l'en-tête tient à 320 px sans toucher le logo) */}
           <div className="flex items-center justify-end gap-2 md:gap-3">
@@ -67,11 +71,9 @@ export default function Home() {
                   </span>
                 </h1>
                 <p className="accroche apparition apparition-2 relative z-[3] mt-4 max-md:translate-y-5 md:mt-[14px]">Troque tes talents.</p>
-                {/* Marque de l'école (05/11), sous l'accroche, loin des objets 3D */}
-                <SignatureEcole className="apparition apparition-2 relative z-[3] mt-4 max-md:translate-y-5 md:mt-5" />
               </div>
 
-              <div className="apparition apparition-2 relative z-[3] flex flex-col gap-3 md:mt-[52px] md:flex-row md:flex-wrap md:justify-center">
+              <div className="apparition apparition-2 relative z-[3] flex flex-col gap-3 md:mt-[52px] md:flex-row md:flex-wrap md:justify-center md:gap-x-7">
                 <Link href="/inscription" className="btn btn-citron">
                   Créer mon compte
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -107,16 +109,17 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <CampusEcole className="mt-10" />
           </section>
+
+          {/* Ordinateur : les 6 campus en bas à gauche, sur la même ligne que le bouton pause, sans le toucher */}
+          <CampusEcole className="relative z-[3] hidden md:col-start-1 md:row-start-2 md:mt-[22px] md:flex md:self-center" />
 
           {/* Ordinateur : bouton pause seul, en bas à droite */}
           <div className="relative z-[3] hidden md:col-start-2 md:row-start-2 md:mt-[22px] md:flex md:self-center">
             <BoutonPause />
           </div>
         </main>
-
-        {/* Les 6 campus ESP, en bande qui défile (05/11) */}
-        <BandeCampus className="relative z-[2] mt-8 md:mt-4" />
 
         <footer className="pied-carte relative z-[1] mt-10 flex flex-col items-center pt-4 text-[13px] text-sur-fond-doux md:mt-[22px] md:flex-row md:justify-between md:pt-1 md:text-sm">
           <span className="py-1">Trokéo — l’entraide des étudiants de l’ESP France</span>
