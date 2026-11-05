@@ -29,7 +29,7 @@ describe("page d'accueil", () => {
     expect(adresse(screen.getByRole("link", { name: "Créer mon compte" }))).toBe("/inscription");
   });
 
-  test("« Voir les annonces » et « Annonces » mènent à la liste des annonces", () => {
+  test("« Voir les annonces » (et « Annonces » du menu du téléphone) mènent à la liste des annonces", () => {
     render(<Home />);
     expect(adresse(screen.getByRole("link", { name: "Voir les annonces" }))).toBe("/annonces");
     const annonces = screen.getAllByRole("link", { name: "Annonces" });
@@ -103,10 +103,10 @@ describe("page d'accueil", () => {
     expect(screen.getByRole("region", { name: "Comment ça marche" }).className).toContain("md:hidden");
   });
 
-  test("sur ordinateur, la navigation propose « Annonces » et « Comment ça marche », qui ouvre une fenêtre", () => {
+  test("sur ordinateur, la navigation propose seulement « Comment ça marche », qui ouvre une fenêtre (« Annonces » ferait doublon avec « Voir les annonces »)", () => {
     render(<Home />);
     const navOrdinateur = screen.getAllByRole("navigation", { name: "Navigation principale" }).find((n) => n.className.includes("md:flex")) as HTMLElement;
-    expect(within(navOrdinateur).getAllByRole("link").map((l) => l.textContent)).toEqual(["Annonces"]);
+    expect(within(navOrdinateur).queryAllByRole("link")).toHaveLength(0);
     expect(within(navOrdinateur).getByRole("button", { name: "Comment ça marche" }).getAttribute("aria-haspopup")).toBe("dialog");
   });
 

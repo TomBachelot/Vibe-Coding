@@ -26,7 +26,7 @@ export function CompteEntete({ compte }: { compte: Promise<Compte | null> }) {
     <details className="menu-compte relative hidden md:block">
       <summary className="btn btn-contour btn-petit">
         <span className="prenom-compte">{c.prenom}</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="chevron">
           <path d="m6 9 6 6 6-6" />
         </svg>
       </summary>
