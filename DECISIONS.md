@@ -17,6 +17,12 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Deuxième domaine accepté : `@mail-esp.com` (02/11).** Une partie de la classe a une adresse en `@mail-esp.com`. La base accepte exactement ces deux domaines (fonction `verifier_adresse_ecole`, nouvelle migration, sans rien supprimer) ; vérifié en production : `@esp.com`, `@mail-esp.com.evil.fr` et une adresse sans arobase sont refusés. C'est ton choix, sans nouveaux tests dédiés : les tests existants du domaine passent toujours.
 - **Comptes de test Sam, Léa et Intrus simulés dans la base de test, jamais en production (A8).** C'est ton choix : pas d'inscription à la main, aucun compte de test en ligne. Ils sont créés comme par l'appli, puis activés, dans une copie complète de la base (migrations et RLS comprises), à chaque test. Les règles entre comptes (règles d'or, Intrus) y sont prouvées automatiquement et rejouées à chaque changement. Écartés : des comptes créés en production par migration, dont le mot de passe serait écrit dans le dépôt, public en I2 ; et trois inscriptions à la main avec des alias « + ». Conséquences : les vérifications « avec un 2e compte » se font par ces tests, et la démo en direct (I3) demandera quand même deux comptes en ligne, à créer à ce moment-là.
 - **Une annonce close peut être rouverte par son auteur (B1).** Une erreur de clic ou un plan qui tombe à l'eau arrivent ; ses demandes restent liées. C'est ton choix ; écartés : clôture définitive, réouverture limitée à 30 jours.
+- **Un campus par compte, et chacun ne voit que son campus (05/11).** C'est ton choix, après le retour du professeur. Une appli pour toute l'école ESP · ESD France, utile localement : coloc, covoiturage, shooting.
+  - **Visiteur :** il choisit d'abord un campus, ce qui garde le critère du cours « sans compte, je vois la liste ».
+  - **Hors campus :** une demande de contact est refusée par la base.
+  - **Comptes déjà créés :** leur campus est demandé à la connexion, sans être deviné.
+  - **Liste des campus :** les 6 campus communs ESP · ESD (Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille), d'après les communiqués du groupe. Le site de Berlin, en partenariat avec une autre école, est écarté.
+  - **Écartés :** le campus en simple filtre, toutes les annonces mélangées pour un visiteur, et Paris mis d'office aux anciens comptes.
 - **Fonctions en plus :** signalement et modération, notifications dans l'appli, photos d'annonce, avis, clore une annonce, suppression de compte.
 
 ## IA
@@ -75,6 +81,11 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Appel quotidien à la base.** Supabase gratuit met en pause un projet inactif 7 jours.
 - **Dépôt GitHub privé, rendu public juste avant la démo,** après une vérification des clés dans tout l'historique.
 
+- **Campus rangé dans les préférences (privées), et recopié sur l'annonce par la base (05/11).** Le profil public reste au prénom seul, comme validé. L'annonce porte le campus de son auteur : la liste se filtre sans jointure et un visiteur peut choisir son campus.
+  - **Colonne protégée :** l'API n'a aucun droit sur le campus d'une annonce, et un déclencheur le suit quand l'auteur change de campus.
+  - **Règles de lecture :** les deux règles de lecture deviennent « annonces ouvertes, sans compte » (visiteur) et « annonces ouvertes de mon campus, et les miennes » (compte), sans règle de plus.
+  - **Limite assumée :** un étudiant qui se déconnecte voit les autres campus, puisque la liste est une vitrine (critère du cours). Le campus sert à trier, pas à cacher ; les coordonnées et les demandes restent protégées comme avant.
+
 ## Design
 - **Direction inspirée de Crush : verre dépoli, mot TROKÉO géant, objets 3D liés à l'appli** (pièce de troc + un objet par catégorie). Le contenu reste posé sur une feuille pour la lisibilité : blanche en thème clair, vert nuit en thème sombre (A4). Détail : `design/CHARTE.md`.
 - **Deux thèmes, sombre et clair, avec un bouton soleil/lune.** Au premier lancement, le thème suit le réglage de l'appareil (`prefers-color-scheme`, recommandé par Apple), puis le choix est mémorisé sur l'appareil. Écarté : un seul thème imposé.
@@ -119,6 +130,15 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Les objets 3D des pages ne suivent plus la souris (02/11).** Ton retour : l'effet gênait. Ils apparaissent, flottent un instant et se posent, puis la scène s'arrête (moins de calcul).
 - **Transitions entre écrans avec `<ViewTransition>` de React (02/11).** Le contenu de l'ancienne page s'efface vers le haut, le nouveau monte ; une carte de la liste se transforme en fiche. C'est la méthode du guide Next.js 16 *View transitions* (sans configuration ni bibliothèque). Sans prise en charge du navigateur ou en mouvement réduit : changement direct (WCAG 2.3.3).
 - **Survol des liens identique dans les deux thèmes (02/11).** Ton retour : en clair, le survol différait du sombre. Partout : la couleur d'accent et un trait qui se dessine sous le lien (vert profond en clair, car le citron y serait illisible).
+
+- **Couleurs de l'école ESP · ESD à la place du vert (05/11).** C'est ton choix (« couleurs de l'école »), avec l'accueil qui évolue sans perdre son ADN (verre, 3D). Les valeurs viennent du code des sites officiels :
+  - **ESP :** noir, rouge `#D10014`, jaune `#F4F14C`, lavande `#C3A9E3`, ocre ;
+  - **ESD :** turquoise `#0ABAAB`, magenta `#9E008E`.
+
+  Le jaune remplace le citron (presque identique), le rouge remplace le vert des boutons secondaires. Le texte posé sur chaque couleur est choisi pour atteindre 4,5:1 : noir sur le jaune, la lavande, le turquoise et l'ocre ; blanc sur le rouge, le magenta et l'indigo. Écartés : les logos officiels (marques déposées, accord de l'école nécessaire) et une simple mention.
+- **Pièce de troc rouge laqué (05/11).** La pièce et le favicon prennent le rouge de l'ESP, couleur la plus reconnaissable de l'école. La pièce reste l'objet dominant, et le favicon garde son dessin.
+- **Bande des campus qui défile (05/11).** Elle rappelle d'un coup d'œil que Trokéo couvre les 6 campus. Le lecteur d'écran lit la liste une seule fois. Elle s'arrête au survol, en pause et en mouvement réduit. Elle n'est que sur l'accueil : sur les pages du compte, elle était coupée par le panneau.
+- **Modèles d'email : à recopier dans Supabase.** Les fichiers de `supabase/templates/` sont à jour. Les réglages Auth ne passent pas par les migrations, donc le texte doit être recopié dans le tableau de bord de Supabase.
 
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.

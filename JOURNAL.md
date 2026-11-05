@@ -469,3 +469,42 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Corrigé au passage :** sur téléphone, le « + » de la barre du bas disparaissait sur la page Publier (citron sur citron).
 - **Vérifié :** 916 tests, lint, types et build ; parcours regardé en local sur ordinateur et téléphone, sombre et clair, sans défilement de côté ni erreur.
 
+## Séance 4 — Retours du professeur : l'école, ses campus et ses couleurs
+
+### 31. Un campus pour chacun
+- **Quoi :**
+  - à l'inscription, chacun choisit son campus ESP · ESD (Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille) ;
+  - un compte ne voit que les annonces de son campus ;
+  - un visiteur choisit d'abord le campus à regarder ;
+  - un compte créé avant cette règle choisit son campus à la connexion, sur l'écran « Ton campus » ;
+  - on change de campus depuis « Mon profil », et ses annonces suivent.
+- **Pourquoi :** retour du professeur, et ton choix : une appli pour toute l'école ESP · ESD France, mais utile campus par campus (coloc, covoiturage, shooting).
+- **Sécurité (dans la base, pas seulement à l'écran) :**
+  - le campus d'une annonce est celui de son auteur, posé par la base, jamais écrit par l'API ;
+  - un compte ne lit que les annonces ouvertes de son campus, et toujours les siennes ;
+  - demander le contact sur une annonce d'un autre campus est refusé, même par requête directe ;
+  - le campus reste dans les préférences, privées.
+- **Vérifié :**
+  - 13 tests de la base, écrits avant la migration, avec Sam et Léa (Paris), Hugo (Lyon) et un compte sans campus ;
+  - 4 versions volontairement abîmées de la migration sont toutes repérées ;
+  - un seul test de sécurité existant a changé : la liste exacte des colonnes d'une annonce gagne `campus`, qui n'est pas une coordonnée.
+
+### 32. Les couleurs et la marque de l'école
+- **Quoi :**
+  - **Couleurs :** la charte passe aux couleurs ESP · ESD, relevées sur les sites des écoles. Le jaune devient le bouton principal, le rouge l'accent, la lavande les liens ; le magenta et le turquoise viennent de l'ESD.
+  - **Accueil :** le verre et la 3D restent, recolorés : mot TROKÉO en verre lavande, pièce de troc rouge laqué. Le favicon suit.
+  - **Marque :** signature « L'entraide des étudiants ESP · ESD » au-dessus du mot, étiquette ESP · ESD près du logo, bande jaune des 6 campus qui défile sur l'accueil.
+  - **Emails :** les modèles d'activation et de mot de passe oublié passent aux nouvelles couleurs.
+- **Pourquoi :** retour du professeur et ta demande : une appli brandée ESP · ESD, plus vivante, sans se brider à la maquette du début.
+- **Accessibilité :** chaque texte reste à 4,5:1 au moins, vérifié par les tests à partir des couleurs de la charte. Le texte posé sur le jaune est noir.
+
+### 33. Une appli plus vivante
+- **Quoi :**
+  - des lumières de couleur dérivent dans le bandeau des pages ;
+  - un éclat jaune traverse le grand titre ;
+  - les cartes apparaissent au défilement, avec un reflet au survol ;
+  - les badges sautillent ;
+  - le point rouge de la signature pulse.
+- **Accessibilité :** tout s'arrête si l'appareil demande moins de mouvement, ou avec le bouton pause.
+- **Vérifié :** 948 tests, lint, types et build ; tous les écrans regardés en local, sur ordinateur et téléphone, en sombre et en clair, sans défilement de côté ni erreur.
+
