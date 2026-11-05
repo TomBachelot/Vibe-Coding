@@ -4265,9 +4265,14 @@
 /* Menu du compte : la petite flèche ne glisse pas (ce n'est pas une direction) ; elle se retourne à l'ouverture */
 @layer components {
   .btn > svg.chevron,
-  .btn:hover > svg.chevron,
   .btn:focus-visible > svg.chevron {
     transform: none;
+  }
+
+  @media (hover: hover) {
+    .btn:hover > svg.chevron {
+      transform: none;
+    }
   }
 
   details[open] > summary.btn > svg.chevron {
