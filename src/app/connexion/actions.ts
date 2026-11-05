@@ -14,6 +14,7 @@ export async function seConnecter(_precedent: EtatConnexion, donnees: FormData):
   const email = valeurs.email;
   if (!valide) return { statut: "saisie", email, erreurs };
 
+  let sansCampus = false;
   try {
     const supabase = await creerClientServeur();
     const { error } = await supabase.auth.signInWithPassword({ email, password: valeurs.motDePasse });
@@ -27,9 +28,24 @@ export async function seConnecter(_precedent: EtatConnexion, donnees: FormData):
       if (e.code === "over_request_rate_limit" || e.status === 429) return { statut: "saisie", email, message: MESSAGE_TROP_ESSAIS };
       return { statut: "saisie", email, message: MESSAGE_INATTENDU };
     }
+    sansCampus = await campusManquant(supabase);
   } catch {
     return { statut: "saisie", email, message: MESSAGE_RESEAU };
   }
-  // Session ouverte : retour à la page d'origine (hors du try : la redirection de Next passe par une exception)
-  redirect(cheminSuite(donnees.get("suite")));
+  // Session ouverte : retour à la page d'origine (hors du try : la redirection de Next passe par une exception).
+  // Compte créé avant le choix du campus (05/11) : le campus est demandé d'abord, puis retour à la page d'origine.
+  const suite = cheminSuite(donnees.get("suite"));
+  if (sansCampus) redirect(`/campus?suite=${encodeURIComponent(suite)}`);
+  redirect(suite);
+}
+
+// Le compte n'a pas encore de campus ? En cas de doute (base injoignable), on ne bloque pas la connexion : les
+// pages qui en ont besoin le demanderont.
+async function campusManquant(supabase: Awaited<ReturnType<typeof creerClientServeur>>): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("mon_campus");
+    return !error && data === null;
+  } catch {
+    return false;
+  }
 }

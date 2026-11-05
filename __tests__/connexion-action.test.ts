@@ -2,7 +2,9 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // Supabase et la redirection de Next sont simulés : on vérifie ce que l'action envoie et comment elle traduit les réponses
 const signInWithPassword = vi.fn();
-vi.mock("../src/lib/supabase/serveur", () => ({ creerClientServeur: async () => ({ auth: { signInWithPassword } }) }));
+// Campus du compte (05/11) : par défaut, un campus est déjà choisi
+const rpc = vi.fn();
+vi.mock("../src/lib/supabase/serveur", () => ({ creerClientServeur: async () => ({ auth: { signInWithPassword }, rpc }) }));
 const redirect = vi.fn((chemin: string) => {
   throw Object.assign(new Error("NEXT_REDIRECT"), { chemin });
 });
@@ -24,6 +26,8 @@ beforeEach(() => {
   signInWithPassword.mockReset();
   redirect.mockClear();
   signInWithPassword.mockResolvedValue({ data: { user: { id: "u1" }, session: {} }, error: null });
+  rpc.mockReset();
+  rpc.mockResolvedValue({ data: "paris", error: null });
 });
 
 describe("action serveur de connexion", () => {
@@ -85,3 +89,19 @@ describe("action serveur de connexion", () => {
     expect((await seConnecter({ statut: "saisie" }, formulaire(valide))).message).toContain("Réessaie");
   });
 });
+
+describe("campus demandé à la connexion (comptes créés avant le 05/11)", () => {
+  test("compte sans campus : la connexion mène d'abord au choix du campus, qui ramène ensuite à la page d'origine", async () => {
+    rpc.mockResolvedValue({ data: null, error: null });
+    await expect(seConnecter({ statut: "saisie" }, formulaire(valide))).rejects.toThrow("NEXT_REDIRECT");
+    expect(rpc).toHaveBeenCalledWith("mon_campus");
+    expect(redirect).toHaveBeenCalledWith("/campus?suite=%2Fannonces");
+  });
+
+  test("campus illisible (base injoignable) : la connexion n'est pas bloquée", async () => {
+    rpc.mockRejectedValue(new TypeError("Failed to fetch"));
+    await expect(seConnecter({ statut: "saisie" }, formulaire(valide))).rejects.toThrow("NEXT_REDIRECT");
+    expect(redirect).toHaveBeenCalledWith("/annonces");
+  });
+});
+

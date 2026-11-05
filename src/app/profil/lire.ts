@@ -4,6 +4,7 @@ export type MonProfil = {
   email: string;
   telephone: string | null;
   suggestions: boolean;
+  campus: string | null;
   annonces: { id: string; titre: string; statut: string; categorie: string; type: string; cree_le: string }[];
 };
 
@@ -13,7 +14,7 @@ export async function lireMonProfil(moi: string): Promise<MonProfil | null> {
     const supabase = await creerClientServeur();
     const [c, p, a] = await Promise.all([
       supabase.from("coordonnees").select("email, telephone").eq("id", moi).maybeSingle(),
-      supabase.from("preferences").select("suggestions").eq("id", moi).maybeSingle(),
+      supabase.from("preferences").select("suggestions, campus").eq("id", moi).maybeSingle(),
       supabase.from("annonces").select("id, titre, statut, categorie, type, cree_le").eq("auteur", moi).order("cree_le", { ascending: false }),
     ]);
     if (c.error || a.error) return null;
@@ -21,6 +22,7 @@ export async function lireMonProfil(moi: string): Promise<MonProfil | null> {
       email: (c.data as { email: string } | null)?.email ?? "",
       telephone: (c.data as { telephone: string | null } | null)?.telephone ?? null,
       suggestions: (p.data as { suggestions: boolean } | null)?.suggestions ?? true,
+      campus: (p.data as { campus?: string | null } | null)?.campus ?? null,
       annonces: (a.data ?? []) as MonProfil["annonces"],
     };
   } catch {

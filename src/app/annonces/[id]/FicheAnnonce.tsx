@@ -8,6 +8,7 @@ import { lireSession } from "../../../lib/session";
 import { basculerStatut, demanderContact, supprimerAnnonce } from "./actions";
 import FormulaireContact from "./FormulaireContact";
 import { lireAnnonce, lireMaDemande, type Annonce } from "./lire";
+import { libelleCampus } from "../../../lib/campus";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
@@ -100,6 +101,12 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
             <span className="pastille-univers">{type?.libelle}</span>
             <span className="sr-only">{" · "}</span>
             <span className="pastille-univers pastille-univers-claire">{categorie?.libelle}</span>
+            {a.campus ? (
+              <>
+                <span className="sr-only">{" · "}</span>
+                <span className="pastille-univers pastille-univers-claire">Campus de {libelleCampus(a.campus)}</span>
+              </>
+            ) : null}
           </p>
           <Objets3D objets={[{ nom: categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece", x: 0, y: -0.02, taille: 0.66 }]} className="heros-fiche-objet">
             <IconeCategorie categorie={categorie?.id ?? "autre"} taille={110} className="icone-heros" />

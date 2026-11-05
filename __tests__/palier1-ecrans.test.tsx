@@ -89,44 +89,85 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-describe("B3/B4 : liste des annonces", () => {
-  test("cartes : le titre s'affiche comme du texte, chaque carte mène à sa fiche ; seules les annonces ouvertes sont demandées", async () => {
+describe("B3/B4 : liste des annonces (visiteur, campus choisi dans l'adresse)", () => {
+  test("cartes : le titre s'affiche comme du texte, chaque carte mène à sa fiche ; seules les annonces ouvertes du campus sont demandées", async () => {
     reponses["from:annonces"] = { data: [ANNONCE], error: null };
-    const { container } = render(await ListeAnnonces({ searchParams: Promise.resolve({}) }));
+    const { container } = render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "paris" }) }));
     expect(container.querySelector("script")).toBeNull();
     const lien = screen.getByRole("link", { name: "Voir l’annonce : <script>alert(1)</script> Photos de soirées 📸" });
     expect(lien.getAttribute("href")).toBe(`/annonces/${ID}`);
     expect(screen.getByText("1 annonce en ce moment")).toBeDefined();
-    expect(filtres("from:annonces")).toEqual([["statut", "ouverte"]]);
+    expect(filtres("from:annonces")).toEqual([["statut", "ouverte"], ["campus", "paris"]]);
   });
 
-  test("filtres type et catégorie : demandés à la base, signalés dans la barre, valeurs bricolées ignorées", async () => {
+  test("filtres type et catégorie : demandés à la base, signalés dans la barre, valeurs bricolées ignorées, campus gardé", async () => {
     reponses["from:annonces"] = { data: [ANNONCE], error: null };
-    render(await ListeAnnonces({ searchParams: Promise.resolve({ type: "cherche", categorie: "photo" }) }));
-    expect(filtres("from:annonces")).toEqual([["statut", "ouverte"], ["type", "cherche"], ["categorie", "photo"]]);
+    render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "paris", type: "cherche", categorie: "photo" }) }));
+    expect(filtres("from:annonces")).toEqual([["statut", "ouverte"], ["campus", "paris"], ["type", "cherche"], ["categorie", "photo"]]);
     const barre = screen.getByRole("navigation", { name: "Filtrer les annonces" });
     expect(within(barre).getByRole("link", { name: "Je cherche" }).getAttribute("aria-current")).toBe("true");
     expect(within(barre).getByRole("link", { name: "Photo" }).getAttribute("aria-current")).toBe("true");
-    expect(within(barre).getByRole("link", { name: "Je propose" }).getAttribute("href")).toBe("/annonces?type=propose&categorie=photo");
+    expect(within(barre).getByRole("link", { name: "Je propose" }).getAttribute("href")).toBe("/annonces?campus=paris&type=propose&categorie=photo");
     cleanup();
     appels = [];
-    render(await ListeAnnonces({ searchParams: Promise.resolve({ type: "' or 1=1", categorie: "Photo" }) }));
-    expect(filtres("from:annonces")).toEqual([["statut", "ouverte"]]);
+    render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "paris", type: "' or 1=1", categorie: "Photo" }) }));
+    expect(filtres("from:annonces")).toEqual([["statut", "ouverte"], ["campus", "paris"]]);
   });
 
-  test("vide : un message et une action ; avec filtres, une sortie vers toutes les annonces", async () => {
+  test("vide : un message et une action ; avec filtres, une sortie vers toutes les annonces du campus", async () => {
     reponses["from:annonces"] = { data: [], error: null };
-    render(await ListeAnnonces({ searchParams: Promise.resolve({}) }));
+    render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "lille" }) }));
+    expect(screen.getByText("Le campus de Lille est encore calme")).toBeDefined();
     expect(screen.getByRole("link", { name: "Publier la première annonce" }).getAttribute("href")).toBe("/annonces/publier");
     cleanup();
-    render(await ListeAnnonces({ searchParams: Promise.resolve({ categorie: "video" }) }));
-    expect(screen.getByRole("link", { name: "Voir toutes les annonces" }).getAttribute("href")).toBe("/annonces");
+    render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "lille", categorie: "video" }) }));
+    expect(screen.getByRole("link", { name: "Voir toutes les annonces" }).getAttribute("href")).toBe("/annonces?campus=lille");
   });
 
   test("réseau coupé : un message, jamais une page blanche", async () => {
     reponses["from:annonces"] = { data: null, error: { message: "TypeError: fetch failed" } };
-    render(await ListeAnnonces({ searchParams: Promise.resolve({}) }));
+    render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "paris" }) }));
     expect(screen.getByRole("alert").textContent).toContain("Impossible de charger les annonces");
+  });
+});
+
+describe("campus (05/11) : la liste montre un seul campus", () => {
+  test("visiteur sans campus (ou campus bricolé) : il choisit parmi les 6 campus ESP · ESD, rien n'est demandé à la base", async () => {
+    for (const campus of [undefined, "berlin", "Paris"]) {
+      cleanup();
+      appels = [];
+      render(await ListeAnnonces({ searchParams: Promise.resolve(campus ? { campus } : {}) }));
+      expect(screen.getByRole("heading", { name: "Quel campus ?" })).toBeDefined();
+      const liens = within(screen.getByRole("list", { name: "Campus ESP · ESD" })).getAllByRole("link");
+      expect(liens.map((l) => l.getAttribute("href"))).toEqual(["paris", "lyon", "bordeaux", "toulouse", "nantes", "lille"].map((c) => `/annonces?campus=${c}`));
+      expect(appels.filter((a) => a.cle === "from:annonces")).toHaveLength(0);
+    }
+  });
+
+  test("visiteur : le campus regardé est affiché, avec un lien pour en changer", async () => {
+    reponses["from:annonces"] = { data: [ANNONCE], error: null };
+    render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "bordeaux" }) }));
+    expect(screen.getByText("Bordeaux")).toBeDefined();
+    expect(screen.getByRole("link", { name: "Changer de campus" }).getAttribute("href")).toBe("/annonces");
+  });
+
+  test("compte connecté : son campus (lu dans la base), sans choix possible dans l'adresse ; changer passe par « Mon campus »", async () => {
+    session = { id: MOI, prenom: "Léa" };
+    reponses["rpc:mon_campus"] = { data: "lyon", error: null };
+    reponses["from:annonces"] = { data: [ANNONCE], error: null };
+    render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "paris" }) }));
+    expect(rpcAppelees).toContain("mon_campus");
+    expect(filtres("from:annonces")).toEqual([["statut", "ouverte"], ["campus", "lyon"]]);
+    expect(screen.getByText("Lyon")).toBeDefined();
+    expect(screen.getByRole("link", { name: "Changer de campus" }).getAttribute("href")).toBe("/campus?suite=%2Fannonces");
+    expect(screen.queryByRole("heading", { name: "Quel campus ?" })).toBeNull();
+  });
+
+  test("compte sans campus (créé avant) : envoyé au choix du campus, qui le ramène à la liste", async () => {
+    session = { id: MOI, prenom: "Léa" };
+    reponses["rpc:mon_campus"] = { data: null, error: null };
+    await expect(ListeAnnonces({ searchParams: Promise.resolve({ type: "cherche" }) })).rejects.toThrow("NEXT_REDIRECT");
+    expect(redirect).toHaveBeenCalledWith("/campus?suite=%2Fannonces%3Ftype%3Dcherche");
   });
 });
 

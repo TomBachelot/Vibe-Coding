@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { libelleCampus } from "../../../lib/campus";
 import { lireCompte } from "../../../lib/compte";
+import { lireMonCampus } from "../../../lib/mon-campus";
 import ParcoursPublier from "./ParcoursPublier";
 import { publierAnnonce } from "./actions";
 
@@ -8,5 +10,8 @@ import { publierAnnonce } from "./actions";
 export default async function AccesPublier() {
   const compte = await lireCompte();
   if (!compte) redirect(`/connexion?suite=${encodeURIComponent("/annonces/publier")}`);
-  return <ParcoursPublier action={publierAnnonce} prenom={compte.prenom} />;
+  // Campus (05/11) : l'annonce paraît sur le campus de son auteur ; un compte sans campus le choisit d'abord
+  const campus = await lireMonCampus();
+  if (campus.statut === "aucun") redirect(`/campus?suite=${encodeURIComponent("/annonces/publier")}`);
+  return <ParcoursPublier action={publierAnnonce} prenom={compte.prenom} campus={campus.statut === "ok" ? libelleCampus(campus.campus) : undefined} />;
 }

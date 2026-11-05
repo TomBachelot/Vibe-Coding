@@ -17,6 +17,8 @@ function traduire(erreur: ErreurBase): string {
   const message = erreur.message ?? "";
   if (erreur.code === "23514" && message.includes("annonces ouvertes")) return MESSAGE_LIMITE;
   if (erreur.code === "23514" && message.includes("annonce_sans_coordonnees")) return MESSAGE_COORDONNEES;
+  // Campus (05/11) : un compte sans campus ne peut pas publier (la page le lui demande avant, en principe)
+  if (erreur.code === "23514" && message.includes("campus")) return "Choisis ton campus (dans Mon profil) avant de publier une annonce.";
   if (erreur.code === "42501") return MESSAGE_SESSION;
   // Supabase injoignable : la requête n'a pas eu de réponse, donc pas de code
   if (!erreur.code && /fetch|network|réseau/i.test(message)) return MESSAGE_RESEAU;

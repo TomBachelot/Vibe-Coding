@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { ViewTransition } from "react";
 import CarteUnivers from "../../components/CarteUnivers";
 import IconeCategorie from "../../components/IconeCategorie";
 import Objets3D from "../../components/Objets3D";
 import { CATEGORIES, TYPES_ANNONCE } from "../../lib/annonces";
+import { CAMPUS, libelleCampus, lireCampus, type Campus } from "../../lib/campus";
 import { adresseFiltres, lireFiltres, type Filtres } from "../../lib/filtres";
+import { lireMonCampus } from "../../lib/mon-campus";
+import { lireSession } from "../../lib/session";
 import { ilYa } from "../../lib/temps";
 import { lireAnnonces } from "./lire-liste";
 
@@ -12,13 +16,39 @@ type Recherche = Promise<Record<string, string | string[] | undefined>>;
 
 // Liste des annonces ouvertes (B3), visible sans compte, avec ses filtres (B4). Tout le texte passe par React,
 // donc il est échappé : un titre « <script> » s'affiche comme du texte.
+// Campus (05/11) : un compte ne voit que son campus (règle de la base) ; un visiteur choisit d'abord le campus à
+// regarder (?campus=), et un compte sans campus le choisit avant de voir la liste.
 export default async function ListeAnnonces({ searchParams }: { searchParams: Recherche }) {
-  const filtres = lireFiltres(await searchParams);
-  const lecture = await lireAnnonces(filtres);
+  const recherche = await searchParams;
+  const lus = lireFiltres(recherche);
+  const session = await lireSession();
+  let campus: Campus | null = null;
+  if (session) {
+    const mien = await lireMonCampus();
+    if (mien.statut === "aucun") redirect(`/campus?suite=${encodeURIComponent(adresseFiltres(lus))}`);
+    if (mien.statut === "ok") campus = mien.campus;
+  } else {
+    campus = lireCampus(recherche.campus);
+    if (!campus) return <ChoixCampusVisiteur />;
+  }
+  // Un visiteur garde son campus dans l'adresse des filtres ; pour un compte, la base filtre déjà
+  const filtres: Filtres = session ? lus : { ...lus, campus };
+  const lecture = await lireAnnonces({ ...lus, campus });
   const filtre = Boolean(filtres.type || filtres.categorie);
 
   return (
     <div className="flex flex-col gap-8">
+      {campus ? (
+        <p className="bandeau-campus">
+          <span aria-hidden="true" className="point-campus" />
+          <span>
+            Campus de <strong>{libelleCampus(campus)}</strong>
+          </span>
+          <Link href={session ? `/campus?suite=${encodeURIComponent(adresseFiltres(filtres))}` : "/annonces"} className="lien-feuille">
+            Changer de campus
+          </Link>
+        </p>
+      ) : null}
       <BarreFiltres filtres={filtres} />
 
       {lecture.statut === "erreur" ? (
@@ -32,7 +62,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
           </span>
         </div>
       ) : lecture.annonces.length === 0 ? (
-        <EtatVide filtre={filtre} />
+        <EtatVide filtre={filtre} toutes={adresseFiltres({ type: null, categorie: null, campus: filtres.campus })} campus={libelleCampus(campus)} />
       ) : (
         <>
           <p className="compte-annonces">
@@ -96,18 +126,44 @@ function BarreFiltres({ filtres }: { filtres: Filtres }) {
 }
 
 
-function EtatVide({ filtre }: { filtre: boolean }) {
+// Visiteur sans campus choisi : les 6 campus ESP · ESD, puis la liste du campus choisi (adresse partageable)
+function ChoixCampusVisiteur() {
+  return (
+    <section aria-labelledby="titre-choix-campus" className="flex flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <h2 id="titre-choix-campus" className="titre-annonce text-[32px]">
+          Quel campus ?
+        </h2>
+        <p className="text-sur-feuille-doux">
+          Trokéo relie les étudiants ESP · ESD d’un même campus. Choisis-en un pour voir ses annonces ; avec ton compte, tu arrives directement sur le tien.
+        </p>
+      </div>
+      <ul className="choix-campus" aria-label="Campus ESP · ESD">
+        {CAMPUS.map((c, i) => (
+          <li key={c.id}>
+            <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i} style={{ animationDelay: `${i * 50}ms` }}>
+              <span className="tuile-campus-nom">{c.libelle}</span>
+              <span className="tuile-campus-texte">Voir les annonces</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function EtatVide({ filtre, toutes, campus }: { filtre: boolean; toutes: string; campus: string }) {
   return (
     <div className="etat-vide">
       <Objets3D objets={[{ nom: "piece", x: 0, y: 0, taille: 0.75 }]} className="etat-vide-objet">
         <IconeCategorie categorie="autre" taille={72} />
       </Objets3D>
       <div className="flex flex-col items-center gap-3 text-center">
-        <h2 className="titre-annonce text-[28px]">{filtre ? "Rien pour ces filtres" : "Le campus est encore calme"}</h2>
+        <h2 className="titre-annonce text-[28px]">{filtre ? "Rien pour ces filtres" : campus ? `Le campus de ${campus} est encore calme` : "Le campus est encore calme"}</h2>
         <p className="text-base text-sur-feuille-doux">
           {filtre ? "Essaie une autre catégorie, ou regarde tout ce qui est en ligne." : "Sois la première personne à proposer un talent ou à demander un coup de main."}
         </p>
-        <Link href={filtre ? "/annonces" : "/annonces/publier"} className="btn btn-citron mt-2">
+        <Link href={filtre ? toutes : "/annonces/publier"} className="btn btn-citron mt-2">
           {filtre ? "Voir toutes les annonces" : "Publier la première annonce"}
         </Link>
       </div>

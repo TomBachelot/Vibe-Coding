@@ -37,7 +37,7 @@ const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 // Publier une annonce en 4 étapes plein écran (B2, refonte du 02/11) : type, univers, texte avec la carte qui
 // se remplit, puis l'aperçu et « Publier ». Les mêmes règles qu'avant (validerAnnonce), revérifiées sur le
 // serveur et dans la base ; une erreur du serveur ramène à l'étape concernée.
-export default function ParcoursPublier({ action, prenom = "Toi" }: { action: Action; prenom?: string }) {
+export default function ParcoursPublier({ action, prenom = "Toi", campus }: { action: Action; prenom?: string; campus?: string }) {
   const [saisie, setSaisie] = useState<ChampsAnnonce>({ type: "", categorie: "", titre: "", description: "" });
   const [etape, setEtape] = useState<Etape>(1);
   const [sens, setSens] = useState<"avant" | "arriere">("avant");
@@ -280,7 +280,7 @@ export default function ParcoursPublier({ action, prenom = "Toi" }: { action: Ac
               {carte(0.66)}
             </div>
             <div className="parcours-recap">
-              <p>Voilà ce que verra le campus. Un détail à changer ?</p>
+              <p>{campus ? `Voilà ce que verront les étudiants ESP · ESD du campus de ${campus}.` : "Voilà ce que verra le campus."} Un détail à changer ?</p>
               <div className="flex flex-wrap gap-3">
                 <button type="button" onClick={() => aller(1)} className="pastille-modifier">
                   ✏️ {TYPES_ANNONCE.find((t) => t.id === saisie.type)?.libelle}

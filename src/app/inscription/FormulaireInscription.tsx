@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { CAMPUS, MESSAGE_CAMPUS } from "../../lib/campus";
 import { aideEmail, champsBons, reglesMotDePasse, validerInscription, type ChampsInscription, type EtatInscription } from "../../lib/inscription";
 
 type Action = (etat: EtatInscription, donnees: FormData) => Promise<EtatInscription>;
@@ -32,15 +33,20 @@ export default function FormulaireInscription({ action }: { action: Action }) {
       // La saisie nettoyée par le serveur revient dans les champs ; ses erreurs s'affichent jusqu'à la prochaine frappe
       const valeurs = reponse.statut === "saisie" ? reponse.valeurs : undefined;
       if (valeurs) setSaisie((s) => ({ ...s, prenom: valeurs.prenom, email: valeurs.email }));
+      if (valeurs?.campus) setCampus(valeurs.campus);
       setModifies(new Set());
       return reponse;
     },
     { statut: "saisie" },
   );
+  // Campus (05/11) : choisi dans la liste des 6 campus ESP · ESD, à côté du prénom
+  const [campus, setCampus] = useState("");
+  const [campusQuitte, setCampusQuitte] = useState(false);
   const [visible, setVisible] = useState(false);
   const id = useId();
   const champs = useRef<Partial<Record<keyof ChampsInscription, HTMLInputElement | null>>>({});
   const titreEnvoye = useRef<HTMLHeadingElement>(null);
+  const selectCampus = useRef<HTMLSelectElement>(null);
 
   // Après une réponse du serveur : le curseur va sur la première erreur, ou sur le titre de confirmation
   useEffect(() => {
@@ -48,6 +54,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
     else {
       const premier = ORDRE.find((nom) => etat.erreurs?.[nom]);
       if (premier) champs.current[premier]?.focus();
+      else if (etat.erreurs?.campus) selectCampus.current?.focus();
     }
   }, [etat]);
 
@@ -69,7 +76,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
   }
 
   const bons = champsBons(saisie);
-  const pret = bons.prenom && bons.email && bons.motDePasse;
+  const pret = bons.prenom && bons.email && bons.motDePasse && Boolean(campus);
   const erreursSaisie = validerInscription(saisie).erreurs;
   // Erreur affichée : celle du serveur tant que le champ n'a pas changé, sinon celle de la saisie si le champ a été quitté
   const erreurs: Partial<Record<keyof ChampsInscription, string>> = {};
@@ -79,6 +86,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
     const message = serveur ?? enDirect;
     if (message) erreurs[nom] = message;
   }
+  const erreurCampus = !campus && (campusQuitte || etat.erreurs?.campus) ? (etat.erreurs?.campus ?? MESSAGE_CAMPUS) : undefined;
   const changer = (nom: keyof ChampsInscription) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const valeur = e.target.value;
     setSaisie((s) => ({ ...s, [nom]: valeur }));
@@ -111,6 +119,7 @@ export default function FormulaireInscription({ action }: { action: Action }) {
       ) : null}
 
       <span aria-hidden="true" className="espace-tel" />
+      <div className="duo-champs">
       <div className="champ-bloc" data-ok={bons.prenom}>
         <div className="ligne-libelle">
           <label htmlFor={`${id}-prenom`} className="libelle">
@@ -138,6 +147,44 @@ export default function FormulaireInscription({ action }: { action: Action }) {
           <IconeCoche />
         </span>
         {erreur("prenom")}
+      </div>
+        <div className="champ-bloc" data-ok={Boolean(campus)}>
+          <div className="ligne-libelle">
+            <label htmlFor={`${id}-campus`} className="libelle">
+              Campus
+            </label>
+          </div>
+          <span className="champ-coche">
+            <select
+              ref={selectCampus}
+              id={`${id}-campus`}
+              name="campus"
+              required
+              value={campus}
+              onChange={(e) => setCampus(e.target.value)}
+              onBlur={() => setCampusQuitte(true)}
+              aria-invalid={Boolean(erreurCampus)}
+              aria-describedby={erreurCampus ? `${id}-campus-erreur` : undefined}
+              className="champ champ-liste"
+            >
+              <option value="" disabled>
+                Choisir…
+              </option>
+              {CAMPUS.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.libelle}
+                </option>
+              ))}
+            </select>
+            <IconeCoche />
+          </span>
+          {erreurCampus ? (
+            <p id={`${id}-campus-erreur`} className="erreur-champ">
+              <IconeAlerte />
+              {erreurCampus}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       <span aria-hidden="true" className="espace-tel" />

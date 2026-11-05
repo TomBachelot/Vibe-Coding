@@ -1,6 +1,7 @@
 "use server";
 
 import { creerClientServeur } from "../../lib/supabase/serveur";
+import { MESSAGE_CAMPUS, lireCampus } from "../../lib/campus";
 import { DOMAINE_ECOLE, MESSAGE_ECOLE, validerInscription, type EtatInscription } from "../../lib/inscription";
 
 const MESSAGE_RESEAU = "Connexion impossible pour le moment : vérifie ta connexion, puis réessaie.";
@@ -15,15 +16,17 @@ export async function sInscrire(_precedent: EtatInscription, donnees: FormData):
     email: donnees.get("email"),
     motDePasse: donnees.get("motDePasse"),
   });
-  const saisie = { prenom: valeurs.prenom, email: valeurs.email };
-  if (!valide) return { statut: "saisie", valeurs: saisie, erreurs };
+  // Campus (05/11) : un des 6 campus de la liste, sinon refusé ici (la base l'ignorerait et le redemanderait)
+  const campus = lireCampus(donnees.get("campus"));
+  const saisie = { prenom: valeurs.prenom, email: valeurs.email, campus: campus ?? "" };
+  if (!valide || !campus) return { statut: "saisie", valeurs: saisie, erreurs: { ...erreurs, ...(campus ? {} : { campus: MESSAGE_CAMPUS }) } };
 
   try {
     const supabase = await creerClientServeur();
     const { error } = await supabase.auth.signUp({
       email: valeurs.email,
       password: valeurs.motDePasse,
-      options: { data: { prenom: valeurs.prenom } },
+      options: { data: { prenom: valeurs.prenom, campus } },
     });
     // Adresse déjà inscrite : Supabase répond comme pour une nouvelle, et nous aussi (personne ne peut savoir qui est inscrit)
     if (!error) return { statut: "envoye", email: valeurs.email };

@@ -2,11 +2,12 @@
 // qui compte). Supabase Auth applique aussi la règle du mot de passe, et la base celle du prénom.
 
 export type ChampsInscription = { prenom: string; email: string; motDePasse: string };
-export type ErreursInscription = Partial<Record<keyof ChampsInscription, string>>;
+// Le campus (05/11) est vérifié à part (src/lib/campus.ts) ; son erreur s'affiche avec les autres
+export type ErreursInscription = Partial<Record<keyof ChampsInscription | "campus", string>>;
 
 // État de l'écran d'inscription, renvoyé par l'action serveur. Le mot de passe n'y figure jamais.
 export type EtatInscription =
-  | { statut: "saisie"; valeurs?: { prenom: string; email: string }; erreurs?: ErreursInscription; message?: string }
+  | { statut: "saisie"; valeurs?: { prenom: string; email: string; campus?: string }; erreurs?: ErreursInscription; message?: string }
   | { statut: "envoye"; email: string };
 
 export const PRENOM_MAX = 40;

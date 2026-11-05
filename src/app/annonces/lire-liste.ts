@@ -22,6 +22,8 @@ export async function lireAnnonces(filtres: Filtres): Promise<LectureListe> {
   try {
     const supabase = await creerClientServeur();
     let requete = supabase.from("annonces").select(COLONNES_LISTE).eq("statut", "ouverte");
+    // Campus (05/11) : la base ne montre à un compte que son campus ; le visiteur choisit le sien
+    if (filtres.campus) requete = requete.eq("campus", filtres.campus);
     if (filtres.type) requete = requete.eq("type", filtres.type);
     if (filtres.categorie) requete = requete.eq("categorie", filtres.categorie);
     const { data, error } = await requete.order("cree_le", { ascending: false }).limit(LIMITE_LISTE);

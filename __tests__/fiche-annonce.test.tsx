@@ -45,7 +45,8 @@ describe("lire une annonce dans la base", () => {
     expect(from).toHaveBeenCalledWith("annonces");
     const colonnes = select.mock.calls[0][0];
     // L'identifiant de l'auteur sert à lui montrer ses actions (B5, B6) ; ce n'est pas une coordonnée
-    expect(colonnes).toBe("id, type, categorie, titre, description, statut, cree_le, auteur, profils(prenom)");
+    // campus (05/11) : celui de l'auteur, affiché sur la fiche ; ce n'est pas une coordonnée
+    expect(colonnes).toBe("id, type, categorie, titre, description, statut, cree_le, auteur, campus, profils(prenom)");
     expect(colonnes).not.toMatch(/email|telephone|coordonnees/);
     expect(eq).toHaveBeenCalledWith("id", ID);
   });

@@ -144,7 +144,28 @@ describe("page d'inscription", () => {
     fireEvent.change(screen.getByLabelText("Prénom"), { target: { value: "Léa" } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "lea@mail-esd.com" } });
     fireEvent.change(screen.getByLabelText("Mot de passe"), { target: { value: "Trokeo-2026!" } });
+    // Le campus manque encore (05/11)
+    expect(bouton.getAttribute("data-pret")).toBe("false");
+    fireEvent.change(screen.getByLabelText("Campus"), { target: { value: "nantes" } });
     expect(bouton.getAttribute("data-pret")).toBe("true");
+  });
+
+  test("campus : liste des 6 campus ESP · ESD, aucun choisi d'avance ; erreur en quittant la liste sans choisir", () => {
+    render(<FormulaireInscription action={vi.fn()} />);
+    const liste = screen.getByLabelText("Campus") as HTMLSelectElement;
+    expect(liste.name).toBe("campus");
+    expect(liste.value).toBe("");
+    expect([...liste.options].filter((o) => !o.disabled).map((o) => `${o.value}=${o.textContent}`)).toEqual([
+      "paris=Paris",
+      "lyon=Lyon",
+      "bordeaux=Bordeaux",
+      "toulouse=Toulouse",
+      "nantes=Nantes",
+      "lille=Lille",
+    ]);
+    fireEvent.blur(liste);
+    expect(liste.getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByText("Choisis ton campus.")).toBeDefined();
   });
 
   test("une erreur ne s'affiche jamais pendant la frappe : seulement en quittant le champ, puis elle suit la correction", () => {

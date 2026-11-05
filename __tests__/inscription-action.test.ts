@@ -11,7 +11,7 @@ const formulaire = (champs: Record<string, string>) => {
   for (const [nom, valeur] of Object.entries(champs)) f.set(nom, valeur);
   return f;
 };
-const valide = { prenom: " Léa ", email: " Lea@Mail-ESD.com ", motDePasse: "Trokeo-2026!" };
+const valide = { prenom: " Léa ", email: " Lea@Mail-ESD.com ", motDePasse: "Trokeo-2026!", campus: "lyon" };
 const erreurSupabase = (code: string, status = 400) => Object.assign(new Error(code), { name: "AuthApiError", code, status, __isAuthError: true });
 
 beforeEach(() => {
@@ -35,7 +35,7 @@ describe("action serveur d'inscription", () => {
   test("une saisie correcte crée le compte avec les valeurs nettoyées et le prénom pour le profil", async () => {
     const etat = await sInscrire({ statut: "saisie" }, formulaire(valide));
     expect(signUp).toHaveBeenCalledTimes(1);
-    expect(signUp).toHaveBeenCalledWith({ email: "lea@mail-esd.com", password: "Trokeo-2026!", options: { data: { prenom: "Léa" } } });
+    expect(signUp).toHaveBeenCalledWith({ email: "lea@mail-esd.com", password: "Trokeo-2026!", options: { data: { prenom: "Léa", campus: "lyon" } } });
     expect(etat).toEqual({ statut: "envoye", email: "lea@mail-esd.com" });
   });
 
@@ -101,3 +101,21 @@ describe("action serveur d'inscription", () => {
     expect(etat.statut === "saisie" && etat.message).toBe("Une erreur est survenue. Réessaie dans un instant.");
   });
 });
+
+describe("campus choisi à l'inscription (05/11)", () => {
+  test("sans campus, ou avec un campus hors de la liste : refusé avant tout appel, message sous le champ, saisie gardée", async () => {
+    for (const campus of ["", "berlin", "Paris", "paris'--"]) {
+      const etat = await sInscrire({ statut: "saisie" }, formulaire({ ...valide, campus }));
+      expect(etat).toMatchObject({ statut: "saisie", valeurs: { prenom: "Léa", email: "lea@mail-esd.com" }, erreurs: { campus: "Choisis ton campus." } });
+    }
+    expect(signUp).not.toHaveBeenCalled();
+  });
+
+  test("les 6 campus de la liste sont acceptés et envoyés avec le prénom", async () => {
+    for (const campus of ["paris", "lyon", "bordeaux", "toulouse", "nantes", "lille"]) {
+      await sInscrire({ statut: "saisie" }, formulaire({ ...valide, campus }));
+      expect(signUp).toHaveBeenLastCalledWith(expect.objectContaining({ options: { data: { prenom: "Léa", campus } } }));
+    }
+  });
+});
+

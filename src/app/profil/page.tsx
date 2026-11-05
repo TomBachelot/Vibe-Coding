@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
 import IconeCategorie from "../../components/IconeCategorie";
 import { CATEGORIES, type Categorie } from "../../lib/annonces";
+import { libelleCampus } from "../../lib/campus";
 import { lireSession } from "../../lib/session";
 import { afficherTelephone } from "../../lib/telephone";
 import { enregistrerSuggestions, enregistrerTelephone, supprimerCompte } from "./actions";
@@ -61,6 +62,17 @@ async function Profil({ searchParams }: Props) {
           <p className="break-all text-sur-feuille-doux">{profil.email}</p>
           {profil.telephone ? <p className="text-sur-feuille-doux">{afficherTelephone(profil.telephone)}</p> : null}
         </div>
+      </section>
+
+      <section aria-labelledby="titre-campus" className="carte-profil carte-campus apparition apparition-2">
+        <h2 id="titre-campus" className="titre-section-feuille">
+          Mon campus
+        </h2>
+        <p className="campus-actuel">{profil.campus ? libelleCampus(profil.campus) : "Pas encore choisi"}</p>
+        <p className="text-sur-feuille-doux">Tu vois les annonces de ton campus ESP · ESD, et tes annonces y paraissent.</p>
+        <Link href={`/campus?suite=${encodeURIComponent("/profil")}`} className="btn btn-contour-feuille self-start">
+          {profil.campus ? "Changer de campus" : "Choisir mon campus"}
+        </Link>
       </section>
 
       <section aria-labelledby="titre-coordonnees" className="carte-profil apparition apparition-2">

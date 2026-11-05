@@ -30,6 +30,7 @@ export async function demanderContact(_p: EtatContact, donnees: FormData): Promi
       const m = error?.message ?? "";
       if (error?.code === "23505") return { statut: "saisie", message: valeur, general: "Tu as déjà demandé le contact pour cette annonce." };
       if (m.includes("ta propre annonce")) return { statut: "saisie", message: valeur, general: "C’est ton annonce : tu ne peux pas te demander le contact." };
+      if (m.includes("autre campus")) return { statut: "saisie", message: valeur, general: "Cette annonce est sur un autre campus : tu ne peux demander le contact que sur ton campus." };
       if (m.includes("plus ouverte")) return { statut: "saisie", message: valeur, general: "Cette annonce n’est plus ouverte." };
       if (reseau(error)) return { statut: "saisie", message: valeur, general: MESSAGE_RESEAU };
       return { statut: "saisie", message: valeur, general: "La demande n’a pas pu partir. Réessaie dans un instant." };

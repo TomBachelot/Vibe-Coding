@@ -7,6 +7,9 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 vi.mock("../src/app/annonces/publier/actions", () => ({ publierAnnonce: vi.fn() }));
 const lireCompte = vi.fn();
 vi.mock("../src/lib/compte", () => ({ lireCompte: () => lireCompte() }));
+// Campus du compte (05/11)
+const lireMonCampus = vi.fn();
+vi.mock("../src/lib/mon-campus", () => ({ lireMonCampus: () => lireMonCampus() }));
 const redirect = vi.fn((chemin: string) => {
   throw Object.assign(new Error("NEXT_REDIRECT"), { chemin });
 });
@@ -22,6 +25,7 @@ type Action = (etat: EtatPublication, donnees: FormData) => Promise<EtatPublicat
 
 beforeEach(() => {
   vi.clearAllMocks();
+  lireMonCampus.mockResolvedValue({ statut: "ok", campus: "paris" });
 });
 afterEach(cleanup);
 
@@ -55,6 +59,23 @@ describe("accès à la page « Publier une annonce »", () => {
     render(await AccesPublier());
     expect(screen.getByRole("heading", { level: 1, name: "Tu proposes ou tu cherches ?" })).toBeDefined();
     expect(redirect).not.toHaveBeenCalled();
+  });
+
+  test("compte sans campus (créé avant le 05/11) : il choisit son campus d'abord, puis revient publier", async () => {
+    lireCompte.mockResolvedValue({ prenom: "Léa" });
+    lireMonCampus.mockResolvedValue({ statut: "aucun" });
+    await expect(AccesPublier()).rejects.toThrow("NEXT_REDIRECT");
+    expect(redirect).toHaveBeenCalledWith("/campus?suite=%2Fannonces%2Fpublier");
+  });
+
+  test("l'aperçu final dit sur quel campus l'annonce paraîtra", () => {
+    render(<ParcoursPublier action={vi.fn()} prenom="Léa" campus="Nantes" />);
+    fireEvent.click(screen.getByRole("button", { name: /Je propose/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Dev/ }));
+    fireEvent.change(screen.getByLabelText("Titre"), { target: { value: "Je code ton site vitrine" } });
+    fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Next.js et React, pour le site de ton asso." } });
+    fireEvent.click(screen.getByRole("button", { name: "Voir l’aperçu →" }));
+    expect(screen.getByText(/étudiants ESP · ESD du campus de Nantes/)).toBeDefined();
   });
 });
 
