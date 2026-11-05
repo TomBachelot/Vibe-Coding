@@ -145,7 +145,8 @@ describe("lire les annonces", () => {
       "select column_name from information_schema.columns where table_schema = 'public' and table_name = 'annonces'",
     );
     expect(rows.map((r) => r.column_name).sort()).toEqual(
-      ["auteur", "categorie", "cree_le", "description", "exemple", "id", "modifie_le", "statut", "titre", "type"].sort(),
+      // campus (05/11) : celui de l'auteur, posé par la base ; ce n'est pas une coordonnée (migration *_campus.sql)
+      ["auteur", "campus", "categorie", "cree_le", "description", "exemple", "id", "modifie_le", "statut", "titre", "type"].sort(),
     );
   });
 });
