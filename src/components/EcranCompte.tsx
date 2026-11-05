@@ -3,6 +3,7 @@ import BoutonTheme from "./BoutonTheme";
 import { ETAPES } from "./etapes";
 import Objets3D from "./Objets3D";
 import type { ObjetPlace } from "./objets-noms";
+import { SignatureEcole, TagEcole } from "./Ecole";
 
 // Décor de l'ordinateur : un objet dans chaque coin et deux au milieu, loin du logo, du texte et de la feuille
 const DECOR: ObjetPlace[] = [
@@ -25,9 +26,12 @@ export default function EcranCompte({ children }: { children: React.ReactNode })
       <Objets3D objets={DECOR} className="decor-compte" media="(min-width: 48rem)" />
       <header className="entete-inscription grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-5 pt-[clamp(2px,calc(2svh-8px),8px)] pb-4 md:pointer-events-none md:absolute md:inset-x-0 md:top-0 md:z-10 md:flex md:justify-between md:px-[clamp(28px,4vw,64px)] md:pt-[clamp(12px,3svh,32px)]">
         <span aria-hidden="true" className="md:hidden" />
-        <Link href="/" aria-label="Trokéo, accueil" className="logo lien pointer-events-auto inline-flex min-h-11 items-center">
-          TROKÉO
-        </Link>
+        <span className="pointer-events-auto flex items-center gap-2">
+          <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
+            TROKÉO
+          </Link>
+          <TagEcole />
+        </span>
         <div className="pointer-events-auto flex justify-end">
           <BoutonTheme />
         </div>
@@ -39,6 +43,7 @@ export default function EcranCompte({ children }: { children: React.ReactNode })
 
       {/* Ordinateur seulement : le rappel de l'accueil (texte, rien à cliquer), posé sur la scène verte */}
       <aside className="panneau-inscription hidden md:order-1 md:flex md:max-w-[560px] md:flex-1 md:flex-col md:items-center md:justify-center md:gap-[2svh]">
+        <SignatureEcole />
         <div className="halo">
           <span aria-hidden="true" className="mot-geant mot-panneau">
             TROKÉO

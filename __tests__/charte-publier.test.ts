@@ -9,26 +9,27 @@ const REPERE = "\n/* === Ajouts B2";
 const debut = charte.indexOf(REPERE);
 const ajout = charte.slice(debut);
 
-// Empreinte de la charte telle que validée avant B2 (sauvegarde 2ec0304)
-const EMPREINTE_AVANT_B2 = "f06ed5b5ab71945613759a1f90eff7940a1309f306bd73885fbc785f4c5457f6";
+// Empreinte de la charte d'origine (avant les ajouts de B2), recalculée le 05/11 pour la seule palette ESP · ESD
+// demandée (valeurs des couleurs et commentaire d'en-tête ; aucune règle ajoutée ni retirée). Avant : f06ed5b5…
+const EMPREINTE_AVANT_B2 = "12a5144ea776ba0b62048502022cd3f262a44b430cb93e4c957004bbbe1a0d65";
 
 const SOMBRE: Record<string, string> = {
-  feuille: "#182D20",
-  "sur-feuille": "#F3F6F1",
-  "sur-feuille-doux": "#B3C6B1",
-  "feuille-accent": "#C4E5BC",
+  feuille: "#15151B",
+  "sur-feuille": "#F5F4F4",
+  "sur-feuille-doux": "#BDB8C7",
+  "feuille-accent": "#C3A9E3",
   "feuille-erreur": "#FF9A8B",
-  "feuille-champ": "#0F1F16",
-  "feuille-trait": "#6E9472",
+  "feuille-champ": "#0B0B0F",
+  "feuille-trait": "#85808F",
 };
 const CLAIR: Record<string, string> = {
   feuille: "#FFFFFF",
-  "sur-feuille": "#13231A",
-  "sur-feuille-doux": "#4A5A4E",
-  "feuille-accent": "#3B6145",
+  "sur-feuille": "#0F0F0F",
+  "sur-feuille-doux": "#4D4D4D",
+  "feuille-accent": "#D10014",
   "feuille-erreur": "#B42318",
   "feuille-champ": "#FFFFFF",
-  "feuille-trait": "#5B7A60",
+  "feuille-trait": "#767676",
 };
 
 function luminance(hex: string): number {

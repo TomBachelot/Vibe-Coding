@@ -1,6 +1,7 @@
 /* ==========================================================================
    Charte Trokéo : le seul fichier de styles de l'appli.
-   Source : design/CHARTE.md (direction visuelle validée).
+   Source : design/CHARTE.md. Couleurs de l'école ESP · ESD depuis le 05/11 (noir, rouge,
+   jaune, lavande et ocre de l'ESP ; magenta et turquoise de l'ESD) ; verre et 3D gardés.
    Couleurs, polices, formes, boutons et focus : tous les écrans passent par ici,
    aucun écran n'écrit de couleur en dur (vérifié par __tests__/charte.test.ts).
    Deux thèmes : le sombre par défaut, et le clair (A3), posé par
@@ -11,58 +12,58 @@
 
 @theme {
   /* Couleurs communes aux deux thèmes */
-  --color-citron: #DDF450;        /* action principale, une seule par écran */
-  --color-encre: #13231A;         /* texte principal sur blanc et sur citron */
-  --color-vert: #3B6145;          /* boutons secondaires pleins, badges, « Je propose » */
-  --color-texte-doux: #4A5A4E;    /* texte secondaire sur blanc */
-  --color-cherche: #6B5320;       /* étiquette « Je cherche » */
-  --color-indicatif: #5B6B5F;     /* texte indicatif des champs */
-  --color-surface-douce: #F3F6F1; /* citation */
-  --color-onglets: #EEF3EC;
-  --color-bordure: #E3E9E1;
-  --color-bordure-forte: #DDE5DA;
+  --color-citron: #F4F14C;        /* action principale, une seule par écran */
+  --color-encre: #0F0F0F;         /* texte principal sur blanc et sur citron */
+  --color-vert: #D10014;          /* boutons secondaires pleins, badges, « Je propose » */
+  --color-texte-doux: #4D4D4D;    /* texte secondaire sur blanc */
+  --color-cherche: #9E008E;       /* étiquette « Je cherche » */
+  --color-indicatif: #666666;     /* texte indicatif des champs */
+  --color-surface-douce: #F5F4F4; /* citation */
+  --color-onglets: #F0EFEF;
+  --color-bordure: #ECE9EA;
+  --color-bordure-forte: #E4E2E2;
   --color-blanc: #FFFFFF;
-  --color-champ-bord: #5B7A60;    /* bord des champs de formulaire (3,61:1 sur blanc) */
+  --color-champ-bord: #767676;    /* bord des champs de formulaire (3,61:1 sur blanc) */
   --color-erreur: #B42318;        /* messages d'erreur, toujours avec un texte et une icône (6,6:1 sur blanc) */
 
   /* Couleurs par rôle : thème sombre */
-  --color-fond-haut: #24452F;     /* fond extérieur, centre */
-  --color-fond-bas: #0F1F16;      /* fond extérieur, bords */
+  --color-fond-haut: #1E1A2A;     /* fond extérieur, centre */
+  --color-fond-bas: #0A090D;      /* fond extérieur, bords */
   --color-sur-fond: #FFFFFF;      /* texte posé sur le fond vert */
-  --color-sur-fond-doux: #C9D8C6; /* liens discrets sur le fond vert foncé */
+  --color-sur-fond-doux: #D8D3E2; /* liens discrets sur le fond vert foncé */
   /* Feuille (le contenu : formulaires, fiches, fenêtres) : vert nuit en sombre, blanche en clair */
-  --color-feuille: #182D20;          /* fond de la feuille */
-  --color-sur-feuille: #F3F6F1;      /* texte principal (13,4:1) */
-  --color-sur-feuille-doux: #B3C6B1; /* texte secondaire (8,1:1) */
-  --color-feuille-accent: #C4E5BC;   /* liens, « Afficher », numéros des étapes (10,7:1) */
-  --color-feuille-ok: #DDF450;       /* règle du mot de passe remplie (11,9:1) */
+  --color-feuille: #15151B;          /* fond de la feuille */
+  --color-sur-feuille: #F5F4F4;      /* texte principal (13,4:1) */
+  --color-sur-feuille-doux: #BDB8C7; /* texte secondaire (8,1:1) */
+  --color-feuille-accent: #C3A9E3;   /* liens, « Afficher », numéros des étapes (10,7:1) */
+  --color-feuille-ok: #F4F14C;       /* règle du mot de passe remplie (11,9:1) */
   --color-feuille-erreur: #FF9A8B;   /* messages d'erreur (7,1:1) */
-  --color-feuille-champ: #0F1F16;    /* fond des champs, creusé dans la feuille */
-  --color-feuille-trait: #6E9472;    /* bord des champs (4,3:1) */
-  --color-feuille-filet: #2A4433;    /* filets entre les lignes */
-  --color-feuille-bord: #3A5A45;     /* bord des boutons ronds posés sur la feuille */
-  --color-feuille-surface: #223B2B;  /* fond des boutons ronds posés sur la feuille */
-  --color-carte-1: #4F7957;       /* carte d'accueil, du centre vers les bords */
-  --color-carte-2: #4A7552;
-  --color-carte-3: #436A4B;
-  --color-carte-4: #3F6447;
-  --color-carte-5: #2E4E36;
-  --color-verre-1: #E8F6E3;       /* mot TROKÉO en verre vert d'eau, du haut vers le bas */
-  --color-verre-2: #C4E5BC;
-  --color-verre-3: #B0DBA8;
-  --color-3d-nacre: #F5F8F2;      /* objets 3D : corps nacrés */
-  --color-3d-sauge: #8FB592;      /* objets 3D : accents */
-  --color-3d-profond: #24472F;    /* objets 3D : détails foncés (+ citron de la charte) */
-  --color-3d-verre: #14281B;      /* objets 3D : verre (objectif, écran, vitres) */
-  --color-3d-corps: #F5F8F2;      /* objets 3D hors pièce de troc : corps (nacre ; vert en thème clair) */
-  --color-3d-accent: #8FB592;     /* objets 3D hors pièce de troc : accents (sauge ; nacre en thème clair) */
-  --color-logo-tranche: #B2CAB6;       /* logo à plat (favicon) : couleurs de la pièce 3D vert profond laqué telle qu'affichée */
-  --color-logo-disque-clair: #4F8A62;
-  --color-logo-disque: #4A865E;
-  --color-logo-disque-ombre: #3F7652;
-  --color-logo-filet: #C4D8C8;
+  --color-feuille-champ: #0B0B0F;    /* fond des champs, creusé dans la feuille */
+  --color-feuille-trait: #85808F;    /* bord des champs (4,3:1) */
+  --color-feuille-filet: #2A2833;    /* filets entre les lignes */
+  --color-feuille-bord: #3D3A48;     /* bord des boutons ronds posés sur la feuille */
+  --color-feuille-surface: #22212A;  /* fond des boutons ronds posés sur la feuille */
+  --color-carte-1: #3A3150;       /* carte d'accueil, du centre vers les bords */
+  --color-carte-2: #342C48;
+  --color-carte-3: #2C263D;
+  --color-carte-4: #252033;
+  --color-carte-5: #15121D;
+  --color-verre-1: #F8F4FF;       /* mot TROKÉO en verre vert d'eau, du haut vers le bas */
+  --color-verre-2: #E3D5F5;
+  --color-verre-3: #C9B3E8;
+  --color-3d-nacre: #F7F6F9;      /* objets 3D : corps nacrés */
+  --color-3d-sauge: #C3A9E3;      /* objets 3D : accents */
+  --color-3d-profond: #D10014;    /* objets 3D : détails foncés (+ citron de la charte) */
+  --color-3d-verre: #141218;      /* objets 3D : verre (objectif, écran, vitres) */
+  --color-3d-corps: #F7F6F9;      /* objets 3D hors pièce de troc : corps (nacre ; vert en thème clair) */
+  --color-3d-accent: #C3A9E3;     /* objets 3D hors pièce de troc : accents (sauge ; nacre en thème clair) */
+  --color-logo-tranche: #F2B8BD;       /* logo à plat (favicon) : couleurs de la pièce 3D vert profond laqué telle qu'affichée */
+  --color-logo-disque-clair: #E2343E;
+  --color-logo-disque: #D10014;
+  --color-logo-disque-ombre: #A8000F;
+  --color-logo-filet: #E3D5F5;
   --color-logo-fleche-haut: #F7F7F7;
-  --color-logo-fleche-bas: #E1ECE1;
+  --color-logo-fleche-bas: #E9DEF7;
 
   /* Formes */
   --radius-pilule: 999px;
@@ -91,40 +92,40 @@
   --halo: radial-gradient(closest-side, var(--color-carte-1) 0%, var(--color-carte-2) 45%, var(--color-carte-3) 70%, var(--color-carte-4) 85%, transparent 100%);
   --carte-verre:
     linear-gradient(135deg, rgb(255 255 255 / 0.12) 0%, rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0.06) 100%),
-    radial-gradient(var(--geo-vignette), rgb(0 0 0 / 0) 50%, rgb(15 31 22 / 0.4) 100%);
+    radial-gradient(var(--geo-vignette), rgb(0 0 0 / 0) 50%, rgb(10 9 14 / 0.4) 100%);
   /* Le dégradé commence sous la marge de 0.2em réservée à l'accent du É (voir .mot-geant) */
   --mot-verre: linear-gradient(180deg, var(--color-verre-1) 0.2em, var(--color-verre-2) 0.578em, var(--color-verre-3) 100%);
   /* Effet verre du mot : un reflet fixe en biais et de légers reflets irisés (bleuté, citron) */
   --mot-biais: linear-gradient(115deg, rgb(255 255 255 / 0.55) 0%, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0) 60%, rgb(255 255 255 / 0.28) 76%, rgb(255 255 255 / 0) 88%);
-  --mot-irise: linear-gradient(100deg, rgb(214 247 236 / 0) 15%, rgb(214 247 236 / 0.55) 35%, rgb(240 250 200 / 0.45) 55%, rgb(214 247 236 / 0) 75%);
+  --mot-irise: linear-gradient(100deg, rgb(233 222 250 / 0) 15%, rgb(233 222 250 / 0.55) 35%, rgb(250 248 190 / 0.45) 55%, rgb(233 222 250 / 0) 75%);
   /* Rayon qui traverse le mot : blanc et vert d'eau, assorti au verre (jamais de jaune) */
-  --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.7) 47%, rgb(214 247 236 / 0.6) 51%, rgb(255 255 255 / 0) 60%);
+  --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.7) 47%, rgb(233 222 250 / 0.6) 51%, rgb(255 255 255 / 0) 60%);
   /* Bord lumineux du mot, comme la tranche d'un verre */
   --mot-bord: rgb(255 255 255 / 0.6);
   --contour-bord: rgb(255 255 255 / 0.85);
-  --contour-fond: rgb(15 31 22 / 0.22);
+  --contour-fond: rgb(10 9 14 / 0.22);
   --contour-survol: var(--color-citron);
   /* Survol des boutons : remplissage et texte posé dessus */
   --contour-remplissage: var(--contour-survol);
   --contour-texte-survol: var(--color-encre);
-  --citron-survol: #EEFA9C;
+  --citron-survol: #FAF8A8;
   --vert-survol: var(--color-encre);
   --lien-survol: var(--color-citron);
   --lien-survol-trait: none;
   /* Logo survolé à la souris : verre vert d'eau (les couleurs du verre suivent le thème), rayon blanc et vert d'eau, lueur */
   --logo-verre: linear-gradient(180deg, var(--color-verre-1) 30%, var(--color-verre-2) 55%, var(--color-verre-3) 75%);
-  --logo-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.9) 47%, rgb(214 247 236 / 0.8) 51%, rgb(255 255 255 / 0) 60%);
-  --logo-lueur: drop-shadow(0 0 10px rgb(214 247 236 / 0.45));
+  --logo-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.9) 47%, rgb(233 222 250 / 0.8) 51%, rgb(255 255 255 / 0) 60%);
+  --logo-lueur: drop-shadow(0 0 10px rgb(233 222 250 / 0.45));
   /* Liseré clair qui dessine le bord de la feuille vert nuit sur le fond sombre */
   --feuille-reflet: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 0 0 1px rgb(255 255 255 / 0.06);
   /* Filets (pied de page, étapes) et cadre en verre des étapes sur téléphone */
   --filet: rgb(255 255 255 / 0.15);
   --etapes-bord: rgb(255 255 255 / 0.28);
-  --etapes-fond: rgb(15 31 22 / 0.2);
+  --etapes-fond: rgb(10 9 14 / 0.2);
   --etapes-ombre: inset 0 1px 0 rgb(255 255 255 / 0.25);
   --ombre-carte: 0 40px 100px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.5);
-  --ombre-citron: 0 16px 34px rgb(15 31 22 / 0.35);
-  --ombre-texte: 0 2px 22px rgb(15 31 22 / 0.5);
+  --ombre-citron: 0 16px 34px rgb(10 9 14 / 0.35);
+  --ombre-texte: 0 2px 22px rgb(10 9 14 / 0.5);
 }
 
 /* Téléphone : la carte dépasse l'écran (on fait défiler), les lumières restent calées sur le premier écran */
@@ -140,28 +141,28 @@
 /* Thème clair (maquettes …Clair) : seulement les couleurs et effets « par rôle » */
 :root[data-theme="clair"] {
   color-scheme: light;
-  --color-fond-haut: #F7FAF4;
-  --color-fond-bas: #DFEADB;
-  --color-sur-fond: #13231A;
-  --color-sur-fond-doux: #3F5046;
+  --color-fond-haut: #FFFFFF;
+  --color-fond-bas: #ECE9EA;
+  --color-sur-fond: #0F0F0F;
+  --color-sur-fond-doux: #4D4D4D;
   --color-carte-1: #FFFFFF;
-  --color-carte-2: #EEF6EB;
-  --color-carte-3: #D9EAD5;
-  --color-carte-4: #C7DFC3;
-  --color-carte-5: #B6D4B2;
+  --color-carte-2: #F6F2FB;
+  --color-carte-3: #ECE3F7;
+  --color-carte-4: #E1D4F2;
+  --color-carte-5: #D3C2EC;
   /* Mot TROKÉO en verre vert profond : le vert clair de la maquette restait sous 3:1 (1,7 à 2,7:1) */
-  --color-verre-1: #24563A;
-  --color-verre-2: #1C4A30;
-  --color-verre-3: #163E27;
+  --color-verre-1: #3D1A63;
+  --color-verre-2: #321552;
+  --color-verre-3: #271043;
   /* Objets 3D : corps verts et accents nacrés, lisibles sur la carte claire (la pièce de troc ne change pas) */
-  --color-3d-corps: #3B6145;
-  --color-3d-accent: #F5F8F2;
+  --color-3d-corps: #D10014;
+  --color-3d-accent: #F7F6F9;
   --carte-verre: linear-gradient(135deg, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0.15) 100%);
   /* Reflets adoucis : sur des lettres foncées, un reflet réduit le contraste (3:1 gardé sur toute la course du rayon) */
   --mot-biais: linear-gradient(115deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0) 60%, rgb(255 255 255 / 0.05) 76%, rgb(255 255 255 / 0) 88%);
-  --mot-irise: linear-gradient(100deg, rgb(143 181 146 / 0) 15%, rgb(143 181 146 / 0.15) 35%, rgb(214 247 236 / 0.15) 55%, rgb(143 181 146 / 0) 75%);
-  --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.16) 47%, rgb(214 247 236 / 0.16) 51%, rgb(255 255 255 / 0) 60%);
-  --mot-bord: #3F7652;
+  --mot-irise: linear-gradient(100deg, rgb(195 169 227 / 0) 15%, rgb(195 169 227 / 0.15) 35%, rgb(233 222 250 / 0.15) 55%, rgb(195 169 227 / 0) 75%);
+  --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.16) 47%, rgb(233 222 250 / 0.16) 51%, rgb(255 255 255 / 0) 60%);
+  --mot-bord: #4A2775;
   --contour-bord: var(--color-encre);
   --contour-fond: rgb(255 255 255 / 0.5);
   --contour-survol: var(--color-vert);
@@ -185,11 +186,11 @@
   --color-feuille-bord: var(--color-bordure-forte);
   --color-feuille-surface: var(--color-surface-douce);
   --feuille-reflet: 0 0 #0000;
-  --filet: rgb(19 35 26 / 0.15);
+  --filet: rgb(15 15 15 / 0.15);
   --etapes-bord: rgb(255 255 255 / 0.9);
   --etapes-fond: rgb(255 255 255 / 0.45);
-  --etapes-ombre: inset 0 1px 0 rgb(255 255 255), 0 12px 30px rgb(47 74 55 / 0.12);
-  --ombre-carte: 0 40px 100px rgb(47 74 55 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.8), inset 0 1px 0 rgb(255 255 255);
+  --etapes-ombre: inset 0 1px 0 rgb(255 255 255), 0 12px 30px rgb(60 40 90 / 0.12);
+  --ombre-carte: 0 40px 100px rgb(60 40 90 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.8), inset 0 1px 0 rgb(255 255 255);
   --ombre-texte: none;
 }
 
@@ -488,7 +489,7 @@
     color: transparent;
     /* Bord lumineux, comme la tranche d'un verre */
     -webkit-text-stroke: 2px var(--mot-bord);
-    filter: drop-shadow(0 24px 40px rgb(15 31 22 / 0.3));
+    filter: drop-shadow(0 24px 40px rgb(10 9 14 / 0.3));
     /* Rayon blanc et vert d'eau qui traverse le mot toutes les 7 s */
     animation: reflet 7s linear infinite;
   }
@@ -513,7 +514,7 @@
     width: 260px;
     height: 260px;
     margin: -130px 0 0 -130px;
-    background: radial-gradient(closest-side, rgb(220 245 205 / 0.3), rgb(220 245 205 / 0));
+    background: radial-gradient(closest-side, rgb(195 169 227 / 0.3), rgb(195 169 227 / 0));
     animation: bulle-1 16s ease-in-out infinite;
   }
 
@@ -523,7 +524,7 @@
     width: 300px;
     height: 300px;
     margin: -150px 0 0 -150px;
-    background: radial-gradient(closest-side, rgb(221 244 80 / 0.16), rgb(221 244 80 / 0));
+    background: radial-gradient(closest-side, rgb(244 241 76 / 0.16), rgb(244 241 76 / 0));
     animation: bulle-2 20s ease-in-out infinite;
   }
 
@@ -656,7 +657,7 @@
     padding: 8px;
     border-radius: 20px;
     background: var(--color-encre);
-    box-shadow: 0 16px 40px rgb(15 31 22 / 0.35);
+    box-shadow: 0 16px 40px rgb(10 9 14 / 0.35);
   }
 
   .menu-panneau a {
@@ -869,7 +870,7 @@
   }
 
   .modale::backdrop {
-    background: rgb(15 31 22 / 0.55);
+    background: rgb(10 9 14 / 0.55);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
   }
@@ -2779,16 +2780,17 @@
 }
 
 /* === Palette des univers : une couleur vive par catégorie ===================================================
-   Déclarée une seule fois ici (charte unique), puis utilisée par variables. Contraste du texte posé dessus :
+   Couleurs de l'école (05/11) : rouge, jaune, lavande et ocre de l'ESP, magenta et turquoise de l'ESD, indigo
+   de leur site. Déclarée une seule fois ici (charte unique), puis utilisée par variables. Contraste du texte posé dessus :
    blanc sur Photo, Vidéo, Dev ; encre sur Community, Logement, Covoiturage, Autre (4,5:1 au moins, testé). */
 @theme {
-  --color-univers-photo: #D92A57;
-  --color-univers-video: #2F6FE0;
-  --color-univers-dev: #7B4DEB;
-  --color-univers-community: #FFC531;
-  --color-univers-logement: #22C3B0;
-  --color-univers-covoiturage: #FF8A3D;
-  --color-univers-autre: #5CC46E;
+  --color-univers-photo: #D10014;
+  --color-univers-video: #9E008E;
+  --color-univers-dev: #5A55F0;
+  --color-univers-community: #F4F14C;
+  --color-univers-logement: #0ABAAB;
+  --color-univers-covoiturage: #C3A9E3;
+  --color-univers-autre: #C47C14;
 }
 
 @layer components {
@@ -3682,4 +3684,454 @@
   .parcours-recap > p {
     font-size: 19px;
   }
+}
+
+/* === ESP · ESD (05/11) : couleurs de l'école, marque, campus et plus de vie ==================================
+   Les couleurs viennent de la charte (rouge, jaune, lavande, ocre de l'ESP ; magenta et turquoise de l'ESD),
+   toujours par variables. Chaque mouvement s'arrête si l'appareil demande moins de mouvement, ou en pause. */
+@layer components {
+  /* --- Signature de l'école, au-dessus du mot TROKÉO --- */
+  .signature-ecole {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    align-self: center;
+    min-height: 36px;
+    padding: 0 16px 0 12px;
+    border: 1px solid color-mix(in srgb, var(--color-sur-fond) 28%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-fond-bas) 35%, transparent);
+    backdrop-filter: blur(10px);
+    color: var(--color-sur-fond);
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  .signature-ecole strong {
+    font-family: var(--font-titre);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .signature-point {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-univers-photo);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-univers-photo) 60%, transparent);
+    animation: point-ecole 2.4s ease-out infinite;
+  }
+
+  @keyframes point-ecole {
+    70% {
+      box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-univers-photo) 0%, transparent);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-univers-photo) 0%, transparent);
+    }
+  }
+
+  .tag-ecole {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 9px;
+    border-radius: 6px;
+    background: var(--color-univers-photo);
+    color: var(--color-blanc);
+    font-family: var(--font-titre);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    transform: rotate(-3deg);
+  }
+
+  /* --- Bande des 6 campus qui défile (jaune ESP, texte encre) --- */
+  .bande-campus {
+    position: relative;
+    margin-inline: -20px;
+    overflow: hidden;
+    background: var(--color-citron);
+    color: var(--color-encre);
+    transform: rotate(-1.5deg);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--color-encre) 30%, transparent);
+  }
+
+  .bande-campus-piste {
+    display: flex;
+    width: max-content;
+    animation: bande-defile 32s linear infinite;
+  }
+
+  .bande-campus-ligne {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .bande-campus-nom {
+    display: inline-flex;
+    gap: 22px;
+    align-items: center;
+    padding: 9px 11px;
+    font-family: var(--font-titre);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .bande-campus-etoile {
+    color: var(--color-univers-photo);
+    font-size: 16px;
+  }
+
+  @keyframes bande-defile {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (hover: hover) {
+    .bande-campus:hover .bande-campus-piste {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .bande-campus {
+      margin-inline: calc(-1 * clamp(18px, 3.5vw, 44px));
+    }
+
+    .bande-campus-nom {
+      font-size: 26px;
+    }
+  }
+
+  /* --- Bandeau de l'appli : lumières de couleur de l'école qui dérivent lentement derrière le titre --- */
+  .bandeau-appli::before {
+    position: absolute;
+    inset: -30%;
+    z-index: 0;
+    background:
+      radial-gradient(30% 40% at 18% 30%, color-mix(in srgb, var(--color-univers-photo) 38%, transparent), transparent 70%),
+      radial-gradient(28% 38% at 82% 20%, color-mix(in srgb, var(--color-univers-covoiturage) 34%, transparent), transparent 70%),
+      radial-gradient(26% 34% at 60% 85%, color-mix(in srgb, var(--color-univers-logement) 26%, transparent), transparent 70%);
+    content: "";
+    filter: blur(20px);
+    animation: lumieres-ecole 26s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes lumieres-ecole {
+    to {
+      transform: translate3d(6%, 4%, 0) rotate(8deg) scale(1.08);
+    }
+  }
+
+  .titre-appli {
+    background: linear-gradient(100deg, var(--color-sur-fond) 0 55%, var(--color-citron) 55% 60%, var(--color-sur-fond) 60%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(var(--ombre-titre-appli, 0 2px 18px color-mix(in srgb, var(--color-encre) 45%, transparent)));
+    animation: titre-eclat 1.6s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes titre-eclat {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  /* --- Campus : bandeau de la liste, choix des campus --- */
+  .bandeau-campus {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    align-self: stretch;
+    min-height: 52px;
+    padding: 6px 8px 6px 18px;
+    border-radius: 999px;
+    background: var(--color-feuille-surface);
+    font-size: 16px;
+  }
+
+  .bandeau-campus strong {
+    font-family: var(--font-titre);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .bandeau-campus > span:nth-child(2) {
+    flex: 1;
+  }
+
+  .bandeau-campus .lien-feuille {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  @media (min-width: 48rem) {
+    .bandeau-campus {
+      align-self: flex-start;
+      padding-right: 14px;
+    }
+  }
+
+  .point-campus {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-univers-photo);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-univers-photo) 25%, transparent);
+  }
+
+  .choix-campus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .tuile-campus {
+    --t-fond: var(--color-univers-photo);
+    --t-texte: var(--color-blanc);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 2px;
+    width: 100%;
+    min-height: 130px;
+    padding: 18px;
+    overflow: hidden;
+    border-radius: 26px;
+    background:
+      repeating-radial-gradient(circle at 100% 0%, transparent 0 26px, color-mix(in srgb, var(--color-blanc) 14%, transparent) 26px 27.5px),
+      var(--t-fond);
+    color: var(--t-texte);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 16px 34px color-mix(in srgb, var(--t-fond) 28%, transparent);
+    animation: tuile-pop 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    transition: transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1.2);
+  }
+
+  .tuile-campus[data-rang="1"] {
+    --t-fond: var(--color-citron);
+    --t-texte: var(--color-encre);
+  }
+
+  .tuile-campus[data-rang="2"] {
+    --t-fond: var(--color-univers-covoiturage);
+    --t-texte: var(--color-encre);
+  }
+
+  .tuile-campus[data-rang="3"] {
+    --t-fond: var(--color-univers-logement);
+    --t-texte: var(--color-encre);
+  }
+
+  .tuile-campus[data-rang="4"] {
+    --t-fond: var(--color-univers-video);
+    --t-texte: var(--color-blanc);
+  }
+
+  .tuile-campus[data-rang="5"] {
+    --t-fond: var(--color-univers-autre);
+    --t-texte: var(--color-encre);
+  }
+
+  .tuile-campus-nom {
+    font-family: var(--font-titre);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .tuile-campus-texte {
+    font-size: 14px;
+  }
+
+  .tuile-campus:focus-visible {
+    outline: 3px solid var(--color-sur-feuille);
+    outline-offset: 4px;
+    box-shadow: none;
+  }
+
+  .tuile-campus[aria-pressed="true"]::after {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-encre);
+    color: var(--color-blanc);
+    content: "✓";
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    .tuile-campus:hover {
+      transform: translateY(-6px) rotate(-1.5deg);
+    }
+  }
+
+  .tuile-campus:active {
+    transform: scale(0.97);
+  }
+
+  @media (min-width: 48rem) {
+    .choix-campus {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tuile-campus {
+      min-height: 170px;
+      padding: 24px;
+    }
+
+    .tuile-campus-nom {
+      font-size: 40px;
+    }
+  }
+
+  .carte-campus .campus-actuel {
+    font-family: var(--font-titre);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* Inscription : prénom et campus côte à côte (le formulaire garde sa hauteur) */
+  .duo-champs {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .champ-liste {
+    appearance: auto;
+    padding-right: 12px;
+    cursor: pointer;
+  }
+
+  .champ-coche .champ-liste {
+    padding-right: 12px;
+  }
+
+  .champ-liste ~ .coche-champ {
+    display: none;
+  }
+
+  /* --- Plus de vie : les cartes apparaissent au défilement (navigateurs qui le savent), reflet au survol --- */
+  @supports (animation-timeline: view()) {
+    .grille-annonces > li {
+      animation: carte-entree linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    @keyframes carte-entree {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+      }
+    }
+  }
+
+  .carte-univers::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--color-blanc) 32%, transparent) 50%, transparent 65%);
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    content: "";
+    pointer-events: none;
+    transition: background-position 700ms ease;
+  }
+
+  @media (hover: hover) {
+    .carte-univers:hover::after {
+      background-position: -50% 0;
+    }
+  }
+
+  .badge-notif {
+    animation: badge-pop 600ms cubic-bezier(0.2, 1.8, 0.4, 1) both;
+  }
+
+  @keyframes badge-pop {
+    from {
+      transform: scale(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .signature-point,
+    .bande-campus-piste,
+    .bandeau-appli::before,
+    .titre-appli,
+    .tuile-campus,
+    .grille-annonces > li,
+    .badge-notif {
+      animation: none;
+    }
+
+    .titre-appli {
+      background-position: 0 0;
+    }
+
+    .tuile-campus,
+    .carte-univers::after {
+      transition: none;
+    }
+
+    .tuile-campus:hover,
+    .tuile-campus:active {
+      transform: none;
+    }
+
+    .bande-campus-piste {
+      flex-wrap: wrap;
+      width: auto;
+    }
+
+    .bande-campus-ligne[aria-hidden="true"] {
+      display: none;
+    }
+  }
+}
+
+:root[data-mouvement="pause"] .signature-point,
+:root[data-mouvement="pause"] .bande-campus-piste,
+:root[data-mouvement="pause"] .bandeau-appli::before {
+  animation-play-state: paused;
+}
+
+:root[data-theme="clair"] {
+  --ombre-titre-appli: 0 0 0 transparent;
 }

@@ -5,6 +5,7 @@ import BoutonTheme from "./BoutonTheme";
 import { CompteEntete, LienConnexion } from "./MenuCompte";
 import Objets3D from "./Objets3D";
 import BadgeNotifications from "./BadgeNotifications";
+import { TagEcole } from "./Ecole";
 import type { ObjetPlace } from "./objets-noms";
 
 export type PageActive = "annonces" | "publier" | "demandes" | "profil";
@@ -59,9 +60,12 @@ export default function CadreAppli({ titre, sousTitre, actif, action, decor, chi
       <div className="bandeau-appli">
         {decor ? <Objets3D objets={decor} className="decor-bandeau" media="(min-width: 48rem)" /> : null}
         <header className="entete-appli conteneur-appli">
-          <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
-            TROKÉO
-          </Link>
+          <span className="flex items-center gap-2">
+            <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
+              TROKÉO
+            </Link>
+            <TagEcole />
+          </span>
           <nav aria-label="Navigation principale" className="nav-appli">
             <Link href="/annonces" aria-current={courant("annonces")} className="lien-appli">
               Annonces

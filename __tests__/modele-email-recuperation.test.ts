@@ -39,8 +39,8 @@ describe("email « mot de passe oublié » (modèle Supabase)", () => {
     const charteCouleurs = new Set([...charte.matchAll(/--color-[\w-]+:\s*(#[0-9a-fA-F]{6})/g)].map((m) => m[1].toUpperCase()));
     for (const c of couleurs) expect(charteCouleurs.has(c), c).toBe(true);
     const bouton = modele.match(/<a [^>]*href="https:\/\/vibe-coding-virid-five\.vercel\.app[^"]*"[^>]*>/)?.[0] ?? "";
-    expect(bouton).toMatch(/background(-color)?:\s*#DDF450/i);
-    expect(bouton).toMatch(/color:\s*#13231A/i);
+    expect(bouton).toMatch(/background(-color)?:\s*#F4F14C/i);
+    expect(bouton).toMatch(/color:\s*#0F0F0F/i);
     expect(modele).toMatch(/<meta name="color-scheme" content="dark"/);
   });
 });

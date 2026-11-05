@@ -25,7 +25,7 @@ const contraste = (a: string, b: string) => {
 
 describe("charte : champs de formulaire et erreurs (A4)", () => {
   test("le bord des champs reprend celui de la charte et se voit sur la feuille blanche (3:1 minimum, WCAG 1.4.11)", () => {
-    expect(couleur("champ-bord")).toBe("#5B7A60");
+    expect(couleur("champ-bord")).toBe("#767676");
     expect(contraste(couleur("champ-bord"), couleur("blanc"))).toBeGreaterThanOrEqual(3);
   });
 

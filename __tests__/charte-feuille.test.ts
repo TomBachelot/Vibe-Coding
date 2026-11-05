@@ -63,12 +63,12 @@ describe("charte : la feuille suit le thème", () => {
     for (const [role, avant] of attendus) expect(clair(role), role).toBe(couleur(avant));
   });
 
-  test("en sombre, la feuille est vert nuit : foncée, sans être noire", () => {
+  test("en sombre, la feuille est encre violine (ESP · ESD) : foncée, sans être noire", () => {
     const fond = sombre("feuille");
     expect(luminance(fond)).toBeLessThan(0.03);
     const [r, v, b] = [1, 3, 5].map((i) => parseInt(fond.slice(i, i + 2), 16));
-    expect(v).toBeGreaterThan(r);
-    expect(v).toBeGreaterThan(b);
+    expect(b).toBeGreaterThan(v);
+    expect(b).toBeGreaterThanOrEqual(r);
     expect(fond).not.toBe("#000000");
   });
 

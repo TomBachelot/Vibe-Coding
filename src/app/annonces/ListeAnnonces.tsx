@@ -45,7 +45,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
             Campus de <strong>{libelleCampus(campus)}</strong>
           </span>
           <Link href={session ? `/campus?suite=${encodeURIComponent(adresseFiltres(filtres))}` : "/annonces"} className="lien-feuille">
-            Changer de campus
+            Changer <span className="sr-only">de campus</span>
           </Link>
         </p>
       ) : null}

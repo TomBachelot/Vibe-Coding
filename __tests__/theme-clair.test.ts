@@ -78,17 +78,17 @@ describe("thème clair (src/app/globals.css)", () => {
     expect(blocSombre).toMatch(/color-scheme:\s*dark/);
   });
 
-  test("reprend les couleurs de la maquette claire validée (design/CHARTE.md)", () => {
+  test("reprend les couleurs du thème clair (ESP · ESD depuis le 05/11)", () => {
     const attendues: [string, string][] = [
-      ["fond-haut", "#F7FAF4"],
-      ["fond-bas", "#DFEADB"],
-      ["sur-fond", "#13231A"],
-      ["sur-fond-doux", "#3F5046"],
+      ["fond-haut", "#FFFFFF"],
+      ["fond-bas", "#ECE9EA"],
+      ["sur-fond", "#0F0F0F"],
+      ["sur-fond-doux", "#4D4D4D"],
       ["carte-1", "#FFFFFF"],
-      ["carte-2", "#EEF6EB"],
-      ["carte-3", "#D9EAD5"],
-      ["carte-4", "#C7DFC3"],
-      ["carte-5", "#B6D4B2"],
+      ["carte-2", "#F6F2FB"],
+      ["carte-3", "#ECE3F7"],
+      ["carte-4", "#E1D4F2"],
+      ["carte-5", "#D3C2EC"],
     ];
     for (const [nom, valeur] of attendues) expect(clair(nom), nom).toBe(valeur);
   });

@@ -36,33 +36,35 @@ function fichiersCode(dossier: string): string[] {
 }
 
 describe("charte unique (src/app/globals.css)", () => {
-  test("reprend les couleurs validées de design/CHARTE.md", () => {
+  // Couleurs de l'école ESP · ESD depuis le 05/11 (à ta demande) : noir, rouge, jaune, lavande, ocre de l'ESP,
+  // magenta et turquoise de l'ESD ; le verre et la 3D de l'accueil gardent leur rendu, recolorés.
+  test("reprend les couleurs de la charte (ESP · ESD depuis le 05/11)", () => {
     const attendues: [string, string][] = [
-      ["citron", "#DDF450"],
-      ["encre", "#13231A"],
-      ["vert", "#3B6145"],
-      ["texte-doux", "#4A5A4E"],
-      ["cherche", "#6B5320"],
-      ["indicatif", "#5B6B5F"],
-      ["surface-douce", "#F3F6F1"],
-      ["onglets", "#EEF3EC"],
-      ["bordure", "#E3E9E1"],
-      ["bordure-forte", "#DDE5DA"],
+      ["citron", "#F4F14C"],
+      ["encre", "#0F0F0F"],
+      ["vert", "#D10014"],
+      ["texte-doux", "#4D4D4D"],
+      ["cherche", "#9E008E"],
+      ["indicatif", "#666666"],
+      ["surface-douce", "#F5F4F4"],
+      ["onglets", "#F0EFEF"],
+      ["bordure", "#ECE9EA"],
+      ["bordure-forte", "#E4E2E2"],
       ["blanc", "#FFFFFF"],
-      ["fond-haut", "#24452F"],
-      ["fond-bas", "#0F1F16"],
+      ["fond-haut", "#1E1A2A"],
+      ["fond-bas", "#0A090D"],
       ["sur-fond", "#FFFFFF"],
-      ["sur-fond-doux", "#C9D8C6"],
+      ["sur-fond-doux", "#D8D3E2"],
       // Lumière de la carte adoucie et mot TROKÉO en verre vert d'eau irisé : retours après A2
       // (titre trop ton sur ton, puis trop classique en blanc)
-      ["carte-1", "#4F7957"],
-      ["carte-2", "#4A7552"],
-      ["carte-3", "#436A4B"],
-      ["carte-4", "#3F6447"],
-      ["carte-5", "#2E4E36"],
-      ["verre-1", "#E8F6E3"],
-      ["verre-2", "#C4E5BC"],
-      ["verre-3", "#B0DBA8"],
+      ["carte-1", "#3A3150"],
+      ["carte-2", "#342C48"],
+      ["carte-3", "#2C263D"],
+      ["carte-4", "#252033"],
+      ["carte-5", "#15121D"],
+      ["verre-1", "#F8F4FF"],
+      ["verre-2", "#E3D5F5"],
+      ["verre-3", "#C9B3E8"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);
@@ -71,25 +73,25 @@ describe("charte unique (src/app/globals.css)", () => {
 
   test("définit les couleurs des objets 3D (thème sombre de design/CHARTE.md)", () => {
     const attendues: [string, string][] = [
-      ["3d-nacre", "#F5F8F2"],
-      ["3d-sauge", "#8FB592"],
-      ["3d-profond", "#24472F"],
-      ["3d-verre", "#14281B"],
+      ["3d-nacre", "#F7F6F9"],
+      ["3d-sauge", "#C3A9E3"],
+      ["3d-profond", "#D10014"],
+      ["3d-verre", "#141218"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);
     }
   });
 
-  test("définit les couleurs du logo à plat (favicon), relevées sur la pièce 3D vert profond laqué telle qu'affichée", () => {
+  test("définit les couleurs du logo à plat (favicon), relevées sur la pièce 3D rouge laqué telle qu'affichée", () => {
     const attendues: [string, string][] = [
-      ["logo-tranche", "#B2CAB6"],
-      ["logo-disque-clair", "#4F8A62"],
-      ["logo-disque", "#4A865E"],
-      ["logo-disque-ombre", "#3F7652"],
-      ["logo-filet", "#C4D8C8"],
+      ["logo-tranche", "#F2B8BD"],
+      ["logo-disque-clair", "#E2343E"],
+      ["logo-disque", "#D10014"],
+      ["logo-disque-ombre", "#A8000F"],
+      ["logo-filet", "#E3D5F5"],
       ["logo-fleche-haut", "#F7F7F7"],
-      ["logo-fleche-bas", "#E1ECE1"],
+      ["logo-fleche-bas", "#E9DEF7"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);
@@ -98,7 +100,7 @@ describe("charte unique (src/app/globals.css)", () => {
 
   test("le calcul de contraste suit la formule WCAG", () => {
     expect(contraste("#FFFFFF", "#000000")).toBeCloseTo(21, 1);
-    expect(contraste("#13231A", "#DDF450")).toBeCloseTo(13.35, 1);
+    expect(contraste("#0F0F0F", "#F4F14C")).toBeCloseTo(16.0, 1);
   });
 
   test("chaque texte de la charte est contrasté à 4,5:1 minimum", () => {

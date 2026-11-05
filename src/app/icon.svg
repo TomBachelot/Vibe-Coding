@@ -2,13 +2,13 @@
   <!-- Pièce de troc, logo de Trokéo : la pièce 3D de l'accueil dessinée à plat (mesures de src/components/piece.ts, couleurs « logo » de la charte) -->
   <defs>
     <linearGradient id="laque" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
-      <stop offset="0" stop-color="#4F8A62"/>
-      <stop offset="0.5" stop-color="#4A865E"/>
-      <stop offset="1" stop-color="#3F7652"/>
+      <stop offset="0" stop-color="#E2343E"/>
+      <stop offset="0.5" stop-color="#D10014"/>
+      <stop offset="1" stop-color="#A8000F"/>
     </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="30" fill="url(#laque)" stroke="#B2CAB6" stroke-width="1.5"/>
-  <circle cx="32" cy="32" r="24" fill="none" stroke="#C4D8C8" stroke-width="1.56"/>
+  <circle cx="32" cy="32" r="30" fill="url(#laque)" stroke="#F2B8BD" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#E3D5F5" stroke-width="1.56"/>
   <path d="M18.22 27.78 L38.67 27.78 L38.67 31.33 L46.67 26 L38.67 20.67 L38.67 24.22 L18.22 24.22 Z" fill="#F7F7F7" stroke="#F7F7F7" stroke-width="1.11" stroke-linejoin="round"/>
-  <path d="M45.78 36.22 L25.33 36.22 L25.33 32.67 L17.33 38 L25.33 43.33 L25.33 39.78 L45.78 39.78 Z" fill="#E1ECE1" stroke="#E1ECE1" stroke-width="1.11" stroke-linejoin="round"/>
+  <path d="M45.78 36.22 L25.33 36.22 L25.33 32.67 L17.33 38 L25.33 43.33 L25.33 39.78 L45.78 39.78 Z" fill="#E9DEF7" stroke="#E9DEF7" stroke-width="1.11" stroke-linejoin="round"/>
 </svg>

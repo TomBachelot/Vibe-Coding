@@ -43,12 +43,12 @@ describe("email d'activation (modèle Supabase)", () => {
     for (const c of couleurs) expect(charteCouleurs.has(c), c).toBe(true);
   });
 
-  test("thème sombre de l'accueil : fond vert nuit, logo TROKÉO, bouton citron au texte encre", () => {
-    expect(modele).toMatch(/bgcolor="#0F1F16"/i);
+  test("thème sombre de l'accueil : fond encre (ESP · ESD), logo TROKÉO, bouton citron au texte encre", () => {
+    expect(modele).toMatch(/bgcolor="#0B0B0F"/i);
     expect(modele).toContain("TROKÉO");
     const bouton = modele.match(/<a [^>]*href="https:\/\/vibe-coding-virid-five\.vercel\.app[^"]*"[^>]*>/)?.[0] ?? "";
-    expect(bouton).toMatch(/background(-color)?:\s*#DDF450/i);
-    expect(bouton).toMatch(/color:\s*#13231A/i);
+    expect(bouton).toMatch(/background(-color)?:\s*#F4F14C/i);
+    expect(bouton).toMatch(/color:\s*#0F0F0F/i);
     // Les messageries qui inversent les couleurs sont prévenues que l'email est déjà sombre
     expect(modele).toMatch(/<meta name="color-scheme" content="dark"/);
   });
