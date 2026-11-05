@@ -20,6 +20,9 @@ export default function FormulaireInscription({ action }: { action: Action }) {
   // Champs quittés au moins une fois (leur erreur suit alors la saisie), et champs modifiés depuis la réponse du serveur
   const [quittes, setQuittes] = useState<Set<keyof ChampsInscription>>(new Set());
   const [modifies, setModifies] = useState<Set<keyof ChampsInscription>>(new Set());
+  // Campus (05/11) : choisi dans la liste des 6 campus ESP · ESD, à côté du prénom
+  const [campus, setCampus] = useState("");
+  const [campusQuitte, setCampusQuitte] = useState(false);
   const [etat, envoyer, enCours] = useActionState<EtatInscription, FormData>(
     async (precedent, donnees) => {
       let reponse: EtatInscription;
@@ -39,9 +42,6 @@ export default function FormulaireInscription({ action }: { action: Action }) {
     },
     { statut: "saisie" },
   );
-  // Campus (05/11) : choisi dans la liste des 6 campus ESP · ESD, à côté du prénom
-  const [campus, setCampus] = useState("");
-  const [campusQuitte, setCampusQuitte] = useState(false);
   const [visible, setVisible] = useState(false);
   const id = useId();
   const champs = useRef<Partial<Record<keyof ChampsInscription, HTMLInputElement | null>>>({});
