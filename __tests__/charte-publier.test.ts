@@ -9,18 +9,18 @@ const REPERE = "\n/* === Ajouts B2";
 const debut = charte.indexOf(REPERE);
 const ajout = charte.slice(debut);
 
-// Empreinte de la charte d'origine (avant les ajouts de B2), recalculée le 05/11 pour la seule palette ESP · ESD
+// Empreinte de la charte d'origine (avant les ajouts de B2), recalculée le 05/11 pour la seule palette ESP
 // demandée (valeurs des couleurs et commentaire d'en-tête ; aucune règle ajoutée ni retirée). Avant : f06ed5b5…
-const EMPREINTE_AVANT_B2 = "12a5144ea776ba0b62048502022cd3f262a44b430cb93e4c957004bbbe1a0d65";
+const EMPREINTE_AVANT_B2 = "9bad274c0ee25e3a740d8a2893e137ae65cfb3d56b99841714345cfd5fe99aba";
 
 const SOMBRE: Record<string, string> = {
-  feuille: "#15151B",
+  feuille: "#171717",
   "sur-feuille": "#F5F4F4",
-  "sur-feuille-doux": "#BDB8C7",
+  "sur-feuille-doux": "#B8B8B8",
   "feuille-accent": "#C3A9E3",
   "feuille-erreur": "#FF9A8B",
-  "feuille-champ": "#0B0B0F",
-  "feuille-trait": "#85808F",
+  "feuille-champ": "#0F0F0F",
+  "feuille-trait": "#8A8A8A",
 };
 const CLAIR: Record<string, string> = {
   feuille: "#FFFFFF",

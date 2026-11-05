@@ -21,7 +21,7 @@ const ERREURS: Record<string, string> = {
 // On ne voit que les annonces de son campus.
 export default function Page({ searchParams }: Props) {
   return (
-    <CadreAppli titre="Ton campus" sousTitre="Trokéo relie les étudiants ESP · ESD d’un même campus. Tu verras les annonces du tien." actif="profil">
+    <CadreAppli titre="Ton campus" sousTitre="Trokéo relie les étudiants de l’ESP d’un même campus. Tu verras les annonces du tien." actif="profil">
       <Suspense fallback={<p role="status" className="text-[15px] text-sur-feuille-doux">Chargement…</p>}>
         <ChoixCampus searchParams={searchParams} />
       </Suspense>
@@ -52,7 +52,7 @@ async function ChoixCampus({ searchParams }: Props) {
         <p className="text-[17px]">Une seule question, et tu retrouves les annonces de ton campus.</p>
       )}
       <fieldset className="flex flex-col gap-4">
-        <legend className="libelle mb-3">Ton campus ESP · ESD</legend>
+        <legend className="libelle mb-3">Ton campus ESP</legend>
         <div className="choix-campus">
           {CAMPUS.map((c, i) => (
             <button
@@ -66,7 +66,7 @@ async function ChoixCampus({ searchParams }: Props) {
               style={{ animationDelay: `${i * 50}ms` }}
             >
               <span className="tuile-campus-nom">{c.libelle}</span>
-              <span className="tuile-campus-texte">Campus ESP · ESD</span>
+              <span className="tuile-campus-texte">Campus ESP</span>
             </button>
           ))}
         </div>

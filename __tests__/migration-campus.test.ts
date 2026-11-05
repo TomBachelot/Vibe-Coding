@@ -3,7 +3,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest
 import type { PGlite } from "@electric-sql/pglite";
 import { commeAdministrateur, commeCompte, commeVisiteur, comptesDeTest, creerBase, inscrire, type ComptesDeTest } from "./outils/base";
 
-// Campus (05/11) : chacun choisit son campus ESP · ESD à l'inscription et ne voit que les annonces de son campus.
+// Campus (05/11) : chacun choisit son campus ESP à l'inscription et ne voit que les annonces de son campus.
 // Sam et Léa sont à Paris (comptes de test) ; Hugo, inscrit ici, est à Lyon ; Nora n'a pas encore de campus
 // (compte créé avant cette règle).
 let base: PGlite;

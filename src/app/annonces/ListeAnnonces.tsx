@@ -44,9 +44,12 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
           <span>
             Campus de <strong>{libelleCampus(campus)}</strong>
           </span>
-          <Link href={session ? `/campus?suite=${encodeURIComponent(adresseFiltres(filtres))}` : "/annonces"} className="lien-feuille">
-            Changer <span className="sr-only">de campus</span>
-          </Link>
+          {/* Un compte voit toujours son campus, choisi à l'inscription (rien à choisir ici) ; un visiteur en change */}
+          {session ? null : (
+            <Link href="/annonces" className="lien-feuille">
+              Changer <span className="sr-only">de campus</span>
+            </Link>
+          )}
         </p>
       ) : null}
       <BarreFiltres filtres={filtres} />
@@ -126,7 +129,7 @@ function BarreFiltres({ filtres }: { filtres: Filtres }) {
 }
 
 
-// Visiteur sans campus choisi : les 6 campus ESP · ESD, puis la liste du campus choisi (adresse partageable)
+// Visiteur sans campus choisi : les 6 campus ESP, puis la liste du campus choisi (adresse partageable)
 function ChoixCampusVisiteur() {
   return (
     <section aria-labelledby="titre-choix-campus" className="flex flex-col gap-6">
@@ -135,10 +138,10 @@ function ChoixCampusVisiteur() {
           Quel campus ?
         </h2>
         <p className="text-sur-feuille-doux">
-          Trokéo relie les étudiants ESP · ESD d’un même campus. Choisis-en un pour voir ses annonces ; avec ton compte, tu arrives directement sur le tien.
+          Trokéo relie les étudiants de l’ESP d’un même campus. Choisis-en un pour voir ses annonces ; avec ton compte, tu arrives directement sur le tien.
         </p>
       </div>
-      <ul className="choix-campus" aria-label="Campus ESP · ESD">
+      <ul className="choix-campus" aria-label="Campus de l’ESP">
         {CAMPUS.map((c, i) => (
           <li key={c.id}>
             <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i} style={{ animationDelay: `${i * 50}ms` }}>

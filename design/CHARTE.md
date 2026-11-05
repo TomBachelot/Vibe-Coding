@@ -6,35 +6,35 @@ Ce fichier décrit le design validé. Il sert de référence pour coder la chart
 - **Canevas en ligne (privé) :** https://claude.ai/artifact/A6ohv3QQQt1ZNDjtrVbZRF
 - **Rangée « Version actuelle » = thème sombre** (`Main`, `AccueilMobile`, `Annonces`, `Demande`). **Rangée « Version claire » = thème clair** (fichiers `…Clair`).
 
-## Couleurs de l'école ESP · ESD (depuis le 05/11, à ta demande)
-Trokéo devient l'appli d'entraide des étudiants ESP · ESD, sur leurs 6 campus en France. Les couleurs sont relevées dans le code des sites officiels (espub.org, ecole-du-digital.com) ; les valeurs exactes vivent dans `src/app/globals.css`, et les tableaux plus bas décrivent la version verte d'avant.
+## Couleurs de l'école ESP (depuis le 05/11, à ta demande)
+Trokéo devient l'appli d'entraide des étudiants de l'ESP, sur ses 6 campus en France. L'ESD est regroupée sous la seule enseigne ESP : on n'écrit plus « ESD ». Seules les couleurs du site de l'ESP sont gardées ; elles sont relevées dans le code de espub.org. Les valeurs exactes vivent dans `src/app/globals.css`, et les tableaux plus bas décrivent la version verte d'avant.
 
 | Rôle | Avant | Maintenant |
 |---|---|---|
-| Action principale (« citron ») | `#DDF450` | jaune ESP `#F4F14C`, texte encre |
+| Action principale (« citron ») | `#DDF450` | jaune ESP `#F4F14C`, texte noir |
 | Encre | `#13231A` | noir ESP `#0F0F0F` |
 | Bouton secondaire, « Je propose », accent clair | vert `#3B6145` | rouge ESP `#D10014` (5,6:1 sur blanc) |
-| « Je cherche » | `#6B5320` | magenta ESD `#9E008E` |
-| Fond et feuille, thème sombre | verts nuit | encre violine `#0A090D` → `#1E1A2A`, feuille `#15151B` |
-| Liens et accents sur la feuille sombre | `#C4E5BC` | lavande ESP `#C3A9E3` (8,8:1) |
-| Carte de l'accueil, sombre / clair | verts | violine profond / lavande claire |
-| Mot TROKÉO en verre | vert d'eau / vert profond | verre lavande irisé / verre violet profond (au moins 3:1, testé) |
+| « Je cherche » | `#6B5320` | ocre foncé `#8A4F00` |
+| Fond et feuille, thème sombre | verts nuit | noirs et gris neutres : fond `#0F0F0F` → `#1F1F1F`, feuille `#171717` |
+| Liens et accents sur la feuille sombre | `#C4E5BC` | lavande ESP `#C3A9E3` (8,6:1) |
+| Carte de l'accueil, sombre / clair | verts | noir doux / lavande claire |
+| Mot TROKÉO en verre | vert d'eau / vert profond | verre lavande irisé / verre noir (au moins 3:1, testé) |
 | Pièce de troc et favicon | vert profond laqué | rouge ESP laqué, flèche blanche et flèche lavande |
-| Univers des catégories | 7 couleurs vives | Photo rouge, Vidéo magenta, Dev indigo, Community jaune, Logement turquoise, Covoiturage lavande, Autre ocre |
+| Univers des catégories | 7 couleurs vives | Photo rouge, Vidéo noir, Dev lavande foncée, Community jaune, Logement lavande, Covoiturage ocre, Autre gris clair |
 
 Gardés : le verre, les objets 3D, Barlow Condensed et Inter Tight, les contrastes (4,5:1 pour le texte, vérifiés par les tests).
 
-**Marque de l'école.** Une signature « L'entraide des étudiants ESP · ESD » est posée au-dessus du mot TROKÉO, sur l'accueil et les pages du compte. L'étiquette rouge « ESP · ESD » est placée à côté du logo dans l'en-tête de l'appli. Sur l'accueil, une bande jaune des 6 campus défile (Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille). Le pied de page dit « l'entraide des étudiants ESP · ESD France ».
+**Marque de l'école.** Une signature « L'entraide des étudiants de l'ESP » est posée sous « Troque tes talents. » sur l'accueil, et au-dessus du mot sur les pages du compte. L'étiquette rouge « ESP » est placée à côté du logo dans l'en-tête. Sur l'accueil, une bande jaune des 6 campus défile (Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille). Le pied de page dit « l'entraide des étudiants de l'ESP France ».
 
 **Plus de vie.** Les mouvements ajoutés :
-- des lumières rouge, lavande et turquoise dérivent lentement dans le bandeau des pages ;
+- des lumières rouge, lavande et jaune dérivent lentement dans le bandeau des pages ;
 - un éclat jaune traverse le grand titre ;
 - les cartes apparaissent au défilement (navigateurs qui le savent) et sont traversées par un reflet au survol ;
 - les badges arrivent en sautillant.
 
 Tout s'arrête si l'appareil demande moins de mouvement, ou avec le bouton pause.
 
-**Campus.** Les tuiles des 6 campus (choix du visiteur, écran « Ton campus ») ont chacune une couleur de l'école. Le campus suivi est rappelé en haut de la liste, avec « Changer ».
+**Campus.** Les tuiles des 6 campus (choix du visiteur, écran « Ton campus ») ont chacune une couleur de l'école. Le campus suivi est rappelé en haut de la liste ; seul un visiteur peut y en changer.
 
 ## Direction
 - Inspiration Crush : grand mot TROKÉO en verre, fond en verre dépoli, objets 3D flottants en temps réel.

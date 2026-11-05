@@ -87,7 +87,7 @@ describe("écran « Ton campus »", () => {
     return render(await Composant(suspense.props));
   };
 
-  test("les 6 campus ESP · ESD, chacun un bouton qui envoie son choix ; la page d'origine est gardée", async () => {
+  test("les 6 campus ESP, chacun un bouton qui envoie son choix ; la page d'origine est gardée", async () => {
     await Choix({ suite: "/annonces/publier" });
     const boutons = screen.getAllByRole("button");
     expect(boutons.map((b) => `${b.getAttribute("name")}=${b.getAttribute("value")}`)).toEqual(

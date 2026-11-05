@@ -280,7 +280,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus }: { ac
               {carte(0.66)}
             </div>
             <div className="parcours-recap">
-              <p>{campus ? `Voilà ce que verront les étudiants ESP · ESD du campus de ${campus}.` : "Voilà ce que verra le campus."} Un détail à changer ?</p>
+              <p>{campus ? `Voilà ce que verront les étudiants de l’ESP, campus de ${campus}.` : "Voilà ce que verra le campus."} Un détail à changer ?</p>
               <div className="flex flex-wrap gap-3">
                 <button type="button" onClick={() => aller(1)} className="pastille-modifier">
                   ✏️ {TYPES_ANNONCE.find((t) => t.id === saisie.type)?.libelle}

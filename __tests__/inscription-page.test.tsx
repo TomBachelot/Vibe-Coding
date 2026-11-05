@@ -150,7 +150,7 @@ describe("page d'inscription", () => {
     expect(bouton.getAttribute("data-pret")).toBe("true");
   });
 
-  test("campus : liste des 6 campus ESP · ESD, aucun choisi d'avance ; erreur en quittant la liste sans choisir", () => {
+  test("campus : liste des 6 campus ESP, aucun choisi d'avance ; erreur en quittant la liste sans choisir", () => {
     render(<FormulaireInscription action={vi.fn()} />);
     const liste = screen.getByLabelText("Campus") as HTMLSelectElement;
     expect(liste.name).toBe("campus");

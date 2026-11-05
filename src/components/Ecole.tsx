@@ -1,13 +1,15 @@
 import { CAMPUS } from "../lib/campus";
 
-// Marque de l'école (05/11) : Trokéo est l'appli d'entraide des étudiants ESP · ESD, sur leurs 6 campus en France.
+// Marque de l'école (05/11) : Trokéo est l'appli d'entraide des étudiants ESP, sur leurs 6 campus en France.
 
 // Signature posée au-dessus du grand mot TROKÉO (accueil, pages du compte)
 export function SignatureEcole({ className = "" }: { className?: string }) {
   return (
     <p className={`signature-ecole ${className}`}>
       <span aria-hidden="true" className="signature-point" />
-      L’entraide des étudiants <strong>ESP · ESD</strong>
+      <span>
+        L’entraide des étudiants de l’<strong>ESP</strong>
+      </span>
     </p>
   );
 }
@@ -15,8 +17,8 @@ export function SignatureEcole({ className = "" }: { className?: string }) {
 // Petite étiquette à côté du logo, dans l'en-tête de l'appli
 export function TagEcole() {
   return (
-    <span className="tag-ecole" title="École Supérieure de Publicité · École Supérieure du Digital">
-      ESP · ESD
+    <span className="tag-ecole" title="ESP, l’école de la communication et du digital">
+      ESP
     </span>
   );
 }
@@ -39,7 +41,7 @@ export function BandeCampus({ className = "" }: { className?: string }) {
   );
   return (
     <div className={`bande-campus ${className}`}>
-      <p className="sr-only">Sur les 6 campus ESP · ESD en France : {noms.join(", ")}.</p>
+      <p className="sr-only">Sur les 6 campus de l’ESP en France : {noms.join(", ")}.</p>
       <div aria-hidden="true" className="bande-campus-piste">
         {ligne(false)}
         {ligne(true)}

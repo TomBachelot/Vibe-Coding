@@ -69,7 +69,7 @@ async function Profil({ searchParams }: Props) {
           Mon campus
         </h2>
         <p className="campus-actuel">{profil.campus ? libelleCampus(profil.campus) : "Pas encore choisi"}</p>
-        <p className="text-sur-feuille-doux">Tu vois les annonces de ton campus ESP · ESD, et tes annonces y paraissent.</p>
+        <p className="text-sur-feuille-doux">Tu vois les annonces de ton campus ESP, et tes annonces y paraissent.</p>
         <Link href={`/campus?suite=${encodeURIComponent("/profil")}`} className="btn btn-contour-feuille self-start">
           {profil.campus ? "Changer de campus" : "Choisir mon campus"}
         </Link>

@@ -132,13 +132,13 @@ describe("B3/B4 : liste des annonces (visiteur, campus choisi dans l'adresse)", 
 });
 
 describe("campus (05/11) : la liste montre un seul campus", () => {
-  test("visiteur sans campus (ou campus bricolé) : il choisit parmi les 6 campus ESP · ESD, rien n'est demandé à la base", async () => {
+  test("visiteur sans campus (ou campus bricolé) : il choisit parmi les 6 campus ESP, rien n'est demandé à la base", async () => {
     for (const campus of [undefined, "berlin", "Paris"]) {
       cleanup();
       appels = [];
       render(await ListeAnnonces({ searchParams: Promise.resolve(campus ? { campus } : {}) }));
       expect(screen.getByRole("heading", { name: "Quel campus ?" })).toBeDefined();
-      const liens = within(screen.getByRole("list", { name: "Campus ESP · ESD" })).getAllByRole("link");
+      const liens = within(screen.getByRole("list", { name: "Campus de l’ESP" })).getAllByRole("link");
       expect(liens.map((l) => l.getAttribute("href"))).toEqual(["paris", "lyon", "bordeaux", "toulouse", "nantes", "lille"].map((c) => `/annonces?campus=${c}`));
       expect(appels.filter((a) => a.cle === "from:annonces")).toHaveLength(0);
     }
@@ -151,7 +151,7 @@ describe("campus (05/11) : la liste montre un seul campus", () => {
     expect(screen.getByRole("link", { name: "Changer de campus" }).getAttribute("href")).toBe("/annonces");
   });
 
-  test("compte connecté : son campus (lu dans la base), sans choix possible dans l'adresse ; changer passe par « Mon campus »", async () => {
+  test("compte connecté : son campus (lu dans la base), sans aucun choix dans la liste ni dans l'adresse", async () => {
     session = { id: MOI, prenom: "Léa" };
     reponses["rpc:mon_campus"] = { data: "lyon", error: null };
     reponses["from:annonces"] = { data: [ANNONCE], error: null };
@@ -159,7 +159,8 @@ describe("campus (05/11) : la liste montre un seul campus", () => {
     expect(rpcAppelees).toContain("mon_campus");
     expect(filtres("from:annonces")).toEqual([["statut", "ouverte"], ["campus", "lyon"]]);
     expect(screen.getByText("Lyon")).toBeDefined();
-    expect(screen.getByRole("link", { name: "Changer de campus" }).getAttribute("href")).toBe("/campus?suite=%2Fannonces");
+    // Rien à choisir ici pour un compte : son campus vient de l'inscription
+    expect(screen.queryByRole("link", { name: "Changer de campus" })).toBeNull();
     expect(screen.queryByRole("heading", { name: "Quel campus ?" })).toBeNull();
   });
 

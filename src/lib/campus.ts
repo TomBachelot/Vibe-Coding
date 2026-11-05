@@ -1,4 +1,4 @@
-// Les 6 campus communs ESP · ESD en France (05/11). Même liste fermée que la base (migration *_campus.sql) :
+// Les 6 campus communs ESP en France (05/11). Même liste fermée que la base (migration *_campus.sql) :
 // identifiant ASCII (base, adresses) et nom affiché. Chacun choisit son campus à l'inscription et ne voit que les
 // annonces de son campus ; un visiteur choisit le campus à regarder.
 export const CAMPUS = [

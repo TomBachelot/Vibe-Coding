@@ -75,7 +75,7 @@ describe("accès à la page « Publier une annonce »", () => {
     fireEvent.change(screen.getByLabelText("Titre"), { target: { value: "Je code ton site vitrine" } });
     fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Next.js et React, pour le site de ton asso." } });
     fireEvent.click(screen.getByRole("button", { name: "Voir l’aperçu →" }));
-    expect(screen.getByText(/étudiants ESP · ESD du campus de Nantes/)).toBeDefined();
+    expect(screen.getByText(/étudiants de l’ESP, campus de Nantes/)).toBeDefined();
   });
 });
 

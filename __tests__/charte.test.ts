@@ -36,32 +36,32 @@ function fichiersCode(dossier: string): string[] {
 }
 
 describe("charte unique (src/app/globals.css)", () => {
-  // Couleurs de l'école ESP · ESD depuis le 05/11 (à ta demande) : noir, rouge, jaune, lavande, ocre de l'ESP,
-  // magenta et turquoise de l'ESD ; le verre et la 3D de l'accueil gardent leur rendu, recolorés.
-  test("reprend les couleurs de la charte (ESP · ESD depuis le 05/11)", () => {
+  // Couleurs de l'école ESP depuis le 05/11 (à ta demande) : noir, rouge, jaune, lavande et ocre, prises sur le
+  // site de l'ESP seulement ; le verre et la 3D de l'accueil gardent leur rendu, recolorés.
+  test("reprend les couleurs de la charte (ESP depuis le 05/11)", () => {
     const attendues: [string, string][] = [
       ["citron", "#F4F14C"],
       ["encre", "#0F0F0F"],
       ["vert", "#D10014"],
       ["texte-doux", "#4D4D4D"],
-      ["cherche", "#9E008E"],
+      ["cherche", "#8A4F00"],
       ["indicatif", "#666666"],
       ["surface-douce", "#F5F4F4"],
       ["onglets", "#F0EFEF"],
       ["bordure", "#ECE9EA"],
       ["bordure-forte", "#E4E2E2"],
       ["blanc", "#FFFFFF"],
-      ["fond-haut", "#1E1A2A"],
-      ["fond-bas", "#0A090D"],
+      ["fond-haut", "#1F1F1F"],
+      ["fond-bas", "#0F0F0F"],
       ["sur-fond", "#FFFFFF"],
-      ["sur-fond-doux", "#D8D3E2"],
+      ["sur-fond-doux", "#D0D0D0"],
       // Lumière de la carte adoucie et mot TROKÉO en verre vert d'eau irisé : retours après A2
       // (titre trop ton sur ton, puis trop classique en blanc)
-      ["carte-1", "#3A3150"],
-      ["carte-2", "#342C48"],
-      ["carte-3", "#2C263D"],
-      ["carte-4", "#252033"],
-      ["carte-5", "#15121D"],
+      ["carte-1", "#333333"],
+      ["carte-2", "#2E2E2E"],
+      ["carte-3", "#282828"],
+      ["carte-4", "#222222"],
+      ["carte-5", "#121212"],
       ["verre-1", "#F8F4FF"],
       ["verre-2", "#E3D5F5"],
       ["verre-3", "#C9B3E8"],
@@ -76,7 +76,7 @@ describe("charte unique (src/app/globals.css)", () => {
       ["3d-nacre", "#F7F6F9"],
       ["3d-sauge", "#C3A9E3"],
       ["3d-profond", "#D10014"],
-      ["3d-verre", "#141218"],
+      ["3d-verre", "#141414"],
     ];
     for (const [nom, valeur] of attendues) {
       expect(couleur(nom), nom).toBe(valeur);

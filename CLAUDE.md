@@ -28,7 +28,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 ## Les données (en français)
 - **Profil public :** prénom, compétences validées, avis reçus, « apparaître dans les suggestions » (oui par défaut). Lisible par tous.
 - **Coordonnées (table à part) :** email, téléphone facultatif. Lisibles par leur propriétaire, ou par l'autre personne d'une demande acceptée.
-- **Campus (05/11) :** Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille (les 6 campus ESP · ESD). Choisi à l'inscription, rangé dans les préférences (privées) ; demandé à la connexion aux comptes créés avant.
+- **Campus (05/11) :** Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille (les 6 campus de l'ESP). Choisi à l'inscription, rangé dans les préférences (privées) ; demandé à la connexion aux comptes créés avant.
 - **Annonce :** auteur, campus (celui de l'auteur, posé par la base), type (propose / cherche), catégorie, titre, description, photo facultative, statut (ouverte / pourvue / masquée), « exemple » (oui / non). Ouverte : lisible par un visiteur, et par les comptes de son campus. Aucune coordonnée.
 - **Demande de contact :** annonce, demandeur, message, statut (en attente / acceptée / refusée).
 - **Invitation (palier 3) :** annonce « Je cherche », auteur, personne invitée.
@@ -120,7 +120,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 - Un appel quotidien automatique garde le projet Supabase actif.
 
 ## Direction artistique
-- Appli brandée **ESP · ESD France** (depuis le 05/11) : couleurs de l'école (noir, rouge, jaune, lavande, ocre de l'ESP ; magenta et turquoise de l'ESD), signature « L'entraide des étudiants ESP · ESD », 6 campus mis en avant.
+- Appli brandée **ESP France** (depuis le 05/11 ; l'ESD est regroupée sous la seule enseigne ESP : ne jamais écrire « ESD », sauf dans l'adresse `@mail-esd.com`) : seulement les couleurs du site de l'ESP (noir, rouge, jaune, lavande, ocre, gris), signature « L'entraide des étudiants de l'ESP », 6 campus mis en avant.
 - L'accueil garde son ADN : verre (désormais lavande), objets 3D nacrés, pièce de troc dominante (désormais rouge laqué), Barlow Condensed et Inter Tight. Ne pas se brider à la maquette du début.
 - Tous les autres écrans sont libres et ambitieux : animations, 3D, transitions, micro-interactions, effets « waouh », sans se limiter aux maquettes de `design/maquettes/`.
 - Toujours gardés : contraste 4,5:1, clavier, mouvement réduit respecté, 375 px sans défilement horizontal, chargement rapide (effets lourds chargés à part, version de secours).
@@ -258,5 +258,5 @@ Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV �
 11. L'activation par email (A5), avec ses tests (`activation-*.test.*`, `modele-email.test.ts`) : page `/auth/confirmer` (« Activer mon compte » au clic, jamais à l'ouverture du lien ; « Ce lien ne marche plus » et renvoi de l'email, même réponse pour tout le monde) ; email « Active ton compte Trokéo » aux couleurs de Trokéo, envoyé par Brevo. Validé sur décision, sans essai en ligne de l'email d'activation (l'envoi par Brevo et le même mécanisme sont prouvés par A7).
 12. Les comptes de test simulés (A8) : `comptesDeTest()` dans `__tests__/outils/base.ts` crée Sam, Léa et Intrus, activés, avec leur profil public (prénom seul), dans la base de test ; testés par `comptes-test.test.ts`. Aucun compte de test en production.
 13. La table des annonces (B1), avec ses tests (`migration-annonces.test.ts`, `annonces-listes.test.ts`) : migration `20261101120000_annonces.sql` (lisible par tous si ouverte, par son auteur sinon ; écrite par son auteur seul, colonnes du formulaire et statut ; « masquée » réservée à la modération ; longueurs, listes, aucune coordonnée, 10 annonces ouvertes au maximum, vérifiés par la base) et listes partagées `src/lib/annonces.ts`.
-Note du 05/11 : les éléments 1, 3, 6, 7 et 8 ont été recolorés aux couleurs ESP · ESD (à ta demande) ; leur fonctionnement est inchangé, le visuel attend ta checklist.
+Note du 05/11 : les éléments 1, 3, 6, 7 et 8 ont été recolorés aux couleurs de l'ESP (à ta demande) ; leur fonctionnement est inchangé, le visuel attend ta checklist.
 14. Publier une annonce (B2), avec ses tests (`publier-*.test.*`, `fiche-annonce.test.tsx`) : page `/annonces/publier` réservée aux comptes, règles vérifiées à l'écran, sur le serveur et dans la base (verdicts comparés), fiche `/annonces/<UUID>` après publication, « introuvable » sinon. Fonctionnement validé en ligne ; le visuel (refonte vivante) attend ta checklist.

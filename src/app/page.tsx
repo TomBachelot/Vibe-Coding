@@ -59,8 +59,6 @@ export default function Home() {
               {/* La 3D couvre ce bloc sur téléphone, et toute la zone principale sur ordinateur. */}
               <div className="relative flex flex-1 flex-col items-center justify-center py-6 md:static md:flex-none md:py-0">
                 <Fond3D />
-                {/* Marque de l'école (05/11), au-dessus du mot */}
-                <SignatureEcole className="apparition relative z-[3] mb-3 max-md:translate-y-5 md:mb-2" />
                 {/* Téléphone : le mot et l'accroche descendent de 20 px, sous la pièce de troc */}
                 <h1 className="halo apparition z-[1] max-md:translate-y-5">
                   <span className="sr-only">Trokéo</span>
@@ -69,6 +67,8 @@ export default function Home() {
                   </span>
                 </h1>
                 <p className="accroche apparition apparition-2 relative z-[3] mt-4 max-md:translate-y-5 md:mt-[14px]">Troque tes talents.</p>
+                {/* Marque de l'école (05/11), sous l'accroche, loin des objets 3D */}
+                <SignatureEcole className="apparition apparition-2 relative z-[3] mt-4 max-md:translate-y-5 md:mt-5" />
               </div>
 
               <div className="apparition apparition-2 relative z-[3] flex flex-col gap-3 md:mt-[52px] md:flex-row md:flex-wrap md:justify-center">
@@ -115,11 +115,11 @@ export default function Home() {
           </div>
         </main>
 
-        {/* Les 6 campus ESP · ESD, en bande qui défile (05/11) */}
+        {/* Les 6 campus ESP, en bande qui défile (05/11) */}
         <BandeCampus className="relative z-[2] mt-8 md:mt-4" />
 
         <footer className="pied-carte relative z-[1] mt-10 flex flex-col items-center pt-4 text-[13px] text-sur-fond-doux md:mt-[22px] md:flex-row md:justify-between md:pt-1 md:text-sm">
-          <span className="py-1">Trokéo — l’entraide des étudiants ESP · ESD France</span>
+          <span className="py-1">Trokéo — l’entraide des étudiants de l’ESP France</span>
           <span className="flex gap-6">
             <Link href="/mentions-legales" className="lien inline-flex min-h-11 items-center">
               Mentions légales

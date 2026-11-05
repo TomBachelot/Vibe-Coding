@@ -78,7 +78,7 @@ describe("thème clair (src/app/globals.css)", () => {
     expect(blocSombre).toMatch(/color-scheme:\s*dark/);
   });
 
-  test("reprend les couleurs du thème clair (ESP · ESD depuis le 05/11)", () => {
+  test("reprend les couleurs du thème clair (ESP depuis le 05/11)", () => {
     const attendues: [string, string][] = [
       ["fond-haut", "#FFFFFF"],
       ["fond-bas", "#ECE9EA"],
