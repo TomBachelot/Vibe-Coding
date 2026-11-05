@@ -525,3 +525,11 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Accessibilité :** plus rien ne défile en continu. Tout mouvement est réservé à la souris (ou au focus du clavier) et s'arrête en mouvement réduit. Le reflet reste léger sous un texte clair. La pièce de troc domine toujours (1,8 fois le plus gros objet), et aucun objet ne touche un texte (testé sur 30 tailles d'écran).
 - **Vérifié :** 948 tests, lint et build ; l'accueil regardé en local à 1 440, 1 920 et 1 280 px, sur téléphone et à 320 px, en sombre et en clair, sans débordement.
 
+### 35. Une seule famille de boutons, en verre
+- **Quoi :**
+  - **Verre :** tous les boutons qui ne sont pas l'action principale passent au même verre dépoli : « Voir les annonces », « Se connecter », les boutons ronds (thème, pause, menu) et la navigation « Annonces » / « Comment ça marche ». Fond translucide flouté, liseré clair, reflet en haut.
+  - **Action principale :** jaune de l'ESP, verni (reflet en haut, ombre douce).
+  - **Animation :** une seule, discrète, partout. Le bouton s'éclaire en fondu et se soulève de 2 px, la flèche glisse ; à l'appui, il s'enfonce. Le reflet qui traversait les boutons est retiré.
+- **Pourquoi :** ton retour : quatre styles de boutons différents sur l'accueil, et une animation qui en faisait trop.
+- **Vérifié :** 949 tests, lint et build ; l'accueil regardé en sombre et en clair, au repos et au survol.
+

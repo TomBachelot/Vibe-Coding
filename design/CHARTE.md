@@ -26,7 +26,7 @@ Gardés : le verre, les objets 3D, Barlow Condensed et Inter Tight, les contrast
 
 **Marque de l'école.** L'étiquette rouge « ESP », inclinée, est collée au logo TROKÉO, sur l'accueil, l'appli et les pages du compte. Sur l'accueil, la ligne fixe « 6 campus ESP » énumère Paris, Lyon, Bordeaux, Toulouse, Nantes et Lille, avec des points rouges : en bas à gauche sur ordinateur (le bouton pause reste seul à droite), sous « Comment ça marche » sur téléphone. Le pied de page dit « l'entraide des étudiants de l'ESP France ».
 
-**Boutons (refaits le 05/11).** Au survol ou au focus, le bouton s'éclaire en fondu, se soulève de 3 px, et un reflet de lumière le traverse une fois en 1,1 s ; la flèche glisse. Le jaune garde sa couleur, avec un halo jaune. Sur un bouton à texte clair, le reflet est léger. À l'appui, il s'enfonce. En mouvement réduit, seule la couleur change. Sur l'accueil, la navigation (« Annonces », « Comment ça marche ») est en pilules de verre.
+**Boutons (refaits le 05/11).** Il y a une seule famille. L'action principale est en jaune ESP verni (reflet en haut, ombre douce). Tous les autres sont en verre dépoli : fond translucide flouté, liseré clair, reflet en haut. Cela vaut pour les boutons, les boutons ronds et la navigation de l'accueil. L'animation est la même partout : au survol ou au focus, le bouton s'éclaire en fondu (300 ms) et se soulève de 2 px, la flèche glisse ; à l'appui, il s'enfonce. En mouvement réduit, seule la couleur change.
 
 **Plus de vie.** Les mouvements ajoutés :
 - des lumières rouge, lavande et jaune dérivent lentement dans le bandeau des pages ;
