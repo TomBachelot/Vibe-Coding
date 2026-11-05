@@ -139,13 +139,14 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Pièce de troc rouge laqué (05/11).** La pièce et le favicon prennent le rouge de l'ESP, couleur la plus reconnaissable de l'école. La pièce reste l'objet dominant, et le favicon garde son dessin.
 - **Campus en ligne fixe, plus de bande qui défile (05/11).** Ton retour : la bande était peu accessible et passait sur le bouton pause. Un texte qui défile sans fin gêne la lecture et doit pouvoir s'arrêter (WCAG 2.2.2). Une liste fixe se lit d'un coup d'œil et ne demande aucun réglage. Sur ordinateur, elle est sur la ligne du bouton pause, dans sa propre colonne, ce qui empêche tout chevauchement. Écartées : la bande qui défile, et une bande fixe en travers de la carte.
 - **Étiquette « ESP » collée au logo, sans pastille de signature (05/11).** Ton retour : la pastille avec son point rouge faisait « bouton d'enregistrement ». L'étiquette rouge, inclinée, signe l'école sans gêner la lecture ; elle s'efface sous 360 px, où l'en-tête manque de place.
-- **Boutons : une seule famille en verre, une seule animation (05/11).** Ce sont tes retours sur l'élément validé n° 4 : le remplissage jaune était trop vif, puis le reflet qui passait en faisait trop, et quatre styles de boutons cohabitaient.
-  - **Action principale :** jaune de l'ESP, verni.
-  - **Tous les autres :** verre dépoli, qu'il s'agisse d'un bouton, d'un bouton rond ou d'un lien de navigation.
-  - **Animation :** la même partout, en fondu de 300 ms (plage conseillée de 100 à 500 ms, Material Design 3) : le bouton s'éclaire et se soulève de 2 px, la flèche glisse.
+- **Boutons : une seule famille en verre, animation « encre » (05/11).** Tu l'as choisie sur une planche de quatre essais (aimant, lumière, roulement, encre), après avoir écarté le remplissage qui balaie, le reflet qui passe et le simple soulèvement.
+  - **Effet :** la couleur se répand en cercle depuis le point d'entrée du curseur (noir dans le jaune, jaune dans le verre) en 0,55 s ; la flèche glisse.
+  - **Bouton principal :** sans bordure. Une fois le cercle arrivé, le fond prend sa couleur, pour qu'aucun liseré ne reste.
+  - **Technique :** le point d'entrée est noté par un seul écouteur pour toute la page (`EncreBoutons.tsx`) ; sans JavaScript, le cercle part du centre.
+  - **Liens du pied de page :** un trait rouge qui s'ouvre depuis le centre.
 
-  Gardés : rien au toucher, le même effet au focus du clavier, l'enfoncement à l'appui, la couleur seule en mouvement réduit. Écartés : le remplissage qui balaie et le reflet qui traverse.
-- **Navigation de l'accueil en pilules (05/11).** « Annonces » et « Comment ça marche » ressemblaient à du texte. Une forme de bouton (contour, fond de verre) montre qu'on peut cliquer (NN/g, *Clickable elements*).
+  Gardés : rien au toucher, le même effet au clavier, l'enfoncement à l'appui, la couleur d'un coup en mouvement réduit.
+- **Navigation de l'accueil en pilules (05/11), « Annonces » retiré.** « Annonces » faisait doublon avec « Voir les annonces », au centre. « Comment ça marche » ressemblait à du texte. Une forme de bouton (contour, fond de verre) montre qu'on peut cliquer (NN/g, *Clickable elements*).
 - **Objets 3D plus grands, sans changer la composition (05/11).** Chaque objet a une taille de base plus grande. La disposition (quel objet va où, quand il change de place ou est caché) se décide toujours avec les tailles validées en A2 : rien ne bouge de place, et les objets grandissent là où il y a de la place. La clé et le bouton lecture peuvent monter jusqu'en haut de la zone. Gardés : la pièce domine (1,8 fois), et aucun objet ne touche un texte.
 - **Modèles d'email : à recopier dans Supabase.** Les fichiers de `supabase/templates/` sont à jour. Les réglages Auth ne passent pas par les migrations, donc le texte doit être recopié dans le tableau de bord de Supabase.
 

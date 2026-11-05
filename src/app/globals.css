@@ -4030,9 +4030,11 @@
 /* === Boutons en verre, une seule animation (retours du 05/11) =============================================
    Une seule famille de boutons : l'action principale en jaune ESP, verni comme du verre (reflet en haut, ombre
    douce) ; toutes les autres en verre dépoli (fond translucide flouté, liseré clair, reflet en haut), qu'il
-   s'agisse d'un bouton, d'un bouton rond ou d'un lien de navigation. Une seule animation, discrète : au survol
-   ou au focus du clavier, le bouton s'éclaire en fondu et se soulève de 2 px, la flèche glisse ; à l'appui, il
-   s'enfonce. Aucun remplissage qui balaie, aucun reflet qui passe. Mouvement réduit : la couleur seule. */
+   s'agisse d'un bouton, d'un bouton rond ou d'un lien de navigation. Une seule animation, « encre » (ton choix
+   du 05/11) : au survol ou au focus du clavier, la couleur se répand en cercle depuis le point où entre le
+   curseur (le jaune s'emplit de noir, le verre s'emplit de jaune), la flèche glisse ; à l'appui, le bouton
+   s'enfonce. Le point d'entrée est donné par EncreBoutons.tsx ; sans lui, le cercle part du centre.
+   Mouvement réduit : la couleur change d'un coup. */
 :root {
   --verre-fond: color-mix(in srgb, var(--color-sur-fond) 9%, transparent);
   --verre-fond-survol: color-mix(in srgb, var(--color-sur-fond) 17%, transparent);
@@ -4115,61 +4117,131 @@
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 12%, transparent);
   }
 
-  /* --- Survol et focus : la même chose partout --- */
+  /* --- Encre : un disque caché au point d'entrée du curseur, qui grandit jusqu'à couvrir le bouton --- */
+  .btn,
+  .btn-rond,
+  .pilule-nav {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .btn::before,
+  .btn-rond::before,
+  .pilule-nav::before {
+    position: absolute;
+    top: var(--y, 50%);
+    left: var(--x, 50%);
+    z-index: -1;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--encre-bouton, var(--color-citron));
+    content: "";
+    transform: scale(0);
+    transition: transform 550ms cubic-bezier(0.3, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .btn-citron {
+    --encre-bouton: var(--color-encre);
+  }
+
+  .btn-contour-feuille {
+    --encre-bouton: var(--color-feuille-accent);
+  }
+
+  .btn-danger::before {
+    display: none;
+  }
+
+  /* Une fois le cercle arrivé au bord, le fond prend la même couleur : aucun liseré ne reste autour */
+  .btn:focus-visible::before,
+  .btn-rond:focus-visible::before,
+  .pilule-nav:focus-visible::before {
+    transform: scale(var(--k, 40));
+  }
+
   .btn-citron:focus-visible {
-    background-color: var(--citron-survol);
+    background-color: var(--color-encre);
+    color: var(--color-citron);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-blanc) 14%, transparent), 0 10px 26px color-mix(in srgb, var(--color-encre) 25%, transparent);
+    transition: color 300ms ease, box-shadow 300ms ease, background-color 0s 450ms;
   }
 
   .btn-contour:focus-visible,
   .btn-rond:focus-visible,
   .pilule-nav:focus-visible {
-    border-color: var(--verre-bord-survol);
-    background-color: var(--verre-fond-survol);
-    color: var(--color-sur-fond);
-    box-shadow: var(--verre-reflet-survol);
+    border-color: var(--color-citron);
+    background-color: var(--color-citron);
+    color: var(--color-encre);
+    transition: color 300ms ease, border-color 300ms ease, background-color 0s 450ms;
   }
 
   .btn-contour-feuille:focus-visible {
     border-color: var(--color-feuille-accent);
-    background-color: color-mix(in srgb, var(--color-feuille-accent) 14%, transparent);
-    color: var(--color-sur-feuille);
+    background-color: var(--color-feuille-accent);
+    color: var(--color-feuille);
+    transition: color 300ms ease, border-color 300ms ease, background-color 0s 450ms;
   }
 
   @media (hover: hover) {
+    .btn:hover::before,
+    .btn-rond:hover::before,
+    .pilule-nav:hover::before {
+      transform: scale(var(--k, 40));
+    }
+
     .btn-citron:hover {
-      background-color: var(--citron-survol);
+      background-color: var(--color-encre);
+      color: var(--color-citron);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-blanc) 14%, transparent), 0 10px 26px color-mix(in srgb, var(--color-encre) 25%, transparent);
+      transition: color 300ms ease, box-shadow 300ms ease, background-color 0s 450ms;
     }
 
     .btn-contour:hover,
     .btn-rond:hover,
     .pilule-nav:hover {
-      border-color: var(--verre-bord-survol);
-      background-color: var(--verre-fond-survol);
-      color: var(--color-sur-fond);
-      box-shadow: var(--verre-reflet-survol);
+      border-color: var(--color-citron);
+      background-color: var(--color-citron);
+      color: var(--color-encre);
+      transition: color 300ms ease, border-color 300ms ease, background-color 0s 450ms;
     }
 
     .btn-contour-feuille:hover {
       border-color: var(--color-feuille-accent);
-      background-color: color-mix(in srgb, var(--color-feuille-accent) 14%, transparent);
-      color: var(--color-sur-feuille);
+      background-color: var(--color-feuille-accent);
+      color: var(--color-feuille);
+      transition: color 300ms ease, border-color 300ms ease, background-color 0s 450ms;
+    }
+
+    /* Liens du pied de page : un trait rouge qui s'ouvre depuis le centre */
+    .pied-carte .lien:hover::after {
+      right: 0;
+      left: 0;
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .btn:focus-visible,
-    .btn-rond:focus-visible,
-    .pilule-nav:focus-visible {
-      transform: translateY(-2px);
-    }
+  .pied-carte .lien {
+    position: relative;
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .btn:hover,
-    .btn-rond:hover,
-    .pilule-nav:hover {
-      transform: translateY(-2px);
-    }
+  .pied-carte .lien::after {
+    position: absolute;
+    right: 50%;
+    bottom: 8px;
+    left: 50%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-vert);
+    content: "";
+    transition: left 320ms cubic-bezier(0.3, 0, 0.2, 1), right 320ms cubic-bezier(0.3, 0, 0.2, 1);
+  }
+
+  .pied-carte .lien:focus-visible::after {
+    right: 0;
+    left: 0;
   }
 
   .btn:active,
@@ -4252,6 +4324,13 @@
     .btn > svg:last-child,
     .pilule-nav {
       transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+
+    .btn::before,
+    .btn-rond::before,
+    .pilule-nav::before,
+    .pied-carte .lien::after {
+      transition: none;
     }
 
     .btn:active,

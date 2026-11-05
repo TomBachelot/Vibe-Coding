@@ -533,3 +533,12 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Pourquoi :** ton retour : quatre styles de boutons différents sur l'accueil, et une animation qui en faisait trop.
 - **Vérifié :** 949 tests, lint et build ; l'accueil regardé en sombre et en clair, au repos et au survol.
 
+### 36. Boutons « encre », choisis sur une planche d'essais
+- **Quoi :**
+  - **Choix :** une page d'essais montrait quatre animations à comparer (aimant, lumière, roulement, encre). Tu as choisi « encre », appliquée à tous les boutons de l'appli : la couleur se répand en cercle depuis le point où entre le curseur, en 0,55 s. Le bouton jaune s'emplit de noir (texte jaune), le bouton en verre s'emplit de jaune (texte noir), la flèche glisse.
+  - **Bouton principal :** une fois le cercle arrivé au bord, le fond prend la même couleur, donc plus de liseré jaune autour (ton retour).
+  - **Liens :** sous « Mentions légales » et « Confidentialité », un trait rouge s'ouvre depuis le centre.
+  - **Accueil :** « Annonces » en haut à gauche est retiré (doublon de « Voir les annonces ») ; la petite flèche du menu du compte ne glisse plus, elle se retourne à l'ouverture.
+- **Accessibilité :** même effet au clavier, le cercle partant du centre ; rien au toucher sauf l'enfoncement à l'appui ; en mouvement réduit, la couleur change d'un coup.
+- **Vérifié :** 950 tests, lint et build ; survol regardé en local en sombre et en clair (au milieu et à la fin de l'animation).
+

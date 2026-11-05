@@ -2,8 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-// Boutons : refaits le 05/11 (une famille en verre ; le bouton s'éclaire en fondu, se soulève, la flèche
-// glisse). À la souris seulement ; au toucher, le bouton s'enfonce à l'appui ; mouvement réduit : la couleur seule.
+// Boutons : refaits le 05/11 (une famille en verre ; animation « encre » choisie sur la planche d'essais). À la souris seulement ; au toucher, le bouton s'enfonce à l'appui ; mouvement réduit : la couleur seule.
 const charte = readFileSync(join(__dirname, "../src/app/globals.css"), "utf8");
 const blocClair = charte.match(/\n:root\[data-theme="clair"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 const blocSombre = charte.match(/\n:root\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
@@ -41,12 +40,10 @@ const contraste = (a: string, b: string) => {
 // Bloc des boutons refait le 05/11 (à ta demande) : une seule famille de boutons en verre, une seule animation
 const bloc = charte.slice(charte.indexOf("/* === Boutons en verre, une seule animation"));
 const sourisSeule = bloc.match(/@media \(hover: hover\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
-const sourisMouvement = bloc.match(/@media \(hover: hover\) and \(prefers-reduced-motion: no-preference\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
-const clavierMouvement = bloc.match(/@media \(prefers-reduced-motion: no-preference\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
 const reduitBloc = bloc.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
 const reduit = charte.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 
-describe("boutons en verre et survol (refaits le 05/11)", () => {
+describe("boutons en verre et animation « encre » (05/11)", () => {
   test("une seule famille : l'action principale en jaune verni, tous les autres (boutons, ronds, navigation) en verre dépoli", () => {
     expect(bloc.match(/\n  \.btn-citron \{([^}]*)\}/)?.[1]).toMatch(/inset 0 1px 0/);
     const verre = bloc.match(/\.btn-contour,\s*\.btn-rond,\s*\.pilule-nav\s*\{([^}]*)\}/)?.[1] ?? "";
@@ -55,17 +52,28 @@ describe("boutons en verre et survol (refaits le 05/11)", () => {
     expect(verre).toMatch(/box-shadow:\s*var\(--verre-reflet\)/);
   });
 
-  test("plus de remplissage qui balaie ni de reflet qui passe : la couleur change en fondu (300 ms)", () => {
-    expect(bloc).toMatch(/\.btn,\s*\.btn-rond,\s*\.btn-contour,\s*\.btn-citron,\s*\.btn-vert,\s*\.btn-contour-feuille\s*\{\s*background-image:\s*none/);
+  test("animation « encre » : un disque caché au point d'entrée grandit jusqu'à couvrir le bouton (550 ms)", () => {
+    const disque = bloc.match(/\.btn::before,\s*\.btn-rond::before,\s*\.pilule-nav::before\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(disque).toMatch(/left:\s*var\(--x, 50%\)/);
+    expect(disque).toMatch(/top:\s*var\(--y, 50%\)/);
+    expect(disque).toMatch(/transform:\s*scale\(0\)/);
+    expect(disque).toMatch(/transition:\s*transform 550ms/);
+    expect(sourisSeule).toMatch(/\.btn:hover::before,\s*\.btn-rond:hover::before,\s*\.pilule-nav:hover::before\s*\{[^}]*scale\(var\(--k, 40\)\)/);
     expect(bloc).not.toMatch(/\.btn::after/);
-    expect(bloc).toMatch(/background-color 300ms/);
-    expect(sourisSeule).toMatch(/\.btn-citron:hover\s*\{[^}]*background-color:\s*var\(--citron-survol\)/);
-    expect(sourisSeule).toMatch(/\.btn-contour:hover,\s*\.btn-rond:hover,\s*\.pilule-nav:hover\s*\{[^}]*background-color:\s*var\(--verre-fond-survol\)/);
+    expect(bloc).toMatch(/\.btn,\s*\.btn-rond,\s*\.btn-contour,\s*\.btn-citron,\s*\.btn-vert,\s*\.btn-contour-feuille\s*\{\s*background-image:\s*none/);
   });
 
-  test("la même animation partout, discrète : le bouton se soulève de 2 px, la flèche glisse", () => {
-    expect(sourisMouvement).toMatch(/\.btn:hover,\s*\.btn-rond:hover,\s*\.pilule-nav:hover\s*\{[^}]*transform:\s*translateY\(-2px\)/);
+  test("le jaune s'emplit de noir (texte jaune), le verre s'emplit de jaune (texte noir), sans liseré qui reste autour", () => {
+    expect(bloc).toMatch(/\.btn-citron\s*\{\s*--encre-bouton:\s*var\(--color-encre\)/);
+    expect(sourisSeule).toMatch(/\.btn-citron:hover\s*\{[^}]*background-color:\s*var\(--color-encre\)[^}]*color:\s*var\(--color-citron\)[^}]*background-color 0s 450ms/);
+    expect(sourisSeule).toMatch(/\.btn-contour:hover,\s*\.btn-rond:hover,\s*\.pilule-nav:hover\s*\{[^}]*background-color:\s*var\(--color-citron\)[^}]*color:\s*var\(--color-encre\)/);
     expect(charte).toMatch(/\.btn:hover > svg:last-child[^{]*\{[^}]*transform:\s*translateX\(4px\)/);
+  });
+
+  test("liens du pied de page : un trait rouge qui s'ouvre depuis le centre, à la souris et au clavier", () => {
+    expect(bloc).toMatch(/\.pied-carte \.lien::after\s*\{[^}]*right:\s*50%[^}]*left:\s*50%[^}]*background:\s*var\(--color-vert\)/);
+    expect(sourisSeule).toMatch(/\.pied-carte \.lien:hover::after\s*\{[^}]*right:\s*0/);
+    expect(bloc).toMatch(/\.pied-carte \.lien:focus-visible::after\s*\{[^}]*right:\s*0/);
   });
 
   test("le survol n'existe qu'avec une souris : au toucher, aucun effet ne reste affiché", () => {
@@ -74,19 +82,19 @@ describe("boutons en verre et survol (refaits le 05/11)", () => {
     expect(horsSouris).not.toMatch(/\.pilule-nav:hover/);
   });
 
-  test("au clavier, le focus donne le même effet que la souris", () => {
-    expect(clavierMouvement).toMatch(/\.btn:focus-visible,\s*\.btn-rond:focus-visible,\s*\.pilule-nav:focus-visible\s*\{[^}]*translateY\(-2px\)/);
-    expect(bloc).toMatch(/\.btn-citron:focus-visible\s*\{[^}]*background-color:\s*var\(--citron-survol\)/);
+  test("au clavier, le focus donne le même effet que la souris (le cercle part du centre)", () => {
+    expect(bloc).toMatch(/\.btn:focus-visible::before,\s*\.btn-rond:focus-visible::before,\s*\.pilule-nav:focus-visible::before\s*\{[^}]*scale\(var\(--k, 40\)\)/);
+    expect(bloc).toMatch(/\.btn-citron:focus-visible\s*\{[^}]*background-color:\s*var\(--color-encre\)/);
   });
 
   test("à l'appui (doigt ou clic), le bouton s'enfonce légèrement", () => {
     expect(charte).toMatch(/\.btn:active[^{]*\{[^}]*transform:\s*scale\(0\.97\)/);
   });
 
-  test("mouvement réduit : ni soulèvement ni enfoncement ; la couleur change seule", () => {
+  test("mouvement réduit : ni cercle qui grandit ni enfoncement ; la couleur change d'un coup", () => {
     expect(reduit).toMatch(/\.btn[^{]*\{[^}]*transition:\s*none/);
     expect(reduitBloc).toMatch(/transform:\s*none/);
-    expect(reduitBloc).not.toMatch(/transform 300ms/);
+    expect(reduitBloc).toMatch(/\.btn::before,[\s\S]*?transition:\s*none/);
   });
 
   test("le texte reste contrasté sur le bouton éclairé, dans les deux thèmes (4,5:1 minimum)", () => {
