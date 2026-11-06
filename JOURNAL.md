@@ -541,4 +541,8 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - **Accueil :** « Annonces » en haut à gauche est retiré (doublon de « Voir les annonces ») ; la petite flèche du menu du compte ne glisse plus, elle se retourne à l'ouverture.
 - **Accessibilité :** même effet au clavier, le cercle partant du centre ; rien au toucher sauf l'enfoncement à l'appui ; en mouvement réduit, la couleur change d'un coup.
 - **Vérifié :** 950 tests, lint et build ; survol regardé en local en sombre et en clair (au milieu et à la fin de l'animation).
+- **Retouches du 06/11 :**
+  - le remplissage est maintenant un découpage circulaire net, qui supprime le léger bord qui apparaissait à droite de « Créer mon compte » ;
+  - l'encre ne s'applique plus qu'au survol de la souris : au clavier, l'anneau de focus suffit. Cela corrige le bouton « Comment ça marche », qui restait jaune après la fermeture de sa fenêtre ;
+  - les liens du pied de page passent au rouge au survol : rouge clair en sombre, rouge foncé en clair, pour rester lisibles.
 

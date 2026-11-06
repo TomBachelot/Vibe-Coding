@@ -143,7 +143,9 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
   - **Effet :** la couleur se répand en cercle depuis le point d'entrée du curseur (noir dans le jaune, jaune dans le verre) en 0,55 s ; la flèche glisse.
   - **Bouton principal :** sans bordure. Une fois le cercle arrivé, le fond prend sa couleur, pour qu'aucun liseré ne reste.
   - **Technique :** le point d'entrée est noté par un seul écouteur pour toute la page (`EncreBoutons.tsx`) ; sans JavaScript, le cercle part du centre.
-  - **Liens du pied de page :** un trait rouge qui s'ouvre depuis le centre.
+  - **Découpage :** un cercle net (`clip-path`), pas un disque agrandi, qui laissait un bord flou.
+  - **Au clavier :** l'anneau de focus seul. Rempli au focus, un bouton paraissait bloqué après la fermeture d'une fenêtre qui lui rend le focus.
+  - **Liens du pied de page :** texte et trait rouges qui s'ouvrent depuis le centre. Le rouge ESP n'atteint pas 4,5:1 sur ces fonds : on prend le rouge clair du site de l'ESP en sombre, son rouge foncé en clair.
 
   Gardés : rien au toucher, le même effet au clavier, l'enfoncement à l'appui, la couleur d'un coup en mouvement réduit.
 - **Navigation de l'accueil en pilules (05/11), « Annonces » retiré.** « Annonces » faisait doublon avec « Voir les annonces », au centre. « Comment ça marche » ressemblait à du texte. Une forme de bouton (contour, fond de verre) montre qu'on peut cliquer (NN/g, *Clickable elements*).

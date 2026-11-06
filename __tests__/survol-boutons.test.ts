@@ -52,28 +52,32 @@ describe("boutons en verre et animation « encre » (05/11)", () => {
     expect(verre).toMatch(/box-shadow:\s*var\(--verre-reflet\)/);
   });
 
-  test("animation « encre » : un disque caché au point d'entrée grandit jusqu'à couvrir le bouton (550 ms)", () => {
+  test("animation « encre » : la couleur se découpe en cercle depuis le point d'entrée, jusqu'au bord (550 ms, découpage net)", () => {
     const disque = bloc.match(/\.btn::before,\s*\.btn-rond::before,\s*\.pilule-nav::before\s*\{([^}]*)\}/)?.[1] ?? "";
-    expect(disque).toMatch(/left:\s*var\(--x, 50%\)/);
-    expect(disque).toMatch(/top:\s*var\(--y, 50%\)/);
-    expect(disque).toMatch(/transform:\s*scale\(0\)/);
-    expect(disque).toMatch(/transition:\s*transform 550ms/);
-    expect(sourisSeule).toMatch(/\.btn:hover::before,\s*\.btn-rond:hover::before,\s*\.pilule-nav:hover::before\s*\{[^}]*scale\(var\(--k, 40\)\)/);
+    expect(disque).toMatch(/clip-path:\s*circle\(0 at var\(--x, 50%\) var\(--y, 50%\)\)/);
+    expect(disque).toMatch(/transition:\s*clip-path 550ms/);
+    expect(sourisSeule).toMatch(/\.btn:hover::before,\s*\.btn-rond:hover::before,\s*\.pilule-nav:hover::before\s*\{[^}]*circle\(var\(--r, 150%\)/);
     expect(bloc).not.toMatch(/\.btn::after/);
     expect(bloc).toMatch(/\.btn,\s*\.btn-rond,\s*\.btn-contour,\s*\.btn-citron,\s*\.btn-vert,\s*\.btn-contour-feuille\s*\{\s*background-image:\s*none/);
   });
 
   test("le jaune s'emplit de noir (texte jaune), le verre s'emplit de jaune (texte noir), sans liseré qui reste autour", () => {
     expect(bloc).toMatch(/\.btn-citron\s*\{\s*--encre-bouton:\s*var\(--color-encre\)/);
-    expect(sourisSeule).toMatch(/\.btn-citron:hover\s*\{[^}]*background-color:\s*var\(--color-encre\)[^}]*color:\s*var\(--color-citron\)[^}]*background-color 0s 450ms/);
+    expect(sourisSeule).toMatch(/\.btn-citron:hover\s*\{[^}]*background-color:\s*var\(--color-encre\)[^}]*color:\s*var\(--color-citron\)[^}]*background-color 0s 500ms/);
+    expect(sourisSeule).not.toMatch(/inset 0 0 0 1px/);
     expect(sourisSeule).toMatch(/\.btn-contour:hover,\s*\.btn-rond:hover,\s*\.pilule-nav:hover\s*\{[^}]*background-color:\s*var\(--color-citron\)[^}]*color:\s*var\(--color-encre\)/);
     expect(charte).toMatch(/\.btn:hover > svg:last-child[^{]*\{[^}]*transform:\s*translateX\(4px\)/);
   });
 
-  test("liens du pied de page : un trait rouge qui s'ouvre depuis le centre, à la souris et au clavier", () => {
-    expect(bloc).toMatch(/\.pied-carte \.lien::after\s*\{[^}]*right:\s*50%[^}]*left:\s*50%[^}]*background:\s*var\(--color-vert\)/);
+  test("liens du pied de page : texte et trait rouges (clair en sombre, foncé en clair), trait ouvert depuis le centre", () => {
+    expect(bloc).toMatch(/\.pied-carte \.lien::after\s*\{[^}]*right:\s*50%[^}]*left:\s*50%[^}]*background:\s*var\(--lien-pied-survol\)/);
+    expect(sourisSeule).toMatch(/\.pied-carte \.lien:hover\s*\{[^}]*color:\s*var\(--lien-pied-survol\)/);
     expect(sourisSeule).toMatch(/\.pied-carte \.lien:hover::after\s*\{[^}]*right:\s*0/);
-    expect(bloc).toMatch(/\.pied-carte \.lien:focus-visible::after\s*\{[^}]*right:\s*0/);
+    expect(bloc).toMatch(/\.pied-carte \.lien\s*\{[^}]*--lien-pied-survol:\s*var\(--color-rouge-clair\)/);
+    expect(bloc).toMatch(/clair"\] \.pied-carte \.lien\s*\{[^}]*--lien-pied-survol:\s*var\(--color-rouge-fonce\)/);
+    // Lisibles : rouge clair sur le bas de la carte sombre, rouge foncé sur la carte lavande
+    expect(contraste(couleur("rouge-clair"), resoudre("var(--color-carte-4)", blocSombre))).toBeGreaterThanOrEqual(4.5);
+    expect(contraste(couleur("rouge-fonce"), resoudre(variable(blocClair, "--color-carte-5"), blocClair))).toBeGreaterThanOrEqual(4.5);
   });
 
   test("le survol n'existe qu'avec une souris : au toucher, aucun effet ne reste affiché", () => {
@@ -82,9 +86,10 @@ describe("boutons en verre et animation « encre » (05/11)", () => {
     expect(horsSouris).not.toMatch(/\.pilule-nav:hover/);
   });
 
-  test("au clavier, le focus donne le même effet que la souris (le cercle part du centre)", () => {
-    expect(bloc).toMatch(/\.btn:focus-visible::before,\s*\.btn-rond:focus-visible::before,\s*\.pilule-nav:focus-visible::before\s*\{[^}]*scale\(var\(--k, 40\)\)/);
-    expect(bloc).toMatch(/\.btn-citron:focus-visible\s*\{[^}]*background-color:\s*var\(--color-encre\)/);
+  test("au clavier, le bouton garde l'anneau de focus de la charte, sans se remplir (il ne paraît pas bloqué quand une fenêtre lui rend le focus)", () => {
+    expect(bloc).not.toMatch(/\.btn[\w-]*:focus-visible::before/);
+    expect(bloc).not.toMatch(/\.btn-citron:focus-visible/);
+    expect(charte).toMatch(/:focus-visible\s*\{\s*outline:\s*3px solid var\(--color-citron\)/);
   });
 
   test("à l'appui (doigt ou clic), le bouton s'enfonce légèrement", () => {

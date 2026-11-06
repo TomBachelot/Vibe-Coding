@@ -4027,13 +4027,21 @@
   --ombre-titre-appli: 0 0 0 transparent;
 }
 
+/* Rouges du site de l'ESP pour un texte rouge lisible (4,5:1) : clair sur fond sombre (leur rouge 400), foncé
+   sur la carte lavande du thème clair (leur rouge « xdark ») ; le rouge ESP lui-même n'y passerait pas */
+@theme {
+  --color-rouge-clair: #FF6568;
+  --color-rouge-fonce: #94000E;
+}
+
 /* === Boutons en verre, une seule animation (retours du 05/11) =============================================
    Une seule famille de boutons : l'action principale en jaune ESP, verni comme du verre (reflet en haut, ombre
    douce) ; toutes les autres en verre dépoli (fond translucide flouté, liseré clair, reflet en haut), qu'il
    s'agisse d'un bouton, d'un bouton rond ou d'un lien de navigation. Une seule animation, « encre » (ton choix
    du 05/11) : au survol ou au focus du clavier, la couleur se répand en cercle depuis le point où entre le
    curseur (le jaune s'emplit de noir, le verre s'emplit de jaune), la flèche glisse ; à l'appui, le bouton
-   s'enfonce. Le point d'entrée est donné par EncreBoutons.tsx ; sans lui, le cercle part du centre.
+   s'enfonce. Le point d'entrée est donné par EncreBoutons.tsx ; sans lui, le cercle part du centre. Au clavier :
+   l'anneau de focus de la charte.
    Mouvement réduit : la couleur change d'un coup. */
 :root {
   --verre-fond: color-mix(in srgb, var(--color-sur-fond) 9%, transparent);
@@ -4117,7 +4125,10 @@
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 12%, transparent);
   }
 
-  /* --- Encre : un disque caché au point d'entrée du curseur, qui grandit jusqu'à couvrir le bouton --- */
+  /* --- Encre : la couleur se découpe en cercle depuis le point d'entrée du curseur, jusqu'à couvrir le bouton.
+     Découpage net (clip-path), sans disque agrandi qui flouterait le bord. Souris seulement : au clavier, le
+     bouton garde l'anneau de focus de la charte (sinon il paraîtrait bloqué, rempli, après la fermeture d'une
+     fenêtre qui lui rend le focus). --- */
   .btn,
   .btn-rond,
   .pilule-nav {
@@ -4130,17 +4141,12 @@
   .btn-rond::before,
   .pilule-nav::before {
     position: absolute;
-    top: var(--y, 50%);
-    left: var(--x, 50%);
+    inset: -1px;
     z-index: -1;
-    width: 10px;
-    height: 10px;
-    margin: -5px 0 0 -5px;
-    border-radius: 50%;
     background: var(--encre-bouton, var(--color-citron));
     content: "";
-    transform: scale(0);
-    transition: transform 550ms cubic-bezier(0.3, 0, 0.2, 1);
+    clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+    transition: clip-path 550ms cubic-bezier(0.3, 0, 0.2, 1);
     pointer-events: none;
   }
 
@@ -4156,48 +4162,19 @@
     display: none;
   }
 
-  /* Une fois le cercle arrivé au bord, le fond prend la même couleur : aucun liseré ne reste autour */
-  .btn:focus-visible::before,
-  .btn-rond:focus-visible::before,
-  .pilule-nav:focus-visible::before {
-    transform: scale(var(--k, 40));
-  }
-
-  .btn-citron:focus-visible {
-    background-color: var(--color-encre);
-    color: var(--color-citron);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-blanc) 14%, transparent), 0 10px 26px color-mix(in srgb, var(--color-encre) 25%, transparent);
-    transition: color 300ms ease, box-shadow 300ms ease, background-color 0s 450ms;
-  }
-
-  .btn-contour:focus-visible,
-  .btn-rond:focus-visible,
-  .pilule-nav:focus-visible {
-    border-color: var(--color-citron);
-    background-color: var(--color-citron);
-    color: var(--color-encre);
-    transition: color 300ms ease, border-color 300ms ease, background-color 0s 450ms;
-  }
-
-  .btn-contour-feuille:focus-visible {
-    border-color: var(--color-feuille-accent);
-    background-color: var(--color-feuille-accent);
-    color: var(--color-feuille);
-    transition: color 300ms ease, border-color 300ms ease, background-color 0s 450ms;
-  }
-
   @media (hover: hover) {
     .btn:hover::before,
     .btn-rond:hover::before,
     .pilule-nav:hover::before {
-      transform: scale(var(--k, 40));
+      clip-path: circle(var(--r, 150%) at var(--x, 50%) var(--y, 50%));
     }
 
+    /* Une fois le cercle arrivé au bord, le fond prend la même couleur : aucun liseré ne reste autour */
     .btn-citron:hover {
       background-color: var(--color-encre);
       color: var(--color-citron);
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-blanc) 14%, transparent), 0 10px 26px color-mix(in srgb, var(--color-encre) 25%, transparent);
-      transition: color 300ms ease, box-shadow 300ms ease, background-color 0s 450ms;
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--color-encre) 25%, transparent);
+      transition: color 300ms ease, box-shadow 300ms ease, background-color 0s 500ms;
     }
 
     .btn-contour:hover,
@@ -4206,17 +4183,21 @@
       border-color: var(--color-citron);
       background-color: var(--color-citron);
       color: var(--color-encre);
-      transition: color 300ms ease, border-color 300ms ease, background-color 0s 450ms;
+      transition: color 300ms ease, border-color 300ms ease, background-color 0s 500ms;
     }
 
     .btn-contour-feuille:hover {
       border-color: var(--color-feuille-accent);
       background-color: var(--color-feuille-accent);
       color: var(--color-feuille);
-      transition: color 300ms ease, border-color 300ms ease, background-color 0s 450ms;
+      transition: color 300ms ease, border-color 300ms ease, background-color 0s 500ms;
     }
 
-    /* Liens du pied de page : un trait rouge qui s'ouvre depuis le centre */
+    /* Liens du pied de page : texte et trait rouges (rouge clair en sombre, pour le contraste) */
+    .pied-carte .lien:hover {
+      color: var(--lien-pied-survol);
+    }
+
     .pied-carte .lien:hover::after {
       right: 0;
       left: 0;
@@ -4224,7 +4205,12 @@
   }
 
   .pied-carte .lien {
+    --lien-pied-survol: var(--color-rouge-clair);
     position: relative;
+  }
+
+  :root[data-theme="clair"] .pied-carte .lien {
+    --lien-pied-survol: var(--color-rouge-fonce);
   }
 
   .pied-carte .lien::after {
@@ -4234,7 +4220,7 @@
     left: 50%;
     height: 2px;
     border-radius: 2px;
-    background: var(--color-vert);
+    background: var(--lien-pied-survol);
     content: "";
     transition: left 320ms cubic-bezier(0.3, 0, 0.2, 1), right 320ms cubic-bezier(0.3, 0, 0.2, 1);
   }
