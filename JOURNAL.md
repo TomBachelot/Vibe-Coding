@@ -545,4 +545,7 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - le remplissage est maintenant un découpage circulaire net, qui supprime le léger bord qui apparaissait à droite de « Créer mon compte » ;
   - l'encre ne s'applique plus qu'au survol de la souris : au clavier, l'anneau de focus suffit. Cela corrige le bouton « Comment ça marche », qui restait jaune après la fermeture de sa fenêtre ;
   - les liens du pied de page passent au rouge au survol : rouge clair en sombre, rouge foncé en clair, pour rester lisibles.
+- **Retouches du 07/11 :**
+  - le bouton principal perd son halo jaune, qui restait visible autour du noir pendant l'animation (le trait jaune de ta capture) ;
+  - les liens du pied de page se comportent comme le menu du compte : texte jaune au survol en sombre, noir souligné en clair (le jaune y serait illisible). Le rouge est abandonné.
 

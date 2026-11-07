@@ -69,15 +69,16 @@ describe("boutons en verre et animation « encre » (05/11)", () => {
     expect(charte).toMatch(/\.btn:hover > svg:last-child[^{]*\{[^}]*transform:\s*translateX\(4px\)/);
   });
 
-  test("liens du pied de page : texte et trait rouges (clair en sombre, foncé en clair), trait ouvert depuis le centre", () => {
-    expect(bloc).toMatch(/\.pied-carte \.lien::after\s*\{[^}]*right:\s*50%[^}]*left:\s*50%[^}]*background:\s*var\(--lien-pied-survol\)/);
-    expect(sourisSeule).toMatch(/\.pied-carte \.lien:hover\s*\{[^}]*color:\s*var\(--lien-pied-survol\)/);
-    expect(sourisSeule).toMatch(/\.pied-carte \.lien:hover::after\s*\{[^}]*right:\s*0/);
-    expect(bloc).toMatch(/\.pied-carte \.lien\s*\{[^}]*--lien-pied-survol:\s*var\(--color-rouge-clair\)/);
-    expect(bloc).toMatch(/clair"\] \.pied-carte \.lien\s*\{[^}]*--lien-pied-survol:\s*var\(--color-rouge-fonce\)/);
-    // Lisibles : rouge clair sur le bas de la carte sombre, rouge foncé sur la carte lavande
-    expect(contraste(couleur("rouge-clair"), resoudre("var(--color-carte-4)", blocSombre))).toBeGreaterThanOrEqual(4.5);
-    expect(contraste(couleur("rouge-fonce"), resoudre(variable(blocClair, "--color-carte-5"), blocClair))).toBeGreaterThanOrEqual(4.5);
+  test("liens du pied de page : comme le menu du compte, le texte passe au jaune (noir souligné en thème clair)", () => {
+    expect(charte).toMatch(/\.menu-panneau a:hover\s*\{\s*color:\s*var\(--color-citron\)/);
+    expect(sourisSeule).toMatch(/\.pied-carte \.lien:hover\s*\{[^}]*color:\s*var\(--color-citron\)/);
+    expect(sourisSeule).toMatch(/clair"\] \.pied-carte \.lien:hover\s*\{[^}]*color:\s*var\(--color-encre\)[^}]*underline/);
+    expect(bloc).not.toMatch(/\.pied-carte \.lien::after/);
+  });
+
+  test("bouton principal : ombre neutre, aucun halo jaune autour pendant l'animation", () => {
+    const citron = bloc.match(/\n  \.btn-citron \{([^}]*)\}/)?.[1] ?? "";
+    expect(citron).not.toMatch(/var\(--color-citron\)/);
   });
 
   test("le survol n'existe qu'avec une souris : au toucher, aucun effet ne reste affiché", () => {

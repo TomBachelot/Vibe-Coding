@@ -4027,13 +4027,6 @@
   --ombre-titre-appli: 0 0 0 transparent;
 }
 
-/* Rouges du site de l'ESP pour un texte rouge lisible (4,5:1) : clair sur fond sombre (leur rouge 400), foncé
-   sur la carte lavande du thème clair (leur rouge « xdark ») ; le rouge ESP lui-même n'y passerait pas */
-@theme {
-  --color-rouge-clair: #FF6568;
-  --color-rouge-fonce: #94000E;
-}
-
 /* === Boutons en verre, une seule animation (retours du 05/11) =============================================
    Une seule famille de boutons : l'action principale en jaune ESP, verni comme du verre (reflet en haut, ombre
    douce) ; toutes les autres en verre dépoli (fond translucide flouté, liseré clair, reflet en haut), qu'il
@@ -4087,12 +4080,13 @@
     transition: transform 300ms cubic-bezier(0.2, 0.8, 0.3, 1.2);
   }
 
-  /* Action principale : jaune ESP verni */
+  /* Action principale : jaune ESP verni, avec une ombre neutre (un halo jaune restait visible autour du noir
+     pendant l'animation « encre ») */
   .btn-citron {
     box-shadow:
       inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 65%, transparent),
       inset 0 -2px 0 color-mix(in srgb, var(--color-encre) 10%, transparent),
-      0 10px 26px color-mix(in srgb, var(--color-citron) 22%, transparent);
+      0 10px 26px color-mix(in srgb, var(--color-encre) 25%, transparent);
   }
 
   /* Tous les autres : verre dépoli */
@@ -4174,7 +4168,7 @@
       background-color: var(--color-encre);
       color: var(--color-citron);
       box-shadow: 0 10px 26px color-mix(in srgb, var(--color-encre) 25%, transparent);
-      transition: color 300ms ease, box-shadow 300ms ease, background-color 0s 500ms;
+      transition: color 300ms ease, background-color 0s 500ms;
     }
 
     .btn-contour:hover,
@@ -4193,42 +4187,19 @@
       transition: color 300ms ease, border-color 300ms ease, background-color 0s 500ms;
     }
 
-    /* Liens du pied de page : texte et trait rouges (rouge clair en sombre, pour le contraste) */
+    /* Liens du pied de page : comme le menu du compte, le texte passe au jaune (06/11, à ta demande). En clair,
+       le jaune serait illisible sur la carte lavande : texte noir souligné. */
     .pied-carte .lien:hover {
-      color: var(--lien-pied-survol);
+      color: var(--color-citron);
+      text-decoration-line: none;
     }
 
-    .pied-carte .lien:hover::after {
-      right: 0;
-      left: 0;
+    :root[data-theme="clair"] .pied-carte .lien:hover {
+      color: var(--color-encre);
+      text-decoration-line: underline;
     }
   }
 
-  .pied-carte .lien {
-    --lien-pied-survol: var(--color-rouge-clair);
-    position: relative;
-  }
-
-  :root[data-theme="clair"] .pied-carte .lien {
-    --lien-pied-survol: var(--color-rouge-fonce);
-  }
-
-  .pied-carte .lien::after {
-    position: absolute;
-    right: 50%;
-    bottom: 8px;
-    left: 50%;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--lien-pied-survol);
-    content: "";
-    transition: left 320ms cubic-bezier(0.3, 0, 0.2, 1), right 320ms cubic-bezier(0.3, 0, 0.2, 1);
-  }
-
-  .pied-carte .lien:focus-visible::after {
-    right: 0;
-    left: 0;
-  }
 
   .btn:active,
   .btn-rond:active,
@@ -4314,8 +4285,7 @@
 
     .btn::before,
     .btn-rond::before,
-    .pilule-nav::before,
-    .pied-carte .lien::after {
+    .pilule-nav::before {
       transition: none;
     }
 
