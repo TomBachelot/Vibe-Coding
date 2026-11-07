@@ -119,14 +119,23 @@ describe("thème clair (src/app/globals.css)", () => {
     }
   });
 
-  // Ton choix du 07/11 : « exactement le même verre que la nuit, en violet ». Reflets, irisé, rayon et bord
-  // lumineux sont ceux du thème sombre. Sous le rayon, le mot peut descendre sous 3:1 : TROKÉO est le logo
-  // (nom lu par les lecteurs d'écran), exempté d'exigence de contraste par le WCAG (1.4.3, « logotypes »).
-  test("en clair, le mot TROKÉO a exactement le verre de la nuit (reflets, irisé, rayon, bord), en violet", () => {
-    for (const nom of ["--mot-biais", "--mot-irise", "--mot-reflet", "--mot-bord"]) {
-      expect(variable(blocClair, nom), nom).toBe(variable(blocSombre, nom));
+  // Tes choix du 07/11 : « le même verre que la nuit, en violet », puis « reflets plus doux ». Reflets, irisé et rayon
+  // ont les mêmes teintes et la même place que la nuit, à moitié de leur force. Sous le rayon, le mot peut descendre
+  // sous 3:1 : TROKÉO est le logo (nom lu par les lecteurs d'écran), exempté d'exigence de contraste (WCAG 1.4.3, « logotypes »).
+  test("en clair, le mot TROKÉO a le verre de la nuit (mêmes reflets, irisé, rayon), en violet et deux fois plus doux", () => {
+    const sansOpacite = (v: string) => v.replace(/\/ [\d.]+\)/g, ")");
+    const opacites = (v: string) => [...v.matchAll(/\/ ([\d.]+)\)/g)].map((m) => Number(m[1]));
+    for (const nom of ["--mot-biais", "--mot-irise", "--mot-reflet"]) {
+      const [jour, nuit] = [variable(blocClair, nom), variable(blocSombre, nom)];
+      expect(sansOpacite(jour), nom).toBe(sansOpacite(nuit));
+      opacites(jour).forEach((o, i) => expect(o, nom).toBeCloseTo(opacites(nuit)[i] / 2, 3));
     }
     expect(blocClair).toMatch(/logotype|logo/i);
+  });
+
+  // La nuit, la tranche blanche se fond dans le verre blanc : aucun contour visible. En clair, pas de contour non plus (ton retour du 07/11)
+  test("en clair, le mot TROKÉO n'a aucun contour visible", () => {
+    expect(variable(blocClair, "--mot-bord")).toBe("transparent");
   });
 
   test("en clair aussi, le rayon qui traverse le mot n'est pas jaune", () => {
