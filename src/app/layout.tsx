@@ -3,6 +3,7 @@ import { Barlow_Condensed, Inter_Tight } from "next/font/google";
 import { SCRIPT_THEME } from "../lib/theme";
 import "./globals.css";
 import EncreBoutons from "../components/EncreBoutons";
+import FermetureMenus from "../components/FermetureMenus";
 
 // Polices de la charte, hébergées avec le site : le navigateur n'appelle jamais Google.
 const barlow = Barlow_Condensed({
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {children}
         <EncreBoutons />
+        <FermetureMenus />
       </body>
     </html>
   );

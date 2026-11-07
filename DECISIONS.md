@@ -153,6 +153,10 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Objets 3D plus grands, sans changer la composition (05/11).** Chaque objet a une taille de base plus grande. La disposition (quel objet va où, quand il change de place ou est caché) se décide toujours avec les tailles validées en A2 : rien ne bouge de place, et les objets grandissent là où il y a de la place. La clé et le bouton lecture peuvent monter jusqu'en haut de la zone. Gardés : la pièce domine (1,8 fois), et aucun objet ne touche un texte.
 - **Modèles d'email : à recopier dans Supabase.** Les fichiers de `supabase/templates/` sont à jour. Les réglages Auth ne passent pas par les migrations, donc le texte doit être recopié dans le tableau de bord de Supabase.
 
+- **Accueil du téléphone sur un seul écran, « Comment ça marche » sur sa propre page (07/11).** C'est ta demande. Les étapes et les campus, qui obligeaient à défiler, passent sur la page `/comment-ca-marche`, ouverte depuis le menu. Le menu donne aussi accès au profil, aux demandes et aux pages légales. Sur ordinateur, « Comment ça marche » ouvre toujours la fenêtre. Les menus se referment d'un clic ailleurs ou avec Échap, comme on l'attend d'un menu déroulant (WAI-ARIA Authoring Practices, *Disclosure Navigation Menu*).
+- **Titre en clair : verre lavande profond (07/11).** Le verre gris, choisi pour s'en tenir aux couleurs de l'ESP, perdait tout effet de verre. Le lavande foncé reste dans la famille lavande de l'ESP (comme l'univers Dev). La teinte la plus claire qui garde 3:1 sous les reflets a été retenue (testé).
+- **Liens jaunes, surlignés en clair (07/11).** C'est ta demande : du jaune au survol, comme le menu du compte. Un texte jaune sur la carte lavande serait illisible, donc en clair, le lien est surligné de jaune et son texte reste noir.
+
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
 - **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.

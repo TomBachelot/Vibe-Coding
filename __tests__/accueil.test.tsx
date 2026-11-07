@@ -51,44 +51,20 @@ describe("page d'accueil", () => {
     expect(adresse(screen.getByRole("link", { name: "Trokéo, accueil" }))).toBe("/");
   });
 
-  test("« Comment ça marche » mène aux 3 étapes : Publie, Demande, Échange", () => {
+  test("l'accueil du téléphone tient sur un écran : plus de section « Comment ça marche » ; le menu mène à sa page (07/11)", () => {
     render(<Home />);
-    for (const lien of screen.getAllByRole("link", { name: "Comment ça marche" })) {
-      expect(adresse(lien)).toBe("#comment-ca-marche");
-    }
-    const etapes = screen.getByRole("list", { name: "Comment ça marche" });
-    expect(etapes.id).toBe("comment-ca-marche");
-    const textes = within(etapes).getAllByRole("listitem").map((li) => li.textContent);
-    expect(textes).toHaveLength(3);
-    expect(textes[0]).toContain("Publie");
-    expect(textes[1]).toContain("Demande");
-    expect(textes[2]).toContain("Échange");
-  });
-
-  test("« Comment ça marche » a un titre et explique chaque étape en une phrase", () => {
-    render(<Home />);
-    expect(screen.getByRole("heading", { level: 2, name: "Comment ça marche" })).toBeDefined();
-    const textes = within(screen.getByRole("list", { name: "Comment ça marche" }))
-      .getAllByRole("listitem")
-      .map((li) => li.textContent);
-    expect(textes[0]).toContain("Ce que tu sais faire, ou ce que tu cherches.");
-    expect(textes[1]).toContain("Demande le contact sur une annonce qui t’intéresse.");
-    expect(textes[2]).toContain("Après accord, chacun voit les coordonnées de l’autre.");
-  });
-
-  test("la mention « Coordonnées cachées » est retirée ; l'étape 03 garde le message", () => {
-    render(<Home />);
+    expect(screen.queryByRole("list", { name: "Comment ça marche" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Comment ça marche" })).toBeNull();
     expect(screen.queryByText("Coordonnées cachées jusqu’à ton accord")).toBeNull();
-    const etapes = within(screen.getByRole("list", { name: "Comment ça marche" })).getAllByRole("listitem");
-    expect(etapes[2].textContent).toContain("Après accord, chacun voit les coordonnées de l’autre.");
+    for (const lien of screen.getAllByRole("link", { name: "Comment ça marche" })) expect(adresse(lien)).toBe("/comment-ca-marche");
   });
 
-  test("le menu du téléphone contient Annonces, Comment ça marche et Se connecter", () => {
+  test("le menu du téléphone contient Annonces, Comment ça marche, Se connecter, puis les pages légales", () => {
     render(<Home />);
     const menu = screen.getByText("Menu").closest("details");
     expect(menu).not.toBeNull();
     const liens = within(menu as HTMLElement).getAllByRole("link").map((lien) => lien.textContent);
-    expect(liens).toEqual(["Annonces", "Comment ça marche", "Se connecter"]);
+    expect(liens).toEqual(["Annonces", "Comment ça marche", "Se connecter", "Mentions légales", "Confidentialité"]);
   });
 
   test("le pied de page mène aux mentions légales et à la confidentialité", () => {
@@ -98,9 +74,13 @@ describe("page d'accueil", () => {
     expect(adresse(within(pied).getByRole("link", { name: "Confidentialité" }))).toBe("/confidentialite");
   });
 
-  test("les étapes « Comment ça marche » sont réservées au téléphone", () => {
+  test("le pied de page est réservé à l'ordinateur (sur téléphone, ses liens sont dans le menu)", () => {
     render(<Home />);
-    expect(screen.getByRole("region", { name: "Comment ça marche" }).className).toContain("md:hidden");
+    const pied = screen.getByRole("contentinfo");
+    expect(pied.className).toMatch(/(^| )hidden( |$)/);
+    expect(pied.className).toContain("md:flex");
+    for (const lien of within(pied).getAllByRole("link")) expect(lien.className).toContain("lien-jaune");
+    expect(screen.getByRole("link", { name: "J’ai déjà un compte" }).className).toContain("lien-jaune");
   });
 
   test("sur ordinateur, la navigation propose seulement « Comment ça marche », qui ouvre une fenêtre (« Annonces » ferait doublon avec « Voir les annonces »)", () => {

@@ -4,7 +4,8 @@ import type { Compte } from "../lib/compte";
 import { CompteMenuMobile } from "./MenuCompte";
 
 // Menu du téléphone : un <details> natif, utilisable au clavier et sans JavaScript.
-// A6 : la dernière entrée suit le compte (« Se connecter », ou le prénom et « Se déconnecter »).
+// A6 : la dernière entrée suit le compte (« Se connecter », ou Mon profil, Mes demandes, le prénom et
+// « Se déconnecter »). Il se referme d'un clic ailleurs (FermetureMenus.tsx).
 export default function MenuMobile({ compte }: { compte?: Promise<Compte | null> }) {
   return (
     <details className="menu-mobile relative md:hidden">
@@ -17,7 +18,7 @@ export default function MenuMobile({ compte }: { compte?: Promise<Compte | null>
       </summary>
       <nav aria-label="Navigation principale" className="menu-panneau">
         <Link href="/annonces">Annonces</Link>
-        <a href="#comment-ca-marche">Comment ça marche</a>
+        <Link href="/comment-ca-marche">Comment ça marche</Link>
         {compte ? (
           <Suspense fallback={<Link href="/connexion">Se connecter</Link>}>
             <CompteMenuMobile compte={compte} />
@@ -25,6 +26,11 @@ export default function MenuMobile({ compte }: { compte?: Promise<Compte | null>
         ) : (
           <Link href="/connexion">Se connecter</Link>
         )}
+        {/* L'accueil du téléphone tient sur un écran : les pages légales sont ici */}
+        <p className="menu-legal">
+          <Link href="/mentions-legales">Mentions légales</Link>
+          <Link href="/confidentialite">Confidentialité</Link>
+        </p>
       </nav>
     </details>
   );

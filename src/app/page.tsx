@@ -6,7 +6,6 @@ import Fond3D from "../components/Fond3D";
 import { CompteEntete, LienConnexion } from "../components/MenuCompte";
 import MenuMobile from "../components/MenuMobile";
 import ModaleEtapes from "../components/ModaleEtapes";
-import { ETAPES } from "../components/etapes";
 import { lireCompte } from "../lib/compte";
 import { CampusEcole, TagEcole } from "../components/Ecole";
 
@@ -23,7 +22,7 @@ export default function Home() {
           <span className="bulle bulle-2" />
         </div>
 
-        <header className="relative z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 md:gap-4">
+        <header className="relative z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 max-[359px]:grid-cols-[auto_minmax(0,1fr)_auto] md:gap-4">
           <div className="flex">
             <div className="md:hidden">
               <BoutonPause />
@@ -56,7 +55,7 @@ export default function Home() {
         <main className="relative z-[1] flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[1fr_auto]">
           {/* Téléphone : le premier écran s'arrête à « J’ai déjà un compte » (hauteur de l'écran moins l'en-tête de 62 px).
               Ordinateur : ce bloc s'efface (display: contents) et la grille range tout sur un seul écran. */}
-          <div className="flex flex-col pb-4 max-md:min-h-[calc(100svh-62px)] md:contents">
+          <div className="flex flex-col pb-4 max-md:min-h-[calc(100svh-70px)] md:contents">
             <div className="flex flex-1 flex-col justify-center md:col-span-full">
               {/* La 3D couvre ce bloc sur téléphone, et toute la zone principale sur ordinateur. */}
               <div className="relative flex flex-1 flex-col items-center justify-center py-6 md:static md:flex-none md:py-0">
@@ -82,33 +81,12 @@ export default function Home() {
                 <Link href="/annonces" className="btn btn-contour">
                   Voir les annonces
                 </Link>
-                <Link href="/connexion" className="lien flex min-h-11 items-center justify-center text-[15px] underline underline-offset-4 md:hidden">
+                <Link href="/connexion" className="lien lien-jaune flex min-h-11 items-center justify-center self-center text-[15px] underline underline-offset-4 md:hidden">
                   J’ai déjà un compte
                 </Link>
               </div>
             </div>
           </div>
-
-          {/* Téléphone seulement : sous le premier écran (retirées de l'ordinateur à ta demande). */}
-          <section aria-labelledby="titre-etapes" className="apparition apparition-3 relative z-[3] pt-10 md:hidden">
-            <h2 id="titre-etapes" className="titre-section">
-              Comment ça marche
-            </h2>
-            <ol id="comment-ca-marche" aria-label="Comment ça marche" className="etapes-liste scroll-mt-16 text-[15px]">
-              {ETAPES.map((etape) => (
-                <li key={etape.numero}>
-                  <span aria-hidden="true" className="etape-numero">
-                    {etape.numero}
-                  </span>
-                  <span className="etape-corps">
-                    <span className="etape-titre">{etape.titre}</span>
-                    <span className="etape-texte">{etape.texte}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <CampusEcole className="mt-10" />
-          </section>
 
           {/* Ordinateur : les 6 campus en bas à gauche, sur la même ligne que le bouton pause, sans le toucher */}
           <CampusEcole className="relative z-[3] hidden md:col-start-1 md:row-start-2 md:mt-[22px] md:flex md:self-center" />
@@ -119,13 +97,14 @@ export default function Home() {
           </div>
         </main>
 
-        <footer className="pied-carte relative z-[1] mt-10 flex flex-col items-center pt-4 text-[13px] text-sur-fond-doux md:mt-[22px] md:flex-row md:justify-between md:pt-1 md:text-sm">
+        {/* Ordinateur seulement : sur téléphone, l'accueil tient sur un écran ; ces liens sont dans le menu (07/11) */}
+        <footer className="pied-carte relative z-[1] hidden text-sur-fond-doux md:mt-[22px] md:flex md:flex-row md:items-center md:justify-between md:pt-1 md:text-sm">
           <span className="py-1">Trokéo — l’entraide des étudiants de l’ESP France</span>
           <span className="flex gap-6">
-            <Link href="/mentions-legales" className="lien inline-flex min-h-11 items-center">
+            <Link href="/mentions-legales" className="lien lien-jaune inline-flex min-h-11 items-center">
               Mentions légales
             </Link>
-            <Link href="/confidentialite" className="lien inline-flex min-h-11 items-center">
+            <Link href="/confidentialite" className="lien lien-jaune inline-flex min-h-11 items-center">
               Confidentialité
             </Link>
           </span>

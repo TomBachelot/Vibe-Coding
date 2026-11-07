@@ -549,3 +549,13 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - le bouton principal perd son halo jaune, qui restait visible autour du noir pendant l'animation (le trait jaune de ta capture) ;
   - les liens du pied de page se comportent comme le menu du compte : texte jaune au survol en sombre, noir souligné en clair (le jaune y serait illisible). Le rouge est abandonné.
 
+### 37. Accueil du téléphone sur un écran, page « Comment ça marche », menus qui se referment
+- **Erreur réparée :** en thème clair, le mot TROKÉO et le logo avaient perdu leur effet de verre. Pour coller aux seules couleurs de l'ESP (05/11), je les avais passés en gris, et un verre gris devient un noir plat. Ils retrouvent un verre lavande profond, avec ses reflets, toujours lisible (au moins 3:1, testé). J'aurais dû te prévenir de ce changement du titre à ce moment-là.
+- **Quoi :**
+  - **Accueil du téléphone :** il tient sur un écran, sans défiler.
+  - **Page « Comment ça marche » :** les 3 étapes et les 6 campus (chacun mène à ses annonces) passent sur cette page, ouverte depuis le menu.
+  - **Menu du téléphone :** il donne accès à « Mon profil » et « Mes demandes » une fois connecté, ainsi qu'aux mentions légales et à la confidentialité.
+  - **Fermeture des menus :** les menus (téléphone et compte) se referment d'un clic ailleurs ou avec Échap.
+  - **Liens jaunes :** « Mentions légales », « Confidentialité » et « J'ai déjà un compte » passent au jaune au survol, comme le menu du compte. En thème clair, ils sont surlignés de jaune, le texte restant noir.
+- **Vérifié :** 954 tests, lint et build. Téléphone à 390, 375 et 320 px : aucun défilement, ni vertical ni de côté. Le menu se ferme d'un toucher ailleurs. Ordinateur en sombre et en clair.
+

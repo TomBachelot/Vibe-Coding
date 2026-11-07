@@ -54,6 +54,8 @@ export function CompteMenuMobile({ compte }: { compte: Promise<Compte | null> })
   if (!c) return <Link href="/connexion">Se connecter</Link>;
   return (
     <>
+      <Link href="/profil">Mon profil</Link>
+      <Link href="/demandes">Mes demandes</Link>
       <p className="menu-prenom">{c.prenom}</p>
       <Deconnexion />
     </>

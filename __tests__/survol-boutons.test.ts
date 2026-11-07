@@ -69,10 +69,10 @@ describe("boutons en verre et animation « encre » (05/11)", () => {
     expect(charte).toMatch(/\.btn:hover > svg:last-child[^{]*\{[^}]*transform:\s*translateX\(4px\)/);
   });
 
-  test("liens du pied de page : comme le menu du compte, le texte passe au jaune (noir souligné en thème clair)", () => {
+  test("liens jaunes (pied de page, « J'ai déjà un compte ») : comme le menu du compte, texte jaune ; en clair, surligné de jaune", () => {
     expect(charte).toMatch(/\.menu-panneau a:hover\s*\{\s*color:\s*var\(--color-citron\)/);
-    expect(sourisSeule).toMatch(/\.pied-carte \.lien:hover\s*\{[^}]*color:\s*var\(--color-citron\)/);
-    expect(sourisSeule).toMatch(/clair"\] \.pied-carte \.lien:hover\s*\{[^}]*color:\s*var\(--color-encre\)[^}]*underline/);
+    expect(sourisSeule).toMatch(/\.lien-jaune:hover\s*\{[^}]*color:\s*var\(--color-citron\)/);
+    expect(sourisSeule).toMatch(/clair"\] \.lien-jaune:hover\s*\{[^}]*background-color:\s*var\(--color-citron\)[^}]*color:\s*var\(--color-encre\)/);
     expect(bloc).not.toMatch(/\.pied-carte \.lien::after/);
   });
 

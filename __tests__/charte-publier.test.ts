@@ -10,8 +10,8 @@ const debut = charte.indexOf(REPERE);
 const ajout = charte.slice(debut);
 
 // Empreinte de la charte d'origine (avant les ajouts de B2), recalculée le 05/11 pour la seule palette ESP
-// demandée (valeurs des couleurs et commentaire d'en-tête ; aucune règle ajoutée ni retirée). Avant : f06ed5b5…
-const EMPREINTE_AVANT_B2 = "9bad274c0ee25e3a740d8a2893e137ae65cfb3d56b99841714345cfd5fe99aba";
+// demandée (valeurs des couleurs et commentaires ; aucune règle ajoutée ni retirée), puis le 07/11 pour le verre lavande du titre en clair. Avant : f06ed5b5…
+const EMPREINTE_AVANT_B2 = "0a2f6ec6ba6ef1ae1e6da206ade644d15cacad426bb8f2c89f1747fb69d1cd88";
 
 const SOMBRE: Record<string, string> = {
   feuille: "#171717",

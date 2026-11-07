@@ -1,0 +1,31 @@
+"use client";
+
+import { useEffect } from "react";
+
+const MENUS = "details.menu-mobile[open], details.menu-compte[open]";
+
+// Les menus (téléphone, compte) se referment d'un clic ailleurs dans la page, ou avec la touche Échap (07/11).
+// Ce sont des <details> natifs : sans JavaScript, ils restent utilisables (un clic sur le bouton les referme).
+export default function FermetureMenus() {
+  useEffect(() => {
+    const fermer = (garder: EventTarget | null) => {
+      for (const menu of document.querySelectorAll<HTMLDetailsElement>(MENUS)) {
+        if (!(garder instanceof Node && menu.contains(garder))) menu.open = false;
+      }
+    };
+    const clic = (e: PointerEvent) => fermer(e.target);
+    const touche = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const ouvert = document.querySelector<HTMLDetailsElement>(MENUS);
+      fermer(null);
+      ouvert?.querySelector("summary")?.focus();
+    };
+    document.addEventListener("pointerdown", clic);
+    document.addEventListener("keydown", touche);
+    return () => {
+      document.removeEventListener("pointerdown", clic);
+      document.removeEventListener("keydown", touche);
+    };
+  }, []);
+  return null;
+}
