@@ -564,3 +564,14 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - le bouton principal n'a plus de liseré jaune pendant l'animation : son jaune s'arrête un pixel avant le bord, l'encre va jusqu'au bord ;
   - méthode : désormais, tout changement d'un élément validé t'est montré avant/après, jour et nuit, avant d'être mis en ligne.
 
+### 38. Navigation du téléphone revue (validée sur captures)
+- **Quoi :**
+  - le menu en haut à droite est sur toutes les pages, y compris « Comment ça marche » ;
+  - la barre du bas (Annonces, +, Demandes, Profil) n'apparaît qu'une fois connecté ;
+  - une fois connecté, ton prénom ouvre ton profil, sans « Mon profil » en plus ;
+  - « Mentions légales » et « Confidentialité » ont la taille et le survol des autres entrées ;
+  - les 6 campus de « Comment ça marche » ne sont plus cliquables : la page est seulement informative ;
+  - en jour, le survol des liens reste le surlignage jaune (ton choix).
+- **Corrigé avant mise en ligne :** le bouton « Publier une annonce » passait par-dessus le menu ouvert.
+- **Vérifié :** 957 tests, lint et build ; captures avant/après envoyées et validées.
+

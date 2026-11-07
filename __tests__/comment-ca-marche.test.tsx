@@ -20,11 +20,12 @@ describe("page « Comment ça marche »", () => {
     expect(screen.getByText("Après accord, chacun voit les coordonnées de l’autre.")).toBeDefined();
   });
 
-  test("les 6 campus de l'ESP, chacun menant à ses annonces ; puis créer un compte ou voir les annonces", () => {
+  test("les 6 campus de l'ESP, en information seulement (rien de cliquable) ; puis créer un compte ou voir les annonces", () => {
     render(<Page />);
     expect(screen.getByRole("heading", { level: 2, name: "6 campus ESP" })).toBeDefined();
-    const liens = within(screen.getByRole("list", { name: "Campus de l’ESP" })).getAllByRole("link");
-    expect(liens.map((l) => l.getAttribute("href"))).toEqual(["paris", "lyon", "bordeaux", "toulouse", "nantes", "lille"].map((c) => `/annonces?campus=${c}`));
+    const campus = within(screen.getByRole("list", { name: "Campus de l’ESP" }));
+    expect(campus.getAllByRole("listitem").map((li) => li.querySelector(".tuile-campus-nom")?.textContent)).toEqual(["Paris", "Lyon", "Bordeaux", "Toulouse", "Nantes", "Lille"]);
+    expect(campus.queryAllByRole("link")).toHaveLength(0);
     expect(screen.getByRole("link", { name: "Créer mon compte" }).getAttribute("href")).toBe("/inscription");
     expect(screen.getAllByRole("link", { name: "Voir les annonces" }).at(-1)?.getAttribute("href")).toBe("/annonces");
   });
@@ -63,15 +64,17 @@ describe("les menus se referment d'un clic ailleurs ou avec Échap", () => {
 });
 
 describe("menu du téléphone, une fois connecté", () => {
-  test("Mon profil et Mes demandes sont accessibles, puis le prénom et « Se déconnecter »", async () => {
+  test("le prénom mène au profil (pas de « Mon profil » en plus), puis Mes demandes et « Se déconnecter »", async () => {
     const { CompteMenuMobile } = await import("../src/components/MenuCompte");
     const compte = Promise.resolve({ prenom: "Tom" });
     await act(async () => {
       render(<CompteMenuMobile compte={compte} />);
     });
-    expect(screen.getByRole("link", { name: "Mon profil" }).getAttribute("href")).toBe("/profil");
-    expect(screen.getByRole("link", { name: "Mes demandes" }).getAttribute("href")).toBe("/demandes");
-    expect(screen.getByText("Tom")).toBeDefined();
+    const liens = screen.getAllByRole("link");
+    expect(liens.map((l) => [l.textContent, l.getAttribute("href")])).toEqual([
+      ["Mon profil : Tom", "/profil"],
+      ["Mes demandes", "/demandes"],
+    ]);
     expect(screen.getByRole("button", { name: "Se déconnecter" })).toBeDefined();
   });
 });

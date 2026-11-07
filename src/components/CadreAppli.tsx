@@ -5,6 +5,7 @@ import BoutonTheme from "./BoutonTheme";
 import { CompteEntete, LienConnexion } from "./MenuCompte";
 import Objets3D from "./Objets3D";
 import BadgeNotifications from "./BadgeNotifications";
+import MenuMobile from "./MenuMobile";
 import { TagEcole } from "./Ecole";
 import type { ObjetPlace } from "./objets-noms";
 
@@ -85,6 +86,8 @@ export default function CadreAppli({ titre, sousTitre, actif, action, decor, chi
             <Suspense fallback={<LienConnexion />}>
               <CompteEntete compte={compte} />
             </Suspense>
+            {/* Téléphone : le menu en haut à droite, sur toutes les pages (07/11) */}
+            <MenuMobile compte={compte} />
           </div>
         </header>
         {titre ? (
@@ -104,32 +107,43 @@ export default function CadreAppli({ titre, sousTitre, actif, action, decor, chi
           <div className="conteneur-appli">{children}</div>
         </ViewTransition>
       </main>
-      {/* Téléphone : barre de navigation en bas de l'écran, à portée du pouce */}
-      <nav aria-label="Navigation de l’appli" className="barre-bas">
-        <Link href="/annonces" aria-current={courant("annonces")} className="onglet-bas">
-          <Icone page="annonces" />
-          Annonces
-        </Link>
-        <Link href="/annonces/publier" aria-current={courant("publier")} className="onglet-bas onglet-publier">
-          <span className="rond-publier">
-            <Icone page="publier" />
-          </span>
-          <span className="sr-only">Publier une annonce</span>
-        </Link>
-        <Link href="/demandes" aria-current={courant("demandes")} className="onglet-bas">
-          <span className="relative">
-            <Icone page="demandes" />
-            <Suspense fallback={null}>
-              <BadgeNotifications />
-            </Suspense>
-          </span>
-          Demandes
-        </Link>
-        <Link href="/profil" aria-current={courant("profil")} className="onglet-bas">
-          <Icone page="profil" />
-          Profil
-        </Link>
-      </nav>
+      {/* Téléphone : barre de navigation en bas de l'écran, seulement une fois connecté (07/11) */}
+      <Suspense fallback={null}>
+        <BarreBas compte={compte} actif={actif} />
+      </Suspense>
     </div>
+  );
+}
+
+// Barre du bas du téléphone (Annonces, +, Demandes, Profil) : utile seulement une fois connecté
+async function BarreBas({ compte, actif }: { compte: ReturnType<typeof lireCompte>; actif?: PageActive }) {
+  if (!(await compte)) return null;
+  const courant = (page: PageActive) => (actif === page ? "page" : undefined);
+  return (
+    <nav aria-label="Navigation de l’appli" className="barre-bas">
+      <Link href="/annonces" aria-current={courant("annonces")} className="onglet-bas">
+        <Icone page="annonces" />
+        Annonces
+      </Link>
+      <Link href="/annonces/publier" aria-current={courant("publier")} className="onglet-bas onglet-publier">
+        <span className="rond-publier">
+          <Icone page="publier" />
+        </span>
+        <span className="sr-only">Publier une annonce</span>
+      </Link>
+      <Link href="/demandes" aria-current={courant("demandes")} className="onglet-bas">
+        <span className="relative">
+          <Icone page="demandes" />
+          <Suspense fallback={null}>
+            <BadgeNotifications />
+          </Suspense>
+        </span>
+        Demandes
+      </Link>
+      <Link href="/profil" aria-current={courant("profil")} className="onglet-bas">
+        <Icone page="profil" />
+        Profil
+      </Link>
+    </nav>
   );
 }

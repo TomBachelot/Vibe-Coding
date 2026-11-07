@@ -16,7 +16,7 @@ export default function MenuMobile({ compte }: { compte?: Promise<Compte | null>
           <path d="M4 16h16" />
         </svg>
       </summary>
-      <nav aria-label="Navigation principale" className="menu-panneau">
+      <nav aria-label="Menu" className="menu-panneau">
         <Link href="/annonces">Annonces</Link>
         <Link href="/comment-ca-marche">Comment ça marche</Link>
         {compte ? (
@@ -27,10 +27,9 @@ export default function MenuMobile({ compte }: { compte?: Promise<Compte | null>
           <Link href="/connexion">Se connecter</Link>
         )}
         {/* L'accueil du téléphone tient sur un écran : les pages légales sont ici */}
-        <p className="menu-legal">
-          <Link href="/mentions-legales">Mentions légales</Link>
-          <Link href="/confidentialite">Confidentialité</Link>
-        </p>
+        <span aria-hidden="true" className="menu-filet" />
+        <Link href="/mentions-legales">Mentions légales</Link>
+        <Link href="/confidentialite">Confidentialité</Link>
       </nav>
     </details>
   );

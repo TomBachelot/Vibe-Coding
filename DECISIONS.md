@@ -160,6 +160,8 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Changements visuels d'éléments validés : capture avant/après, puis ton accord (07/11).** C'est ton choix, après des retouches qui avaient cassé l'harmonie jour/nuit. Pour tout changement de l'accueil, du titre, du logo ou des boutons : captures avant/après en jour et en nuit, et rien en ligne sans ton OK.
 - **Logo en verre au repos, reflets du titre renforcés en jour (07/11).** Ce sont tes choix. Le logo prend le même verre que le grand titre dans les deux thèmes. En jour, les reflets sont poussés au maximum qui garde 3:1 sur la carte lavande (20 à 22 %, contre 10 à 16 % avant), sans changer la couleur.
 
+- **Navigation du téléphone : menu partout, barre du bas seulement une fois connecté (07/11).** Ce sont tes choix. La barre du bas mène au profil, aux demandes et à la publication, utiles seulement avec un compte. Le menu, lui, sert à tout le monde, sur chaque page. Une fois connecté, le prénom mène au profil (une seule entrée pour le même lien). La page « Comment ça marche » est seulement informative.
+
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
 - **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.

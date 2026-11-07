@@ -4,11 +4,15 @@ import { join } from "node:path";
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 
 // Le compte est simulé : on teste le cadre des écrans de l'appli (bandeau pleine largeur, navigation, feuille)
-vi.mock("../src/lib/compte", () => ({ lireCompte: async () => ({ prenom: "Léa" }) }));
+let compte: { prenom: string } | null = { prenom: "Léa" };
+vi.mock("../src/lib/compte", () => ({ lireCompte: async () => compte }));
 
 import CadreAppli from "../src/components/CadreAppli";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  compte = { prenom: "Léa" };
+});
 
 async function rendre(props: Partial<React.ComponentProps<typeof CadreAppli>> = {}) {
   let r!: ReturnType<typeof render>;
@@ -80,3 +84,19 @@ describe("transitions entre écrans", () => {
     expect(charte).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*::view-transition-new\(\*\)[\s\S]*animation: none !important/);
   });
 });
+
+describe("téléphone : menu partout, barre du bas une fois connecté (07/11)", () => {
+  test("connecté : le menu en haut à droite et la barre du bas", async () => {
+    await rendre({ actif: "annonces" });
+    expect(screen.getByText("Menu").closest("details")?.className).toContain("menu-mobile");
+    expect(screen.getByRole("navigation", { name: "Navigation de l’appli" })).toBeDefined();
+  });
+
+  test("visiteur : le menu reste, la barre du bas disparaît", async () => {
+    compte = null;
+    await rendre({ actif: "annonces" });
+    expect(screen.getByText("Menu").closest("details")?.className).toContain("menu-mobile");
+    expect(screen.queryByRole("navigation", { name: "Navigation de l’appli" })).toBeNull();
+  });
+});
+

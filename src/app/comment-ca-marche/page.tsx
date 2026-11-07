@@ -35,16 +35,15 @@ export default function Page() {
               6 campus ESP
             </h2>
             <p className="max-w-[60ch] text-sur-feuille-doux">
-              Tu choisis ton campus en créant ton compte, et tu vois les annonces des étudiants de ton campus. Sans compte, choisis un campus pour regarder ses annonces.
+              Tu choisis ton campus en créant ton compte, et tu vois les annonces des étudiants de ton campus. Sans compte, tu choisis le campus à regarder dans la liste des annonces.
             </p>
           </div>
+          {/* Information seulement : les campus ne sont pas cliquables (07/11) */}
           <ul className="choix-campus" aria-label="Campus de l’ESP">
             {CAMPUS.map((c, i) => (
-              <li key={c.id}>
-                <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i}>
-                  <span className="tuile-campus-nom">{c.libelle}</span>
-                  <span className="tuile-campus-texte">Voir les annonces</span>
-                </Link>
+              <li key={c.id} className="tuile-campus tuile-campus-info" data-rang={i}>
+                <span className="tuile-campus-nom">{c.libelle}</span>
+                <span className="tuile-campus-texte">Campus ESP</span>
               </li>
             ))}
           </ul>

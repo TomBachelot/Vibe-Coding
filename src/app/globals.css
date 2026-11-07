@@ -4329,20 +4329,54 @@
   }
 
 
-  .menu-legal {
-    display: flex;
-    gap: 14px;
-    margin: 6px 14px 0;
-    padding-top: 8px;
-    border-top: 1px solid color-mix(in srgb, var(--color-blanc) 18%, transparent);
+  /* Menu du téléphone : un filet sépare les pages légales ; le prénom (lien vers le profil) en gras */
+  .menu-filet {
+    height: 1px;
+    margin: 6px 14px;
+    background: color-mix(in srgb, var(--color-blanc) 18%, transparent);
   }
 
-  .menu-panneau .menu-legal a {
-    min-height: 40px;
-    white-space: nowrap;
-    padding: 0;
-    color: color-mix(in srgb, var(--color-blanc) 75%, transparent);
-    font-size: 13px;
+  .menu-panneau .menu-prenom-lien {
+    margin-top: 6px;
+    border-top: 1px solid color-mix(in srgb, var(--color-blanc) 18%, transparent);
+    border-radius: 0;
+    font-weight: 600;
+  }
+
+  /* Comment ça marche : les campus sont une information, pas des boutons */
+  .tuile-campus-info {
+    cursor: default;
+    animation: none;
+  }
+
+  @media (hover: hover) {
+    .tuile-campus-info:hover {
+      transform: none;
+    }
+  }
+
+  /* Pages de l'appli, sur téléphone : le menu s'ouvre par-dessus la feuille (le bandeau masque ce qui dépasse) */
+  @media (max-width: 47.99rem) {
+    .bandeau-appli .menu-mobile .menu-panneau {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 64px);
+      right: max(12px, env(safe-area-inset-right, 0px));
+    }
+
+    .bandeau-appli:has(.menu-mobile[open]) {
+      z-index: 10;
+    }
+
+    /* L'en-tête (et son menu ouvert) passe devant le titre et le bouton du bandeau */
+    .entete-appli:has(.menu-mobile[open]) {
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Sans barre du bas (visiteur), la feuille n'a pas à lui laisser de place */
+    .cadre-appli:not(:has(.barre-bas)) .feuille-appli {
+      padding-bottom: 48px;
+    }
   }
 
   .etapes-page {

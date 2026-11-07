@@ -54,9 +54,12 @@ export function CompteMenuMobile({ compte }: { compte: Promise<Compte | null> })
   if (!c) return <Link href="/connexion">Se connecter</Link>;
   return (
     <>
-      <Link href="/profil">Mon profil</Link>
+      {/* Le prénom mène au profil (07/11, ton choix : le prénom ou « Mon profil », pas les deux) */}
+      <Link href="/profil" className="menu-prenom-lien">
+        <span className="sr-only">Mon profil : </span>
+        {c.prenom}
+      </Link>
       <Link href="/demandes">Mes demandes</Link>
-      <p className="menu-prenom">{c.prenom}</p>
       <Deconnexion />
     </>
   );
