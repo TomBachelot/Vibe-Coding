@@ -158,10 +158,10 @@
   --color-3d-corps: #D10014;
   --color-3d-accent: #F7F6F9;
   --carte-verre: linear-gradient(135deg, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0) 40%, rgb(255 255 255 / 0.15) 100%);
-  /* Reflets adoucis : sur des lettres foncées, un reflet réduit le contraste (3:1 gardé sur toute la course du rayon) */
-  --mot-biais: linear-gradient(115deg, rgb(255 255 255 / 0.1) 0%, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0) 60%, rgb(255 255 255 / 0.05) 76%, rgb(255 255 255 / 0) 88%);
-  --mot-irise: linear-gradient(100deg, rgb(195 169 227 / 0) 15%, rgb(195 169 227 / 0.15) 35%, rgb(233 222 250 / 0.15) 55%, rgb(195 169 227 / 0) 75%);
-  --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.16) 47%, rgb(233 222 250 / 0.16) 51%, rgb(255 255 255 / 0) 60%);
+  /* Reflets marqués (07/11, « vrai verre » comme la nuit), au plus fort qui garde 3:1 sur toute la course du rayon (testé) */
+  --mot-biais: linear-gradient(115deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / 0) 60%, rgb(255 255 255 / 0.14) 76%, rgb(255 255 255 / 0) 88%);
+  --mot-irise: linear-gradient(100deg, rgb(195 169 227 / 0) 15%, rgb(195 169 227 / 0.18) 35%, rgb(233 222 250 / 0.16) 55%, rgb(195 169 227 / 0) 75%);
+  --mot-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.2) 47%, rgb(233 222 250 / 0.18) 51%, rgb(255 255 255 / 0) 60%);
   --mot-bord: #4A2775;
   --contour-bord: var(--color-encre);
   --contour-fond: rgb(255 255 255 / 0.5);
@@ -171,7 +171,7 @@
   --lien-survol: var(--color-encre);
   --lien-survol-trait: underline;
   /* Rayon adouci sur le verre vert profond : 3:1 gardé sur toute sa course */
-  --logo-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.2) 47%, rgb(255 255 255 / 0.2) 51%, rgb(255 255 255 / 0) 60%);
+  --logo-reflet: linear-gradient(100deg, rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0.22) 47%, rgb(255 255 255 / 0.2) 51%, rgb(255 255 255 / 0) 60%);
   --logo-lueur: none;
   /* Feuille blanche, comme validée en A1-A4 */
   --color-feuille: var(--color-blanc);
@@ -4188,7 +4188,8 @@
     }
 
     /* Liens « jaunes » (pied de page, « J'ai déjà un compte ») : comme le menu du compte, le texte passe au
-       jaune. En clair, un texte jaune serait illisible sur la carte lavande : surligné de jaune, texte noir. */
+       jaune. En clair, un texte jaune serait illisible sur la carte lavande : surligné de jaune, texte noir
+       (version en ligne, gardée en attendant ton choix). */
     .lien-jaune:hover {
       color: var(--color-citron);
       text-decoration-line: none;
@@ -4327,9 +4328,6 @@
     color: var(--color-citron);
   }
 
-  :root[data-theme="clair"] .lien-jaune:focus-visible {
-    color: var(--color-encre);
-  }
 
   .menu-legal {
     display: flex;
@@ -4406,6 +4404,57 @@
     .etape-page-numero {
       grid-row: auto;
       font-size: 64px;
+    }
+  }
+}
+
+/* Retouches du 07/11 : logo en verre au repos, bouton principal sans liseré jaune */
+@layer components {
+  /* Logo : le même verre que le grand titre, au repos, dans les deux thèmes ; le rayon passe au survol. Le
+     remplissage transparent (text-fill-color) garde le verre même quand le survol rend la couleur au texte. */
+  .logo.lien {
+    background-image: var(--logo-reflet), var(--logo-verre);
+    background-repeat: no-repeat;
+    background-size: 250% 100%, 100% 100%;
+    background-position: -150% 0, 0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: var(--logo-lueur);
+  }
+
+  /* Bouton principal : son jaune s'arrête un pixel avant le bord (bord transparent, fond limité à l'intérieur) ;
+     l'encre noire, elle, va jusqu'au bord. Le bord arrondi n'a donc plus deux couches qui se recouvrent : aucun
+     liseré jaune pendant l'animation. L'encre est arrondie par son propre bord, sans masquer le débordement. */
+  .btn-citron,
+  .btn-citron[data-pret="true"] {
+    overflow: visible;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .btn-citron::before {
+    inset: -1px;
+    border-radius: inherit;
+  }
+
+  /* Reflet d'allumage (inscription) : il glisse dans le bouton par son dégradé, sans en sortir */
+  .btn-citron[data-pret="true"]::after {
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--color-blanc) 70%, transparent) 50%, transparent 65%) no-repeat;
+    background-size: 300% 100%;
+    transform: none;
+    animation: allumage-fond 700ms ease-out 1 both;
+  }
+
+  @keyframes allumage-fond {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
     }
   }
 }

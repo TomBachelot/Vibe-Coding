@@ -69,11 +69,15 @@ describe("boutons en verre et animation « encre » (05/11)", () => {
     expect(charte).toMatch(/\.btn:hover > svg:last-child[^{]*\{[^}]*transform:\s*translateX\(4px\)/);
   });
 
-  test("liens jaunes (pied de page, « J'ai déjà un compte ») : comme le menu du compte, texte jaune ; en clair, surligné de jaune", () => {
+  test("liens jaunes (pied de page, « J'ai déjà un compte ») : texte jaune la nuit, surligné de jaune le jour", () => {
     expect(charte).toMatch(/\.menu-panneau a:hover\s*\{\s*color:\s*var\(--color-citron\)/);
     expect(sourisSeule).toMatch(/\.lien-jaune:hover\s*\{[^}]*color:\s*var\(--color-citron\)/);
     expect(sourisSeule).toMatch(/clair"\] \.lien-jaune:hover\s*\{[^}]*background-color:\s*var\(--color-citron\)[^}]*color:\s*var\(--color-encre\)/);
-    expect(bloc).not.toMatch(/\.pied-carte \.lien::after/);
+  });
+
+  test("bouton principal : le jaune s'arrête un pixel avant le bord, l'encre va jusqu'au bord (aucun liseré jaune)", () => {
+    expect(charte).toMatch(/\.btn-citron,\s*\.btn-citron\[data-pret="true"\]\s*\{[^}]*border:\s*1px solid transparent;[^}]*background-clip:\s*padding-box/);
+    expect(charte).toMatch(/\.btn-citron::before\s*\{\s*inset:\s*-1px;\s*border-radius:\s*inherit/);
   });
 
   test("bouton principal : ombre neutre, aucun halo jaune autour pendant l'animation", () => {

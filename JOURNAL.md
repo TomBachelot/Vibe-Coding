@@ -558,4 +558,9 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - **Fermeture des menus :** les menus (téléphone et compte) se referment d'un clic ailleurs ou avec Échap.
   - **Liens jaunes :** « Mentions légales », « Confidentialité » et « J'ai déjà un compte » passent au jaune au survol, comme le menu du compte. En thème clair, ils sont surlignés de jaune, le texte restant noir.
 - **Vérifié :** 954 tests, lint et build. Téléphone à 390, 375 et 320 px : aucun défilement, ni vertical ni de côté. Le menu se ferme d'un toucher ailleurs. Ordinateur en sombre et en clair.
+- **Retouches validées sur captures avant/après (07/11) :**
+  - en jour, le titre garde sa couleur mais ses reflets sont deux fois plus marqués, au plus fort qui garde 3:1 ;
+  - le logo TROKÉO est en verre au repos, dans les deux thèmes, comme le titre ;
+  - le bouton principal n'a plus de liseré jaune pendant l'animation : son jaune s'arrête un pixel avant le bord, l'encre va jusqu'au bord ;
+  - méthode : désormais, tout changement d'un élément validé t'est montré avant/après, jour et nuit, avant d'être mis en ligne.
 

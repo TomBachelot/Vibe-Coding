@@ -157,6 +157,9 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Titre en clair : verre lavande profond (07/11).** Le verre gris, choisi pour s'en tenir aux couleurs de l'ESP, perdait tout effet de verre. Le lavande foncé reste dans la famille lavande de l'ESP (comme l'univers Dev). La teinte la plus claire qui garde 3:1 sous les reflets a été retenue (testé).
 - **Liens jaunes, surlignés en clair (07/11).** C'est ta demande : du jaune au survol, comme le menu du compte. Un texte jaune sur la carte lavande serait illisible, donc en clair, le lien est surligné de jaune et son texte reste noir.
 
+- **Changements visuels d'éléments validés : capture avant/après, puis ton accord (07/11).** C'est ton choix, après des retouches qui avaient cassé l'harmonie jour/nuit. Pour tout changement de l'accueil, du titre, du logo ou des boutons : captures avant/après en jour et en nuit, et rien en ligne sans ton OK.
+- **Logo en verre au repos, reflets du titre renforcés en jour (07/11).** Ce sont tes choix. Le logo prend le même verre que le grand titre dans les deux thèmes. En jour, les reflets sont poussés au maximum qui garde 3:1 sur la carte lavande (20 à 22 %, contre 10 à 16 % avant), sans changer la couleur.
+
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
 - **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.
