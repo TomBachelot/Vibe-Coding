@@ -113,27 +113,20 @@ describe("thème clair (src/app/globals.css)", () => {
     }
   });
 
-  test("le mot TROKÉO en verre se détache de chaque vert de la carte claire, bord compris (3:1 minimum)", () => {
+  test("le mot TROKÉO en verre violet se détache de chaque teinte de la carte claire (3:1 minimum pour le verre)", () => {
     for (const mot of ["verre-1", "verre-2", "verre-3"]) {
       for (const fond of CARTES) expect(contraste(clair(mot), clair(fond)), `${mot} sur ${fond}`).toBeGreaterThanOrEqual(3);
     }
-    const bord = resoudre(variable(blocClair, "--mot-bord"));
-    for (const fond of CARTES) expect(contraste(bord, clair(fond)), `bord sur ${fond}`).toBeGreaterThanOrEqual(3);
   });
 
-  // En clair, chaque reflet éclaircit des lettres foncées sur une carte claire : il réduit le contraste.
-  // La mesure sur les pixels, sur toute la course du rayon, est faite dans le navigateur (JOURNAL.md).
-  test("chaque reflet, à son plus fort sur le verre le plus clair, garde le mot à 3:1 sur chaque vert de la carte", () => {
-    for (const reflet of ["--mot-irise", "--mot-biais", "--mot-reflet"]) {
-      const lettre = poser(versRvb(clair("verre-1")), eclatMaximal(variable(blocClair, reflet)));
-      for (const fond of CARTES) expect(contraste(lettre, clair(fond)), `${reflet} sur ${fond}`).toBeGreaterThanOrEqual(3);
+  // Ton choix du 07/11 : « exactement le même verre que la nuit, en violet ». Reflets, irisé, rayon et bord
+  // lumineux sont ceux du thème sombre. Sous le rayon, le mot peut descendre sous 3:1 : TROKÉO est le logo
+  // (nom lu par les lecteurs d'écran), exempté d'exigence de contraste par le WCAG (1.4.3, « logotypes »).
+  test("en clair, le mot TROKÉO a exactement le verre de la nuit (reflets, irisé, rayon, bord), en violet", () => {
+    for (const nom of ["--mot-biais", "--mot-irise", "--mot-reflet", "--mot-bord"]) {
+      expect(variable(blocClair, nom), nom).toBe(variable(blocSombre, nom));
     }
-  });
-
-  test("quand le rayon croise les reflets irisés, au milieu du mot (centre de la lumière de la carte), le mot garde 3:1", () => {
-    let lettre = versRvb(clair("verre-1"));
-    for (const reflet of ["--mot-irise", "--mot-reflet"]) lettre = poser(lettre, eclatMaximal(variable(blocClair, reflet)));
-    for (const fond of ["carte-1", "carte-2", "carte-3"]) expect(contraste(lettre, clair(fond)), fond).toBeGreaterThanOrEqual(3);
+    expect(blocClair).toMatch(/logotype|logo/i);
   });
 
   test("en clair aussi, le rayon qui traverse le mot n'est pas jaune", () => {
