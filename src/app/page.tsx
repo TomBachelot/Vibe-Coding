@@ -28,9 +28,13 @@ export default function Home() {
               <BoutonPause />
             </div>
             {/* Ordinateur : « Comment ça marche » ouvre les étapes dans une fenêtre (elles ne sont pas sur l'accueil).
-                « Annonces » n'est plus ici (05/11, à ta demande) : « Voir les annonces » est au centre. */}
+                « Annonces » n'est plus ici (05/11, à ta demande) : « Voir les annonces » est au centre.
+                « Découvrir » (08/11) mène à l'accueil complet du site (/accueil). */}
             <nav aria-label="Navigation principale" className="hidden flex-wrap gap-3 md:flex">
               <ModaleEtapes />
+              <Link href="/accueil" className="pilule-nav">
+                Découvrir
+              </Link>
             </nav>
           </div>
           <span className="flex items-center gap-2">

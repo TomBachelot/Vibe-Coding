@@ -17,6 +17,8 @@ export default function MenuMobile({ compte }: { compte?: Promise<Compte | null>
         </svg>
       </summary>
       <nav aria-label="Menu" className="menu-panneau">
+        {/* 08/11 : l'accueil complet du site, avec tout (annonces du campus, étapes, univers, IA, questions) */}
+        <Link href="/accueil">Accueil</Link>
         <Link href="/annonces">Annonces</Link>
         <Link href="/comment-ca-marche">Comment ça marche</Link>
         {compte ? (

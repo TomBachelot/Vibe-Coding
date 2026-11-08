@@ -59,12 +59,13 @@ describe("page d'accueil", () => {
     for (const lien of screen.getAllByRole("link", { name: "Comment ça marche" })) expect(adresse(lien)).toBe("/comment-ca-marche");
   });
 
-  test("le menu du téléphone contient Annonces, Comment ça marche, Se connecter, puis les pages légales", () => {
+  test("le menu du téléphone contient Accueil (l'accueil complet), Annonces, Comment ça marche, Se connecter, puis les pages légales", () => {
     render(<Home />);
     const menu = screen.getByText("Menu").closest("details");
     expect(menu).not.toBeNull();
-    const liens = within(menu as HTMLElement).getAllByRole("link").map((lien) => lien.textContent);
-    expect(liens).toEqual(["Annonces", "Comment ça marche", "Se connecter", "Mentions légales", "Confidentialité"]);
+    const liens = within(menu as HTMLElement).getAllByRole("link");
+    expect(liens.map((lien) => lien.textContent)).toEqual(["Accueil", "Annonces", "Comment ça marche", "Se connecter", "Mentions légales", "Confidentialité"]);
+    expect(adresse(liens[0])).toBe("/accueil");
   });
 
   test("le pied de page mène aux mentions légales et à la confidentialité", () => {
@@ -83,10 +84,12 @@ describe("page d'accueil", () => {
     expect(screen.getByRole("link", { name: "J’ai déjà un compte" }).className).toContain("lien-jaune");
   });
 
-  test("sur ordinateur, la navigation propose seulement « Comment ça marche », qui ouvre une fenêtre (« Annonces » ferait doublon avec « Voir les annonces »)", () => {
+  test("sur ordinateur, la navigation propose « Comment ça marche », qui ouvre une fenêtre, et « Découvrir », vers l'accueil complet (« Annonces » ferait doublon avec « Voir les annonces »)", () => {
     render(<Home />);
     const navOrdinateur = screen.getAllByRole("navigation", { name: "Navigation principale" }).find((n) => n.className.includes("md:flex")) as HTMLElement;
-    expect(within(navOrdinateur).queryAllByRole("link")).toHaveLength(0);
+    const liens = within(navOrdinateur).getAllByRole("link");
+    expect(liens.map((l) => [l.textContent, adresse(l)])).toEqual([["Découvrir", "/accueil"]]);
+    expect(liens[0].className).toContain("pilule-nav");
     expect(within(navOrdinateur).getByRole("button", { name: "Comment ça marche" }).getAttribute("aria-haspopup")).toBe("dialog");
   });
 
