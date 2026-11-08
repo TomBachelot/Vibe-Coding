@@ -16,8 +16,8 @@ vi.mock("@supabase/ssr", () => ({ createServerClient: (...a: Parameters<typeof c
 
 import { config, proxy } from "../src/proxy";
 
-const requete = (cookie?: string) =>
-  new NextRequest("https://vibe-coding-virid-five.vercel.app/annonces", { headers: cookie ? { cookie } : {} });
+const requete = (cookie?: string, chemin = "/annonces") =>
+  new NextRequest(`https://vibe-coding-virid-five.vercel.app${chemin}`, { headers: cookie ? { cookie } : {} });
 
 beforeEach(() => {
   process.env.NEXT_PUBLIC_SUPABASE_URL = "https://pcskebjfnmyqedocflmm.supabase.co";
@@ -57,3 +57,38 @@ describe("proxy : la session reste ouverte d'une page à l'autre", () => {
     for (const chemin of ["/", "/annonces", "/connexion", "/auth/confirmer"]) expect(motif.test(chemin), chemin).toBe(true);
   });
 });
+
+// Accueil complet (08/11, ton choix) : la landing « / » reste celle des visiteurs ; un compte connecté arrive sur
+// /accueil. La décision suit la session vérifiée par Supabase, jamais la seule présence d'un cookie.
+describe("proxy : un compte connecté qui ouvre « / » arrive sur l'accueil complet", () => {
+  test("compte connecté sur « / » : redirection vers /accueil, avec les cookies renouvelés", async () => {
+    cookiesAEcrire = [{ name: "sb-pcskebjfnmyqedocflmm-auth-token", value: "nouveau", options: { path: "/", sameSite: "lax" } }];
+    const reponse = await proxy(requete("sb-pcskebjfnmyqedocflmm-auth-token=ancien", "/"));
+    expect(reponse.status).toBe(307);
+    expect(new URL(reponse.headers.get("location") ?? "").pathname).toBe("/accueil");
+    expect(reponse.cookies.get("sb-pcskebjfnmyqedocflmm-auth-token")?.value).toBe("nouveau");
+    expect(reponse.headers.get("cache-control")).toBe("private, no-store");
+  });
+
+  test("visiteur sur « / » : la landing, sans rien appeler", async () => {
+    const reponse = await proxy(requete(undefined, "/"));
+    expect(createServerClient).not.toHaveBeenCalled();
+    expect(reponse.headers.get("x-middleware-next")).toBe("1");
+  });
+
+  test("cookie présent mais session refusée ou Supabase injoignable : la landing, pas de redirection", async () => {
+    getClaims.mockResolvedValueOnce({ data: null, error: { message: "jeton expiré" } });
+    expect((await proxy(requete("sb-pcskebjfnmyqedocflmm-auth-token=vieux", "/"))).headers.get("x-middleware-next")).toBe("1");
+    getClaims.mockRejectedValueOnce(new TypeError("fetch failed"));
+    expect((await proxy(requete("sb-pcskebjfnmyqedocflmm-auth-token=vieux", "/"))).headers.get("x-middleware-next")).toBe("1");
+  });
+
+  test("les autres pages ne sont jamais redirigées", async () => {
+    for (const chemin of ["/annonces", "/accueil", "/profil", "/?campus=paris"]) {
+      const reponse = await proxy(requete("sb-pcskebjfnmyqedocflmm-auth-token=ancien", chemin));
+      if (chemin.startsWith("/?")) expect(reponse.status, chemin).toBe(307);
+      else expect(reponse.headers.get("x-middleware-next"), chemin).toBe("1");
+    }
+  });
+});
+

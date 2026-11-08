@@ -22,6 +22,17 @@ export const STATUTS_ANNONCE = ["ouverte", "pourvue", "masquee"] as const;
 
 export type TypeAnnonce = (typeof TYPES_ANNONCE)[number]["id"];
 export type Categorie = (typeof CATEGORIES)[number]["id"];
+
+// Ce que recouvre chaque univers, en quelques mots (Publier, accueil complet)
+export const DESCRIPTIONS_UNIVERS: Record<Categorie, string> = {
+  photo: "Shootings, soirées, portraits",
+  video: "Montage, tournage, réels",
+  dev: "Sites, applis, code",
+  "community-management": "Réseaux, posts, stories",
+  "logement-coloc": "Chambre, coloc, sous-location",
+  covoiturage: "Trajets partagés",
+  autre: "Tout le reste",
+};
 export type StatutAnnonce = (typeof STATUTS_ANNONCE)[number];
 
 // Longueurs en caractères (un accent ou un emoji compte pour un)

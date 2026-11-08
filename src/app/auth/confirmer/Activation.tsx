@@ -41,9 +41,16 @@ export default function Activation({ tokenHash, activer, renvoyer }: { tokenHash
           Ton compte est activé
         </h1>
         <p className="text-base">Bienvenue sur Trokéo ! Tu peux maintenant proposer ce que tu sais faire et trouver ce dont tu as besoin.</p>
-        <Link href="/" className="btn btn-citron mt-2">
-          Retour à l’accueil
-        </Link>
+        {/* Lot D (ton choix du 08/11) : l'étape « Tes compétences » suit l'activation ; elle est facultative */}
+        <p className="text-base">Dernière étape, facultative : ajoute tes compétences, depuis ton CV ou à la main.</p>
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link href="/profil/competences?bienvenue=1" className="btn btn-citron">
+            Ajouter mes compétences
+          </Link>
+          <Link href="/accueil" className="btn btn-contour-feuille">
+            Passer
+          </Link>
+        </div>
       </div>
     );
   }

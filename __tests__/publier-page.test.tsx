@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 // L'action serveur (Supabase) n'est pas lancée ici : on teste l'écran et l'accès réservé aux comptes
-vi.mock("../src/app/annonces/publier/actions", () => ({ publierAnnonce: vi.fn() }));
+vi.mock("../src/app/annonces/publier/actions", () => ({ publierAnnonce: vi.fn(), redigerAvecIA: vi.fn() }));
 const lireCompte = vi.fn();
 vi.mock("../src/lib/compte", () => ({ lireCompte: () => lireCompte() }));
 // Campus du compte (05/11)

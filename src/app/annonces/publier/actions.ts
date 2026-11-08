@@ -1,8 +1,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { iaConfiguree } from "../../../lib/ia/claude";
+import { consommerIA, resteIA } from "../../../lib/ia/limites";
+import { proposerAnnonce } from "../../../lib/ia/redaction";
 import { creerClientServeur } from "../../../lib/supabase/serveur";
-import { MESSAGE_COORDONNEES, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
+import { MESSAGE_COORDONNEES, contientCoordonnees, longueur, masquerCoordonnees, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
+import { MESSAGES_REDACTION, TEXTE_VRAC_MAX, TEXTE_VRAC_MIN, type EtatRedaction } from "../../../lib/redaction";
 
 const MESSAGE_RESEAU = "Connexion impossible pour le moment : vérifie ta connexion, puis réessaie.";
 const MESSAGE_INATTENDU = "Une erreur est survenue. Réessaie dans un instant.";
@@ -78,4 +82,41 @@ export async function modifierAnnonce(_precedent: EtatPublication, donnees: Form
     return { statut: "saisie", valeurs, message: MESSAGE_RESEAU };
   }
   redirect(`/annonces/${id}?modifiee=1`);
+}
+
+// D4-D5 : l'IA de rédaction. 2 ou 3 phrases en vrac → une proposition (type, catégorie, titre, description) qui
+// pré-remplit le formulaire ; rien n'est publié sans le clic sur « Publier ». Ordre : texte vérifié, coordonnées
+// retirées AVANT l'envoi (jamais de coordonnées vers l'IA), compte connecté, limite du jour (base), puis l'IA.
+export async function redigerAvecIA(brut: unknown): Promise<EtatRedaction> {
+  const texte = (typeof brut === "string" ? brut : "")
+    .normalize("NFC")
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+    .trim();
+  const n = longueur(texte);
+  if (n < TEXTE_VRAC_MIN) return { ok: false, message: MESSAGES_REDACTION.court };
+  if (n > TEXTE_VRAC_MAX) return { ok: false, message: MESSAGES_REDACTION.long };
+  if (!iaConfiguree()) return { ok: false, message: MESSAGES_REDACTION.indisponible };
+
+  const sansCoordonnees = masquerCoordonnees(texte);
+  // Dernière sécurité : un texte où une coordonnée resterait visible ne part pas
+  if (contientCoordonnees(sansCoordonnees)) return { ok: false, message: MESSAGE_COORDONNEES };
+
+  try {
+    const supabase = await creerClientServeur();
+    const { data: session, error: erreurSession } = await supabase.auth.getClaims();
+    if (erreurSession && (erreurSession.name === "AuthRetryableFetchError" || erreurSession.status === 0)) return { ok: false, message: MESSAGES_REDACTION.reseau };
+    if (!session?.claims?.sub) return { ok: false, message: MESSAGES_REDACTION.connexion };
+
+    const accord = await consommerIA(supabase, "redaction");
+    if (accord === "erreur") return { ok: false, message: MESSAGES_REDACTION.reseau };
+    if (accord === "limite") return { ok: false, message: MESSAGES_REDACTION.limite, reste: 0 };
+
+    const proposition = await proposerAnnonce(sansCoordonnees);
+    const reste = await resteIA(supabase, "redaction");
+    if (!proposition.ok) return { ok: false, message: proposition.erreur === "delai" ? MESSAGES_REDACTION.delai : MESSAGES_REDACTION.panne, reste };
+    return { ok: true, valeurs: proposition.valeurs, incomplet: proposition.incomplet, reste };
+  } catch {
+    return { ok: false, message: MESSAGES_REDACTION.reseau };
+  }
 }

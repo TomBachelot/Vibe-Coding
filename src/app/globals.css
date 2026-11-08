@@ -4517,3 +4517,614 @@
     }
   }
 }
+
+/* === Lot D (08/11) : compétences, IA =================================================================== */
+@layer components {
+  .grille-competences {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 64rem) {
+    .grille-competences {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      align-items: start;
+    }
+
+    .grille-competences .carte-large {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .carte-bienvenue {
+    background: color-mix(in srgb, var(--color-feuille-accent) 16%, var(--color-feuille-champ));
+  }
+
+  /* Ce que propose l'IA est toujours signalé (✨ IA) : l'IA propose, l'étudiant décide */
+  .pastille-ia {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    margin-left: 8px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--color-citron);
+    color: var(--color-encre);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+    vertical-align: middle;
+  }
+
+  .encart-ia {
+    padding: 12px 14px;
+    border: 1px solid color-mix(in srgb, var(--color-feuille-accent) 60%, transparent);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--color-feuille-accent) 12%, transparent);
+    color: var(--color-sur-feuille);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .puces-competences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .puce-competence {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0 6px 0 16px;
+    border: 1.5px solid var(--color-feuille-trait);
+    border-radius: 999px;
+    color: var(--color-sur-feuille);
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    animation: puce-arrivee 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+
+  .puce-competence[data-ia] {
+    border-color: var(--color-feuille-accent);
+    background: color-mix(in srgb, var(--color-feuille-accent) 14%, transparent);
+  }
+
+  .puce-retirer {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    color: var(--color-sur-feuille-doux);
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  @media (hover: hover) {
+    .puce-retirer:hover {
+      background: var(--color-feuille-surface);
+      color: var(--color-sur-feuille);
+    }
+  }
+
+  .ligne-ajout {
+    display: flex;
+    gap: 10px;
+  }
+
+  .ligne-ajout .champ {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .actions-competences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .champ-fichier {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px dashed var(--color-feuille-trait);
+    border-radius: 14px;
+    background: var(--color-feuille-champ);
+    color: var(--color-sur-feuille);
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .champ-fichier::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-feuille-surface);
+    color: var(--color-sur-feuille);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .liste-competences-profil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .liste-competences-profil li {
+    padding: 6px 14px;
+    border: 1px solid var(--color-feuille-trait);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+@keyframes puce-arrivee {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .puce-competence {
+    animation: none;
+  }
+}
+
+/* Publier : « Rédiger avec l'IA » sur la première étape (lot D, 08/11) */
+@layer components {
+  .redaction-ia {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bouton-ia {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1.5px solid var(--color-feuille-accent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-feuille-accent) 12%, transparent);
+    color: var(--color-sur-feuille);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+  }
+
+  .bouton-ia .chevron {
+    transition: transform 200ms ease;
+  }
+
+  .bouton-ia[aria-expanded="true"] .chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (hover: hover) {
+    .bouton-ia:hover {
+      background: color-mix(in srgb, var(--color-feuille-accent) 24%, transparent);
+    }
+  }
+
+  .panneau-ia {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--color-feuille-filet);
+    border-radius: 20px;
+    background: var(--color-feuille-champ);
+    animation: panneau-ouverture 220ms ease both;
+  }
+
+  .panneau-ia[hidden] {
+    display: none;
+  }
+}
+
+@keyframes panneau-ouverture {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panneau-ia,
+  .bouton-ia .chevron {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Pages légales (D6, 08/11) : un texte lisible, des titres nets, des listes aérées */
+@layer components {
+  .page-legale {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 72ch;
+    color: var(--color-sur-feuille);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .page-legale section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .page-legale h2 {
+    font-family: var(--font-titre);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .page-legale ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+
+  .page-legale li::marker {
+    color: var(--color-feuille-accent);
+  }
+
+  .page-legale .lien-feuille {
+    display: inline;
+    min-height: 0;
+  }
+
+  .page-legale-date {
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+  }
+}
+
+/* Accueil complet (/accueil, 08/11) : la page d'accueil du site, à côté de la landing validée */
+@layer components {
+  .accueil-complet {
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+  }
+
+  .accueil-section {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .accueil-entete {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .accueil-titre {
+    font-family: var(--font-titre);
+    font-size: clamp(30px, 4.6vw, 44px);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .accueil-titre-geant {
+    font-family: var(--font-titre);
+    font-size: clamp(40px, 7vw, 76px);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .accueil-intro {
+    flex-basis: 100%;
+    max-width: 62ch;
+    color: var(--color-sur-feuille-doux);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .accueil-bonjour {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* Raccourcis du compte : trois grandes cartes ; la première (Publier) en citron, l'action principale */
+  .raccourcis {
+    display: grid;
+    gap: 14px;
+  }
+
+  @media (min-width: 48rem) {
+    .raccourcis {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .raccourci {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 20px;
+    border: 1px solid var(--color-feuille-filet);
+    border-radius: 24px;
+    background: var(--color-feuille-champ);
+    color: var(--color-sur-feuille);
+    transition:
+      transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1.2),
+      border-color 200ms ease;
+  }
+
+  .raccourci-principal {
+    border-color: var(--color-citron);
+    background: var(--color-citron);
+    color: var(--color-encre);
+  }
+
+  .raccourci[data-a-faire] {
+    border: 1.5px dashed var(--color-feuille-accent);
+  }
+
+  .raccourci-emoji {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .raccourci-titre {
+    margin-top: 6px;
+    font-family: var(--font-titre);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .raccourci-texte {
+    font-size: 15px;
+    line-height: 1.4;
+    opacity: 0.85;
+  }
+
+  @media (hover: hover) {
+    .raccourci:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-feuille-accent);
+    }
+
+    .raccourci-principal:hover {
+      border-color: var(--color-citron);
+    }
+  }
+
+  .grille-univers-accueil {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .grille-univers-accueil > li {
+    display: flex;
+  }
+
+  .grille-univers-accueil .tuile-univers {
+    flex: 1;
+    width: 100%;
+  }
+
+  .grille-univers-accueil > li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 48rem) {
+    .grille-univers-accueil {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grille-univers-accueil > li:last-child {
+      grid-column: auto;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .grille-univers-accueil {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .grille-univers-accueil > li:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  .cartes-accueil {
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 48rem) {
+    .cartes-accueil {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .carte-accueil-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid var(--color-feuille-filet);
+    border-radius: 24px;
+    background: var(--color-feuille-champ);
+  }
+
+  .carte-regle {
+    background: color-mix(in srgb, var(--color-feuille-accent) 10%, var(--color-feuille-champ));
+  }
+
+  .carte-accueil-emoji {
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .carte-accueil-titre {
+    font-family: var(--font-titre);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .carte-accueil-texte {
+    color: var(--color-sur-feuille-doux);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .pastille-bientot {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border: 1px solid var(--color-feuille-trait);
+    border-radius: 999px;
+    color: var(--color-sur-feuille-doux);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Questions fréquentes : des <details> natifs (clavier, lecteurs d'écran, sans JavaScript) */
+  .faq {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--color-feuille-filet);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-feuille-filet);
+  }
+
+  .faq-question {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    padding: 14px 4px;
+    font-size: 18px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    flex: none;
+    color: var(--color-feuille-accent);
+    transition: transform 220ms ease;
+  }
+
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-reponse {
+    max-width: 70ch;
+    padding: 0 4px 18px;
+    color: var(--color-sur-feuille-doux);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .pied-accueil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-feuille-filet);
+  }
+
+  .pied-accueil-signature {
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+  }
+
+  .pied-accueil-liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+
+  .pied-accueil-liens .lien-feuille {
+    font-size: 15px;
+  }
+}
+
+/* Les sections apparaissent en montant quand on les fait défiler (navigateurs qui savent le faire, et seulement si
+   le mouvement n'est pas réduit) ; sinon elles sont simplement là */
+@keyframes revele-entree {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .revele {
+      animation: revele-entree linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raccourci,
+  .faq-plus {
+    transition: none;
+  }
+}

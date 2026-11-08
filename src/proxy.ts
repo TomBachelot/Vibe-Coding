@@ -25,7 +25,16 @@ export async function proxy(requete: NextRequest) {
         },
       },
     });
-    await supabase.auth.getClaims();
+    const { data } = await supabase.auth.getClaims();
+    // Accueil complet (08/11) : la landing « / » est celle des visiteurs ; un compte connecté (session vérifiée)
+    // arrive sur /accueil. Les cookies renouvelés et l'interdiction de mise en cache suivent la redirection.
+    if (requete.nextUrl.pathname === "/" && typeof data?.claims?.sub === "string") {
+      const redirection = NextResponse.redirect(new URL("/accueil", requete.url));
+      reponse.cookies.getAll().forEach((cookie) => redirection.cookies.set(cookie));
+      const cache = reponse.headers.get("cache-control");
+      if (cache) redirection.headers.set("cache-control", cache);
+      return redirection;
+    }
   } catch {
     return NextResponse.next();
   }

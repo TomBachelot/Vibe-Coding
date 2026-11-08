@@ -54,21 +54,6 @@ function contraste(a: string | Rvb, b: string | Rvb): number {
   return (l1 + 0.05) / (l2 + 0.05);
 }
 
-// Pire éclat d'un dégradé de reflets : son opacité la plus forte, avec sa teinte la plus claire
-function eclatMaximal(degrade: string): { teinte: Rvb; opacite: number } {
-  const points = [...degrade.matchAll(/rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/g)].map((m) => ({
-    teinte: [Number(m[1]), Number(m[2]), Number(m[3])] as Rvb,
-    opacite: Number(m[4]),
-  }));
-  if (points.length === 0) throw new Error(`Dégradé illisible : ${degrade}`);
-  const opacite = Math.max(...points.map((p) => p.opacite));
-  const teinte = points.map((p) => p.teinte).reduce((max, t) => (luminance(t) > luminance(max) ? t : max));
-  return { teinte, opacite };
-}
-
-const poser = (fond: Rvb, { teinte, opacite }: { teinte: Rvb; opacite: number }): Rvb =>
-  fond.map((v, i) => v * (1 - opacite) + teinte[i] * opacite) as Rvb;
-
 const CARTES = ["carte-1", "carte-2", "carte-3", "carte-4", "carte-5"];
 
 describe("thème clair (src/app/globals.css)", () => {

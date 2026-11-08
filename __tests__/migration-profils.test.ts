@@ -83,9 +83,11 @@ describe("migration des profils (base de données)", () => {
     expect((await base.query("select count(*)::int as n from public.profils")).rows).toEqual([{ n: 0 }]);
   });
 
+  // Lot D (ton accord du 08/11) : le profil public de la fiche, c'est le prénom et les compétences. La base
+  // refuse toute coordonnée dans les compétences (migration-competences-ia.test.ts). Aucune autre colonne.
   test("le profil public ne contient aucune coordonnée (ni email ni téléphone)", async () => {
     const { rows } = await base.query<{ column_name: string }>("select column_name from information_schema.columns where table_schema = 'public' and table_name = 'profils'");
-    expect(rows.map((r) => r.column_name).sort()).toEqual(["cree_le", "id", "prenom"]);
+    expect(rows.map((r) => r.column_name).sort()).toEqual(["competences", "cree_le", "id", "prenom"]);
   });
 });
 

@@ -6,8 +6,10 @@ import CarteUnivers from "../../../components/CarteUnivers";
 import IconeCategorie from "../../../components/IconeCategorie";
 import Objets3D from "../../../components/Objets3D";
 import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
-import { CATEGORIES, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, type Categorie } from "../../../lib/annonces";
+import { CATEGORIES, DESCRIPTIONS_UNIVERS, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, type Categorie } from "../../../lib/annonces";
 import { annonceLimite, longueur, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
+import type { EtatRedaction } from "../../../lib/redaction";
+import RedactionIA from "./RedactionIA";
 
 type Action = (etat: EtatPublication, donnees: FormData) => Promise<EtatPublication>;
 type Etape = 1 | 2 | 3 | 4;
@@ -23,26 +25,22 @@ const TYPES: Record<string, { emoji: string; texte: string }> = {
   propose: { emoji: "🙌", texte: "Un talent ou un coup de main que tu offres." },
   cherche: { emoji: "🔎", texte: "Un service, une coloc, un covoit’ : ce dont tu as besoin." },
 };
-const UNIVERS: Record<Categorie, string> = {
-  photo: "Shootings, soirées, portraits",
-  video: "Montage, tournage, réels",
-  dev: "Sites, applis, code",
-  "community-management": "Réseaux, posts, stories",
-  "logement-coloc": "Chambre, coloc, sous-location",
-  covoiturage: "Trajets partagés",
-  autre: "Tout le reste",
-};
+const UNIVERS = DESCRIPTIONS_UNIVERS;
 const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 // Publier une annonce en 4 étapes plein écran (B2, refonte du 02/11) : type, univers, texte avec la carte qui
 // se remplit, puis l'aperçu et « Publier ». Les mêmes règles qu'avant (validerAnnonce), revérifiées sur le
 // serveur et dans la base ; une erreur du serveur ramène à l'étape concernée.
-export default function ParcoursPublier({ action, prenom = "Toi", campus }: { action: Action; prenom?: string; campus?: string }) {
+type IA = { rediger: (texte: string) => Promise<EtatRedaction>; disponible: boolean; reste: number | null };
+
+export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: { action: Action; prenom?: string; campus?: string; ia?: IA }) {
   const [saisie, setSaisie] = useState<ChampsAnnonce>({ type: "", categorie: "", titre: "", description: "" });
   const [etape, setEtape] = useState<Etape>(1);
   const [sens, setSens] = useState<"avant" | "arriere">("avant");
   const [quittes, setQuittes] = useState<Set<"titre" | "description">>(new Set());
   const [modifies, setModifies] = useState<Set<keyof ChampsAnnonce>>(new Set());
+  // Lot D : l'annonce a été pré-remplie par l'IA (l'encart le rappelle jusqu'à la publication)
+  const [parIA, setParIA] = useState(false);
   const [etat, envoyer, enCours] = useActionState<EtatPublication, FormData>(
     async (precedent, donnees) => {
       let r: EtatPublication;
@@ -99,6 +97,16 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus }: { ac
     setQuittes(new Set(["titre", "description"]));
     if (!verifie.erreurs.titre && !verifie.erreurs.description) aller(4);
   };
+  // IA de rédaction : la proposition remplit le parcours, puis on va à l'aperçu (ou à l'étape d'un champ resté vide)
+  const recevoirProposition = (valeurs: ChampsAnnonce, incomplet: boolean) => {
+    setSaisie(valeurs);
+    setModifies(new Set(["type", "categorie", "titre", "description"]));
+    setQuittes(new Set(["titre", "description"]));
+    setParIA(true);
+    setSens("avant");
+    setEtape(!incomplet ? 4 : !valeurs.type ? 1 : !valeurs.categorie ? 2 : 3);
+  };
+  const garderTexte = (texte: string) => changer("description", texte.trim());
   const categorie = CATEGORIES.find((c) => c.id === saisie.categorie);
   const heros = (taille: number) => (
     <Objets3D objets={[{ nom: categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece", x: 0, y: 0, taille }]} className="parcours-objet">
@@ -167,6 +175,14 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus }: { ac
             {serveur("categorie")}
           </p>
         ) : null}
+
+        {parIA ? (
+          <p role="status" className="encart-ia">
+            ✨ L’IA a pré-rempli ton annonce : relis-la et corrige ce qui ne va pas avant de publier.
+          </p>
+        ) : null}
+
+        {etape === 1 && ia ? <RedactionIA rediger={ia.rediger} iaDisponible={ia.disponible} reste={ia.reste} onProposition={recevoirProposition} onSansIA={garderTexte} /> : null}
 
         {etape === 1 ? (
           <div className="choix-types">

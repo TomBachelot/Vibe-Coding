@@ -4,6 +4,8 @@ import CadreAppli from "../../../components/CadreAppli";
 import AccesPublier from "./AccesPublier";
 
 export const metadata: Metadata = { title: "Publier une annonce" };
+// L'IA de rédaction peut prendre jusqu'à 20 s : la fonction du serveur a un peu plus
+export const maxDuration = 30;
 
 // Publier une annonce (B2, en étapes plein écran depuis le 02/11) : le cadre de l'appli sans bandeau de titre,
 // puis le parcours, dont chaque étape porte son propre grand titre. Réservé aux comptes : le compte est lu au

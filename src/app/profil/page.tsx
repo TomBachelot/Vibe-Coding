@@ -75,6 +75,30 @@ async function Profil({ searchParams }: Props) {
         </Link>
       </section>
 
+      <section aria-labelledby="titre-competences" className="carte-profil apparition apparition-2">
+        <h2 id="titre-competences" className="titre-section-feuille">
+          Mes compétences
+        </h2>
+        {recherche.competences === "ok" ? (
+          <p role="status" className="message-ok">
+            Compétences enregistrées.
+          </p>
+        ) : null}
+        {profil.competences.length ? (
+          <ul className="liste-competences-profil" aria-label="Mes compétences">
+            {profil.competences.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sur-feuille-doux">Aucune pour l’instant : ajoute ce que tu sais faire, depuis ton CV ou à la main.</p>
+        )}
+        <p className="text-sur-feuille-doux">Visibles sur ton profil public, avec ton prénom : jamais tes coordonnées.</p>
+        <Link href="/profil/competences" className="btn btn-contour-feuille self-start">
+          {profil.competences.length ? "Modifier mes compétences" : "Ajouter mes compétences"}
+        </Link>
+      </section>
+
       <section aria-labelledby="titre-coordonnees" className="carte-profil apparition apparition-2">
         <h2 id="titre-coordonnees" className="titre-section-feuille">
           Mes coordonnées

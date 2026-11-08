@@ -65,11 +65,13 @@ describe("page « Activer mon compte »", () => {
     await act(async () => terminer({ statut: "active" }));
   });
 
-  test("compte activé : titre annoncé (le curseur y va) et retour à l'accueil", async () => {
+  // Lot D (ton choix du 08/11) : l'activation mène à l'étape facultative « Tes compétences », ou à l'accueil
+  test("compte activé : titre annoncé (le curseur y va), puis « Ajouter mes compétences » ou « Passer »", async () => {
     await activer(async () => ({ statut: "active" }));
     const titre = screen.getByRole("heading", { level: 1, name: "Ton compte est activé" });
     expect(document.activeElement).toBe(titre);
-    expect(screen.getByRole("link", { name: "Retour à l’accueil" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("link", { name: "Ajouter mes compétences" }).getAttribute("href")).toBe("/profil/competences?bienvenue=1");
+    expect(screen.getByRole("link", { name: "Passer" }).getAttribute("href")).toBe("/accueil");
   });
 
   test("lien expiré ou déjà utilisé : explication et formulaire pour recevoir un nouvel email", async () => {

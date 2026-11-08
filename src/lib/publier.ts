@@ -27,6 +27,21 @@ export function contientCoordonnees(texte: string): boolean {
   return MOTIFS_COORDONNEES.some((motif) => motif.test(texte));
 }
 
+// Lot D : le texte envoyé à l'IA de rédaction ne contient jamais de coordonnées. Chacune est remplacée par
+// « [coordonnée retirée] » avant l'envoi (email ou @pseudo, lien, site, numéro, avec un éventuel +33).
+export const COORDONNEE_RETIREE = "[coordonnée retirée]";
+const MOTIFS_A_MASQUER = [
+  /(?:https?|ftp):\/\/\S+|www\.\S+/giu,
+  /[\p{L}\p{N}._%+-]*@[\p{L}\p{N}._-]*[\p{L}\p{N}_]/gu,
+  /[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.(?:com|fr|net|org|io|ee|ly|gg|tv|eu|info|xyz)(?![\p{L}\p{N}_])(?:\/\S*)?/giu,
+  /[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,6}\/\S*/gu,
+  /\+?[0-9](?:[ .()-]{0,2}[0-9]){8,}/g,
+];
+
+export function masquerCoordonnees(texte: string): string {
+  return MOTIFS_A_MASQUER.reduce((resultat, motif) => resultat.replace(motif, COORDONNEE_RETIREE), texte);
+}
+
 const texte = (v: unknown) => (typeof v === "string" ? v : "");
 const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 

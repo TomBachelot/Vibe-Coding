@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter_Tight } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SCRIPT_THEME } from "../lib/theme";
 import "./globals.css";
 import EncreBoutons from "../components/EncreBoutons";
@@ -36,6 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <EncreBoutons />
         <FermetureMenus />
+        {/* D8 : statistiques de visite sans cookie (Vercel Web Analytics, page Confidentialité) */}
+        <Analytics />
       </body>
     </html>
   );
