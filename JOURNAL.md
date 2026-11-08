@@ -617,4 +617,5 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   
   Un visiteur choisit d'abord son campus. Les sections apparaissent en montant au défilement (rien ne bouge si le mouvement est réduit).
 - **Navigation :** un compte connecté qui ouvre « / » arrive sur `/accueil` (ton choix). La redirection suit la session vérifiée par Supabase, jamais la seule présence d'un cookie. Les visiteurs gardent la landing.
+- **Lien vers l'accueil complet (validé sur captures avant/après, jour et nuit) :** « Découvrir » à côté de « Comment ça marche » sur la landing (ordinateur), et « Accueil » en tête du menu du téléphone, sur toutes les pages.
 - **Vérifié :** 1 058 tests (base, règles, IA simulée, écrans), lint, types et build. Captures sur ordinateur et téléphone, jour et nuit : aucune page ne déborde à 375 px.
