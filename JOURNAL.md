@@ -575,3 +575,46 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Corrigé avant mise en ligne :** le bouton « Publier une annonce » passait par-dessus le menu ouvert.
 - **Vérifié :** 957 tests, lint et build ; captures avant/après envoyées et validées.
 
+
+### 39. Tes compétences, depuis ton CV ou à la main (D1, D2, D3)
+- **Quoi :**
+  - **Après l'activation :** « Ton compte est activé » propose « Ajouter mes compétences » ou « Passer » (ton choix du 08/11). L'écran « Tes compétences » s'ouvre aussi depuis Mon profil et l'accueil.
+  - **Depuis le CV :** un PDF de 4 Mo au plus, lu par l'IA (Haiku). Les compétences proposées arrivent marquées ✨ ; tu les relis, retires ou complètes, puis tu cliques sur « Valider ». Rien n'est enregistré avant.
+  - **À la main :** tu ajoutes une compétence au clavier (Entrée), 10 au plus, de 40 caractères au plus.
+- **Pourquoi :** c'est l'IA imposée par la fiche. L'IA propose, l'étudiant décide.
+- **Sécurité :**
+  - les compétences rejoignent le profil public, et chacun ne modifie que les siennes (une règle de la base sur cette seule colonne, le prénom reste bloqué) ;
+  - la base refuse toute coordonnée, tout code et tout doublon ;
+  - le PDF n'est jamais enregistré, et un faux PDF (une image renommée) est refusé ;
+  - la base compte les analyses : 5 par jour, puis un message, et l'IA n'est pas appelée ;
+  - si l'IA est en panne ou dépasse 20 secondes, un message clair s'affiche et la saisie à la main reste possible ;
+  - sans clé, l'écran explique que l'IA arrive bientôt.
+- **Le test de sécurité modifié avec ton accord :** il liste les colonnes du profil public et accepte désormais « compétences ». Il est renforcé par 20 nouveaux tests de la base avec Sam, Léa et Intrus.
+
+### 40. L'IA de rédaction (D4, D5)
+- **Quoi :** sur la 1re étape de « Publier », le bouton « Rédiger avec l'IA ». Tu écris 2 ou 3 phrases en vrac, et l'IA pré-remplit le type, l'univers, le titre et la description. Tu arrives sur l'aperçu pour relire et corriger avant « Publier ». Les 4 étapes ne changent pas.
+- **Sécurité :**
+  - les numéros, emails, liens et @pseudos sont retirés du texte *avant* l'envoi à l'IA, puis de sa réponse ;
+  - la proposition est revérifiée avec les règles du formulaire, et un champ hors des règles reste vide, à remplir ;
+  - 20 rédactions par jour, comptées par la base ;
+  - en cas de panne, ton texte peut devenir la description.
+- **Les 3 phrases de test :** elles sont prouvées par des tests avec une IA simulée. L'essai réel se fera quand la clé sera dans Vercel.
+
+### 41. Pages légales, Supabase gardé actif, statistiques sans cookie (D6, D7, D8)
+- **Mentions légales :**
+  - éditeur : projet étudiant non professionnel, sans nom publié (ton choix, permis par la LCEN : l'hébergeur connaît ton identité) ;
+  - hébergeur : Vercel, avec son adresse ;
+  - prestataires.
+- **Confidentialité :** les données gardées et qui les voit, leur durée (jusqu'à la suppression du compte), le CV envoyé à Anthropic puis effacé, la base hébergée à Paris, les statistiques sans cookie, le seul cookie de session et tes droits (CNIL).
+- **Supabase gardé actif :** Vercel appelle chaque jour `/api/garder-actif`. L'appel fait une seule lecture publique, avec la clé publique, et n'écrit rien.
+- **Statistiques :** Vercel Web Analytics, sans cookie (un identifiant valable une journée). Il faut encore l'activer dans le tableau de bord de Vercel.
+
+### 42. L'accueil complet
+- **Quoi :** une vraie page d'accueil de site, à `/accueil`, en plus de la landing validée. Elle contient :
+  - le bonjour avec ton prénom et tes raccourcis (Publier, Mes demandes, Mes compétences) ;
+  - les 6 dernières annonces de ton campus ;
+  - « Comment ça marche », les 7 univers, les IA, les 3 règles d'or, les 6 campus, une FAQ et un pied de page complet.
+  
+  Un visiteur choisit d'abord son campus. Les sections apparaissent en montant au défilement (rien ne bouge si le mouvement est réduit).
+- **Navigation :** un compte connecté qui ouvre « / » arrive sur `/accueil` (ton choix). La redirection suit la session vérifiée par Supabase, jamais la seule présence d'un cookie. Les visiteurs gardent la landing.
+- **Vérifié :** 1 058 tests (base, règles, IA simulée, écrans), lint, types et build. Captures sur ordinateur et téléphone, jour et nuit : aucune page ne déborde à 375 px.

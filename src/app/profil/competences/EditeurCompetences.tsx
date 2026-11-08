@@ -39,6 +39,7 @@ export default function EditeurCompetences({ initiales, iaDisponible, reste, bie
   const [saisie, setSaisie] = useState("");
   const [erreurSaisie, setErreurSaisie] = useState<string>();
   const [erreurFichier, setErreurFichier] = useState<string>();
+  const [nomFichier, setNomFichier] = useState<string>();
   const [annonceListe, setAnnonceListe] = useState("");
   const champ = useRef<HTMLInputElement>(null);
   const encartIA = useRef<HTMLParagraphElement>(null);
@@ -132,16 +133,28 @@ export default function EditeurCompetences({ initiales, iaDisponible, reste, bie
               <label htmlFor={`${id}-cv`} className="libelle">
                 Ton CV (PDF, 4 Mo au plus)
               </label>
-              <input
-                id={`${id}-cv`}
-                name="cv"
-                type="file"
-                accept="application/pdf,.pdf"
-                onChange={(e) => setErreurFichier(e.target.files?.[0] ? erreurFichierCv(e.target.files[0]) : undefined)}
-                aria-invalid={Boolean(erreurFichier)}
-                aria-describedby={`${id}-cv-aide${erreurFichier ? ` ${id}-cv-erreur` : ""}`}
-                className="champ-fichier"
-              />
+              {/* Le champ du navigateur, invisible, couvre la zone : un clic ou Entrée l'ouvre. Le texte, lui, reste
+                  en français quel que soit le navigateur (« Choose File » sinon). */}
+              <div className="zone-fichier" data-choisi={nomFichier ? true : undefined}>
+                <input
+                  id={`${id}-cv`}
+                  name="cv"
+                  type="file"
+                  accept="application/pdf,.pdf"
+                  onChange={(e) => {
+                    const fichier = e.target.files?.[0];
+                    setNomFichier(fichier?.name);
+                    setErreurFichier(fichier ? erreurFichierCv(fichier) : undefined);
+                  }}
+                  aria-invalid={Boolean(erreurFichier)}
+                  aria-describedby={`${id}-cv-aide${erreurFichier ? ` ${id}-cv-erreur` : ""}`}
+                  className="fichier-natif"
+                />
+                <span aria-hidden="true" className="zone-fichier-texte">
+                  <span className="zone-fichier-icone">📄</span>
+                  <span className="min-w-0 truncate">{nomFichier ?? "Choisir mon CV"}</span>
+                </span>
+              </div>
               {erreurFichier ? (
                 <p id={`${id}-cv-erreur`} className="erreur-champ">
                   {erreurFichier}

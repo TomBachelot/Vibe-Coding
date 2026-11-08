@@ -24,6 +24,12 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
   - **Liste des campus :** les 6 campus de l'ESP (Paris, Lyon, Bordeaux, Toulouse, Nantes, Lille), d'après les communiqués du groupe. Le site de Berlin, en partenariat avec une autre école, est écarté.
   - **Écartés :** le campus en simple filtre, toutes les annonces mélangées pour un visiteur, et Paris mis d'office aux anciens comptes.
 - **Fonctions en plus :** signalement et modération, notifications dans l'appli, photos d'annonce, avis, clore une annonce, suppression de compte.
+- **Deux accueils (08/11, ton choix).**
+  - **« / » :** la landing validée, pour les visiteurs.
+  - **`/accueil` :** la page d'accueil complète du site. Un compte connecté y arrive directement (redirection dans `src/proxy.ts`, sur session vérifiée).
+- **L'étape « Tes compétences » suit l'activation (ton choix).** Elle est facultative (« Passer ») et reste accessible depuis le profil et l'accueil.
+- **Mentions légales sans nom (ton choix).** Pour un site non professionnel, la LCEN permet de rester anonyme, si l'hébergeur connaît l'identité de l'éditeur.
+- **Supabase gardé actif par Vercel Cron.** Un appel par jour vers `/api/garder-actif`, avec une lecture publique seulement. Si `CRON_SECRET` est défini dans Vercel, la route l'exige.
 
 ## IA
 - **IA 1, profil depuis le CV (imposée).** Le PDF est lu puis jeté, et seules les compétences validées sont gardées (minimisation).
@@ -42,6 +48,12 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
   - solution sans IA en cas d'échec ;
   - limites quotidiennes par compte, pour maîtriser le coût et les abus.
 - **Fournisseur : API Anthropic.** Elle lit les PDF directement, donc pas de bibliothèque d'extraction à ajouter.
+- **Lot D (08/11) : Haiku 5.5, par le SDK officiel d'Anthropic, côté serveur seulement (ton accord).**
+  - **Réponse :** imposée en JSON par l'API (`output_config.format`), puis revérifiée par le serveur avec les mêmes règles que les formulaires.
+  - **Délai :** 20 secondes au plus, sans nouvel essai automatique.
+  - **Sans clé `ANTHROPIC_API_KEY` :** l'IA est « pas encore disponible ». Rien n'est appelé ni compté.
+- **Coordonnées retirées avant l'envoi.** Le texte de la rédaction part sans numéro, email, lien ni @pseudo (`masquerCoordonnees`). Pour le CV, qu'on ne peut pas nettoyer avant, c'est la réponse qui est filtrée, et rien n'est gardé sans « Valider ».
+- **Limites comptées par la base, au départ de l'appel.** Un essai compte même si l'IA échoue. Sinon, un appel direct pourrait remettre le compteur à zéro. La table `usages_ia` n'est écrite que par la fonction `consommer_ia`.
 
 ## Sécurité et données
 - **Domaine de l'école vérifié par la base, pas seulement à l'écran.** Un déclencheur sur `auth.users` refuse toute création de compte, ou tout changement d'adresse, hors `@mail-esd.com`, quel que soit le chemin. Il est actif dès sa migration, sans réglage à activer. La comparaison porte sur le domaine exact, en minuscules : ni sous-domaine, ni adresse piège comme `…@mail-esd.com.pirate.fr` (liste blanche, OWASP *Input Validation*). La règle est écrite une seule fois, dans une fonction que le crochet « Before User Created » de Supabase pourra aussi utiliser ; un test vérifie que le formulaire emploie le même domaine. Écarté : le crochet seul, qui demande un réglage à la main dans Supabase et disparaît si on le désactive.
@@ -85,6 +97,9 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
   - **Colonne protégée :** l'API n'a aucun droit sur le campus d'une annonce, et un déclencheur le suit quand l'auteur change de campus.
   - **Règles de lecture :** les deux règles de lecture deviennent « annonces ouvertes, sans compte » (visiteur) et « annonces ouvertes de mon campus, et les miennes » (compte), sans règle de plus.
   - **Limite assumée :** un étudiant qui se déconnecte voit les autres campus, puisque la liste est une vitrine (critère du cours). Le campus sert à trier, pas à cacher ; les coordonnées et les demandes restent protégées comme avant.
+- **Compétences dans le profil public (08/11, ton accord après alerte).**
+  - **Règles :** une colonne `competences`, modifiable par son seul propriétaire. Le droit d'écrire porte sur cette colonne seule, le prénom reste bloqué. La base refuse les coordonnées, le code, les doublons et plus de 10 compétences.
+  - **Test de sécurité :** celui qui liste les colonnes du profil public accepte désormais « compétences ». Il est renforcé par les tests de `migration-competences-ia.test.ts`.
 
 ## Design
 - **Direction inspirée de Crush : verre dépoli, mot TROKÉO géant, objets 3D liés à l'appli** (pièce de troc + un objet par catégorie). Le contenu reste posé sur une feuille pour la lisibilité : blanche en thème clair, vert nuit en thème sombre (A4). Détail : `design/CHARTE.md`.
