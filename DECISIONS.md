@@ -180,12 +180,12 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Une seule famille de survol pour les liens texte (12/11, ton choix).** Celle de « Mentions légales » : jaune la nuit, rouge foncé ESP le jour (#94000E, lisible à 4,5:1 sur blanc), sans surlignage. Elle s'applique à l'en-tête, aux liens du texte (qui restent soulignés) et aux pieds de page. La page active de l'en-tête garde un trait fixe.
 - **Toute la largeur de l'écran (12/11, ton choix « Partout »).** Les pages de l'appli n'ont plus de largeur maximale : une marge de 20 px sur téléphone, de 24 à 64 px sur ordinateur. Seuls les textes courants gardent une longueur de ligne lisible (60 à 75 caractères), en colonnes quand il y a la place (pages légales). Source : les recommandations de longueur de ligne (WCAG 1.4.8, 80 caractères au plus).
 - **Cartes en verre façon Apple (12/11, ton choix).** Plus aucun motif tracé sur les cartes. Un seul verre pour toutes les cartes de couleur : un reflet blanc en haut, un halo de leur couleur, un liseré clair à 22 %, et une ombre de leur couleur. Les cartes d'information (étapes, protections) sont en verre neutre. Défini une seule fois dans la charte (`globals.css`).
-- **Accueil complet en vidéo (12/11, ton choix « Vidéo libre de droits »).**
-  - **Vidéos :** deux vidéos de Mixkit. Leur licence gratuite permet l'usage commercial, sans crédit obligatoire. Elles sont réencodées sans son, en 720p, sous 1,4 Mo, et servies par le site lui-même.
-  - **Lecture :** les vidéos sont muettes, sans lecture automatique au chargement, lues seulement à l'écran, avec un bouton pause (WCAG 2.2.2). Si le mouvement est réduit, l'image fixe reste.
-  - **Photo :** ta photo de l'ESP Paris sert d'image d'attente et de fond à la grande phrase, avec le crédit « e.linel » affiché.
-  - **Lisibilité :** un voile noir sous le texte. Le bandeau reste sombre dans les deux thèmes, comme une salle de projection.
+- **Accueil « Épure » (12/11, ton choix, remplace la version vidéo du même jour).**
+  - **Principe :** une seule idée par écran, centrée, avec beaucoup de vide, comme une page produit Apple. Les titres sont moyens (78 px au plus) et seules les annonces sont des cartes.
+  - **Vidéo :** une seule, de Mixkit (licence gratuite, usage commercial, sans crédit obligatoire), ralentie à 0,8, dans un cadre arrondi. Muette, sans lecture automatique au chargement, lue seulement à l'écran, avec un bouton pause (WCAG 2.2.2). Ta photo de l'ESP Paris sert d'image d'attente et suit la grande phrase, avec le crédit « e.linel ».
+  - **Mouvement :** des fondus doux seulement (fondu et glissement de 24 px, un élément après l'autre). Rien si le mouvement est réduit.
   - **Chiffres :** vivants à partir de 20 seulement. En dessous, 6 campus, 7 univers et 3 étapes.
+- **Annonces en deux volets (12/11, ton choix).** Sur ordinateur (64 rem et plus), la liste compacte à gauche et l'aperçu à droite, sans changer de page ; sur téléphone, chaque ligne ouvre la fiche. Les lignes restent de vrais liens : Ctrl-clic, Cmd-clic et clic du milieu ouvrent la fiche, et sans JavaScript tout marche. L'aperçu n'affiche que des données publiques (prénom, texte, date). « Demander le contact » mène à la fiche (`#contact`), où la base et la page décident de ce que chacun peut faire.
 
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.

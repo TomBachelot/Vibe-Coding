@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Annonces" };
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 // Liste des annonces (B3, B4), visible sans compte : le cadre s'affiche tout de suite, les annonces sont lues au
-// moment de la visite (squelette de cartes en attendant).
+// moment de la visite (squelette des lignes en attendant). Épurée le 12/11 : sans objets 3D dans le bandeau.
 export default function Page({ searchParams }: Props) {
   return (
     <CadreAppli
@@ -24,12 +24,6 @@ export default function Page({ searchParams }: Props) {
           </svg>
         </Link>
       }
-      decor={[
-        { nom: "appareilPhoto", x: 0.3, y: 0.18, taille: 0.28, angle: 0.3 },
-        { nom: "ordinateur", x: 0.1, y: -0.34, taille: 0.2, angle: 0.5 },
-        { nom: "cle", x: 0.6, y: 0.3, taille: 0.14 },
-        { nom: "voiture", x: 0.93, y: 0.12, taille: 0.2, angle: -0.4 },
-      ]}
     >
       <Suspense
         fallback={
@@ -37,9 +31,9 @@ export default function Page({ searchParams }: Props) {
             <p role="status" className="text-[15px] text-sur-feuille-doux">
               Chargement des annonces…
             </p>
-            <ul className="grille-annonces" aria-hidden="true">
+            <ul className="volet-liste volet-squelette" aria-hidden="true">
               {Array.from({ length: 6 }, (_, i) => (
-                <li key={i} className="carte-liste squelette-carte" />
+                <li key={i} className="squelette-carte squelette-ligne" />
               ))}
             </ul>
           </div>

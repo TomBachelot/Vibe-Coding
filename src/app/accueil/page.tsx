@@ -3,9 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
-import CarteUnivers from "../../components/CarteUnivers";
 import IconeCategorie from "../../components/IconeCategorie";
-import Compteur from "../../components/accueil/Compteur";
 import Mouvements from "../../components/accueil/Mouvements";
 import VideoFond from "../../components/accueil/VideoFond";
 import { ETAPES } from "../../components/etapes";
@@ -16,7 +14,7 @@ import { lireMonCampus } from "../../lib/mon-campus";
 import { lireSession } from "../../lib/session";
 import { creerClientServeur } from "../../lib/supabase/serveur";
 import { ilYa } from "../../lib/temps";
-import { lireAnnonces, type CarteAnnonce } from "../annonces/lire-liste";
+import { lireAnnonces } from "../annonces/lire-liste";
 import photo from "./photo-etudiants-esp-paris.webp";
 
 export const metadata: Metadata = {
@@ -30,9 +28,6 @@ const FLECHE = (
     <path d="m13 6 6 6-6 6" />
   </svg>
 );
-
-// La grande phrase qui s'allume mot à mot au défilement
-const PHRASE = "Ici, ton talent vaut de l’or. Un shooting contre un montage, un site contre des cours d’anglais : tu donnes, tu reçois, entre étudiants de l’ESP.".split(" ");
 
 const IA = [
   {
@@ -103,191 +98,156 @@ const FAQ = [
   },
 ];
 
-// Accueil complet (refait le 12/11, à ta demande : « grand, lisible, spacieux, animé », façon nova et Apple) : la page
-// d'accueil du site, à côté de la landing validée (« / »). Un compte connecté qui ouvre « / » arrive ici
-// (src/proxy.ts). Tout en pleine largeur : une vidéo libre de droits (Mixkit) qui se rétrécit en carte au
-// défilement, ta photo de l'ESP Paris en image d'attente et sous une grande phrase qui s'allume mot à mot, des
-// cartes de verre. Rien ne bouge si l'appareil demande moins de mouvement ; les vidéos ont un bouton pause.
+// Accueil complet, version « Épure » (12/11, ton choix) : la page d'accueil du site, à côté de la landing validée
+// (« / ») ; un compte connecté qui ouvre « / » arrive ici (src/proxy.ts). Tout le contenu est gardé, mais une seule
+// idée par écran, centrée, avec beaucoup de vide : des titres moyens, presque pas de boîtes (seules les annonces
+// sont des cartes), une seule vidéo calme dans un grand cadre arrondi. Chaque bloc apparaît en fondu doux quand il
+// arrive à l'écran ; rien ne bouge si l'appareil demande moins de mouvement, et la vidéo a son bouton pause.
 export default function Page() {
   return (
     <CadreAppli>
       <Mouvements />
-      <div className="accueil-complet">
-        <section aria-labelledby="ac-titre" className="heros-accueil pleine-largeur" data-parallaxe data-defilement="sortie">
-          <div className="heros-media">
-            <VideoFond src="/videos/etudiants-entraide.mp4" poster={photo.src} className="heros-video" etiquette="des étudiants s’entraident autour d’une table" />
-            <div aria-hidden="true" className="heros-voile" />
-          </div>
-          <div className="heros-contenu">
-            <Suspense fallback={<p className="heros-surtitre">L’entraide des étudiants de l’ESP</p>}>
+      <div className="epure">
+        <section aria-labelledby="ac-titre" className="ep-heros">
+          <div className="ep-heros-texte">
+            <Suspense fallback={<p className="ep-surtitre">L’entraide des étudiants de l’ESP</p>}>
               <Surtitre />
             </Suspense>
-            <h1 id="ac-titre" className="heros-titre">
+            <h1 id="ac-titre" className="ep-titre-page">
               Troque tes <em>talents</em> avec ton campus.
             </h1>
-            <p className="heros-texte">
-              Un shooting contre un montage, un site contre des cours d’anglais, une place en coloc ou en covoit’ : propose ce que tu sais faire, trouve ce dont tu as besoin.
-            </p>
-            <Suspense fallback={<div className="heros-actions" />}>
+            <p className="ep-chapo">Un shooting contre un montage, un site contre des cours d’anglais, une place en coloc ou en covoit’ : propose ce que tu sais faire, trouve ce dont tu as besoin.</p>
+            <Suspense fallback={<div className="ep-actions" />}>
               <ActionsHeros />
             </Suspense>
-            <p className="heros-promesse">
+            <p className="ep-promesse">
               <span aria-hidden="true">🔒</span> Tes coordonnées restent cachées jusqu’à ton accord.
             </p>
           </div>
-          <Suspense fallback={null}>
-            <CartesVerre />
-          </Suspense>
+          <div className="ep-cadre ep-cadre-video revele">
+            <VideoFond src="/videos/etudiants-entraide.mp4" poster={photo.src} className="ep-video" etiquette="des étudiants s’entraident autour d’une table" vitesse={0.8} />
+          </div>
         </section>
 
         <Suspense fallback={null}>
           <Raccourcis />
         </Suspense>
 
-        <BandeauUnivers />
-
-        <section aria-labelledby="ac-annonces" className="accueil-section revele">
+        <section aria-labelledby="ac-annonces" className="ep-section revele">
           <Suspense
             fallback={
-              <>
-                <h2 id="ac-annonces" className="accueil-titre">
+              <div className="ep-entete">
+                <h2 id="ac-annonces" className="ep-titre">
                   Les dernières annonces
                 </h2>
-                <p role="status" className="text-sur-feuille-doux">
+                <p role="status" className="ep-intro">
                   Chargement des annonces…
                 </p>
-              </>
+              </div>
             }
           >
             <DernieresAnnonces />
           </Suspense>
         </section>
 
-        <section aria-labelledby="ac-phrase" className="phrase-accueil pleine-largeur" data-defilement="traversee">
-          <div className="phrase-epingle">
-            <Image src={photo} alt="Des étudiantes et étudiants de l’ESP travaillent ensemble autour d’un canapé jaune, au campus de Paris." fill sizes="100vw" placeholder="blur" className="phrase-photo" />
-            <div aria-hidden="true" className="phrase-voile" />
-            <h2 id="ac-phrase" className="phrase-texte" style={{ "--n": PHRASE.length } as React.CSSProperties}>
-              {/* Lue d'un bloc par les lecteurs d'écran ; les mots qui s'allument sont décoratifs */}
-              <span className="sr-only">{PHRASE.join(" ")}</span>
-              <span aria-hidden="true">
-                {PHRASE.map((mot, i) => (
-                  <span key={i} className="phrase-mot" style={{ "--i": i } as React.CSSProperties}>
-                    {mot}{" "}
-                  </span>
-                ))}
-              </span>
-            </h2>
-            <p className="phrase-credit">Photo : e.linel · ESP Paris</p>
-          </div>
+        <section aria-labelledby="ac-phrase" className="ep-section ep-phrase revele">
+          <h2 id="ac-phrase" className="ep-phrase-texte">
+            Ici, ton talent vaut de l’or. Un shooting contre un montage, un site contre des cours d’anglais : tu donnes, tu reçois, entre étudiants de l’ESP.
+          </h2>
+          <figure className="ep-cadre ep-cadre-photo">
+            <Image src={photo} alt="Des étudiantes et étudiants de l’ESP travaillent ensemble autour d’un canapé jaune, au campus de Paris." sizes="(min-width: 80rem) 1200px, 100vw" placeholder="blur" className="ep-photo" />
+            <figcaption className="ep-credit">Photo : e.linel · ESP Paris</figcaption>
+          </figure>
         </section>
 
         <Suspense fallback={null}>
           <Chiffres />
         </Suspense>
 
-        <section aria-labelledby="ac-etapes" className="accueil-section revele">
-          <div className="accueil-entete">
-            <h2 id="ac-etapes" className="accueil-titre">
+        <section aria-labelledby="ac-etapes" className="ep-section revele">
+          <div className="ep-entete">
+            <h2 id="ac-etapes" className="ep-titre">
               Comment ça marche
             </h2>
-            <p className="accueil-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus.</p>
+            <p className="ep-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus.</p>
           </div>
-          <ol className="etapes-accueil">
-            {ETAPES.map((etape) => (
-              <li key={etape.numero} className="etape-accueil" data-incline>
-                <span aria-hidden="true" className="etape-accueil-numero">
+          <ol className="ep-colonnes">
+            {ETAPES.map((etape, i) => (
+              <li key={etape.numero} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
+                <span aria-hidden="true" className="ep-numero">
                   {etape.numero}
                 </span>
-                <h3 className="etape-accueil-titre">{etape.titre}</h3>
-                <p className="etape-accueil-texte">{etape.texte}</p>
+                <h3 className="ep-sous-titre">{etape.titre}</h3>
+                <p className="ep-texte">{etape.texte}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        <section aria-labelledby="ac-univers" className="accueil-section revele">
-          <div className="accueil-entete">
-            <h2 id="ac-univers" className="accueil-titre">
+        <section aria-labelledby="ac-univers" className="ep-section revele">
+          <div className="ep-entete">
+            <h2 id="ac-univers" className="ep-titre">
               Sept univers
             </h2>
-            <p className="accueil-intro">Photo, vidéo, code, réseaux, logement, trajets… Ce que les étudiants s’échangent le plus.</p>
+            <p className="ep-intro">Photo, vidéo, code, réseaux, logement, trajets… Ce que les étudiants s’échangent le plus.</p>
           </div>
-          <ul className="grille-univers-accueil">
+          <ul className="ep-univers">
             {CATEGORIES.map((c, i) => (
-              <li key={c.id} style={{ animationDelay: `${i * 40}ms` }} data-incline>
-                <Link href={`/annonces?categorie=${c.id}`} className="tuile-univers fond-univers" data-univers={c.id}>
-                  <IconeCategorie categorie={c.id} taille={40} className="tuile-icone" />
-                  <span className="tuile-nom">{c.libelle.replace("/", "/​")}</span>
-                  <span className="tuile-texte">{DESCRIPTIONS_UNIVERS[c.id]}</span>
+              <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
+                <Link href={`/annonces?categorie=${c.id}`} className="ep-univers-lien" data-univers={c.id}>
+                  <span aria-hidden="true" className="ep-univers-icone">
+                    <IconeCategorie categorie={c.id} taille={24} />
+                  </span>
+                  <span className="ep-univers-nom">{c.libelle}</span>
+                  <span className="ep-univers-texte">{DESCRIPTIONS_UNIVERS[c.id]}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="ac-ia" className="accueil-section accueil-ia revele">
-          <div className="accueil-ia-texte">
-            <h2 id="ac-ia" className="accueil-titre">
+        <section aria-labelledby="ac-ia" className="ep-section revele">
+          <div className="ep-entete">
+            <h2 id="ac-ia" className="ep-titre">
               L’IA t’aide, tu décides <span className="pastille-ia">✨ IA</span>
             </h2>
-            <p className="accueil-intro">L’IA propose, tu relis : rien n’est enregistré ni envoyé sans ton clic, et elle ne reçoit jamais tes coordonnées.</p>
-            <ul className="liste-ia">
-              {IA.map((carte) => (
-                <li key={carte.titre} className="ligne-ia">
-                  <span aria-hidden="true" className="ligne-ia-emoji">
-                    {carte.emoji}
-                  </span>
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <h3 className="carte-accueil-titre">{carte.titre}</h3>
-                    <p className="carte-accueil-texte">{carte.texte}</p>
-                    {carte.href ? (
-                      <Link href={carte.href} className="lien-feuille self-start">
-                        {carte.lien}
-                      </Link>
-                    ) : (
-                      <span className="pastille-bientot mt-1">Bientôt</span>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <p className="ep-intro">L’IA propose, tu relis : rien n’est enregistré ni envoyé sans ton clic, et elle ne reçoit jamais tes coordonnées.</p>
           </div>
-          {/* Démonstration décorative : un CV d'où sortent des compétences (les vraies se valident à la main) */}
-          <div aria-hidden="true" className="demo-cv">
-            <div className="demo-cv-feuille">
-              <span className="demo-cv-nom" />
-              <span className="demo-cv-ligne" />
-              <span className="demo-cv-ligne demo-cv-courte" />
-              <span className="demo-cv-ligne" />
-              <span className="demo-cv-ligne demo-cv-courte" />
-              <span className="demo-cv-ligne" />
-            </div>
-            <ul className="demo-cv-puces">
-              {["Photo de soirée", "Montage vidéo", "Anglais courant", "Lightroom"].map((p, i) => (
-                <li key={p} style={{ animationDelay: `${i * 0.5}s` }}>
-                  ✨ {p}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="ep-colonnes">
+            {IA.map((carte, i) => (
+              <li key={carte.titre} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
+                <span aria-hidden="true" className="ep-emoji">
+                  {carte.emoji}
+                </span>
+                <h3 className="ep-sous-titre">{carte.titre}</h3>
+                <p className="ep-texte">{carte.texte}</p>
+                {carte.href ? (
+                  <Link href={carte.href} className="lien-feuille">
+                    {carte.lien}
+                  </Link>
+                ) : (
+                  <span className="pastille-bientot">Bientôt</span>
+                )}
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section aria-labelledby="ac-regles" className="accueil-section revele">
-          <div className="accueil-entete">
-            <h2 id="ac-regles" className="accueil-titre">
+        <section aria-labelledby="ac-regles" className="ep-section revele">
+          <div className="ep-entete">
+            <h2 id="ac-regles" className="ep-titre">
               Tes protections
             </h2>
-            <p className="accueil-intro">Trois règles d’or, garanties par la base de données elle-même, pas seulement à l’écran.</p>
+            <p className="ep-intro">Trois règles d’or, garanties par la base de données elle-même, pas seulement à l’écran.</p>
           </div>
-          <ul className="cartes-accueil">
-            {REGLES.map((regle) => (
-              <li key={regle.titre} className="carte-accueil-info carte-regle" data-incline>
-                <span aria-hidden="true" className="carte-accueil-emoji">
+          <ul className="ep-colonnes">
+            {REGLES.map((regle, i) => (
+              <li key={regle.titre} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
+                <span aria-hidden="true" className="ep-emoji">
                   {regle.emoji}
                 </span>
-                <h3 className="carte-accueil-titre">{regle.titre}</h3>
-                <p className="carte-accueil-texte">{regle.texte}</p>
+                <h3 className="ep-sous-titre">{regle.titre}</h3>
+                <p className="ep-texte">{regle.texte}</p>
               </li>
             ))}
           </ul>
@@ -298,14 +258,14 @@ export default function Page() {
           <CampusPourCompte />
         </Suspense>
 
-        <section aria-labelledby="ac-faq" className="accueil-section accueil-faq revele">
-          <div className="accueil-faq-titre">
-            <h2 id="ac-faq" className="accueil-titre">
+        <section aria-labelledby="ac-faq" className="ep-section revele">
+          <div className="ep-entete">
+            <h2 id="ac-faq" className="ep-titre">
               Questions fréquentes
             </h2>
-            <p className="accueil-intro">Tout ce qu’on nous demande, en deux lignes.</p>
+            <p className="ep-intro">Tout ce qu’on nous demande, en deux lignes.</p>
           </div>
-          <div className="faq">
+          <div className="faq ep-faq">
             {FAQ.map((item) => (
               <details key={item.q} className="faq-item">
                 <summary className="faq-question">
@@ -349,13 +309,13 @@ export default function Page() {
   );
 }
 
-// Le haut du bandeau : bonjour et campus pour un compte, la signature pour un visiteur
+// Au-dessus du titre : bonjour et campus pour un compte, la signature pour un visiteur
 async function Surtitre() {
   const session = await lireSession();
-  if (!session) return <p className="heros-surtitre">L’entraide des étudiants de l’ESP</p>;
+  if (!session) return <p className="ep-surtitre">L’entraide des étudiants de l’ESP</p>;
   const campus = await lireMonCampus();
   return (
-    <p className="heros-surtitre">
+    <p className="ep-surtitre">
       Salut {session.prenom} <span aria-hidden="true">👋</span>
       {campus.statut === "ok" ? ` · Campus de ${libelleCampus(campus.campus)}` : ""}
     </p>
@@ -365,7 +325,7 @@ async function Surtitre() {
 async function ActionsHeros() {
   const session = await lireSession();
   return (
-    <div className="heros-actions">
+    <div className="ep-actions">
       {session ? (
         <Link href="/annonces/publier" className="btn btn-citron">
           Publier une annonce
@@ -377,11 +337,11 @@ async function ActionsHeros() {
           {FLECHE}
         </Link>
       )}
-      <Link href="/annonces" className="btn btn-contour">
+      <Link href="/annonces" className="btn btn-contour-feuille">
         Voir les annonces
       </Link>
       {session ? null : (
-        <Link href="/connexion?suite=%2Faccueil" className="btn btn-contour heros-connexion">
+        <Link href="/connexion?suite=%2Faccueil" className="btn btn-contour-feuille">
           Se connecter
         </Link>
       )}
@@ -389,51 +349,7 @@ async function ActionsHeros() {
   );
 }
 
-// Cartes de verre qui flottent sur la photo : de vraies annonces du campus (ou des 6 campus pour un visiteur)
-async function CartesVerre() {
-  const session = await lireSession();
-  const lecture = await lireAnnonces({ type: null, categorie: null });
-  const annonces = lecture.statut === "ok" ? lecture.annonces.slice(0, 2) : [];
-  const [chiffre] = await lireChiffres(Boolean(session));
-  return (
-    <div className="heros-cartes">
-      {annonces.map((a, i) => (
-        <div key={a.id} className={`couche couche-${i + 1}`}>
-          <CarteVerre annonce={a} />
-        </div>
-      ))}
-      {chiffre ? (
-        <div className="couche couche-3" aria-hidden="true">
-          <p className="carte-verre carte-verre-chiffre flotte">
-            <span className="carte-verre-grand">{chiffre.valeur.toLocaleString("fr-FR")}</span>
-            <span>{chiffre.libelle}</span>
-          </p>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-function CarteVerre({ annonce }: { annonce: CarteAnnonce }) {
-  const categorie = (CATEGORIES.find((c) => c.id === annonce.categorie)?.id ?? "autre") as Categorie;
-  const type = TYPES_ANNONCE.find((t) => t.id === annonce.type)?.libelle ?? "";
-  return (
-    <Link href={`/annonces/${annonce.id}`} className="carte-verre flotte">
-      <span className="carte-verre-icone" data-univers={categorie} aria-hidden="true">
-        <IconeCategorie categorie={categorie} taille={22} />
-      </span>
-      <span className="flex min-w-0 flex-col">
-        <span className="carte-verre-type">{type}</span>
-        <span className="carte-verre-titre">{annonce.titre}</span>
-        <span className="carte-verre-qui">
-          {annonce.profils?.prenom ?? "Un élève"} · {ilYa(new Date(annonce.cree_le))}
-        </span>
-      </span>
-    </Link>
-  );
-}
-
-// Juste sous le bandeau, pour un compte : ses raccourcis
+// Juste sous la vidéo, pour un compte : trois raccourcis, en simple texte
 async function Raccourcis() {
   const session = await lireSession();
   if (!session) return null;
@@ -445,58 +361,30 @@ async function Raccourcis() {
   } catch {
     competences = null;
   }
+  const liens = [
+    { href: "/annonces/publier", emoji: "➕", titre: "Publier une annonce", texte: "Ce que tu proposes ou ce que tu cherches" },
+    { href: "/demandes", emoji: "💬", titre: "Mes demandes", texte: "Reçues et envoyées, coordonnées après accord" },
+    {
+      href: "/profil/competences",
+      emoji: "✨",
+      titre: competences ? "Mes compétences" : "Ajoute tes compétences",
+      texte: competences ? `${competences} sur ton profil public` : "Depuis ton CV ou à la main : les autres te trouveront",
+    },
+  ];
   return (
-    <ul className="raccourcis revele" aria-label="Raccourcis">
-      <li data-incline>
-        <Link href="/annonces/publier" className="raccourci raccourci-principal">
-          <span aria-hidden="true" className="raccourci-emoji">
-            ➕
-          </span>
-          <span className="raccourci-titre">Publier une annonce</span>
-          <span className="raccourci-texte">Ce que tu proposes ou ce que tu cherches</span>
-        </Link>
-      </li>
-      <li data-incline>
-        <Link href="/demandes" className="raccourci">
-          <span aria-hidden="true" className="raccourci-emoji">
-            💬
-          </span>
-          <span className="raccourci-titre">Mes demandes</span>
-          <span className="raccourci-texte">Reçues et envoyées, coordonnées après accord</span>
-        </Link>
-      </li>
-      <li data-incline>
-        <Link href="/profil/competences" className="raccourci" data-a-faire={competences === 0 || undefined}>
-          <span aria-hidden="true" className="raccourci-emoji">
-            ✨
-          </span>
-          <span className="raccourci-titre">{competences ? "Mes compétences" : "Ajoute tes compétences"}</span>
-          <span className="raccourci-texte">{competences ? `${competences} sur ton profil public` : "Depuis ton CV ou à la main : les autres te trouveront"}</span>
-        </Link>
-      </li>
-    </ul>
-  );
-}
-
-// Les 7 univers qui défilent en grand, dans les deux sens (décoratif : les liens sont plus bas)
-function BandeauUnivers() {
-  const piste = (inverse: boolean) => (
-    <div className={`defile-piste${inverse ? " defile-inverse" : ""}`}>
-      {[...CATEGORIES, ...CATEGORIES].map((c, i) => (
-        <span key={`${c.id}-${i}`} className={`defile-mot${i >= CATEGORIES.length ? " defile-double" : ""}`}>
-          <span className="defile-pastille fond-univers" data-univers={c.id}>
-            <IconeCategorie categorie={c.id} taille={26} />
-          </span>
-          {c.libelle}
-        </span>
+    <ul className="ep-raccourcis revele" aria-label="Raccourcis">
+      {liens.map((l, i) => (
+        <li key={l.href} style={{ "--rang": i } as React.CSSProperties}>
+          <Link href={l.href} className="ep-raccourci">
+            <span aria-hidden="true" className="ep-raccourci-emoji">
+              {l.emoji}
+            </span>
+            <span className="ep-raccourci-titre">{l.titre}</span>
+            <span className="ep-raccourci-texte">{l.texte}</span>
+          </Link>
+        </li>
       ))}
-    </div>
-  );
-  return (
-    <div aria-hidden="true" className="defile pleine-largeur">
-      {piste(false)}
-      {piste(true)}
-    </div>
+    </ul>
   );
 }
 
@@ -506,18 +394,20 @@ async function DernieresAnnonces() {
   if (!session) {
     return (
       <>
-        <div className="accueil-entete">
-          <h2 id="ac-annonces" className="accueil-titre">
+        <div className="ep-entete">
+          <h2 id="ac-annonces" className="ep-titre">
             Les annonces de ton campus
           </h2>
-          <p className="accueil-intro">Choisis un campus pour voir ce que ses étudiants proposent et cherchent en ce moment.</p>
+          <p className="ep-intro">Choisis un campus pour voir ce que ses étudiants proposent et cherchent en ce moment.</p>
         </div>
-        <ul className="choix-campus" aria-label="Choisir un campus">
+        <ul className="ep-campus" aria-label="Choisir un campus">
           {CAMPUS.map((c, i) => (
-            <li key={c.id} data-incline>
-              <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i} style={{ animationDelay: `${i * 50}ms` }}>
-                <span className="tuile-campus-nom">{c.libelle}</span>
-                <span className="tuile-campus-texte">Voir les annonces</span>
+            <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
+              <Link href={`/annonces?campus=${c.id}`} className="ep-campus-lien">
+                {c.libelle}
+                <span aria-hidden="true" className="ep-campus-fleche">
+                  {FLECHE}
+                </span>
               </Link>
             </li>
           ))}
@@ -531,8 +421,8 @@ async function DernieresAnnonces() {
   const lecture = await lireAnnonces({ type: null, categorie: null });
   return (
     <>
-      <div className="accueil-entete">
-        <h2 id="ac-annonces" className="accueil-titre">
+      <div className="ep-entete">
+        <h2 id="ac-annonces" className="ep-titre">
           {nom ? `Les dernières annonces à ${nom}` : "Les dernières annonces"}
         </h2>
         <Link href="/annonces" className="lien-feuille">
@@ -540,7 +430,7 @@ async function DernieresAnnonces() {
         </Link>
       </div>
       {lecture.statut === "erreur" ? (
-        <div role="alert" className="message-erreur">
+        <div role="alert" className="message-erreur ep-message">
           <span>
             Impossible de charger les annonces : vérifie ta connexion, puis{" "}
             <Link href="/accueil" className="lien-feuille">
@@ -550,45 +440,55 @@ async function DernieresAnnonces() {
           </span>
         </div>
       ) : lecture.annonces.length === 0 ? (
-        <div className="etat-vide">
-          <p className="text-sur-feuille-doux">Aucune annonce sur ton campus pour l’instant : lance-toi, la première sera la tienne.</p>
-          <Link href="/annonces/publier" className="btn btn-contour-feuille self-start">
+        <div className="ep-vide">
+          <p className="ep-texte">Aucune annonce sur ton campus pour l’instant : lance-toi, la première sera la tienne.</p>
+          <Link href="/annonces/publier" className="btn btn-contour-feuille">
             Publier la première annonce
           </Link>
         </div>
       ) : (
-        <ul className="grille-annonces accueil-annonces-liste" aria-label="Dernières annonces">
-          {lecture.annonces.slice(0, 6).map((a, i) => (
-            <li key={a.id} className="apparition" style={{ animationDelay: `${i * 45}ms` }} data-incline>
-              <CarteUnivers
-                type={a.type}
-                categorie={a.categorie}
-                titre={a.titre}
-                description={a.description}
-                prenom={a.profils?.prenom ?? "Un élève"}
-                quand={ilYa(new Date(a.cree_le))}
-                href={`/annonces/${a.id}`}
-                className="carte-liste"
-              />
-            </li>
-          ))}
+        <ul className="ep-annonces" aria-label="Dernières annonces">
+          {lecture.annonces.slice(0, 6).map((a, i) => {
+            const categorie = (CATEGORIES.find((c) => c.id === a.categorie)?.id ?? "autre") as Categorie;
+            const univers = CATEGORIES.find((c) => c.id === categorie)?.libelle ?? "Autre";
+            const type = TYPES_ANNONCE.find((t) => t.id === a.type)?.libelle ?? "";
+            return (
+              <li key={a.id} style={{ "--rang": i } as React.CSSProperties}>
+                <article className="ep-annonce" data-univers={categorie}>
+                  <p className="ep-annonce-univers">
+                    <span aria-hidden="true" className="ep-point" />
+                    {univers} · {type}
+                  </p>
+                  <h3 className="ep-annonce-titre">
+                    <Link href={`/annonces/${a.id}`} className="lien-carte">
+                      <span className="sr-only">Voir l’annonce :</span> {a.titre}
+                    </Link>
+                  </h3>
+                  <p className="ep-annonce-texte">{a.description}</p>
+                  <p className="ep-annonce-qui">
+                    {a.profils?.prenom ?? "Un élève"} · {ilYa(new Date(a.cree_le))}
+                  </p>
+                </article>
+              </li>
+            );
+          })}
         </ul>
       )}
     </>
   );
 }
 
-// Trois grands chiffres qui comptent ; les chiffres vivants seulement à partir de 20 (src/lib/chiffres.ts)
+// Trois chiffres, posés simplement ; les chiffres vivants seulement à partir de 20 (src/lib/chiffres.ts)
 async function Chiffres() {
   const session = await lireSession();
   const chiffres = await lireChiffres(Boolean(session));
   return (
-    <section aria-label="Trokéo en chiffres" className="chiffres-accueil revele">
-      <ul className="chiffres-liste">
-        {chiffres.map((c) => (
-          <li key={c.libelle} className="chiffre">
-            <Compteur valeur={c.valeur} />
-            <span className="chiffre-libelle">{c.libelle}</span>
+    <section aria-label="Trokéo en chiffres" className="ep-section ep-chiffres revele">
+      <ul className="ep-colonnes">
+        {chiffres.map((c, i) => (
+          <li key={c.libelle} className="ep-chiffre" style={{ "--rang": i } as React.CSSProperties}>
+            <span className="ep-chiffre-valeur">{c.valeur.toLocaleString("fr-FR")}</span>
+            <span className="ep-chiffre-libelle">{c.libelle}</span>
           </li>
         ))}
       </ul>
@@ -600,18 +500,17 @@ async function CampusPourCompte() {
   const session = await lireSession();
   if (!session) return null;
   return (
-    <section aria-labelledby="ac-campus" className="accueil-section revele">
-      <div className="accueil-entete">
-        <h2 id="ac-campus" className="accueil-titre">
+    <section aria-labelledby="ac-campus" className="ep-section revele">
+      <div className="ep-entete">
+        <h2 id="ac-campus" className="ep-titre">
           6 campus ESP
         </h2>
-        <p className="accueil-intro">Chaque campus a ses annonces : tu échanges avec les étudiants que tu croises. Tu peux changer de campus dans ton profil.</p>
+        <p className="ep-intro">Chaque campus a ses annonces : tu échanges avec les étudiants que tu croises. Tu peux changer de campus dans ton profil.</p>
       </div>
-      <ul className="choix-campus" aria-label="Campus de l’ESP">
+      <ul className="ep-campus" aria-label="Campus de l’ESP">
         {CAMPUS.map((c, i) => (
-          <li key={c.id} className="tuile-campus tuile-campus-info" data-rang={i}>
-            <span className="tuile-campus-nom">{c.libelle}</span>
-            <span className="tuile-campus-texte">Campus ESP</span>
+          <li key={c.id} className="ep-campus-nom" style={{ "--rang": i } as React.CSSProperties}>
+            {c.libelle}
           </li>
         ))}
       </ul>
@@ -619,25 +518,19 @@ async function CampusPourCompte() {
   );
 }
 
-// Le dernier appel, en grand : publier (compte) ou rejoindre (visiteur)
+// Le dernier appel : publier (compte) ou rejoindre (visiteur), centré, sans rien autour
 async function AppelFinal() {
   const session = await lireSession();
   return (
-    <section aria-labelledby="ac-appel" className="appel-accueil pleine-largeur revele">
-      <div className="appel-media">
-        <VideoFond src="/videos/idees-post-it.mp4" poster="/videos/idees-post-it.webp" className="appel-video" etiquette="une équipe colle des idées sur une vitre" />
-        <div aria-hidden="true" className="appel-voile" />
-      </div>
-      <div className="appel-contenu">
-        <h2 id="ac-appel" className="appel-accueil-titre">
-          {session ? "Ton talent manque au campus." : "Ton campus t’attend."}
-        </h2>
-        <p className="appel-accueil-texte">{session ? "Une annonce prend deux minutes, et l’IA peut la rédiger pour toi." : "Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi."}</p>
-        <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron self-start">
-          {session ? "Publier une annonce" : "Créer mon compte"}
-          {FLECHE}
-        </Link>
-      </div>
+    <section aria-labelledby="ac-appel" className="ep-section ep-appel revele">
+      <h2 id="ac-appel" className="ep-titre ep-titre-appel">
+        {session ? "Ton talent manque au campus." : "Ton campus t’attend."}
+      </h2>
+      <p className="ep-intro">{session ? "Une annonce prend deux minutes, et l’IA peut la rédiger pour toi." : "Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi."}</p>
+      <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron">
+        {session ? "Publier une annonce" : "Créer mon compte"}
+        {FLECHE}
+      </Link>
     </section>
   );
 }

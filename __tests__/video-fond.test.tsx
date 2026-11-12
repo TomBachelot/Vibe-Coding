@@ -85,3 +85,12 @@ describe("vidéo de fond", () => {
     expect(lire).not.toHaveBeenCalled();
   });
 });
+
+describe("vidéo calme", () => {
+  test("la vitesse demandée est appliquée (0,8 sur l'accueil)", () => {
+    render(<VideoFond src="/videos/essai.mp4" etiquette="une vidéo d'essai" vitesse={0.8} />);
+    const video = document.querySelector("video") as HTMLVideoElement;
+    expect(video.playbackRate).toBe(0.8);
+    expect(video.defaultPlaybackRate).toBe(0.8);
+  });
+});

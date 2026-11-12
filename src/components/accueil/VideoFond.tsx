@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-type Props = { src: string; poster?: string; className?: string; etiquette: string };
+// vitesse : lecture plus lente pour une vidéo calme (1 = vitesse normale)
+type Props = { src: string; poster?: string; className?: string; etiquette: string; vitesse?: number };
 
 const MOINS_DE_MOUVEMENT = "(prefers-reduced-motion: reduce)";
 
@@ -19,7 +20,7 @@ const moinsDeMouvement = () => typeof window.matchMedia === "function" && window
 // la met en pause (toute animation de plus de 5 s doit pouvoir s'arrêter) ; si l'appareil demande moins de
 // mouvement, elle ne démarre pas et l'image d'attente reste. Sans JavaScript : l'image d'attente. Comme le bouton
 // pause de la 3D : nom constant, état annoncé par aria-pressed.
-export default function VideoFond({ src, poster, className = "", etiquette }: Props) {
+export default function VideoFond({ src, poster, className = "", etiquette, vitesse = 1 }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const reduit = useSyncExternalStore(abonner, moinsDeMouvement, () => false);
   // null tant que la personne n'a rien choisi : on suit alors le réglage de l'appareil
@@ -29,6 +30,8 @@ export default function VideoFond({ src, poster, className = "", etiquette }: Pr
   useEffect(() => {
     const v = video.current;
     if (!v) return;
+    v.defaultPlaybackRate = vitesse;
+    v.playbackRate = vitesse;
     if (enPause) {
       v.pause();
       return;
@@ -43,7 +46,7 @@ export default function VideoFond({ src, poster, className = "", etiquette }: Pr
     );
     vu.observe(v);
     return () => vu.disconnect();
-  }, [enPause]);
+  }, [enPause, vitesse]);
 
   function basculer() {
     if (enPause) video.current?.play().catch(() => undefined);

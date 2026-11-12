@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ViewTransition } from "react";
-import CarteUnivers from "../../components/CarteUnivers";
 import IconeCategorie from "../../components/IconeCategorie";
 import Objets3D from "../../components/Objets3D";
 import { CATEGORIES, TYPES_ANNONCE } from "../../lib/annonces";
@@ -10,11 +8,12 @@ import { adresseFiltres, lireFiltres, type Filtres } from "../../lib/filtres";
 import { lireMonCampus } from "../../lib/mon-campus";
 import { lireSession } from "../../lib/session";
 import { ilYa } from "../../lib/temps";
+import DeuxVolets from "./DeuxVolets";
 import { lireAnnonces } from "./lire-liste";
 
 type Recherche = Promise<Record<string, string | string[] | undefined>>;
 
-// Liste des annonces ouvertes (B3), visible sans compte, avec ses filtres (B4). Tout le texte passe par React,
+// Liste des annonces ouvertes (B3), visible sans compte, avec ses filtres (B4), en deux volets (12/11, DeuxVolets.tsx). Tout le texte passe par React,
 // donc il est échappé : un titre « <script> » s'affiche comme du texte.
 // Campus (05/11) : un compte ne voit que son campus (règle de la base) ; un visiteur choisit d'abord le campus à
 // regarder (?campus=), et un compte sans campus le choisit avant de voir la liste.
@@ -37,7 +36,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
   const filtre = Boolean(filtres.type || filtres.categorie);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       {campus ? (
         <p className="bandeau-campus">
           <span aria-hidden="true" className="point-campus" />
@@ -72,24 +71,17 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
             {lecture.annonces.length} annonce{lecture.annonces.length > 1 ? "s" : ""}
             {filtre ? " pour ces filtres" : " en ce moment"}
           </p>
-          <ul className="grille-annonces" aria-label="Annonces">
-            {lecture.annonces.map((a, i) => (
-              <li key={a.id} className="apparition" style={{ animationDelay: `${Math.min(i, 10) * 45}ms` }}>
-                <ViewTransition name={`annonce-${a.id}`} share="morph" default="none">
-                  <CarteUnivers
-                    type={a.type}
-                    categorie={a.categorie}
-                    titre={a.titre}
-                    description={a.description}
-                    prenom={a.profils?.prenom ?? "Un élève"}
-                    quand={ilYa(new Date(a.cree_le))}
-                    href={`/annonces/${a.id}`}
-                    className="carte-liste"
-                  />
-                </ViewTransition>
-              </li>
-            ))}
-          </ul>
+          <DeuxVolets
+            annonces={lecture.annonces.map((a) => ({
+              id: a.id,
+              type: a.type,
+              categorie: a.categorie,
+              titre: a.titre,
+              description: a.description,
+              prenom: a.profils?.prenom ?? "Un élève",
+              quand: ilYa(new Date(a.cree_le)),
+            }))}
+          />
         </>
       )}
     </div>
@@ -103,7 +95,7 @@ function BarreFiltres({ filtres }: { filtres: Filtres }) {
     </Link>
   );
   return (
-    <nav aria-label="Filtrer les annonces" className="barre-filtres">
+    <nav aria-label="Filtrer les annonces" className="barre-filtres barre-filtres-epure">
       <div className="filtres-ligne" role="group" aria-label="Type">
         {pastille(!filtres.type, adresseFiltres({ ...filtres, type: null }), "Tout", "tout")}
         {TYPES_ANNONCE.map((t) => pastille(filtres.type === t.id, adresseFiltres({ ...filtres, type: t.id }), t.libelle, t.id))}

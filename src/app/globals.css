@@ -6202,350 +6202,6 @@
   }
 }
 
-/* === Accueil complet, version vidéo (12/11) : pleine largeur, façon nova et Apple =========================== */
-@layer components {
-  .feuille-appli {
-    --haut-feuille: 28px;
-  }
-
-  @media (min-width: 48rem) {
-    .feuille-appli {
-      --haut-feuille: 48px;
-    }
-  }
-
-  /* Le bandeau vidéo, d'un bord à l'autre ; au défilement, la vidéo se rétrécit en carte arrondie */
-  .heros-accueil {
-    margin-top: calc(var(--haut-feuille) * -1);
-    margin-bottom: 0;
-    min-height: max(620px, calc(100svh - 70px));
-    border-radius: var(--radius-feuille) var(--radius-feuille) 0 0;
-  }
-
-  .heros-media {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    border-radius: calc(var(--p, 0) * 64px);
-    transform: scale(calc(1 - var(--p, 0) * 0.1));
-    transform-origin: 50% 20%;
-  }
-
-  .heros-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 35%;
-  }
-
-  .heros-media .heros-voile {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-encre) 40%, transparent) 0%,
-      transparent 22%,
-      transparent 45%,
-      var(--color-encre) 100%
-    );
-  }
-
-  .heros-contenu {
-    position: relative;
-    max-width: none;
-    padding: 0 22px 60px;
-    pointer-events: none;
-  }
-
-  .heros-contenu > * {
-    pointer-events: auto;
-  }
-
-  /* Bouton pause des vidéos : un rond de verre sombre */
-  .bouton-video {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid color-mix(in srgb, var(--color-blanc) 40%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--color-encre) 55%, transparent);
-    color: var(--color-blanc);
-    cursor: pointer;
-    backdrop-filter: blur(12px);
-    transition: background-color 200ms ease;
-  }
-
-  @media (hover: hover) {
-    .bouton-video:hover {
-      background: color-mix(in srgb, var(--color-encre) 75%, transparent);
-    }
-  }
-
-  @media (max-width: 63.99rem) {
-    .heros-media {
-      bottom: auto;
-      height: 62%;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .heros-accueil {
-      justify-content: center;
-      min-height: max(680px, calc(100svh - 100px));
-      border-radius: var(--radius-feuille) var(--radius-feuille) 0 0;
-    }
-
-    .heros-media {
-      height: auto;
-    }
-
-    .heros-media .heros-voile {
-      background:
-        linear-gradient(
-          90deg,
-          color-mix(in srgb, var(--color-encre) 90%, transparent) 0%,
-          color-mix(in srgb, var(--color-encre) 70%, transparent) 34%,
-          color-mix(in srgb, var(--color-encre) 10%, transparent) 64%,
-          transparent 100%
-        ),
-        linear-gradient(0deg, color-mix(in srgb, var(--color-encre) 55%, transparent) 0%, transparent 32%);
-    }
-
-    .heros-contenu {
-      max-width: min(820px, 60vw);
-      padding: 96px 0 96px calc(var(--gouttiere) + 8px);
-    }
-
-    .heros-titre {
-      font-size: clamp(72px, 7.4vw, 132px);
-    }
-
-    .heros-cartes {
-      right: calc(var(--gouttiere) + 24px);
-      width: 400px;
-    }
-
-    .bouton-video {
-      top: auto;
-      right: calc(var(--gouttiere) + 8px);
-      bottom: 24px;
-      left: auto;
-    }
-  }
-
-  /* La grande phrase : la photo de l'ESP épinglée plein écran, les mots s'allument un à un au défilement */
-  .phrase-accueil {
-    position: relative;
-    height: 220svh;
-  }
-
-  .phrase-epingle {
-    position: sticky;
-    top: 0;
-    z-index: 0;
-    display: flex;
-    align-items: center;
-    height: 100svh;
-    padding: 0 var(--gouttiere);
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .phrase-photo {
-    z-index: -2;
-    object-fit: cover;
-    transform: scale(calc(1.14 - var(--p, 0) * 0.14));
-  }
-
-  .phrase-voile {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: color-mix(in srgb, var(--color-encre) 74%, transparent);
-  }
-
-  .phrase-texte {
-    max-width: 20ch;
-    color: var(--color-blanc);
-    font-family: var(--font-titre);
-    font-size: clamp(38px, 7vw, 116px);
-    font-weight: 700;
-    line-height: 0.95;
-    text-transform: uppercase;
-  }
-
-  :root[data-revele] .phrase-mot {
-    opacity: clamp(0.18, calc(var(--p, 0) * var(--n) * 1.3 - var(--i)), 1);
-    transition: opacity 160ms linear;
-  }
-
-  .phrase-credit {
-    position: absolute;
-    right: var(--gouttiere);
-    bottom: 16px;
-    color: color-mix(in srgb, var(--color-blanc) 80%, transparent);
-    font-size: 12px;
-  }
-
-  /* Le dernier appel, en grand, sur la vidéo des post-it */
-  .appel-accueil {
-    position: relative;
-    z-index: 0;
-    justify-content: center;
-    min-height: min(90svh, 860px);
-    padding: clamp(72px, 10vw, 150px) var(--gouttiere);
-    overflow: hidden;
-    border-radius: 0;
-    background: var(--color-encre);
-    isolation: isolate;
-  }
-
-  .appel-media {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-
-  .appel-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .appel-voile {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--color-encre) 90%, transparent) 0%,
-      color-mix(in srgb, var(--color-encre) 70%, transparent) 50%,
-      color-mix(in srgb, var(--color-encre) 40%, transparent) 100%
-    );
-  }
-
-  .appel-contenu {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    max-width: 900px;
-    pointer-events: none;
-  }
-
-  .appel-contenu > * {
-    pointer-events: auto;
-  }
-
-  .appel-media .bouton-video {
-    top: auto;
-    right: var(--gouttiere);
-    bottom: 20px;
-    left: auto;
-  }
-
-  .appel-accueil-titre {
-    max-width: 16ch;
-    font-size: clamp(52px, 8.4vw, 140px);
-  }
-
-  /* Plus de traits : les chiffres et la démo du CV en verre lisse */
-  .chiffres-accueil {
-    border: 1px solid color-mix(in srgb, var(--color-blanc) 22%, transparent);
-    background:
-      linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 18%, transparent) 0%, transparent 40%),
-      radial-gradient(80% 120% at 0% 0%, color-mix(in srgb, var(--color-univers-dev) 60%, var(--color-blanc)) 0%, transparent 60%),
-      linear-gradient(120deg, var(--color-univers-dev), var(--color-univers-photo));
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 40%, transparent);
-  }
-
-  .demo-cv {
-    border: 1px solid color-mix(in srgb, var(--color-blanc) 22%, transparent);
-    background:
-      linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 22%, transparent) 0%, transparent 40%),
-      radial-gradient(90% 90% at 20% 0%, color-mix(in srgb, var(--color-univers-logement) 50%, var(--color-blanc)) 0%, transparent 60%),
-      linear-gradient(140deg, var(--color-univers-logement), var(--color-univers-dev));
-  }
-
-  /* Les cartes d'information (étapes, protections, raccourcis) : verre dépoli neutre */
-  .etape-accueil,
-  .carte-accueil-info,
-  .raccourci:not(.raccourci-principal) {
-    border: 1px solid color-mix(in srgb, var(--color-sur-feuille) 10%, transparent);
-    background:
-      linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 7%, transparent) 0%, transparent 50%),
-      color-mix(in srgb, var(--color-sur-feuille) 4%, var(--color-feuille));
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 12%, transparent),
-      0 18px 40px color-mix(in srgb, var(--color-encre) 14%, transparent);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .phrase-accueil {
-    height: auto;
-  }
-
-  .phrase-epingle {
-    position: relative;
-    min-height: 80svh;
-  }
-
-  .heros-media,
-  .phrase-photo {
-    transform: none;
-  }
-}
-
-/* === Retouches de la version vidéo (12/11) : téléphone épuré ============================================= */
-@layer components {
-  @media (max-width: 39.99rem) {
-    /* Sur téléphone, la vidéo reste dégagée : les annonces sont juste en dessous */
-    .heros-cartes {
-      display: none;
-    }
-
-    .heros-media .bouton-video {
-      right: 16px;
-      left: auto;
-    }
-
-    /* Comment ça marche : des cartes compactes, le numéro à côté du titre */
-    .etape-accueil {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 4px 18px;
-      align-items: center;
-      min-height: 0;
-      padding: 22px;
-    }
-
-    .etape-accueil-numero {
-      grid-row: span 2;
-      margin-bottom: 0;
-      font-size: 72px;
-    }
-
-    .etape-accueil-titre {
-      font-size: 28px;
-    }
-
-    .etape-accueil-texte {
-      grid-column: 2;
-      font-size: 16px;
-    }
-  }
-}
-
 /* === Pleine largeur, suite (12/11) : plus de colonne étroite sur ordinateur ============================= */
 @layer components {
   @media (min-width: 64rem) {
@@ -6592,6 +6248,820 @@
     .page-legale > * {
       margin-bottom: 32px;
       break-inside: avoid;
+    }
+  }
+}
+
+/* === Accueil « Épure » (12/11, ton choix) ================================================================
+   Façon page produit Apple : une seule idée par écran, centrée, beaucoup de vide ; titres moyens ; presque pas de
+   boîtes (seules les annonces sont des cartes) ; une seule vidéo, calme, dans un grand cadre arrondi. Les blocs
+   apparaissent en fondu doux, un élément après l'autre (--rang) ; rien ne bouge si le mouvement est réduit. */
+@layer components {
+  .epure {
+    --ep-accent: var(--color-citron);
+    --ep-trait: color-mix(in srgb, var(--color-sur-feuille) 12%, transparent);
+    display: flex;
+    flex-direction: column;
+  }
+
+  :root[data-theme="clair"] .epure {
+    --ep-accent: var(--color-feuille-accent);
+  }
+
+  /* Le haut : le titre centré, puis la vidéo dans son cadre */
+  .ep-heros {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(48px, 8vh, 96px);
+    align-items: center;
+    padding-top: clamp(32px, 8vh, 104px);
+    text-align: center;
+  }
+
+  .ep-heros-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: center;
+    max-width: 880px;
+  }
+
+  .ep-surtitre {
+    color: var(--color-sur-feuille-doux);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .ep-titre-page {
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: clamp(42px, 5.2vw, 78px);
+    font-weight: 700;
+    line-height: 0.96;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .ep-titre-page em {
+    color: var(--ep-accent);
+    font-style: normal;
+  }
+
+  .ep-chapo {
+    max-width: 46ch;
+    color: var(--color-sur-feuille-doux);
+    font-size: clamp(18px, 1.4vw, 21px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .ep-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .ep-promesse {
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+  }
+
+  /* Cadres arrondis : la vidéo, puis la photo de l'ESP */
+  .ep-cadre {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--ep-trait);
+    border-radius: clamp(24px, 3vw, 40px);
+    background: var(--color-feuille-champ);
+    box-shadow: 0 30px 80px color-mix(in srgb, var(--color-encre) 22%, transparent);
+  }
+
+  .ep-cadre-video {
+    aspect-ratio: 1 / 1;
+  }
+
+  @media (min-width: 40rem) {
+    .ep-cadre-video {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  .ep-video,
+  .ep-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .ep-video {
+    filter: saturate(0.92);
+  }
+
+  .ep-photo {
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (min-width: 40rem) {
+    .ep-photo {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  .ep-credit {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-encre) 60%, transparent);
+    color: var(--color-blanc);
+    font-size: 12px;
+    backdrop-filter: blur(8px);
+  }
+
+  /* Bouton pause de la vidéo : un rond de verre sombre, en bas à droite du cadre */
+  .bouton-video {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 40%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-encre) 55%, transparent);
+    color: var(--color-blanc);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: background-color 200ms ease;
+  }
+
+  @media (hover: hover) {
+    .bouton-video:hover {
+      background: color-mix(in srgb, var(--color-encre) 75%, transparent);
+    }
+  }
+
+  /* Une section = un écran calme : un titre moyen, une phrase, puis son contenu */
+  .ep-section {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(36px, 5vh, 64px);
+    align-items: center;
+    padding-block: clamp(88px, 15vh, 176px);
+    text-align: center;
+  }
+
+  .ep-entete {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    max-width: 720px;
+  }
+
+  .ep-titre {
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: clamp(32px, 3.4vw, 52px);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .ep-intro {
+    max-width: 52ch;
+    color: var(--color-sur-feuille-doux);
+    font-size: clamp(17px, 1.3vw, 19px);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  /* Trois colonnes de simple texte (étapes, IA, protections, chiffres) */
+  .ep-colonnes {
+    display: grid;
+    gap: 48px;
+    width: 100%;
+    max-width: 1120px;
+  }
+
+  @media (min-width: 48rem) {
+    .ep-colonnes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(40px, 5vw, 80px);
+    }
+  }
+
+  .ep-colonne {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ep-numero {
+    color: var(--color-feuille-accent);
+    font-family: var(--font-titre);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .ep-emoji {
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .ep-sous-titre {
+    color: var(--color-sur-feuille);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .ep-texte {
+    max-width: 34ch;
+    color: var(--color-sur-feuille-doux);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .ep-colonne .pastille-bientot {
+    align-self: center;
+  }
+
+  /* Raccourcis d'un compte : trois liens texte, séparés par un filet */
+  .ep-raccourcis {
+    display: grid;
+    width: 100%;
+    max-width: 1120px;
+    margin: clamp(56px, 9vh, 104px) auto 0;
+  }
+
+  .ep-raccourcis > li + li {
+    border-top: 1px solid var(--ep-trait);
+  }
+
+  @media (min-width: 48rem) {
+    .ep-raccourcis {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ep-raccourcis > li + li {
+      border-top: 0;
+      border-left: 1px solid var(--ep-trait);
+    }
+  }
+
+  .ep-raccourci {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    padding: 24px 20px;
+    border-radius: 20px;
+    color: var(--color-sur-feuille);
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 250ms ease;
+  }
+
+  .ep-raccourci-emoji {
+    font-size: 24px;
+  }
+
+  .ep-raccourci-titre {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .ep-raccourci-texte {
+    color: var(--color-sur-feuille-doux);
+    font-size: 15px;
+  }
+
+  /* Les dernières annonces : les seules cartes de la page, sobres ; le point de couleur dit l'univers */
+  .ep-annonces {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    text-align: left;
+  }
+
+  @media (min-width: 48rem) {
+    .ep-annonces {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .ep-annonces {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  /* Sur téléphone, trois suffisent : « Voir toutes les annonces » mène au reste */
+  @media (max-width: 47.99rem) {
+    .ep-annonces > li:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  .ep-annonce {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 28px;
+    border: 1px solid var(--ep-trait);
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--color-sur-feuille) 3%, var(--color-feuille));
+    transition:
+      border-color 300ms ease,
+      transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .ep-annonce-univers {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+  }
+
+  .ep-point {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--u);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--u) 25%, transparent);
+  }
+
+  .ep-annonce-titre {
+    color: var(--color-sur-feuille);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .ep-annonce-texte {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--color-sur-feuille-doux);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .ep-annonce-qui {
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+  }
+
+  .ep-vide {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .ep-message {
+    width: 100%;
+    max-width: 720px;
+    text-align: left;
+  }
+
+  /* La phrase, posée sur la page, puis ta photo de l'ESP Paris */
+  .ep-phrase-texte {
+    max-width: 24ch;
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: clamp(30px, 3.6vw, 54px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /* Les chiffres : trois nombres, côte à côte même sur téléphone */
+  .ep-chiffres .ep-colonnes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ep-chiffre {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .ep-chiffre-valeur {
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: clamp(56px, 6vw, 88px);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .ep-chiffre-libelle {
+    max-width: 18ch;
+    color: var(--color-sur-feuille-doux);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  /* Les sept univers : une pastille de couleur, un nom, trois mots */
+  .ep-univers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 12px;
+    justify-content: center;
+    width: 100%;
+    max-width: 1120px;
+  }
+
+  .ep-univers > li {
+    width: calc(50% - 6px);
+  }
+
+  @media (min-width: 48rem) {
+    .ep-univers {
+      gap: 40px 24px;
+    }
+
+    .ep-univers > li {
+      width: 220px;
+    }
+  }
+
+  .ep-univers-lien {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    padding: 16px 8px;
+    border-radius: 24px;
+    color: var(--color-sur-feuille);
+    text-decoration: none;
+    transition: background-color 250ms ease;
+  }
+
+  .ep-univers-icone {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--u);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 40%, transparent);
+    color: var(--u-texte);
+    transition: transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .ep-univers-nom {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .ep-univers-texte {
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+  }
+
+  /* Les 6 campus : de simples pastilles (liens pour un visiteur) */
+  .ep-campus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 900px;
+  }
+
+  .ep-campus-lien,
+  .ep-campus-nom {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 48px;
+    padding: 10px 22px;
+    border: 1px solid var(--ep-trait);
+    border-radius: 999px;
+    color: var(--color-sur-feuille);
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .ep-campus-lien {
+    text-decoration: none;
+    transition: border-color 250ms ease;
+  }
+
+  .ep-campus-fleche {
+    display: inline-flex;
+    color: var(--color-sur-feuille-doux);
+    transition: transform 250ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .ep-faq {
+    width: 100%;
+    max-width: 760px;
+    text-align: left;
+  }
+
+  .ep-appel {
+    padding-bottom: clamp(104px, 18vh, 208px);
+  }
+
+  .ep-titre-appel {
+    font-size: clamp(36px, 4.4vw, 64px);
+  }
+
+  @media (hover: hover) {
+    .ep-raccourci:hover,
+    .ep-univers-lien:hover {
+      background: color-mix(in srgb, var(--color-sur-feuille) 5%, transparent);
+    }
+
+    .ep-univers-lien:hover .ep-univers-icone {
+      transform: translateY(-3px);
+    }
+
+    .ep-annonce:hover {
+      border-color: color-mix(in srgb, var(--u) 70%, transparent);
+      transform: translateY(-3px);
+    }
+
+    .ep-campus-lien:hover {
+      border-color: var(--color-sur-feuille);
+    }
+
+    .ep-campus-lien:hover .ep-campus-fleche {
+      transform: translateX(4px);
+    }
+  }
+
+  /* Téléphone : un peu moins de vide, les boutons du haut l'un sous l'autre */
+  @media (max-width: 39.99rem) {
+    .ep-section {
+      padding-block: 80px;
+    }
+
+    .ep-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .ep-actions .btn {
+      justify-content: center;
+      width: 100%;
+    }
+  }
+
+  /* Fondus doux : le bloc arrive en fondu avec un léger glissement, puis ses éléments l'un après l'autre */
+  :root[data-revele] .epure .revele {
+    transition:
+      opacity 1000ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 1000ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  :root[data-revele] .epure .revele:not([data-vu]) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  :root[data-revele] .epure .revele :is(.ep-colonne, .ep-chiffre, .ep-univers > li, .ep-annonces > li, .ep-campus > li),
+  :root[data-revele] .epure .ep-raccourcis.revele > li {
+    transition:
+      opacity 800ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: calc(var(--rang, 0) * 90ms + 150ms);
+  }
+
+  :root[data-revele] .epure .revele:not([data-vu]) :is(.ep-colonne, .ep-chiffre, .ep-univers > li, .ep-annonces > li, .ep-campus > li),
+  :root[data-revele] .epure .ep-raccourcis.revele:not([data-vu]) > li {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* === Annonces en deux volets (12/11, ton choix) ===========================================================
+   Ordinateur : la liste compacte à gauche, l'annonce choisie à droite (reste en vue au défilement). Téléphone :
+   la liste seule, chaque ligne ouvre la fiche. Filtres allégés, sans objets 3D dans le bandeau. */
+@layer components {
+  .deux-volets {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (min-width: 64rem) {
+    .deux-volets {
+      grid-template-columns: minmax(340px, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 3vw, 56px);
+    }
+  }
+
+  .volet-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ligne-annonce {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .ligne-annonce-icone {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: var(--u);
+    color: var(--u-texte);
+  }
+
+  .ligne-annonce-titre {
+    overflow: hidden;
+    color: var(--color-sur-feuille);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ligne-annonce-meta {
+    overflow: hidden;
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* L'annonce ouverte à droite : sa ligne est surlignée (ordinateur seulement, là où l'aperçu existe) */
+  @media (min-width: 64rem) {
+    .ligne-annonce[data-choisie] {
+      border-color: color-mix(in srgb, var(--u) 55%, transparent);
+      background: color-mix(in srgb, var(--u) 10%, var(--color-feuille));
+    }
+  }
+
+  @media (hover: hover) {
+    .ligne-annonce:hover {
+      background: color-mix(in srgb, var(--color-sur-feuille) 5%, transparent);
+    }
+  }
+
+  /* L'aperçu : un seul grand panneau calme, teinté de la couleur de l'univers en haut */
+  .volet-apercu {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .volet-apercu {
+      position: sticky;
+      top: 24px;
+      display: block;
+      padding: clamp(32px, 3.4vw, 56px);
+      border: 1px solid color-mix(in srgb, var(--color-sur-feuille) 10%, transparent);
+      border-radius: 32px;
+      background:
+        linear-gradient(180deg, color-mix(in srgb, var(--u) 16%, transparent) 0%, transparent 42%),
+        color-mix(in srgb, var(--color-sur-feuille) 3%, var(--color-feuille));
+      box-shadow: 0 24px 60px color-mix(in srgb, var(--color-encre) 14%, transparent);
+    }
+  }
+
+  .apercu-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    animation: apercu-arrivee 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  @keyframes apercu-arrivee {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .apercu-haut {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .apercu-icone {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    background: var(--u);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 40%, transparent);
+    color: var(--u-texte);
+  }
+
+  .apercu-etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    color: var(--color-sur-feuille-doux);
+    font-size: 15px;
+  }
+
+  .apercu-type {
+    padding: 4px 12px;
+    border: 1px solid color-mix(in srgb, var(--color-sur-feuille) 20%, transparent);
+    border-radius: 999px;
+    color: var(--color-sur-feuille);
+    font-weight: 600;
+  }
+
+  .apercu-titre {
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: clamp(34px, 3vw, 48px);
+    font-weight: 700;
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .apercu-auteur {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: var(--color-sur-feuille-doux);
+    font-size: 15px;
+  }
+
+  .apercu-description {
+    max-width: 62ch;
+    color: var(--color-sur-feuille);
+    font-size: 18px;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .apercu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    padding-top: 8px;
+  }
+
+  /* Filtres allégés : des pastilles fines, sans fond */
+  .barre-filtres-epure .filtre {
+    min-height: 40px;
+    padding: 0 14px;
+    border-width: 1px;
+    border-color: color-mix(in srgb, var(--color-sur-feuille) 18%, transparent);
+    font-size: 14px;
+  }
+
+  .squelette-ligne {
+    min-height: 72px;
+    border-radius: 18px;
+  }
+
+  .ancre-contact {
+    scroll-margin-top: 24px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .apercu-contenu {
+      animation: none;
     }
   }
 }

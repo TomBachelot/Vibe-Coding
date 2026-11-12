@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { act, cleanup, render, screen, within } from "@testing-library/react";
 
-// Accueil complet (/accueil, refait le 12/11 en version vidéo) : la page d'accueil du site, pour un visiteur et
-// pour un compte.
+// Accueil complet (/accueil, version « Épure » du 12/11) : la page d'accueil du site, pour un visiteur et pour un
+// compte.
 // La session, le campus, les annonces et le profil sont simulés ; les règles d'accès sont prouvées par les tests
 // de la base.
 type Session = { id: string; prenom: string } | null;
@@ -50,39 +50,49 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("accueil complet (/accueil)", () => {
-  test("un grand bandeau vidéo : un seul titre de page, la vidéo décorative et son bouton pause, la promesse sur les coordonnées", async () => {
+  test("le haut : un seul titre de page, la vidéo calme dans son cadre avec son bouton pause, la promesse", async () => {
     await afficher();
     expect(metadata.title).toBe("Accueil");
     expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Troque tes talents avec ton campus."]);
     const region = screen.getByRole("region", { name: "Troque tes talents avec ton campus." });
-    const bandeau = within(region);
+    const videos = document.querySelectorAll("video");
+    expect(videos).toHaveLength(1);
     const video = region.querySelector("video");
     expect(video?.getAttribute("aria-hidden")).toBe("true");
     expect(video?.getAttribute("poster")).toBe("/photo.webp");
     expect(video?.querySelector("source")?.getAttribute("src")).toBe("/videos/etudiants-entraide.mp4");
     expect(video?.muted).toBe(true);
     expect(video?.hasAttribute("autoplay")).toBe(false);
-    expect(bandeau.getByRole("button", { name: /^Mettre en pause la vidéo/ }).getAttribute("aria-pressed")).toBe("false");
-    expect(bandeau.getByText(/Tes coordonnées restent cachées jusqu’à ton accord/)).toBeDefined();
+    expect(within(region).getByRole("button", { name: /^Mettre en pause la vidéo/ }).getAttribute("aria-pressed")).toBe("false");
+    expect(within(region).getByText(/Tes coordonnées restent cachées jusqu’à ton accord/)).toBeDefined();
   });
 
-  test("la grande phrase sur ta photo de l'ESP Paris : un titre, la photo décrite, son crédit", async () => {
+  test("la phrase, puis ta photo de l'ESP Paris : un titre, la photo décrite, son crédit", async () => {
     await afficher();
     const phrase = within(screen.getByRole("region", { name: /^Ici, ton talent vaut de l’or\. .* entre étudiants de l’ESP\.$/ }));
     expect(phrase.getByRole("img").getAttribute("alt")).toMatch(/étudiants de l’ESP .* canapé jaune/);
     expect(phrase.getByText("Photo : e.linel · ESP Paris")).toBeDefined();
   });
 
-  test("le dernier appel, sur une vidéo avec son bouton pause : rejoindre (visiteur) ou publier (compte)", async () => {
+  test("le dernier appel, centré : rejoindre (visiteur) ou publier (compte)", async () => {
     await afficher();
     let appel = within(screen.getByRole("region", { name: "Ton campus t’attend." }));
-    expect(appel.getByRole("button", { name: /^Mettre en pause la vidéo/ })).toBeDefined();
     expect(appel.getByRole("link", { name: /Créer mon compte/ }).getAttribute("href")).toBe("/inscription");
     cleanup();
     session = { id: "u1", prenom: "Sam" };
     await afficher();
     appel = within(screen.getByRole("region", { name: /Ton talent manque au campus/ }));
     expect(appel.getByRole("link", { name: /Publier une annonce/ }).getAttribute("href")).toBe("/annonces/publier");
+  });
+
+  test("épuré : ni bandeau qui défile, ni cartes qui flottent sur la vidéo, ni inclinaison à la souris", async () => {
+    session = { id: "u1", prenom: "Sam" };
+    lecture = { statut: "ok", annonces: [annonce(1, "Photos de soirée")] };
+    await afficher();
+    expect(document.querySelector(".defile")).toBeNull();
+    expect(document.querySelector("[data-incline]")).toBeNull();
+    const region = screen.getByRole("region", { name: "Troque tes talents avec ton campus." });
+    expect(within(region).queryByRole("link", { name: /Photos de soirée/ })).toBeNull();
   });
 
   test("toutes les sections, chacune avec son titre", async () => {
@@ -116,15 +126,6 @@ describe("accueil complet (/accueil)", () => {
     expect(screen.getByText("Ajoute tes compétences")).toBeDefined();
   });
 
-  test("de vraies annonces flottent sur la vidéo, et mènent à leur fiche", async () => {
-    session = { id: "u1", prenom: "Sam" };
-    lecture = { statut: "ok", annonces: [annonce(1, "Photos de soirée"), annonce(2, "Coloc près du campus")] };
-    await afficher();
-    const bandeau = within(screen.getByRole("region", { name: "Troque tes talents avec ton campus." }));
-    expect(bandeau.getByRole("link", { name: /Photos de soirée/ }).getAttribute("href")).toBe("/annonces/00000000-0000-4000-8000-000000000001");
-    expect(bandeau.getByRole("link", { name: /Coloc près du campus/ })).toBeDefined();
-  });
-
   test("les 6 dernières annonces du campus au plus ; un titre « <script> » s'affiche comme du texte", async () => {
     session = { id: "u1", prenom: "Sam" };
     competences = ["Photo"];
@@ -137,18 +138,17 @@ describe("accueil complet (/accueil)", () => {
     expect(screen.getByText("Mes compétences")).toBeDefined();
   });
 
-  test("les chiffres sont annoncés en entier aux lecteurs d'écran", async () => {
+  test("les chiffres sont posés simplement, en entier", async () => {
     await afficher();
     const chiffres = within(screen.getByRole("region", { name: "Trokéo en chiffres" }));
-    expect(chiffres.getByText("42", { selector: ".sr-only" })).toBeDefined();
+    expect(chiffres.getByText("42")).toBeDefined();
     expect(chiffres.getByText("annonces ouvertes sur ton campus")).toBeDefined();
   });
 
-  test("les 7 univers mènent à la liste filtrée ; le bandeau qui défile est décoratif ; les questions sont des details natifs", async () => {
+  test("les 7 univers mènent à la liste filtrée ; les questions sont des details natifs", async () => {
     await afficher();
     const univers = screen.getAllByRole("link").filter((l) => l.getAttribute("href")?.startsWith("/annonces?categorie="));
     expect(univers).toHaveLength(7);
-    expect(document.querySelector(".defile")?.getAttribute("aria-hidden")).toBe("true");
     expect(document.querySelectorAll("details.faq-item")).toHaveLength(6);
   });
 

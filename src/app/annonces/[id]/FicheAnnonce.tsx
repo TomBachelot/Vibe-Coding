@@ -124,7 +124,10 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
           </span>
           <p>{`Publiée par ${prenom} le ${date.format(new Date(a.cree_le))}`}</p>
         </div>
-        <Actions annonce={a} prenom={prenom} connecte={Boolean(session)} auteur={auteur} maDemande={maDemande} erreur={typeof recherche.erreur === "string" ? recherche.erreur : undefined} />
+        {/* Ancre « #contact » : l'aperçu de la liste (deux volets) y mène directement */}
+        <div id="contact" className="ancre-contact">
+          <Actions annonce={a} prenom={prenom} connecte={Boolean(session)} auteur={auteur} maDemande={maDemande} erreur={typeof recherche.erreur === "string" ? recherche.erreur : undefined} />
+        </div>
         <Link href="/annonces" className="lien-feuille self-start">
           Toutes les annonces
         </Link>

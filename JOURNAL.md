@@ -646,3 +646,17 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - aucune clé dans les fichiers du site ;
   - captures avant/après en jour et en nuit, sur ordinateur (1 440 et 1 920 px) et sur téléphone ;
   - aucune page ne déborde à 375 px.
+
+### 44. Un accueil épuré et des annonces en deux volets (12/11)
+- **Pourquoi :** la version vidéo était trop chargée (trop grosse, trop lourde, pas assez fluide). Tu as choisi l'accueil « Épure », la liste « Deux volets » et des fondus doux.
+- **Accueil « Épure » :**
+  - une seule idée par écran, centrée, avec beaucoup de vide ; titres moitié moins grands ; plus de boîtes, sauf pour les annonces ;
+  - en haut : le titre, puis une seule vidéo, ralentie, dans un grand cadre arrondi, avec son bouton pause ;
+  - tout le contenu reste : raccourcis, dernières annonces (3 sur téléphone), la phrase et ta photo de l'ESP Paris, les chiffres, les étapes, les 7 univers, l'IA, tes protections, les campus, la FAQ et l'appel final ;
+  - retirés : le bandeau des univers qui défilait, les cartes qui flottaient sur la vidéo, l'inclinaison à la souris, le rétrécissement de la vidéo, la seconde vidéo et les compteurs animés.
+- **Fondus doux :** chaque bloc arrive en fondu avec un léger glissement, puis ses éléments l'un après l'autre. Rien ne bouge si le mouvement est réduit.
+- **Annonces en deux volets :**
+  - sur ordinateur, la liste compacte à gauche et l'annonce choisie à droite, sans changer de page ; « Demander le contact » ouvre l'annonce directement à l'endroit de la demande ;
+  - sur téléphone, une liste simple : chaque ligne ouvre l'annonce ;
+  - des filtres plus fins, et plus d'objets 3D dans le bandeau.
+- **Vérifié :** 1 084 tests (dont les deux volets : clic, Ctrl-clic, téléphone, `<script>` affiché en texte, aucune coordonnée), lint, types et build ; captures en jour et en nuit, sur ordinateur et téléphone ; aucune page ne déborde à 390 px.
