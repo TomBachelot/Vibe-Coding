@@ -31,7 +31,7 @@ export default function Page() {
 
         <section aria-labelledby="titre-campus" className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <h2 id="titre-campus" className="titre-annonce text-[30px]">
+            <h2 id="titre-campus" className="accueil-titre">
               6 campus ESP
             </h2>
             <p className="max-w-[60ch] text-sur-feuille-doux">

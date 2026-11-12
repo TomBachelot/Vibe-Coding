@@ -619,3 +619,24 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Navigation :** un compte connecté qui ouvre « / » arrive sur `/accueil` (ton choix). La redirection suit la session vérifiée par Supabase, jamais la seule présence d'un cookie. Les visiteurs gardent la landing.
 - **Lien vers l'accueil complet (validé sur captures avant/après, jour et nuit) :** « Découvrir » à côté de « Comment ça marche » sur la landing (ordinateur), et « Accueil » en tête du menu du téléphone, sur toutes les pages.
 - **Vérifié :** 1 058 tests (base, règles, IA simulée, écrans), lint, types et build. Captures sur ordinateur et téléphone, jour et nuit : aucune page ne déborde à 375 px.
+
+### 43. Un site harmonisé, et un vrai accueil (12/11)
+- **Survol des liens, une seule famille :** les liens de l'en-tête (Annonces, Publier une annonce, Mes demandes) et ceux du texte prennent le survol de « Mentions légales » : jaune la nuit, rouge foncé le jour (ton choix). La page active de l'en-tête garde son trait, pour ne pas se distinguer par la couleur seule. Les liens du texte restent soulignés.
+- **Autres incohérences corrigées :**
+  - **Mon profil, thème clair :** l'email et le téléphone étaient gris sur la carte dégradée, presque illisibles. Ils passent en blanc.
+  - **Titres de section :** pages légales et « 6 campus ESP » s'écrivent comme les autres titres, en capitales Barlow.
+  - **Pied de l'accueil complet :** mêmes liens que la landing.
+- **Accueil complet refait :**
+  - **Le grand bandeau :** ta photo de l'ESP Paris, avec le crédit du photographe. Sur ordinateur, c'est une grande carte arrondie (référence « nova ») : le titre géant à gauche, et de vraies annonces en cartes de verre qui suivent la souris. Sur téléphone, la photo est en haut, les visages restent visibles, et le texte vient dessous.
+  - **En dessous :**
+    - les 7 univers qui défilent en très grand ;
+    - les dernières annonces, en carrousel sur téléphone ;
+    - des chiffres qui comptent, vivants seulement à partir de 20 (ton choix) ;
+    - les étapes en grandes cartes, une démo du CV qui pousse ses compétences ;
+    - la FAQ avec son titre à côté sur ordinateur, et un grand appel final.
+  - **Mouvement :** les sections apparaissent au défilement, et les cartes s'inclinent vers la souris. Rien ne bouge si le mouvement est réduit.
+- **Vérifié :**
+  - 1 071 tests, lint, types et build ;
+  - captures avant/après en jour et en nuit, sur ordinateur et téléphone ;
+  - aucune page ne déborde à 375 px ;
+  - la photo reste nette sur téléphone : le premier essai l'envoyait trop petite pour le cadrage en portrait, c'est corrigé.

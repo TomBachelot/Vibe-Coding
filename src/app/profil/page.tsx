@@ -59,8 +59,8 @@ async function Profil({ searchParams }: Props) {
           <h2 id="titre-identite" className="titre-annonce text-[32px]">
             {session.prenom}
           </h2>
-          <p className="break-all text-sur-feuille-doux">{profil.email}</p>
-          {profil.telephone ? <p className="text-sur-feuille-doux">{afficherTelephone(profil.telephone)}</p> : null}
+          <p className="identite-detail break-all">{profil.email}</p>
+          {profil.telephone ? <p className="identite-detail">{afficherTelephone(profil.telephone)}</p> : null}
         </div>
       </section>
 
