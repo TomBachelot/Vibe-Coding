@@ -68,12 +68,34 @@ export default function Mouvements() {
     };
     window.addEventListener("pointermove", bouger, { passive: true });
 
+    // Défilement : chaque bloc [data-defilement] reçoit son avancement --p (0 → 1). « sortie » : le bloc quitte
+    // l'écran par le haut (le bandeau vidéo se rétrécit en carte) ; « traversee » : un bloc épinglé est traversé
+    // (les mots d'une grande phrase s'allument un à un).
+    let imageDefilement = 0;
+    const defiler = () => {
+      cancelAnimationFrame(imageDefilement);
+      imageDefilement = requestAnimationFrame(() => {
+        document.querySelectorAll<HTMLElement>("[data-defilement]").forEach((el) => {
+          const r = el.getBoundingClientRect();
+          const course = el.dataset.defilement === "traversee" ? r.height - window.innerHeight : r.height;
+          const p = course > 0 ? Math.min(1, Math.max(0, -r.top / course)) : 0;
+          el.style.setProperty("--p", p.toFixed(3));
+        });
+      });
+    };
+    defiler();
+    window.addEventListener("scroll", defiler, { passive: true });
+    window.addEventListener("resize", defiler, { passive: true });
+
     return () => {
       vus.disconnect();
       arrivees.disconnect();
       window.clearTimeout(secours);
       window.removeEventListener("pointermove", bouger);
+      window.removeEventListener("scroll", defiler);
+      window.removeEventListener("resize", defiler);
       cancelAnimationFrame(image);
+      cancelAnimationFrame(imageDefilement);
       delete racine.dataset.revele;
     };
   }, []);

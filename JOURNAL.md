@@ -620,23 +620,29 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Lien vers l'accueil complet (validé sur captures avant/après, jour et nuit) :** « Découvrir » à côté de « Comment ça marche » sur la landing (ordinateur), et « Accueil » en tête du menu du téléphone, sur toutes les pages.
 - **Vérifié :** 1 058 tests (base, règles, IA simulée, écrans), lint, types et build. Captures sur ordinateur et téléphone, jour et nuit : aucune page ne déborde à 375 px.
 
-### 43. Un site harmonisé, et un vrai accueil (12/11)
+### 43. Un site harmonisé, en pleine largeur, et un accueil en vidéo (12/11)
 - **Survol des liens, une seule famille :** les liens de l'en-tête (Annonces, Publier une annonce, Mes demandes) et ceux du texte prennent le survol de « Mentions légales » : jaune la nuit, rouge foncé le jour (ton choix). La page active de l'en-tête garde son trait, pour ne pas se distinguer par la couleur seule. Les liens du texte restent soulignés.
 - **Autres incohérences corrigées :**
   - **Mon profil, thème clair :** l'email et le téléphone étaient gris sur la carte dégradée, presque illisibles. Ils passent en blanc.
   - **Titres de section :** pages légales et « 6 campus ESP » s'écrivent comme les autres titres, en capitales Barlow.
   - **Pied de l'accueil complet :** mêmes liens que la landing.
-- **Accueil complet refait :**
-  - **Le grand bandeau :** ta photo de l'ESP Paris, avec le crédit du photographe. Sur ordinateur, c'est une grande carte arrondie (référence « nova ») : le titre géant à gauche, et de vraies annonces en cartes de verre qui suivent la souris. Sur téléphone, la photo est en haut, les visages restent visibles, et le texte vient dessous.
-  - **En dessous :**
+- **Toute la largeur de l'écran, partout (ton retour, puis ton choix « Partout ») :**
+  - plus de colonne de 1 200 px au milieu : toutes les pages de l'appli prennent la largeur de l'écran, avec une marge qui grandit avec lui ;
+  - les textes courants gardent une ligne lisible : les pages légales coulent en 2 ou 3 colonnes de lecture, une demande met le fil à gauche et les coordonnées à droite, et Mon profil comble ses lignes ;
+  - la liste des annonces passe à 5 colonnes sur grand écran.
+- **Des cartes en verre, sans traits (ton retour, puis ton choix « Verre Apple ») :** les cercles tracés au fond des cartes de couleur ont disparu (annonces, univers, campus, Publier, carte de Mon profil, chiffres). Chaque carte devient un verre : un reflet en haut, un halo de sa couleur, un liseré clair et une ombre douce.
+- **Accueil complet, version vidéo (ton choix « Vidéo libre de droits ») :**
+  - **Le grand bandeau :** une vidéo d'étudiants qui s'entraident, d'un bord à l'autre de l'écran. Au défilement, elle se rétrécit en carte arrondie. Ta photo de l'ESP Paris s'affiche le temps qu'elle charge. Sur ordinateur, de vraies annonces flottent dessus en cartes de verre ; sur téléphone, la vidéo reste dégagée.
+  - **La grande phrase :** ta photo de l'ESP Paris, épinglée plein écran (crédit e.linel), sous une phrase géante dont les mots s'allument un à un au défilement. Un lecteur d'écran la lit d'un bloc.
+  - **En dessous, tout le contenu reste :**
     - les 7 univers qui défilent en très grand ;
     - les dernières annonces, en carrousel sur téléphone ;
     - des chiffres qui comptent, vivants seulement à partir de 20 (ton choix) ;
-    - les étapes en grandes cartes, une démo du CV qui pousse ses compétences ;
-    - la FAQ avec son titre à côté sur ordinateur, et un grand appel final.
-  - **Mouvement :** les sections apparaissent au défilement, et les cartes s'inclinent vers la souris. Rien ne bouge si le mouvement est réduit.
+    - les étapes (compactes sur téléphone), l'IA avec sa démo du CV, tes protections, les 6 campus ;
+    - la FAQ, et un grand appel final sur une seconde vidéo.
+  - **Mouvement :** chaque vidéo a son bouton pause, et n'est lue que lorsqu'elle est à l'écran. Si le mouvement est réduit, rien ne bouge et l'image fixe reste.
 - **Vérifié :**
-  - 1 071 tests, lint, types et build ;
-  - captures avant/après en jour et en nuit, sur ordinateur et téléphone ;
-  - aucune page ne déborde à 375 px ;
-  - la photo reste nette sur téléphone : le premier essai l'envoyait trop petite pour le cadrage en portrait, c'est corrigé.
+  - 1 079 tests (dont la vidéo : pause, mouvement réduit, lecture à l'écran seulement), lint, types et build ;
+  - aucune clé dans les fichiers du site ;
+  - captures avant/après en jour et en nuit, sur ordinateur (1 440 et 1 920 px) et sur téléphone ;
+  - aucune page ne déborde à 375 px.

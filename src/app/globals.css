@@ -6128,3 +6128,470 @@
     animation: none;
   }
 }
+
+/* === Pleine largeur et verre Apple (12/11, tes choix) ===================================================
+   1. Les écrans de l'appli prennent toute la largeur de l'écran : plus de colonne de 1 200 px. Seuls les textes
+      courants gardent une longueur de ligne lisible (sous-titres, intros, paragraphes : 60 à 72 caractères).
+   2. Les cartes de couleur (annonces, univers, campus, types, profil…) ne portent plus de cercles tracés : un verre
+      façon Apple, avec un reflet en haut, un halo lumineux de leur couleur, un fin liseré clair et une ombre douce. */
+@layer components {
+  .feuille-appli {
+    --gouttiere: 20px;
+  }
+
+  @media (min-width: 48rem) {
+    .feuille-appli {
+      --gouttiere: clamp(24px, 4vw, 64px);
+      padding-inline: var(--gouttiere);
+    }
+
+    .bandeau-appli {
+      padding-inline: clamp(24px, 4vw, 64px);
+    }
+  }
+
+  .conteneur-appli {
+    max-width: none;
+  }
+
+  /* Un bloc d'un bord à l'autre de l'écran, même posé dans la feuille */
+  .pleine-largeur {
+    margin-inline: calc(var(--gouttiere) * -1);
+  }
+
+  .fond-univers,
+  .carte-univers,
+  .heros-fiche,
+  .tuile-univers {
+    --vc-base: var(--u);
+  }
+
+  .carte-type {
+    --vc-base: var(--carte-fond);
+  }
+
+  .tuile-campus {
+    --vc-base: var(--t-fond);
+  }
+
+  .carte-identite {
+    --vc-base: var(--color-univers-photo);
+    --vc-fond: linear-gradient(135deg, var(--color-univers-dev), var(--color-univers-photo));
+  }
+
+  .fond-univers,
+  .carte-univers,
+  .heros-fiche,
+  .tuile-univers,
+  .carte-type,
+  .tuile-campus,
+  .carte-identite {
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 22%, transparent);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 24%, transparent) 0%, transparent 38%),
+      radial-gradient(110% 80% at 15% 0%, color-mix(in srgb, var(--vc-base) 45%, var(--color-blanc)) 0%, transparent 62%),
+      radial-gradient(90% 90% at 100% 100%, color-mix(in srgb, var(--vc-base) 72%, var(--color-encre)) 0%, transparent 72%),
+      var(--vc-fond, linear-gradient(var(--vc-base), var(--vc-base)));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 45%, transparent),
+      0 22px 50px color-mix(in srgb, var(--vc-base) 26%, transparent);
+  }
+
+  .tuile-campus-info {
+    border-color: color-mix(in srgb, var(--color-blanc) 22%, transparent);
+  }
+}
+
+/* === Accueil complet, version vidéo (12/11) : pleine largeur, façon nova et Apple =========================== */
+@layer components {
+  .feuille-appli {
+    --haut-feuille: 28px;
+  }
+
+  @media (min-width: 48rem) {
+    .feuille-appli {
+      --haut-feuille: 48px;
+    }
+  }
+
+  /* Le bandeau vidéo, d'un bord à l'autre ; au défilement, la vidéo se rétrécit en carte arrondie */
+  .heros-accueil {
+    margin-top: calc(var(--haut-feuille) * -1);
+    margin-bottom: 0;
+    min-height: max(620px, calc(100svh - 70px));
+    border-radius: var(--radius-feuille) var(--radius-feuille) 0 0;
+  }
+
+  .heros-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: calc(var(--p, 0) * 64px);
+    transform: scale(calc(1 - var(--p, 0) * 0.1));
+    transform-origin: 50% 20%;
+  }
+
+  .heros-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  .heros-media .heros-voile {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-encre) 40%, transparent) 0%,
+      transparent 22%,
+      transparent 45%,
+      var(--color-encre) 100%
+    );
+  }
+
+  .heros-contenu {
+    position: relative;
+    max-width: none;
+    padding: 0 22px 60px;
+    pointer-events: none;
+  }
+
+  .heros-contenu > * {
+    pointer-events: auto;
+  }
+
+  /* Bouton pause des vidéos : un rond de verre sombre */
+  .bouton-video {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 40%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-encre) 55%, transparent);
+    color: var(--color-blanc);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: background-color 200ms ease;
+  }
+
+  @media (hover: hover) {
+    .bouton-video:hover {
+      background: color-mix(in srgb, var(--color-encre) 75%, transparent);
+    }
+  }
+
+  @media (max-width: 63.99rem) {
+    .heros-media {
+      bottom: auto;
+      height: 62%;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .heros-accueil {
+      justify-content: center;
+      min-height: max(680px, calc(100svh - 100px));
+      border-radius: var(--radius-feuille) var(--radius-feuille) 0 0;
+    }
+
+    .heros-media {
+      height: auto;
+    }
+
+    .heros-media .heros-voile {
+      background:
+        linear-gradient(
+          90deg,
+          color-mix(in srgb, var(--color-encre) 90%, transparent) 0%,
+          color-mix(in srgb, var(--color-encre) 70%, transparent) 34%,
+          color-mix(in srgb, var(--color-encre) 10%, transparent) 64%,
+          transparent 100%
+        ),
+        linear-gradient(0deg, color-mix(in srgb, var(--color-encre) 55%, transparent) 0%, transparent 32%);
+    }
+
+    .heros-contenu {
+      max-width: min(820px, 60vw);
+      padding: 96px 0 96px calc(var(--gouttiere) + 8px);
+    }
+
+    .heros-titre {
+      font-size: clamp(72px, 7.4vw, 132px);
+    }
+
+    .heros-cartes {
+      right: calc(var(--gouttiere) + 24px);
+      width: 400px;
+    }
+
+    .bouton-video {
+      top: auto;
+      right: calc(var(--gouttiere) + 8px);
+      bottom: 24px;
+      left: auto;
+    }
+  }
+
+  /* La grande phrase : la photo de l'ESP épinglée plein écran, les mots s'allument un à un au défilement */
+  .phrase-accueil {
+    position: relative;
+    height: 220svh;
+  }
+
+  .phrase-epingle {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    height: 100svh;
+    padding: 0 var(--gouttiere);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .phrase-photo {
+    z-index: -2;
+    object-fit: cover;
+    transform: scale(calc(1.14 - var(--p, 0) * 0.14));
+  }
+
+  .phrase-voile {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-encre) 74%, transparent);
+  }
+
+  .phrase-texte {
+    max-width: 20ch;
+    color: var(--color-blanc);
+    font-family: var(--font-titre);
+    font-size: clamp(38px, 7vw, 116px);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  :root[data-revele] .phrase-mot {
+    opacity: clamp(0.18, calc(var(--p, 0) * var(--n) * 1.3 - var(--i)), 1);
+    transition: opacity 160ms linear;
+  }
+
+  .phrase-credit {
+    position: absolute;
+    right: var(--gouttiere);
+    bottom: 16px;
+    color: color-mix(in srgb, var(--color-blanc) 80%, transparent);
+    font-size: 12px;
+  }
+
+  /* Le dernier appel, en grand, sur la vidéo des post-it */
+  .appel-accueil {
+    position: relative;
+    z-index: 0;
+    justify-content: center;
+    min-height: min(90svh, 860px);
+    padding: clamp(72px, 10vw, 150px) var(--gouttiere);
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--color-encre);
+    isolation: isolate;
+  }
+
+  .appel-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .appel-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .appel-voile {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-encre) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-encre) 70%, transparent) 50%,
+      color-mix(in srgb, var(--color-encre) 40%, transparent) 100%
+    );
+  }
+
+  .appel-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 900px;
+    pointer-events: none;
+  }
+
+  .appel-contenu > * {
+    pointer-events: auto;
+  }
+
+  .appel-media .bouton-video {
+    top: auto;
+    right: var(--gouttiere);
+    bottom: 20px;
+    left: auto;
+  }
+
+  .appel-accueil-titre {
+    max-width: 16ch;
+    font-size: clamp(52px, 8.4vw, 140px);
+  }
+
+  /* Plus de traits : les chiffres et la démo du CV en verre lisse */
+  .chiffres-accueil {
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 22%, transparent);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 18%, transparent) 0%, transparent 40%),
+      radial-gradient(80% 120% at 0% 0%, color-mix(in srgb, var(--color-univers-dev) 60%, var(--color-blanc)) 0%, transparent 60%),
+      linear-gradient(120deg, var(--color-univers-dev), var(--color-univers-photo));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 40%, transparent);
+  }
+
+  .demo-cv {
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 22%, transparent);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 22%, transparent) 0%, transparent 40%),
+      radial-gradient(90% 90% at 20% 0%, color-mix(in srgb, var(--color-univers-logement) 50%, var(--color-blanc)) 0%, transparent 60%),
+      linear-gradient(140deg, var(--color-univers-logement), var(--color-univers-dev));
+  }
+
+  /* Les cartes d'information (étapes, protections, raccourcis) : verre dépoli neutre */
+  .etape-accueil,
+  .carte-accueil-info,
+  .raccourci:not(.raccourci-principal) {
+    border: 1px solid color-mix(in srgb, var(--color-sur-feuille) 10%, transparent);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 7%, transparent) 0%, transparent 50%),
+      color-mix(in srgb, var(--color-sur-feuille) 4%, var(--color-feuille));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 12%, transparent),
+      0 18px 40px color-mix(in srgb, var(--color-encre) 14%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phrase-accueil {
+    height: auto;
+  }
+
+  .phrase-epingle {
+    position: relative;
+    min-height: 80svh;
+  }
+
+  .heros-media,
+  .phrase-photo {
+    transform: none;
+  }
+}
+
+/* === Retouches de la version vidéo (12/11) : téléphone épuré ============================================= */
+@layer components {
+  @media (max-width: 39.99rem) {
+    /* Sur téléphone, la vidéo reste dégagée : les annonces sont juste en dessous */
+    .heros-cartes {
+      display: none;
+    }
+
+    .heros-media .bouton-video {
+      right: 16px;
+      left: auto;
+    }
+
+    /* Comment ça marche : des cartes compactes, le numéro à côté du titre */
+    .etape-accueil {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 4px 18px;
+      align-items: center;
+      min-height: 0;
+      padding: 22px;
+    }
+
+    .etape-accueil-numero {
+      grid-row: span 2;
+      margin-bottom: 0;
+      font-size: 72px;
+    }
+
+    .etape-accueil-titre {
+      font-size: 28px;
+    }
+
+    .etape-accueil-texte {
+      grid-column: 2;
+      font-size: 16px;
+    }
+  }
+}
+
+/* === Pleine largeur, suite (12/11) : plus de colonne étroite sur ordinateur ============================= */
+@layer components {
+  @media (min-width: 64rem) {
+    /* Une demande : le fil à gauche, les coordonnées à droite (restent en vue au défilement) */
+    .fiche-demande {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr);
+      column-gap: clamp(32px, 4vw, 72px);
+      row-gap: 0;
+      align-items: start;
+      max-width: none;
+    }
+
+    .fiche-demande > * {
+      grid-column: 1;
+    }
+
+    .fiche-demande > * + * {
+      margin-top: 20px;
+    }
+
+    .fiche-demande > .carte-coordonnees {
+      position: sticky;
+      top: 24px;
+      grid-column: 2;
+      grid-row: 1 / span 20;
+      margin-top: 0;
+    }
+
+    /* Mon profil : la carte des suggestions comble la ligne */
+    .carte-suggestions {
+      grid-column: span 2;
+    }
+
+    /* Pages légales : le texte coule en colonnes de lecture confortable, sur toute la largeur */
+    .page-legale {
+      display: block;
+      max-width: none;
+      column-width: 30em;
+      column-gap: clamp(40px, 5vw, 88px);
+      font-size: 17px;
+    }
+
+    .page-legale > * {
+      margin-bottom: 32px;
+      break-inside: avoid;
+    }
+  }
+}

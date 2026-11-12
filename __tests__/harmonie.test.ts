@@ -54,3 +54,23 @@ describe("chiffres de l'accueil", () => {
     expect(chiffresAffiches(19, 25, false).map((c) => c.libelle)).toEqual(["étudiants inscrits", "campus ESP", "univers à troquer"]);
   });
 });
+
+// Pleine largeur et verre Apple (12/11, tes choix) : plus de colonne étroite, plus de cercles tracés sur les cartes
+describe("pleine largeur et cartes de verre", () => {
+  const verre = charte.slice(charte.indexOf("=== Pleine largeur et verre Apple"));
+
+  test("l'appli prend toute la largeur de l'écran ; seuls les textes courants gardent une ligne lisible", () => {
+    expect(verre).toMatch(/\.conteneur-appli\s*\{\s*max-width:\s*none/);
+    expect(verre).toMatch(/\.pleine-largeur\s*\{\s*margin-inline:\s*calc\(var\(--gouttiere\) \* -1\)/);
+    expect(verre).toMatch(/\.page-legale\s*\{[^}]*max-width:\s*none;[^}]*column-width:\s*30em/);
+    expect(verre).toMatch(/\.fiche-demande\s*\{[^}]*max-width:\s*none/);
+  });
+
+  test("toutes les cartes de couleur passent au verre : reflet, halo, liseré clair, et plus aucun cercle tracé", () => {
+    const regle = verre.match(/\.fond-univers,\s*\.carte-univers,\s*\.heros-fiche,\s*\.tuile-univers,\s*\.carte-type,\s*\.tuile-campus,\s*\.carte-identite\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(regle).toMatch(/border:\s*1px solid/);
+    expect(regle).toMatch(/background:\s*linear-gradient\(180deg/);
+    expect(regle).toMatch(/inset 0 1px 0/);
+    expect(verre).not.toMatch(/repeating-(radial|linear)-gradient/);
+  });
+});

@@ -49,9 +49,9 @@ describe("proxy : la session reste ouverte d'une page à l'autre", () => {
     expect(reponse.headers.get("x-middleware-next")).toBe("1");
   });
 
-  test("il ne tourne pas pour les fichiers du site (scripts, styles, images, polices, icônes)", () => {
+  test("il ne tourne pas pour les fichiers du site (scripts, styles, images, vidéos, polices, icônes)", () => {
     const motif = new RegExp(`^${config.matcher[0]}$`);
-    for (const chemin of ["/_next/static/chunks/a.js", "/_next/image", "/favicon.ico", "/icon.svg", "/apple-icon.png", "/photo.webp", "/police.woff2"]) {
+    for (const chemin of ["/_next/static/chunks/a.js", "/_next/image", "/favicon.ico", "/icon.svg", "/apple-icon.png", "/photo.webp", "/videos/etudiants-entraide.mp4", "/police.woff2"]) {
       expect(motif.test(chemin), chemin).toBe(false);
     }
     for (const chemin of ["/", "/annonces", "/connexion", "/auth/confirmer"]) expect(motif.test(chemin), chemin).toBe(true);

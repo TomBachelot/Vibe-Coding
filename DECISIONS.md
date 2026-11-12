@@ -178,9 +178,13 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Navigation du téléphone : menu partout, barre du bas seulement une fois connecté (07/11).** Ce sont tes choix. La barre du bas mène au profil, aux demandes et à la publication, utiles seulement avec un compte. Le menu, lui, sert à tout le monde, sur chaque page. Une fois connecté, le prénom mène au profil (une seule entrée pour le même lien). La page « Comment ça marche » est seulement informative.
 - **Version jour : le même verre que la nuit, en violet (07/11).** C'est ton choix. Le titre TROKÉO reprend les reflets et le rayon de la nuit, deux fois plus doux et sans contour (ton retour sur captures), et l'accroche « Troque tes talents » passe en verre violet. Sous les reflets, le mot peut descendre sous 3:1. C'est accepté parce que TROKÉO est le logo : le WCAG (critère 1.4.3) n'impose pas de contraste aux logotypes. Au survol en jour, les liens Mentions légales, Confidentialité et « J'ai déjà un compte » passent en rouge foncé ESP (#94000E). Ce rouge est lisible à 4,5:1 sur la carte lavande, ce que le rouge vif n'atteint pas.
 - **Une seule famille de survol pour les liens texte (12/11, ton choix).** Celle de « Mentions légales » : jaune la nuit, rouge foncé ESP le jour (#94000E, lisible à 4,5:1 sur blanc), sans surlignage. Elle s'applique à l'en-tête, aux liens du texte (qui restent soulignés) et aux pieds de page. La page active de l'en-tête garde un trait fixe.
-- **Accueil complet en photo (12/11).**
-  - **Photo :** la tienne, de l'ESP Paris, avec le crédit « e.linel » affiché.
-  - **Bandeau :** voile noir sous le texte, et cartes de verre sombres. Le texte reste lisible dans les deux thèmes, même sur le mur blanc de la photo.
+- **Toute la largeur de l'écran (12/11, ton choix « Partout »).** Les pages de l'appli n'ont plus de largeur maximale : une marge de 20 px sur téléphone, de 24 à 64 px sur ordinateur. Seuls les textes courants gardent une longueur de ligne lisible (60 à 75 caractères), en colonnes quand il y a la place (pages légales). Source : les recommandations de longueur de ligne (WCAG 1.4.8, 80 caractères au plus).
+- **Cartes en verre façon Apple (12/11, ton choix).** Plus aucun motif tracé sur les cartes. Un seul verre pour toutes les cartes de couleur : un reflet blanc en haut, un halo de leur couleur, un liseré clair à 22 %, et une ombre de leur couleur. Les cartes d'information (étapes, protections) sont en verre neutre. Défini une seule fois dans la charte (`globals.css`).
+- **Accueil complet en vidéo (12/11, ton choix « Vidéo libre de droits »).**
+  - **Vidéos :** deux vidéos de Mixkit. Leur licence gratuite permet l'usage commercial, sans crédit obligatoire. Elles sont réencodées sans son, en 720p, sous 1,4 Mo, et servies par le site lui-même.
+  - **Lecture :** les vidéos sont muettes, sans lecture automatique au chargement, lues seulement à l'écran, avec un bouton pause (WCAG 2.2.2). Si le mouvement est réduit, l'image fixe reste.
+  - **Photo :** ta photo de l'ESP Paris sert d'image d'attente et de fond à la grande phrase, avec le crédit « e.linel » affiché.
+  - **Lisibilité :** un voile noir sous le texte. Le bandeau reste sombre dans les deux thèmes, comme une salle de projection.
   - **Chiffres :** vivants à partir de 20 seulement. En dessous, 6 campus, 7 univers et 3 étapes.
 
 ## Démo

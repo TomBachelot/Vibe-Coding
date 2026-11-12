@@ -7,6 +7,7 @@ import CarteUnivers from "../../components/CarteUnivers";
 import IconeCategorie from "../../components/IconeCategorie";
 import Compteur from "../../components/accueil/Compteur";
 import Mouvements from "../../components/accueil/Mouvements";
+import VideoFond from "../../components/accueil/VideoFond";
 import { ETAPES } from "../../components/etapes";
 import { CATEGORIES, DESCRIPTIONS_UNIVERS, TYPES_ANNONCE, type Categorie } from "../../lib/annonces";
 import { CAMPUS, libelleCampus } from "../../lib/campus";
@@ -29,6 +30,9 @@ const FLECHE = (
     <path d="m13 6 6 6-6 6" />
   </svg>
 );
+
+// La grande phrase qui s'allume mot à mot au défilement
+const PHRASE = "Ici, ton talent vaut de l’or. Un shooting contre un montage, un site contre des cours d’anglais : tu donnes, tu reçois, entre étudiants de l’ESP.".split(" ");
 
 const IA = [
   {
@@ -99,28 +103,21 @@ const FAQ = [
   },
 ];
 
-// Accueil complet (refait le 12/11, à ta demande : « grand, incroyable, lisible, spacieux, animé ») : la page
+// Accueil complet (refait le 12/11, à ta demande : « grand, lisible, spacieux, animé », façon nova et Apple) : la page
 // d'accueil du site, à côté de la landing validée (« / »). Un compte connecté qui ouvre « / » arrive ici
-// (src/proxy.ts). Grand bandeau photo de l'ESP Paris (ta photo) avec des cartes de verre, puis des sections
-// aérées qui apparaissent au défilement. Rien ne bouge si l'appareil demande moins de mouvement.
+// (src/proxy.ts). Tout en pleine largeur : une vidéo libre de droits (Mixkit) qui se rétrécit en carte au
+// défilement, ta photo de l'ESP Paris en image d'attente et sous une grande phrase qui s'allume mot à mot, des
+// cartes de verre. Rien ne bouge si l'appareil demande moins de mouvement ; les vidéos ont un bouton pause.
 export default function Page() {
   return (
     <CadreAppli>
       <Mouvements />
       <div className="accueil-complet">
-        <section aria-labelledby="ac-titre" className="heros-accueil" data-parallaxe>
-          <div className="heros-photo-cadre">
-            <Image
-              src={photo}
-              alt="Des étudiantes et étudiants de l’ESP travaillent ensemble autour d’un canapé jaune, au campus de Paris."
-              fill
-              priority
-              placeholder="blur"
-              sizes="(min-width: 64rem) min(1240px, 100vw), 1200px"
-              className="heros-photo"
-            />
+        <section aria-labelledby="ac-titre" className="heros-accueil pleine-largeur" data-parallaxe data-defilement="sortie">
+          <div className="heros-media">
+            <VideoFond src="/videos/etudiants-entraide.mp4" poster={photo.src} className="heros-video" etiquette="des étudiants s’entraident autour d’une table" />
+            <div aria-hidden="true" className="heros-voile" />
           </div>
-          <div aria-hidden="true" className="heros-voile" />
           <div className="heros-contenu">
             <Suspense fallback={<p className="heros-surtitre">L’entraide des étudiants de l’ESP</p>}>
               <Surtitre />
@@ -141,7 +138,6 @@ export default function Page() {
           <Suspense fallback={null}>
             <CartesVerre />
           </Suspense>
-          <p className="heros-credit">Photo : e.linel · ESP Paris</p>
         </section>
 
         <Suspense fallback={null}>
@@ -165,6 +161,25 @@ export default function Page() {
           >
             <DernieresAnnonces />
           </Suspense>
+        </section>
+
+        <section aria-labelledby="ac-phrase" className="phrase-accueil pleine-largeur" data-defilement="traversee">
+          <div className="phrase-epingle">
+            <Image src={photo} alt="Des étudiantes et étudiants de l’ESP travaillent ensemble autour d’un canapé jaune, au campus de Paris." fill sizes="100vw" placeholder="blur" className="phrase-photo" />
+            <div aria-hidden="true" className="phrase-voile" />
+            <h2 id="ac-phrase" className="phrase-texte" style={{ "--n": PHRASE.length } as React.CSSProperties}>
+              {/* Lue d'un bloc par les lecteurs d'écran ; les mots qui s'allument sont décoratifs */}
+              <span className="sr-only">{PHRASE.join(" ")}</span>
+              <span aria-hidden="true">
+                {PHRASE.map((mot, i) => (
+                  <span key={i} className="phrase-mot" style={{ "--i": i } as React.CSSProperties}>
+                    {mot}{" "}
+                  </span>
+                ))}
+              </span>
+            </h2>
+            <p className="phrase-credit">Photo : e.linel · ESP Paris</p>
+          </div>
         </section>
 
         <Suspense fallback={null}>
@@ -478,7 +493,7 @@ function BandeauUnivers() {
     </div>
   );
   return (
-    <div aria-hidden="true" className="defile">
+    <div aria-hidden="true" className="defile pleine-largeur">
       {piste(false)}
       {piste(true)}
     </div>
@@ -608,17 +623,21 @@ async function CampusPourCompte() {
 async function AppelFinal() {
   const session = await lireSession();
   return (
-    <section aria-labelledby="ac-appel" className="appel-accueil revele">
-      <h2 id="ac-appel" className="appel-accueil-titre">
-        {session ? "Ton talent manque au campus." : "Ton campus t’attend."}
-      </h2>
-      <p className="appel-accueil-texte">
-        {session ? "Une annonce prend deux minutes, et l’IA peut la rédiger pour toi." : "Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi."}
-      </p>
-      <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron self-start">
-        {session ? "Publier une annonce" : "Créer mon compte"}
-        {FLECHE}
-      </Link>
+    <section aria-labelledby="ac-appel" className="appel-accueil pleine-largeur revele">
+      <div className="appel-media">
+        <VideoFond src="/videos/idees-post-it.mp4" poster="/videos/idees-post-it.webp" className="appel-video" etiquette="une équipe colle des idées sur une vitre" />
+        <div aria-hidden="true" className="appel-voile" />
+      </div>
+      <div className="appel-contenu">
+        <h2 id="ac-appel" className="appel-accueil-titre">
+          {session ? "Ton talent manque au campus." : "Ton campus t’attend."}
+        </h2>
+        <p className="appel-accueil-texte">{session ? "Une annonce prend deux minutes, et l’IA peut la rédiger pour toi." : "Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi."}</p>
+        <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron self-start">
+          {session ? "Publier une annonce" : "Créer mon compte"}
+          {FLECHE}
+        </Link>
+      </div>
     </section>
   );
 }

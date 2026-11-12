@@ -107,7 +107,7 @@ async function Profil({ searchParams }: Props) {
         <FormulaireTelephone action={enregistrerTelephone} initial={profil.telephone ? afficherTelephone(profil.telephone) : ""} />
       </section>
 
-      <section aria-labelledby="titre-suggestions" className="carte-profil apparition apparition-2">
+      <section aria-labelledby="titre-suggestions" className="carte-profil carte-suggestions apparition apparition-2">
         <h2 id="titre-suggestions" className="titre-section-feuille">
           Suggestions
         </h2>
