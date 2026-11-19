@@ -5879,3 +5879,20 @@
     }
   }
 }
+
+/* === Annonces d'exemple (19/11) : la simulation du site vivant est signalée par une petite pastille ======== */
+@layer components {
+  .pastille-exemple:not(.pastille-univers) {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 8px;
+    border: 1px solid color-mix(in srgb, var(--color-sur-feuille) 28%, transparent);
+    border-radius: 999px;
+    color: var(--color-sur-feuille-doux);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    vertical-align: 1px;
+    white-space: nowrap;
+  }
+}

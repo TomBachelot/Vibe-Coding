@@ -107,6 +107,12 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
                 <span className="pastille-univers pastille-univers-claire">Campus de {libelleCampus(a.campus)}</span>
               </>
             ) : null}
+            {a.exemple ? (
+              <>
+                <span className="sr-only">{" · "}</span>
+                <span className="pastille-univers pastille-exemple">Exemple</span>
+              </>
+            ) : null}
           </p>
           <Objets3D objets={[{ nom: categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece", x: 0, y: -0.02, taille: 0.66 }]} className="heros-fiche-objet">
             <IconeCategorie categorie={categorie?.id ?? "autre"} taille={110} className="icone-heros" />
@@ -125,6 +131,7 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
           <p>{`Publiée par ${prenom} le ${date.format(new Date(a.cree_le))}`}</p>
         </div>
         {/* Ancre « #contact » : l'aperçu de la liste (deux volets) y mène directement */}
+        {a.exemple && !auteur ? <p className="encart-prive">Annonce d’exemple : elle montre à quoi ressemble Trokéo, personne n’y répondra.</p> : null}
         <div id="contact" className="ancre-contact">
           <Actions annonce={a} prenom={prenom} connecte={Boolean(session)} auteur={auteur} maDemande={maDemande} erreur={typeof recherche.erreur === "string" ? recherche.erreur : undefined} />
         </div>

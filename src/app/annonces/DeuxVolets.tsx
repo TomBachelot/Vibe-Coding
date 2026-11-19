@@ -6,7 +6,8 @@ import IconeCategorie from "../../components/IconeCategorie";
 import { CATEGORIES, TYPES_ANNONCE, type Categorie } from "../../lib/annonces";
 
 // Ce qu'une ligne montre : des données publiques seulement (jamais une coordonnée), déjà lues par le serveur
-export type LigneAnnonce = { id: string; type: string; categorie: string; titre: string; description: string; prenom: string; quand: string };
+// exemple : annonce de la simulation (19/11), signalée par une pastille « Exemple »
+export type LigneAnnonce = { id: string; type: string; categorie: string; titre: string; description: string; prenom: string; quand: string; exemple?: boolean };
 
 const ORDINATEUR = "(min-width: 64rem)";
 
@@ -45,6 +46,11 @@ export default function DeuxVolets({ annonces }: { annonces: LigneAnnonce[] }) {
                   </Link>
                 </h3>
                 <p className="ligne-annonce-meta">
+                  {a.exemple ? (
+                    <>
+                      <span className="pastille-exemple">Exemple</span>{" "}
+                    </>
+                  ) : null}
                   {libelleType(a.type)} · {libelleUnivers(a.categorie)} · {a.prenom} · {a.quand}
                 </p>
               </div>
@@ -68,6 +74,12 @@ export default function DeuxVolets({ annonces }: { annonces: LigneAnnonce[] }) {
                 <span className="apercu-type">{libelleType(apercu.type)}</span>
                 <span className="sr-only"> · </span>
                 <span>{libelleUnivers(apercu.categorie)}</span>
+                {apercu.exemple ? (
+                  <>
+                    <span className="sr-only"> · </span>
+                    <span className="pastille-exemple">Exemple</span>
+                  </>
+                ) : null}
               </p>
             </div>
             <h2 id="apercu-titre" className="apercu-titre">

@@ -458,6 +458,7 @@ async function DernieresAnnonces() {
                   <p className="ep-annonce-univers">
                     <span aria-hidden="true" className="ep-point" />
                     {univers} · {type}
+                    {a.exemple ? <span className="pastille-exemple">Exemple</span> : null}
                   </p>
                   <h3 className="ep-annonce-titre">
                     <Link href={`/annonces/${a.id}`} className="lien-carte">

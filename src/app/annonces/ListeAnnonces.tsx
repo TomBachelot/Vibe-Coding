@@ -80,6 +80,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
               description: a.description,
               prenom: a.profils?.prenom ?? "Un élève",
               quand: ilYa(new Date(a.cree_le)),
+              exemple: Boolean(a.exemple),
             }))}
           />
         </>

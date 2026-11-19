@@ -660,3 +660,14 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - sur téléphone, une liste simple : chaque ligne ouvre l'annonce ;
   - des filtres plus fins, et plus d'objets 3D dans le bandeau.
 - **Vérifié :** 1 084 tests (dont les deux volets : clic, Ctrl-clic, téléphone, `<script>` affiché en texte, aucune coordonnée), lint, types et build ; captures en jour et en nuit, sur ordinateur et téléphone ; aucune page ne déborde à 390 px.
+
+### 45. Un site vivant pour le check-up (19/11)
+- **Pourquoi :** le site en ligne était vide, et tu voulais le vérifier page par page comme s'il était utilisé.
+- **Ce qui est ajouté, par une migration (tes choix) :**
+  - 13 profils simulés (prénom seul, 2 ou 3 par campus), impossibles à connecter : sans mot de passe et bloqués ;
+  - 24 annonces réalistes, 4 par campus, sur les 7 univers ;
+  - une annonce à ton nom à Bordeaux, avec 3 demandes de contact reçues pour tester Mes demandes.
+- **Ce qui change aussi :** ton annonce « [Test] », créée avant les campus et invisible, est supprimée, et ton compte prend le campus de Bordeaux.
+- **Honnêteté :** chaque annonce simulée porte une petite pastille « Exemple », et sa fiche dit que personne n'y répondra, car de vrais étudiants commencent à s'inscrire.
+- **Respect des règles :** tout est marqué « exemple » dans la base et s'efface d'un coup avant l'ouverture au campus (lot J1). Aucune règle de la base n'est contournée : le campus est posé par la base, la limite de 10 annonces s'applique, et personne ne peut demander le contact sur sa propre annonce.
+- **Vérifié :** 1 094 tests, dont 7 sur la simulation (base sans compte réel : rien n'est créé ; effacement complet possible) ; pastille vérifiée sur captures, en jour et en nuit.

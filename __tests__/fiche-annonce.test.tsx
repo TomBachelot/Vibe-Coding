@@ -46,7 +46,8 @@ describe("lire une annonce dans la base", () => {
     const colonnes = select.mock.calls[0][0];
     // L'identifiant de l'auteur sert à lui montrer ses actions (B5, B6) ; ce n'est pas une coordonnée
     // campus (05/11) : celui de l'auteur, affiché sur la fiche ; ce n'est pas une coordonnée
-    expect(colonnes).toBe("id, type, categorie, titre, description, statut, cree_le, auteur, campus, profils(prenom)");
+    // exemple (19/11) : annonce de la simulation, signalée par une pastille ; ce n'est pas une coordonnée
+    expect(colonnes).toBe("id, type, categorie, titre, description, statut, cree_le, auteur, campus, exemple, profils(prenom)");
     expect(colonnes).not.toMatch(/email|telephone|coordonnees/);
     expect(eq).toHaveBeenCalledWith("id", ID);
   });
@@ -86,6 +87,19 @@ describe("fiche d'une annonce", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(ANNONCE.titre);
     expect(screen.getByText(/Je cherche un photographe pour le gala/).textContent).toBe(ANNONCE.description);
     expect(screen.getByText("Publiée par Léa le 1 novembre 2026")).toBeDefined();
+  });
+
+  test("annonce d'exemple (simulation) : la pastille « Exemple » et une phrase qui dit que personne n'y répondra", async () => {
+    maybeSingle.mockResolvedValue({ data: { ...ANNONCE, exemple: true }, error: null });
+    await afficher();
+    expect(document.querySelector(".heros-fiche .pastilles-univers")?.textContent).toBe("Je cherche · Photo · Exemple");
+    expect(screen.getByText(/Annonce d’exemple/).textContent).toMatch(/personne n’y répondra/);
+  });
+
+  test("une vraie annonce : ni pastille ni phrase d'exemple", async () => {
+    await afficher();
+    expect(screen.queryByText("Exemple")).toBeNull();
+    expect(screen.queryByText(/Annonce d’exemple/)).toBeNull();
   });
 
   test("le code s'affiche comme du texte, jamais exécuté ; emojis et accents intacts", async () => {

@@ -7,7 +7,7 @@ export type MonProfil = {
   campus: string | null;
   // Profil public (lot D) : ce que je sais faire, lisible par tous
   competences: string[];
-  annonces: { id: string; titre: string; statut: string; categorie: string; type: string; cree_le: string }[];
+  annonces: { id: string; titre: string; statut: string; categorie: string; type: string; cree_le: string; exemple?: boolean }[];
 };
 
 // Mon profil : mes coordonnées, mes préférences et mes annonces (tous statuts), lus avec mes droits (RLS)
@@ -17,7 +17,7 @@ export async function lireMonProfil(moi: string): Promise<MonProfil | null> {
     const [c, p, a, pub] = await Promise.all([
       supabase.from("coordonnees").select("email, telephone").eq("id", moi).maybeSingle(),
       supabase.from("preferences").select("suggestions, campus").eq("id", moi).maybeSingle(),
-      supabase.from("annonces").select("id, titre, statut, categorie, type, cree_le").eq("auteur", moi).order("cree_le", { ascending: false }),
+      supabase.from("annonces").select("id, titre, statut, categorie, type, cree_le, exemple").eq("auteur", moi).order("cree_le", { ascending: false }),
       supabase.from("profils").select("competences").eq("id", moi).maybeSingle(),
     ]);
     if (c.error || a.error) return null;

@@ -56,3 +56,13 @@ describe("annonces en deux volets", () => {
     expect(document.body.textContent).not.toMatch(/@|\b0[67](\s?\d{2}){4}\b/);
   });
 });
+
+describe("annonces d'exemple (simulation du 19/11)", () => {
+  test("une annonce d'exemple porte la pastille « Exemple », dans la liste et dans l'aperçu ; les autres non", () => {
+    render(<DeuxVolets annonces={[{ ...A, exemple: true }, B]} />);
+    const lignes = within(screen.getByRole("list", { name: "Annonces" })).getAllByRole("listitem");
+    expect(within(lignes[0]).getByText("Exemple")).toBeDefined();
+    expect(within(lignes[1]).queryByText("Exemple")).toBeNull();
+    expect(apercu().getByText("Exemple")).toBeDefined();
+  });
+});

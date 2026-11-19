@@ -8,13 +8,15 @@ export type CarteAnnonce = {
   titre: string;
   description: string;
   cree_le: string;
+  // Annonce de la simulation (19/11), signalée par une pastille « Exemple »
+  exemple?: boolean;
   profils: { prenom: string } | null;
 };
 export type LectureListe = { statut: "ok"; annonces: CarteAnnonce[] } | { statut: "erreur" };
 
 export const LIMITE_LISTE = 60;
 // Colonnes affichées sur les cartes, et le prénom de l'auteur (profil public) : jamais une coordonnée
-export const COLONNES_LISTE = "id, type, categorie, titre, description, cree_le, profils(prenom)";
+export const COLONNES_LISTE = "id, type, categorie, titre, description, cree_le, exemple, profils(prenom)";
 
 // Les annonces ouvertes, les plus récentes d'abord (B3), filtrées par type et catégorie (B4). Le filtre
 // « ouverte » est explicite : l'auteur, qui voit aussi ses annonces pourvues (RLS), ne les retrouve pas ici.

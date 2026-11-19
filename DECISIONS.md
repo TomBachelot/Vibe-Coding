@@ -186,6 +186,11 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
   - **Mouvement :** des fondus doux seulement (fondu et glissement de 24 px, un élément après l'autre). Rien si le mouvement est réduit.
   - **Chiffres :** vivants à partir de 20 seulement. En dessous, 6 campus, 7 univers et 3 étapes.
 - **Annonces en deux volets (12/11, ton choix).** Sur ordinateur (64 rem et plus), la liste compacte à gauche et l'aperçu à droite, sans changer de page ; sur téléphone, chaque ligne ouvre la fiche. Les lignes restent de vrais liens : Ctrl-clic, Cmd-clic et clic du milieu ouvrent la fiche, et sans JavaScript tout marche. L'aperçu n'affiche que des données publiques (prénom, texte, date). « Demander le contact » mène à la fiche (`#contact`), où la base et la page décident de ce que chacun peut faire.
+- **Simulation d'un site vivant (19/11, tes choix).**
+  - **Méthode :** une migration ajoute 13 profils et 24 annonces marqués « exemple », plus une annonce à ton nom avec 3 demandes. Elle passe par les déclencheurs de l'inscription et toutes les règles de la base. Sur une base sans compte réel, elle ne fait rien.
+  - **Profils :** ils ne peuvent pas se connecter (sans mot de passe, bloqués). Leurs adresses sont inventées sur `@mail-esp.com` (`trokeo-exemple-…`), et aucun email ne leur est envoyé.
+  - **Affichage :** une pastille « Exemple » sur les annonces simulées (ta règle, confirmée quand de vrais étudiants ont commencé à s'inscrire), et une phrase sur leur fiche : personne n'y répondra.
+  - **Effacement (lot J1) :** `delete from public.annonces where exemple; delete from auth.users where raw_app_meta_data ->> 'exemple' = 'true';`
 
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.

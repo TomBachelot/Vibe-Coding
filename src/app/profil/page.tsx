@@ -158,6 +158,7 @@ async function Profil({ searchParams }: Props) {
                       {a.titre}
                     </Link>
                   </h3>
+                  {a.exemple ? <span className="pastille-exemple">Exemple</span> : null}
                   <span className="pastille-statut" data-statut={a.statut}>
                     {STATUTS[a.statut] ?? a.statut}
                   </span>
