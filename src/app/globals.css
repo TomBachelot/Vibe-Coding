@@ -5943,100 +5943,140 @@
   }
 }
 
-/* === Cartes de campus à monument (19/11, d'après ton exemple, partout) ===================================
-   Carte de la couleur du campus (le verre coloré de la charte), nom en grand, et le monument de la ville en 3D
-   nacrée qui sort du haut de la carte (design/monuments/). Au survol ou au clavier : la carte monte, le monument
-   se soulève et pivote, un reflet traverse le verre. Mouvement réduit : rien ne bouge. */
+/* === Cartes de campus en carte de voyage (19/11, d'après ton exemple, partout) =============================
+   Aplat de la couleur du campus, sans effet ; la photo de la ville dans un cadre arrondi, le nom en grand,
+   « Campus ESP », le lieu et le photographe, puis une pilule contrastée (encre sur les cartes claires, blanc sur
+   les foncées). Au survol ou au clavier : la carte monte et la photo s'approche doucement. Mouvement réduit : rien
+   ne bouge. */
 @layer components {
   .choix-campus {
-    row-gap: 44px;
-    padding-top: 40px;
+    gap: 14px;
   }
 
   .tuile-campus {
-    justify-content: flex-end;
-    gap: 4px;
-    min-height: 156px;
-    overflow: visible;
-    --t-verre: var(--t-fond);
-    border: 1px solid color-mix(in srgb, var(--t-verre) 34%, transparent);
-    background:
-      radial-gradient(70% 110% at 100% 0%, color-mix(in srgb, var(--t-verre) 42%, transparent) 0%, transparent 65%),
-      linear-gradient(160deg, color-mix(in srgb, var(--t-verre) 24%, transparent) 0%, color-mix(in srgb, var(--t-verre) 8%, transparent) 100%);
-    backdrop-filter: blur(24px) saturate(1.6);
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 28%, transparent),
-      0 24px 48px -18px color-mix(in srgb, var(--t-verre) 45%, transparent);
-    color: var(--color-sur-feuille);
+    --t-pilule: var(--color-encre);
+    --t-pilule-texte: var(--color-blanc);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    min-height: 0;
+    padding: 8px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 26px;
+    background: var(--t-fond);
+    box-shadow: 0 18px 36px -22px color-mix(in srgb, var(--color-encre) 55%, transparent);
+    color: var(--t-texte);
+    text-align: left;
+    animation: none;
     transition: transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1);
   }
 
-  /* Nantes : le noir disparaîtrait sur le fond sombre, son verre prend la couleur du texte (clair la nuit, foncé le jour) */
+  /* Cartes foncées (Paris, Nantes, Lille) : pilule blanche */
+  .tuile-campus[data-rang="0"],
+  .tuile-campus[data-rang="4"],
+  .tuile-campus[data-rang="5"] {
+    --t-pilule: var(--color-blanc);
+    --t-pilule-texte: var(--color-encre);
+  }
+
+  /* Nantes, carte noire : un liseré clair la détache du fond sombre */
   .tuile-campus[data-rang="4"] {
-    --t-verre: var(--color-sur-feuille);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-blanc) 14%, transparent),
+      0 18px 36px -22px color-mix(in srgb, var(--color-encre) 55%, transparent);
+  }
+
+  .tuile-campus[aria-pressed="true"]::after {
+    content: none;
+  }
+
+  .tuile-campus-cadre {
+    display: block;
+    overflow: hidden;
+    border-radius: 19px;
+    aspect-ratio: 5 / 4;
+  }
+
+  .tuile-campus-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .tuile-campus-corps {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 2px;
+    padding: 12px 4px 2px;
   }
 
   .tuile-campus-nom {
-    position: relative;
-    z-index: 1;
-    font-size: 32px;
+    font-family: var(--font-texte);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: none;
   }
 
   .tuile-campus-texte {
-    position: relative;
-    z-index: 1;
-    color: var(--color-sur-feuille-doux);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .tuile-campus-infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin: 10px 0 12px;
+    font-size: 12px;
     font-weight: 600;
   }
 
-  /* Le reflet qui traverse le verre, coupé par les bords de la carte */
-  .tuile-campus-decor {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    border-radius: inherit;
-    pointer-events: none;
+  .tuile-campus-infos > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
   }
 
-  .tuile-campus-decor::before {
-    position: absolute;
-    inset: -20% auto -20% 0;
-    width: 45%;
-    background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--color-blanc) 38%, transparent), transparent);
-    content: "";
-    transform: translateX(-130%) skewX(-12deg);
-    transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  .tuile-campus-infos svg {
+    flex: none;
   }
 
-  /* Le monument : en haut à droite, il dépasse de la carte */
-  .tuile-campus-monument {
-    position: absolute;
-    top: -40px;
-    right: 4px;
-    width: 82px;
-    height: auto;
-    filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--color-encre) 32%, transparent));
-    pointer-events: none;
-    transform-origin: 50% 100%;
-    transition: transform 550ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  .tuile-campus-pilule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: auto;
+    padding: 11px 8px;
+    border-radius: 999px;
+    background: var(--t-pilule);
+    color: var(--t-pilule-texte);
+    font-size: 13px;
+    white-space: nowrap;
+    font-weight: 600;
+    box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--color-encre) 50%, transparent);
   }
 
-  /* Le campus choisi garde sa coche, en bas à droite */
-  .tuile-campus[aria-pressed="true"]::after {
-    top: auto;
-    right: 16px;
-    bottom: 16px;
-    width: 30px;
-    height: 30px;
-    font-size: 15px;
+  /* Sur téléphone, la carte est étroite : la pilule garde son texte sur une ligne, sans flèche */
+  .tuile-campus-pilule > span {
+    display: none;
+    transition: transform 300ms ease;
   }
 
-  .tuile-campus:focus-visible .tuile-campus-monument {
-    transform: translateY(-8px) rotate(-4deg) scale(1.04);
+  .tuile-campus-pilule[data-choisi] > span {
+    display: inline;
   }
 
-  .tuile-campus:focus-visible .tuile-campus-decor::before {
-    transform: translateX(330%) skewX(-12deg);
+  .tuile-campus:focus-visible .tuile-campus-photo {
+    transform: scale(1.05);
   }
 
   @media (hover: hover) {
@@ -6044,33 +6084,54 @@
       transform: translateY(-6px);
     }
 
-    .tuile-campus:not(.tuile-campus-info):hover .tuile-campus-monument {
-      transform: translateY(-8px) rotate(-4deg) scale(1.04);
+    .tuile-campus:not(.tuile-campus-info):hover .tuile-campus-photo {
+      transform: scale(1.05);
     }
 
-    .tuile-campus:not(.tuile-campus-info):hover .tuile-campus-decor::before {
-      transform: translateX(330%) skewX(-12deg);
+    .tuile-campus:not(.tuile-campus-info):hover .tuile-campus-pilule > span {
+      transform: translateX(4px);
     }
   }
 
   @media (min-width: 48rem) {
     .choix-campus {
-      row-gap: 56px;
-      padding-top: 52px;
+      gap: 22px;
     }
 
     .tuile-campus {
-      min-height: 170px;
+      padding: 12px;
+      border-radius: 34px;
+    }
+
+    .tuile-campus-cadre {
+      border-radius: 24px;
+    }
+
+    .tuile-campus-corps {
+      padding: 16px 8px 6px;
     }
 
     .tuile-campus-nom {
-      font-size: 42px;
+      font-size: 30px;
     }
 
-    .tuile-campus-monument {
-      top: -60px;
-      right: 16px;
-      width: 140px;
+    .tuile-campus-texte {
+      font-size: 15px;
+    }
+
+    .tuile-campus-infos {
+      gap: 6px 18px;
+      margin: 14px 0 16px;
+      font-size: 14px;
+    }
+
+    .tuile-campus-pilule {
+      padding: 14px 18px;
+      font-size: 15px;
+    }
+
+    .tuile-campus-pilule > span {
+      display: inline;
     }
   }
 
@@ -6083,19 +6144,16 @@
 
   @media (prefers-reduced-motion: reduce) {
     .tuile-campus,
-    .tuile-campus-monument,
-    .tuile-campus-decor::before {
+    .tuile-campus-photo,
+    .tuile-campus-pilule > span {
       transition: none;
     }
 
     .tuile-campus:hover,
-    .tuile-campus:hover .tuile-campus-monument,
-    .tuile-campus:focus-visible .tuile-campus-monument {
+    .tuile-campus:hover .tuile-campus-photo,
+    .tuile-campus:focus-visible .tuile-campus-photo,
+    .tuile-campus:hover .tuile-campus-pilule > span {
       transform: none;
-    }
-
-    .tuile-campus-decor::before {
-      display: none;
     }
   }
 }

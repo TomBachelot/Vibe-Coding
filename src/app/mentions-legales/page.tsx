@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CadreAppli from "../../components/CadreAppli";
+import { CAMPUS } from "../../lib/campus";
+import { PHOTOS_CAMPUS } from "../../lib/campus-photos";
 
 export const metadata: Metadata = { title: "Mentions légales" };
 
@@ -45,6 +47,25 @@ export default function Page() {
           </p>
         </section>
 
+        <section aria-labelledby="ml-photos">
+          <h2 id="ml-photos">Photos des campus</h2>
+          <p>Photos libres de Wikimedia Commons, recadrées pour les cartes des campus et partagées sous la même licence :</p>
+          <ul>
+            {CAMPUS.map((c) => {
+              const photo = PHOTOS_CAMPUS[c.id];
+              return (
+                <li key={c.id}>
+                  {c.libelle}, {photo.lieu} : {photo.auteur}, {photo.licence} (
+                  <a href={photo.source} className="lien-feuille" rel="noopener noreferrer">
+                    photo d’origine
+                  </a>
+                  ).
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
         <section aria-labelledby="ml-donnees">
           <h2 id="ml-donnees">Données personnelles</h2>
           <p>
@@ -56,7 +77,7 @@ export default function Page() {
           </p>
         </section>
 
-        <p className="page-legale-date">Mise à jour : 8 novembre 2026.</p>
+        <p className="page-legale-date">Mise à jour : 19 novembre 2026.</p>
       </article>
     </CadreAppli>
   );
