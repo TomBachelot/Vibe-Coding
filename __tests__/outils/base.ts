@@ -16,9 +16,21 @@ const SOCLE_SUPABASE = `
   create schema auth;
   create table auth.users (
     id uuid primary key default gen_random_uuid(),
+    instance_id uuid,
+    aud text,
+    role text,
     email text,
+    encrypted_password text,
     email_confirmed_at timestamptz,
-    raw_user_meta_data jsonb default '{}'::jsonb
+    raw_app_meta_data jsonb default '{}'::jsonb,
+    raw_user_meta_data jsonb default '{}'::jsonb,
+    created_at timestamptz default now(),
+    updated_at timestamptz default now(),
+    banned_until timestamptz,
+    confirmation_token text,
+    recovery_token text,
+    email_change_token_new text,
+    email_change text
   );
   create function auth.uid() returns uuid language sql stable as $$
     select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
@@ -30,13 +42,19 @@ const SOCLE_SUPABASE = `
   alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
 `;
 
-export async function creerBase() {
+// sauf : une migration à ne pas jouer (pour préparer la base avant de la jouer à la main dans un test)
+export async function creerBase(options: { sauf?: string } = {}) {
   const base = new PGlite();
   await base.exec(SOCLE_SUPABASE);
   for (const fichier of readdirSync(dossierMigrations).filter((f) => f.endsWith(".sql")).sort()) {
+    if (fichier === options.sauf) continue;
     await base.exec(readFileSync(join(dossierMigrations, fichier), "utf8"));
   }
   return base;
+}
+
+export function lireMigration(fichier: string) {
+  return readFileSync(join(dossierMigrations, fichier), "utf8");
 }
 
 // Inscription telle que Supabase Auth la fait : une ligne dans auth.users, avec les données du formulaire
