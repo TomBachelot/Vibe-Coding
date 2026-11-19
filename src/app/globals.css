@@ -3815,8 +3815,6 @@
     display: none;
   }
 
-
-
   .carte-univers::after {
     position: absolute;
     inset: 0;
@@ -4227,68 +4225,6 @@
       padding-bottom: 48px;
     }
   }
-
-  .etapes-page {
-    display: grid;
-    gap: 16px;
-    counter-reset: etape;
-  }
-
-  .etape-page {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 4px 18px;
-    align-items: baseline;
-    padding: 24px;
-    border: 1px solid var(--color-feuille-filet);
-    border-radius: 24px;
-    background: var(--color-feuille-surface);
-  }
-
-  .etape-page-numero {
-    grid-row: span 2;
-    color: var(--color-citron);
-    font-family: var(--font-titre);
-    font-size: 52px;
-    font-weight: 800;
-    line-height: 0.9;
-  }
-
-  :root[data-theme="clair"] .etape-page-numero {
-    color: var(--color-vert);
-  }
-
-  .etape-page-titre {
-    font-family: var(--font-titre);
-    font-size: 28px;
-    font-weight: 800;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .etape-page-texte {
-    color: var(--color-sur-feuille-doux);
-    font-size: 16px;
-    line-height: 1.5;
-  }
-
-  @media (min-width: 48rem) {
-    .etapes-page {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .etape-page {
-      grid-template-columns: 1fr;
-      gap: 10px;
-      padding: 28px;
-    }
-
-    .etape-page-numero {
-      grid-row: auto;
-      font-size: 64px;
-    }
-  }
 }
 
 /* Retouches du 07/11 : logo en verre au repos, bouton principal sans liseré jaune */
@@ -4692,14 +4628,6 @@
 /* Accueil complet (/accueil, 08/11) : la page d'accueil du site, à côté de la landing validée */
 @layer components {
 
-  .accueil-titre {
-    font-family: var(--font-titre);
-    font-size: clamp(30px, 4.6vw, 44px);
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
   /* Raccourcis du compte : trois grandes cartes ; la première (Publier) en citron, l'action principale */
   .raccourcis {
     display: grid;
@@ -4852,11 +4780,7 @@
     display: flex;
   }
 
-  /* Titres et textes des sections : plus grands, plus d'air */
-  .accueil-titre {
-    font-size: clamp(40px, 6.4vw, 84px);
-    line-height: 0.92;
-  }
+
 
   /* Inclinaison vers la souris (Mouvements.tsx), sur les cartes marquées data-incline */
   [data-incline] {
@@ -5566,31 +5490,6 @@
     max-width: 900px;
   }
 
-  .ep-campus-lien,
-  .ep-campus-nom {
-    display: inline-flex;
-    gap: 8px;
-    align-items: center;
-    min-height: 48px;
-    padding: 10px 22px;
-    border: 1px solid var(--ep-trait);
-    border-radius: 999px;
-    color: var(--color-sur-feuille);
-    font-size: 17px;
-    font-weight: 500;
-  }
-
-  .ep-campus-lien {
-    text-decoration: none;
-    transition: border-color 250ms ease;
-  }
-
-  .ep-campus-fleche {
-    display: inline-flex;
-    color: var(--color-sur-feuille-doux);
-    transition: transform 250ms cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-
   .ep-faq {
     width: 100%;
     max-width: 760px;
@@ -5618,14 +5517,6 @@
     .ep-annonce:hover {
       border-color: color-mix(in srgb, var(--u) 70%, transparent);
       transform: translateY(-3px);
-    }
-
-    .ep-campus-lien:hover {
-      border-color: var(--color-sur-feuille);
-    }
-
-    .ep-campus-lien:hover .ep-campus-fleche {
-      transform: translateX(4px);
     }
   }
 
@@ -6123,6 +6014,13 @@
 
   .tuile-campus-texte {
     color: var(--color-sur-feuille-doux);
+  }
+
+  /* Nantes (pastille noire) : un fin liseré clair la détache du verre sombre */
+  .tuile-campus[data-rang="4"] .tuile-campus-repere {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-blanc) 35%, transparent),
+      0 6px 16px color-mix(in srgb, var(--color-encre) 30%, transparent);
   }
 
   .tuile-campus:focus-visible::before {

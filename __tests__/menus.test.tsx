@@ -1,33 +1,24 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 
-// Page « Comment ça marche » et fermeture des menus (07/11)
+// Menus (07/11) ; « Comment ça marche » fusionnée dans l'accueil le 19/11 (sa page n'existe plus)
 vi.mock("../src/lib/compte", () => ({ lireCompte: async () => null }));
 vi.mock("../src/components/BadgeNotifications", () => ({ default: () => null }));
 
-import Page, { metadata } from "../src/app/comment-ca-marche/page";
+import nextConfig from "../next.config";
 import FermetureMenus from "../src/components/FermetureMenus";
+import MenuMobile from "../src/components/MenuMobile";
 
 afterEach(cleanup);
 
-describe("page « Comment ça marche »", () => {
-  test("titre, puis les 3 étapes dans l'ordre, chacune avec son titre et sa phrase", () => {
-    expect(metadata.title).toBe("Comment ça marche");
-    render(<Page />);
-    expect(screen.getByRole("heading", { level: 1, name: "Comment ça marche" })).toBeDefined();
-    const titres = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(titres).toEqual(["Publie", "Demande", "Échange"]);
-    expect(screen.getByText("Après accord, chacun voit les coordonnées de l’autre.")).toBeDefined();
+describe("« Comment ça marche » fusionnée dans l'accueil (19/11)", () => {
+  test("l'ancienne adresse mène à la section de l'accueil (liens partagés, favoris)", async () => {
+    expect(await nextConfig.redirects?.()).toEqual([{ source: "/comment-ca-marche", destination: "/accueil#comment-ca-marche", permanent: true }]);
   });
 
-  test("les 6 campus de l'ESP, en information seulement (rien de cliquable) ; puis créer un compte ou voir les annonces", () => {
-    render(<Page />);
-    expect(screen.getByRole("heading", { level: 2, name: "6 campus ESP" })).toBeDefined();
-    const campus = within(screen.getByRole("list", { name: "Campus de l’ESP" }));
-    expect(campus.getAllByRole("listitem").map((li) => li.querySelector(".tuile-campus-nom")?.textContent)).toEqual(["Paris", "Lyon", "Bordeaux", "Toulouse", "Nantes", "Lille"]);
-    expect(campus.queryAllByRole("link")).toHaveLength(0);
-    expect(screen.getByRole("link", { name: "Créer mon compte" }).getAttribute("href")).toBe("/inscription");
-    expect(screen.getAllByRole("link", { name: "Voir les annonces" }).at(-1)?.getAttribute("href")).toBe("/annonces");
+  test("le menu du téléphone mène à la section de l'accueil", () => {
+    render(<MenuMobile />);
+    expect(screen.getByRole("link", { name: "Comment ça marche" }).getAttribute("href")).toBe("/accueil#comment-ca-marche");
   });
 });
 

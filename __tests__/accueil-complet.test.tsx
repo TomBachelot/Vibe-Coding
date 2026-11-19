@@ -166,7 +166,7 @@ describe("accueil complet (/accueil)", () => {
     await afficher();
     const pied = within(screen.getByRole("navigation", { name: "Liens du pied de page" }));
     const liens = pied.getAllByRole("link");
-    expect(liens.map((l) => l.getAttribute("href"))).toEqual(["/annonces", "/annonces/publier", "/comment-ca-marche", "/mentions-legales", "/confidentialite"]);
+    expect(liens.map((l) => l.getAttribute("href"))).toEqual(["/annonces", "/annonces/publier", "/accueil#comment-ca-marche", "/mentions-legales", "/confidentialite"]);
     for (const l of liens) expect(l.className).toContain("lien-jaune");
     expect((document.body.textContent ?? "").replace(/@mail-esd\.com/g, "")).not.toMatch(/ESD/);
   });

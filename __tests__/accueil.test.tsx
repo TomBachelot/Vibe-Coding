@@ -51,12 +51,12 @@ describe("page d'accueil", () => {
     expect(adresse(screen.getByRole("link", { name: "Trokéo, accueil" }))).toBe("/");
   });
 
-  test("l'accueil du téléphone tient sur un écran : plus de section « Comment ça marche » ; le menu mène à sa page (07/11)", () => {
+  test("l'accueil du téléphone tient sur un écran : plus de section « Comment ça marche » ; le menu mène à sa section de l'accueil complet (19/11)", () => {
     render(<Home />);
     expect(screen.queryByRole("list", { name: "Comment ça marche" })).toBeNull();
     expect(screen.queryByRole("region", { name: "Comment ça marche" })).toBeNull();
     expect(screen.queryByText("Coordonnées cachées jusqu’à ton accord")).toBeNull();
-    for (const lien of screen.getAllByRole("link", { name: "Comment ça marche" })) expect(adresse(lien)).toBe("/comment-ca-marche");
+    for (const lien of screen.getAllByRole("link", { name: "Comment ça marche" })) expect(adresse(lien)).toBe("/accueil#comment-ca-marche");
   });
 
   test("le menu du téléphone contient Accueil (l'accueil complet), Annonces, Comment ça marche, Se connecter, puis les pages légales", () => {
