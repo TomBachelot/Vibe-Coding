@@ -1683,21 +1683,6 @@
     color: var(--color-sur-feuille-doux);
   }
 
-  .point-direct {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-feuille-ok);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-feuille-ok) 25%, transparent);
-  }
-
-  .carte-annonce {
-    overflow: hidden;
-    border: 1px solid var(--color-feuille-filet);
-    border-radius: 24px;
-    background: var(--color-feuille-champ);
-  }
-
   .vignette-annonce {
     aspect-ratio: 16 / 10;
     background: var(--vignette-aucun);
@@ -1710,89 +1695,6 @@
 
   [data-type="cherche"] .vignette-annonce {
     background: var(--vignette-cherche);
-  }
-
-  .carte-annonce-corps {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 18px 20px 20px;
-  }
-
-  .pastilles-annonce {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-
-  .pastille-type,
-  .pastille-categorie {
-    display: inline-flex;
-    gap: 6px;
-    align-items: center;
-    min-height: 28px;
-    padding: 2px 12px;
-    border-radius: 999px;
-    font-family: var(--font-titre);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .pastille-type {
-    background: var(--color-feuille-surface);
-    color: var(--color-sur-feuille-doux);
-  }
-
-  .pastille-type[data-type="propose"] {
-    background: color-mix(in srgb, var(--color-feuille-accent) 16%, transparent);
-    color: var(--color-feuille-accent);
-  }
-
-  .pastille-type[data-type="cherche"] {
-    background: color-mix(in srgb, var(--etiquette-cherche) 16%, transparent);
-    color: var(--etiquette-cherche);
-  }
-
-  .pastille-categorie {
-    background: var(--color-feuille-surface);
-    color: var(--color-sur-feuille);
-  }
-
-  .titre-carte {
-    font-family: var(--font-titre);
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-  }
-
-  .titre-carte[data-vide="true"],
-  .description-carte[data-vide="true"] {
-    color: var(--color-sur-feuille-doux);
-  }
-
-  .description-carte {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    font-size: 15px;
-    line-height: 1.5;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-    color: var(--color-sur-feuille-doux);
-  }
-
-  .auteur-carte {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    margin-top: 4px;
-    font-size: 14px;
-    font-weight: 500;
   }
 
   .avatar {
@@ -2281,13 +2183,6 @@
     font-size: 15px;
   }
 
-  /* --- Grille de cartes --- */
-  .grille-annonces {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    gap: 20px;
-  }
-
   .carte-liste {
     position: relative;
     display: flex;
@@ -2313,30 +2208,10 @@
       box-shadow: 0 22px 44px color-mix(in srgb, var(--color-encre) 30%, transparent);
     }
 
-    .carte-liste:hover .icone-flottante {
-      transform: translateY(-6px) rotate(-8deg) scale(1.12);
-    }
-
     .ligne-demande:hover {
       transform: translateX(4px);
       border-color: var(--color-feuille-accent);
     }
-  }
-
-  .vignette-liste {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 16 / 9;
-  }
-
-  .icone-flottante {
-    filter: drop-shadow(0 10px 14px color-mix(in srgb, var(--color-encre) 35%, transparent));
-    transition: transform 400ms cubic-bezier(0.2, 1.4, 0.4, 1);
-  }
-
-  .carte-liste:focus-within .icone-flottante {
-    transform: translateY(-6px) rotate(-8deg) scale(1.12);
   }
 
   /* Le lien du titre couvre toute la carte (un seul arrêt au clavier par carte) */
@@ -2361,10 +2236,6 @@
   .ligne-demande:has(.lien-carte:focus-visible) {
     outline: 3px solid var(--color-citron);
     outline-offset: 3px;
-  }
-
-  .description-courte {
-    -webkit-line-clamp: 2;
   }
 
   .date-carte {
@@ -2771,9 +2642,7 @@
     .carte-liste:hover,
     .carte-liste:focus-within,
     .ligne-demande:hover,
-    .filtre:hover,
-    .icone-flottante,
-    .carte-liste:hover .icone-flottante {
+    .filtre:hover {
       transform: none;
       transition: none;
     }
@@ -2974,10 +2843,6 @@
     .carte-univers:hover .icone-heros {
       transform: rotate(4deg) scale(1.12) translateY(-6px);
     }
-  }
-
-  .grille-annonces {
-    gap: 28px;
   }
 
   /* --- Fiche : héros de couleur --- */
@@ -3950,21 +3815,7 @@
     display: none;
   }
 
-  /* --- Plus de vie : les cartes apparaissent au défilement (navigateurs qui le savent), reflet au survol --- */
-  @supports (animation-timeline: view()) {
-    .grille-annonces > li {
-      animation: carte-entree linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
 
-    @keyframes carte-entree {
-      from {
-        opacity: 0;
-        transform: translateY(40px) scale(0.96);
-      }
-    }
-  }
 
   .carte-univers::after {
     position: absolute;
@@ -3998,7 +3849,6 @@
     .bandeau-appli::before,
     .titre-appli,
     .tuile-campus,
-    .grille-annonces > li,
     .badge-notif {
       animation: none;
     }
@@ -4203,7 +4053,6 @@
     }
   }
 
-
   .btn:active,
   .btn-rond:active,
   .pilule-nav:active {
@@ -4328,7 +4177,6 @@
   .lien-jaune:focus-visible {
     color: var(--color-citron);
   }
-
 
   /* Menu du téléphone : un filet sépare les pages légales ; le prénom (lien vers le profil) en gras */
   .menu-filet {
@@ -4843,25 +4691,6 @@
 
 /* Accueil complet (/accueil, 08/11) : la page d'accueil du site, à côté de la landing validée */
 @layer components {
-  .accueil-complet {
-    display: flex;
-    flex-direction: column;
-    gap: 64px;
-  }
-
-  .accueil-section {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-  }
-
-  .accueil-entete {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    align-items: baseline;
-    justify-content: space-between;
-  }
 
   .accueil-titre {
     font-family: var(--font-titre);
@@ -4869,29 +4698,6 @@
     font-weight: 700;
     line-height: 1;
     text-transform: uppercase;
-  }
-
-  .accueil-titre-geant {
-    font-family: var(--font-titre);
-    font-size: clamp(40px, 7vw, 76px);
-    font-weight: 700;
-    line-height: 0.95;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
-  }
-
-  .accueil-intro {
-    flex-basis: 100%;
-    max-width: 62ch;
-    color: var(--color-sur-feuille-doux);
-    font-size: 17px;
-    line-height: 1.5;
-  }
-
-  .accueil-bonjour {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
   }
 
   /* Raccourcis du compte : trois grandes cartes ; la première (Publier) en citron, l'action principale */
@@ -4904,146 +4710,6 @@
     .raccourcis {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-  }
-
-  .raccourci {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    height: 100%;
-    padding: 20px;
-    border: 1px solid var(--color-feuille-filet);
-    border-radius: 24px;
-    background: var(--color-feuille-champ);
-    color: var(--color-sur-feuille);
-    transition:
-      transform 260ms cubic-bezier(0.2, 0.9, 0.2, 1.2),
-      border-color 200ms ease;
-  }
-
-  .raccourci-principal {
-    border-color: var(--color-citron);
-    background: var(--color-citron);
-    color: var(--color-encre);
-  }
-
-  .raccourci[data-a-faire] {
-    border: 1.5px dashed var(--color-feuille-accent);
-  }
-
-  .raccourci-emoji {
-    font-size: 28px;
-    line-height: 1;
-  }
-
-  .raccourci-titre {
-    margin-top: 6px;
-    font-family: var(--font-titre);
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .raccourci-texte {
-    font-size: 15px;
-    line-height: 1.4;
-    opacity: 0.85;
-  }
-
-  @media (hover: hover) {
-    .raccourci:hover {
-      transform: translateY(-4px);
-      border-color: var(--color-feuille-accent);
-    }
-
-    .raccourci-principal:hover {
-      border-color: var(--color-citron);
-    }
-  }
-
-  .grille-univers-accueil {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .grille-univers-accueil > li {
-    display: flex;
-  }
-
-  .grille-univers-accueil .tuile-univers {
-    flex: 1;
-    width: 100%;
-  }
-
-  .grille-univers-accueil > li:last-child {
-    grid-column: 1 / -1;
-  }
-
-  @media (min-width: 48rem) {
-    .grille-univers-accueil {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .grille-univers-accueil > li:last-child {
-      grid-column: auto;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .grille-univers-accueil {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .grille-univers-accueil > li:last-child {
-      grid-column: span 2;
-    }
-  }
-
-  .cartes-accueil {
-    display: grid;
-    gap: 16px;
-  }
-
-  @media (min-width: 48rem) {
-    .cartes-accueil {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .carte-accueil-info {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 22px;
-    border: 1px solid var(--color-feuille-filet);
-    border-radius: 24px;
-    background: var(--color-feuille-champ);
-  }
-
-  .carte-regle {
-    background: color-mix(in srgb, var(--color-feuille-accent) 10%, var(--color-feuille-champ));
-  }
-
-  .carte-accueil-emoji {
-    font-size: 30px;
-    line-height: 1;
-  }
-
-  .carte-accueil-titre {
-    font-family: var(--font-titre);
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.05;
-    text-transform: uppercase;
-  }
-
-  .carte-accueil-texte {
-    color: var(--color-sur-feuille-doux);
-    font-size: 15px;
-    line-height: 1.5;
   }
 
   .pastille-bientot {
@@ -5129,7 +4795,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .raccourci,
   .faq-plus {
     transition: none;
   }
@@ -5181,415 +4846,10 @@
    Ordinateur : une grande carte photo arrondie (référence « nova »), le texte à gauche, des cartes de verre à
    droite qui suivent la souris. Le texte du bandeau est blanc sur un voile noir, dans les deux thèmes. */
 @layer components {
-  .accueil-complet {
-    gap: clamp(72px, 11vw, 150px);
-  }
-
-  .heros-accueil {
-    position: relative;
-    z-index: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    min-height: max(560px, calc(100svh - 120px));
-    margin: -28px -20px 0;
-    overflow: hidden;
-    border-radius: var(--radius-feuille) var(--radius-feuille) 32px 32px;
-    background: var(--color-encre);
-    color: var(--color-blanc);
-  }
-
-  .heros-photo {
-    z-index: -2;
-    object-fit: cover;
-    object-position: 47% 38%;
-    transform: scale(1.08);
-    animation: heros-zoom 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-
-  @keyframes heros-zoom {
-    to {
-      transform: scale(1);
-    }
-  }
-
-  .heros-voile {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-encre) 35%, transparent) 0%,
-      color-mix(in srgb, var(--color-encre) 5%, transparent) 26%,
-      color-mix(in srgb, var(--color-encre) 70%, transparent) 52%,
-      color-mix(in srgb, var(--color-encre) 94%, transparent) 100%
-    );
-  }
-
-  .heros-contenu {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 0 22px 52px;
-  }
-
-  .heros-contenu > * {
-    animation: heros-monte 900ms cubic-bezier(0.2, 0.9, 0.2, 1) both;
-  }
-
-  .heros-contenu > :nth-child(2) {
-    animation-delay: 120ms;
-  }
-
-  .heros-contenu > :nth-child(3) {
-    animation-delay: 240ms;
-  }
-
-  .heros-contenu > :nth-child(4) {
-    animation-delay: 360ms;
-  }
-
-  .heros-contenu > :nth-child(5) {
-    animation-delay: 480ms;
-  }
-
-  @keyframes heros-monte {
-    from {
-      opacity: 0;
-      transform: translateY(28px);
-    }
-  }
-
-  .heros-surtitre {
-    align-self: flex-start;
-    padding: 8px 16px;
-    border: 1px solid color-mix(in srgb, var(--color-blanc) 32%, transparent);
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--color-encre) 45%, transparent);
-    font-size: 15px;
-    font-weight: 600;
-    backdrop-filter: blur(14px);
-  }
-
-  .heros-titre {
-    font-family: var(--font-titre);
-    font-size: clamp(52px, 14vw, 128px);
-    font-weight: 700;
-    line-height: 0.88;
-    letter-spacing: 0.005em;
-    text-transform: uppercase;
-    text-wrap: balance;
-  }
-
-  .heros-titre em {
-    color: var(--color-citron);
-    font-style: normal;
-  }
-
-  .heros-texte {
-    max-width: 46ch;
-    color: color-mix(in srgb, var(--color-blanc) 90%, transparent);
-    font-size: clamp(16px, 1.5vw, 20px);
-    line-height: 1.5;
-  }
-
-  .heros-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 52px;
-  }
-
-  .heros-actions .btn {
-    justify-content: center;
-  }
-
-  @media (min-width: 40rem) {
-    .heros-actions {
-      flex-direction: row;
-      flex-wrap: wrap;
-    }
-  }
-
-  .heros-promesse {
-    color: color-mix(in srgb, var(--color-blanc) 85%, transparent);
-    font-size: 14px;
-  }
-
-  .heros-credit {
-    position: absolute;
-    right: 18px;
-    bottom: 14px;
-    color: color-mix(in srgb, var(--color-blanc) 80%, transparent);
-    font-size: 12px;
-  }
-
-  /* Cartes de verre : sombres et floutées, le texte blanc reste lisible même sur le mur blanc de la photo */
-  .heros-cartes {
-    position: absolute;
-    top: 18px;
-    right: 18px;
-    left: 18px;
-    display: flex;
-    justify-content: flex-end;
-    pointer-events: none;
-  }
-
-  .heros-cartes .couche-2,
-  .heros-cartes .couche-3 {
-    display: none;
-  }
-
-  .couche {
-    --prof: 18;
-    transform: translate3d(calc(var(--px, 0) * var(--prof) * -1px), calc(var(--py, 0) * var(--prof) * -1px), 0);
-    transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .couche-2 {
-    --prof: 34;
-  }
-
-  .couche-3 {
-    --prof: 26;
-  }
-
-  .carte-verre {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    width: min(300px, 78vw);
-    padding: 14px 16px;
-    border: 1px solid color-mix(in srgb, var(--color-blanc) 28%, transparent);
-    border-radius: 22px;
-    background: color-mix(in srgb, var(--color-encre) 62%, transparent);
-    box-shadow: 0 24px 60px color-mix(in srgb, var(--color-encre) 40%, transparent);
-    color: var(--color-blanc);
-    text-decoration: none;
-    pointer-events: auto;
-    backdrop-filter: blur(18px) saturate(1.3);
-    transition:
-      border-color 200ms ease,
-      background-color 200ms ease;
-  }
-
-  @media (hover: hover) {
-    .carte-verre:hover {
-      border-color: var(--color-citron);
-      background: color-mix(in srgb, var(--color-encre) 74%, transparent);
-    }
-  }
-
-  .carte-verre-icone {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    background: var(--u);
-    color: var(--u-texte);
-  }
-
-  .carte-verre-type {
-    color: var(--color-citron);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .carte-verre-titre {
-    overflow: hidden;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.25;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .carte-verre-qui {
-    color: color-mix(in srgb, var(--color-blanc) 82%, transparent);
-    font-size: 13px;
-  }
-
-  .carte-verre-chiffre {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    width: auto;
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  .carte-verre-grand {
-    font-family: var(--font-titre);
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .flotte {
-    animation: flotter 6s ease-in-out infinite alternate;
-  }
-
-  .couche-2 .flotte {
-    animation-delay: -2s;
-  }
-
-  .couche-3 .flotte {
-    animation-delay: -4s;
-  }
-
-  @keyframes flotter {
-    from {
-      transform: translateY(-6px);
-    }
-
-    to {
-      transform: translateY(8px);
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .heros-accueil {
-      justify-content: center;
-      min-height: min(860px, calc(100svh - 120px));
-      margin: 0;
-      border-radius: 40px;
-    }
-
-    .heros-voile {
-      background:
-        linear-gradient(
-          90deg,
-          color-mix(in srgb, var(--color-encre) 88%, transparent) 0%,
-          color-mix(in srgb, var(--color-encre) 66%, transparent) 36%,
-          color-mix(in srgb, var(--color-encre) 8%, transparent) 64%,
-          transparent 100%
-        ),
-        linear-gradient(0deg, color-mix(in srgb, var(--color-encre) 45%, transparent) 0%, transparent 30%);
-    }
-
-    .heros-contenu {
-      max-width: 620px;
-      padding: 72px 0 72px 64px;
-    }
-
-    .heros-cartes {
-      top: 0;
-      right: 48px;
-      bottom: 0;
-      left: auto;
-      display: block;
-      width: 380px;
-    }
-
-    .heros-cartes .couche-2,
-    .heros-cartes .couche-3 {
-      display: block;
-    }
-
-    .couche {
-      position: absolute;
-    }
-
-    .couche-1 {
-      top: 16%;
-      right: 0;
-    }
-
-    .couche-2 {
-      top: 50%;
-      right: 40px;
-    }
-
-    .couche-3 {
-      top: 72%;
-      right: 230px;
-    }
-
-    .carte-verre {
-      width: 330px;
-    }
-
-    .carte-verre-chiffre {
-      width: auto;
-    }
-  }
 
   /* Raccourcis du compte, juste sous la photo */
   .raccourcis > li {
     display: flex;
-  }
-
-  .raccourcis .raccourci {
-    flex: 1;
-    min-height: 150px;
-    padding: 24px;
-    border-radius: 28px;
-  }
-
-  .raccourci-titre {
-    font-size: 30px;
-  }
-
-  /* Bandeau des univers qui défile, en très grand */
-  .defile {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-inline: -20px;
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent, var(--color-encre) 8% 92%, transparent);
-  }
-
-  .defile-piste {
-    display: flex;
-    gap: 34px;
-    width: max-content;
-    animation: defiler 46s linear infinite;
-  }
-
-  .defile-inverse {
-    animation-direction: reverse;
-    opacity: 0.55;
-  }
-
-  .defile:hover .defile-piste {
-    animation-play-state: paused;
-  }
-
-  @keyframes defiler {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  .defile-mot {
-    display: inline-flex;
-    gap: 16px;
-    align-items: center;
-    font-family: var(--font-titre);
-    font-size: clamp(40px, 7vw, 92px);
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .defile-pastille {
-    display: inline-grid;
-    place-items: center;
-    width: 0.8em;
-    height: 0.8em;
-    border-radius: 999px;
-  }
-
-  @media (min-width: 48rem) {
-    .defile {
-      margin-inline: calc(clamp(24px, 4vw, 56px) * -1);
-    }
   }
 
   /* Titres et textes des sections : plus grands, plus d'air */
@@ -5598,91 +4858,13 @@
     line-height: 0.92;
   }
 
-  .accueil-intro {
-    font-size: clamp(17px, 1.6vw, 21px);
-  }
-
-  .accueil-section {
-    gap: clamp(26px, 3.4vw, 44px);
-  }
-
-  .accueil-entete {
-    gap: 14px 40px;
-    align-items: end;
-  }
-
-  /* Comment ça marche : trois grandes cartes, de grands numéros */
-  .etapes-accueil {
-    display: grid;
-    gap: 16px;
-  }
-
-  @media (min-width: 48rem) {
-    .etapes-accueil {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-  }
-
-  .etape-accueil {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-height: 240px;
-    padding: 28px;
-    border: 1px solid var(--color-feuille-filet);
-    border-radius: 32px;
-    background: var(--color-feuille-champ);
-  }
-
-  .etape-accueil-numero {
-    margin-bottom: auto;
-    color: var(--color-feuille-accent);
-    font-family: var(--font-titre);
-    font-size: clamp(80px, 9vw, 128px);
-    font-weight: 700;
-    line-height: 0.85;
-  }
-
-  .etape-accueil-titre {
-    font-family: var(--font-titre);
-    font-size: 34px;
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .etape-accueil-texte {
-    color: var(--color-sur-feuille-doux);
-    font-size: 17px;
-    line-height: 1.5;
-  }
-
   /* Inclinaison vers la souris (Mouvements.tsx), sur les cartes marquées data-incline */
   [data-incline] {
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  /* Chiffres : trois très grands nombres */
-  .chiffres-accueil {
-    padding: clamp(40px, 6vw, 72px) clamp(24px, 5vw, 64px);
-    border-radius: 40px;
-    background:
-      repeating-radial-gradient(circle at 90% 120%, transparent 0 60px, color-mix(in srgb, var(--color-blanc) 8%, transparent) 60px 61.5px),
-      linear-gradient(120deg, var(--color-univers-dev), var(--color-univers-photo));
-    color: var(--color-blanc);
-  }
-
-  .chiffres-liste {
-    display: grid;
-    gap: 28px;
-  }
-
   @media (min-width: 48rem) {
-    .chiffres-liste {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 
     .chiffre + .chiffre {
       padding-left: 28px;
@@ -5694,199 +4876,6 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-  }
-
-  .compteur-chiffre {
-    font-family: var(--font-titre);
-    font-size: clamp(72px, 10vw, 148px);
-    font-weight: 700;
-    line-height: 0.85;
-  }
-
-  .chiffre-libelle {
-    font-size: 18px;
-    font-weight: 600;
-  }
-
-  /* L'IA : le texte d'un côté, un CV qui « pousse » des compétences de l'autre */
-  .accueil-ia {
-    display: grid;
-    gap: 40px;
-    align-items: center;
-  }
-
-  @media (min-width: 64rem) {
-    .accueil-ia {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-      gap: 64px;
-    }
-  }
-
-  .accueil-ia-texte {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .liste-ia {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-  }
-
-  .ligne-ia {
-    display: flex;
-    gap: 18px;
-    align-items: flex-start;
-  }
-
-  .ligne-ia-emoji {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 18px;
-    background: var(--color-feuille-champ);
-    font-size: 26px;
-  }
-
-  .demo-cv {
-    position: relative;
-    display: grid;
-    place-items: center;
-    min-height: 380px;
-    padding: 32px;
-    overflow: hidden;
-    border-radius: 40px;
-    background:
-      repeating-radial-gradient(circle at 10% 110%, transparent 0 50px, color-mix(in srgb, var(--color-blanc) 10%, transparent) 50px 51.5px),
-      linear-gradient(140deg, var(--color-univers-logement), var(--color-univers-dev));
-  }
-
-  .demo-cv-feuille {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: min(230px, 60%);
-    padding: 24px;
-    border-radius: 18px;
-    background: var(--color-blanc);
-    box-shadow: 0 30px 60px color-mix(in srgb, var(--color-encre) 30%, transparent);
-    transform: rotate(-4deg);
-  }
-
-  .demo-cv-nom {
-    width: 60%;
-    height: 14px;
-    border-radius: 7px;
-    background: var(--color-encre);
-  }
-
-  .demo-cv-ligne {
-    height: 8px;
-    border-radius: 4px;
-    background: var(--color-bordure-forte);
-  }
-
-  .demo-cv-courte {
-    width: 70%;
-  }
-
-  .demo-cv-puces {
-    position: absolute;
-    inset: 0;
-  }
-
-  .demo-cv-puces li {
-    position: absolute;
-    padding: 10px 16px;
-    border-radius: 999px;
-    background: var(--color-citron);
-    box-shadow: 0 12px 30px color-mix(in srgb, var(--color-encre) 25%, transparent);
-    color: var(--color-encre);
-    font-size: 15px;
-    font-weight: 700;
-    white-space: nowrap;
-    animation: puce-sort 6s cubic-bezier(0.2, 1.3, 0.4, 1) infinite both;
-  }
-
-  .demo-cv-puces li:nth-child(1) {
-    top: 16%;
-    left: 8%;
-  }
-
-  .demo-cv-puces li:nth-child(2) {
-    top: 30%;
-    right: 6%;
-  }
-
-  .demo-cv-puces li:nth-child(3) {
-    bottom: 24%;
-    left: 6%;
-  }
-
-  .demo-cv-puces li:nth-child(4) {
-    right: 10%;
-    bottom: 12%;
-  }
-
-  @keyframes puce-sort {
-    0%,
-    6% {
-      opacity: 0;
-      transform: translateY(20px) scale(0.6);
-    }
-
-    16%,
-    84% {
-      opacity: 1;
-      transform: none;
-    }
-
-    100% {
-      opacity: 0;
-      transform: translateY(-10px) scale(0.95);
-    }
-  }
-
-  /* Protections et cartes d'information : plus grandes */
-  .carte-accueil-info {
-    min-height: 220px;
-    padding: 28px;
-    border-radius: 32px;
-  }
-
-  .carte-accueil-titre {
-    font-size: 28px;
-  }
-
-  .carte-accueil-texte {
-    font-size: 16px;
-  }
-
-  /* Questions fréquentes : le titre à gauche, les questions à droite (ordinateur) */
-  .accueil-faq {
-    display: grid;
-  }
-
-  @media (min-width: 64rem) {
-    .accueil-faq {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      gap: 64px;
-      align-items: start;
-    }
-
-    .accueil-faq-titre {
-      position: sticky;
-      top: 32px;
-    }
-  }
-
-  .accueil-faq-titre {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
   }
 
   .faq-question {
@@ -5908,34 +4897,6 @@
 
   .faq-item[open]::details-content {
     height: auto;
-  }
-
-  /* Le dernier appel, en grand */
-  .appel-accueil {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-    padding: clamp(40px, 7vw, 96px) clamp(26px, 6vw, 80px);
-    border-radius: 40px;
-    background:
-      repeating-radial-gradient(circle at 100% 0%, transparent 0 70px, color-mix(in srgb, var(--color-blanc) 7%, transparent) 70px 71.5px),
-      var(--color-encre);
-    color: var(--color-blanc);
-  }
-
-  .appel-accueil-titre {
-    max-width: 14ch;
-    font-family: var(--font-titre);
-    font-size: clamp(48px, 8vw, 112px);
-    font-weight: 700;
-    line-height: 0.9;
-    text-transform: uppercase;
-  }
-
-  .appel-accueil-texte {
-    max-width: 52ch;
-    color: color-mix(in srgb, var(--color-blanc) 86%, transparent);
-    font-size: clamp(17px, 1.6vw, 20px);
   }
 
   /* Pied de page : les mêmes liens que la landing (survol jaune la nuit, rouge foncé le jour) */
@@ -5980,152 +4941,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heros-photo,
-  .heros-contenu > *,
-  .flotte,
-  .demo-cv-puces li {
-    animation: none;
-  }
 
-  .heros-photo {
-    transform: none;
-  }
-
-  .defile-piste {
-    flex-wrap: wrap;
-    width: auto;
-    animation: none;
-  }
-
-  .defile-inverse {
-    display: none;
-  }
-
-  .couche,
   [data-incline] {
     transform: none;
     transition: none;
-  }
-}
-
-/* Accueil complet : retouches après captures (12/11) */
-@layer components {
-  .heros-titre {
-    font-size: clamp(50px, 13vw, 96px);
-  }
-
-  @media (min-width: 64rem) {
-    .heros-contenu {
-      max-width: 660px;
-      padding: 64px 0 64px 64px;
-    }
-
-    .heros-titre {
-      font-size: clamp(64px, 6.6vw, 98px);
-    }
-
-    .heros-voile {
-      background:
-        linear-gradient(
-          90deg,
-          color-mix(in srgb, var(--color-encre) 92%, transparent) 0%,
-          color-mix(in srgb, var(--color-encre) 78%, transparent) 38%,
-          color-mix(in srgb, var(--color-encre) 14%, transparent) 66%,
-          transparent 100%
-        ),
-        linear-gradient(0deg, color-mix(in srgb, var(--color-encre) 45%, transparent) 0%, transparent 30%);
-    }
-  }
-
-  /* Téléphone : les dernières annonces glissent à l'horizontale (une carte et demie à l'écran) */
-  @media (max-width: 47.99rem) {
-    .accueil-annonces-liste {
-      display: flex;
-      gap: 14px;
-      margin-inline: -20px;
-      padding: 4px 20px 18px;
-      overflow-x: auto;
-      scroll-padding-inline: 20px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-
-    .accueil-annonces-liste > li {
-      flex: 0 0 82%;
-      scroll-snap-align: start;
-    }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .defile-double {
-    display: none;
-  }
-
-  .defile-mot {
-    font-size: clamp(28px, 6vw, 56px);
-    white-space: normal;
-  }
-
-  .defile-piste {
-    gap: 10px 26px;
-  }
-}
-
-/* Bandeau photo : les boutons en verre y sont sombres, à texte blanc, dans les deux thèmes (lisibles sur la
-   photo ; en clair, le verre de la feuille y serait trop pâle) */
-.heros-accueil {
-  --color-sur-fond: var(--color-blanc);
-  --verre-fond: color-mix(in srgb, var(--color-encre) 55%, transparent);
-  --verre-fond-survol: color-mix(in srgb, var(--color-encre) 68%, transparent);
-  --verre-bord: color-mix(in srgb, var(--color-blanc) 45%, transparent);
-  --verre-bord-survol: color-mix(in srgb, var(--color-blanc) 75%, transparent);
-  --contour-bord: color-mix(in srgb, var(--color-blanc) 45%, transparent);
-  --contour-fond: color-mix(in srgb, var(--color-encre) 55%, transparent);
-}
-
-/* Téléphone : la photo occupe le haut du bandeau (les visages restent visibles), puis se fond dans le noir ; le
-   texte vient dessous. « Se connecter » est dans le menu : le bandeau garde deux boutons. */
-@layer components {
-  .heros-photo-cadre {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-  }
-
-  @media (max-width: 63.99rem) {
-    .heros-photo-cadre {
-      bottom: auto;
-      height: 60%;
-    }
-
-    .heros-voile {
-      background: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--color-encre) 40%, transparent) 0%,
-        transparent 20%,
-        transparent 30%,
-        color-mix(in srgb, var(--color-encre) 80%, transparent) 50%,
-        var(--color-encre) 62%
-      );
-    }
-
-    .heros-photo {
-      object-position: 47% 30%;
-    }
-  }
-
-  @media (max-width: 39.99rem) {
-    .heros-connexion {
-      display: none;
-    }
-  }
-}
-
-/* Accueil : la section entière apparaît au défilement ; ses cartes n'ont pas d'animation en plus */
-@layer components {
-  .accueil-annonces-liste > li {
-    animation: none;
   }
 }
 
@@ -6152,11 +4971,6 @@
 
   .conteneur-appli {
     max-width: none;
-  }
-
-  /* Un bloc d'un bord à l'autre de l'écran, même posé dans la feuille */
-  .pleine-largeur {
-    margin-inline: calc(var(--gouttiere) * -1);
   }
 
   .fond-univers,

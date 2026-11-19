@@ -61,7 +61,6 @@ describe("pleine largeur et cartes de verre", () => {
 
   test("l'appli prend toute la largeur de l'écran ; seuls les textes courants gardent une ligne lisible", () => {
     expect(verre).toMatch(/\.conteneur-appli\s*\{\s*max-width:\s*none/);
-    expect(verre).toMatch(/\.pleine-largeur\s*\{\s*margin-inline:\s*calc\(var\(--gouttiere\) \* -1\)/);
     expect(verre).toMatch(/\.page-legale\s*\{[^}]*max-width:\s*none;[^}]*column-width:\s*30em/);
     expect(verre).toMatch(/\.fiche-demande\s*\{[^}]*max-width:\s*none/);
   });

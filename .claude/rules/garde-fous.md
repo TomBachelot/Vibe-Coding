@@ -51,3 +51,8 @@ cas risqués ci-dessous ; pour tout le reste, tu décides et tu me l'annonces.
      préviens-moi, explique la cause et corrige.
    - Ne modifie jamais un test de sécurité (RLS, règles d'or, Intrus) pour
      le faire passer.
+   - Travail propre : rien d'inutile n'est gardé. Ce qu'une passe remplace
+     (code, styles, fichiers, médias, tests devenus sans objet) est retiré
+     dans la même passe, après avoir vérifié que rien ne change à l'écran ;
+     aucun essai ni fichier temporaire ne reste dans le dépôt. Sur la base
+     en ligne : rien, même une lecture ou un essai annulé, sans ton accord.
