@@ -6,6 +6,7 @@ import { CAMPUS, libelleCampus } from "../../lib/campus";
 import { cheminSuite } from "../../lib/connexion";
 import { lireMonCampus } from "../../lib/mon-campus";
 import { lireSession } from "../../lib/session";
+import RepereCampus from "../../components/RepereCampus";
 import { choisirCampus } from "./actions";
 
 export const metadata: Metadata = { title: "Mon campus" };
@@ -65,6 +66,7 @@ async function ChoixCampus({ searchParams }: Props) {
               data-rang={i % 6}
               style={{ animationDelay: `${i * 50}ms` }}
             >
+              <RepereCampus />
               <span className="tuile-campus-nom">{c.libelle}</span>
               <span className="tuile-campus-texte">Campus ESP</span>
             </button>

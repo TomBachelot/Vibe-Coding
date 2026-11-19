@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
 import IconeCategorie from "../../components/IconeCategorie";
+import RepereCampus from "../../components/RepereCampus";
 import CarteEtape from "../../components/accueil/CarteEtape";
 import Mouvements from "../../components/accueil/Mouvements";
 import VideoFond from "../../components/accueil/VideoFond";
@@ -395,14 +396,13 @@ async function DernieresAnnonces() {
           </h2>
           <p className="ep-intro">Choisis un campus pour voir ce que ses étudiants proposent et cherchent en ce moment.</p>
         </div>
-        <ul className="ep-campus" aria-label="Choisir un campus">
+        <ul className="choix-campus ep-campus" aria-label="Choisir un campus">
           {CAMPUS.map((c, i) => (
             <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
-              <Link href={`/annonces?campus=${c.id}`} className="ep-campus-lien">
-                {c.libelle}
-                <span aria-hidden="true" className="ep-campus-fleche">
-                  {FLECHE}
-                </span>
+              <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i}>
+                <RepereCampus />
+                <span className="tuile-campus-nom">{c.libelle}</span>
+                <span className="tuile-campus-texte">Voir les annonces</span>
               </Link>
             </li>
           ))}
@@ -503,10 +503,12 @@ async function CampusPourCompte() {
         </h2>
         <p className="ep-intro">Chaque campus a ses annonces : tu échanges avec les étudiants que tu croises. Tu peux changer de campus dans ton profil.</p>
       </div>
-      <ul className="ep-campus" aria-label="Campus de l’ESP">
+      <ul className="choix-campus ep-campus" aria-label="Campus de l’ESP">
         {CAMPUS.map((c, i) => (
-          <li key={c.id} className="ep-campus-nom" style={{ "--rang": i } as React.CSSProperties}>
-            {c.libelle}
+          <li key={c.id} className="tuile-campus tuile-campus-info" data-rang={i} style={{ "--rang": i } as React.CSSProperties}>
+            <RepereCampus />
+            <span className="tuile-campus-nom">{c.libelle}</span>
+            <span className="tuile-campus-texte">Campus ESP</span>
           </li>
         ))}
       </ul>

@@ -6051,3 +6051,114 @@
     }
   }
 }
+
+/* === Campus en cartes postales de verre (19/11, ton choix, partout) =====================================
+   Verre neutre, reflet de la couleur du campus dans le coin, repère en pastille de couleur, nom en grand.
+   Au survol ou au clavier : la carte se soulève et un voile de sa couleur balaie le verre. Mouvement réduit :
+   rien ne bouge, seule la bordure change. */
+@layer components {
+  .tuile-campus {
+    --t-icone: var(--color-blanc);
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 150px;
+    border: 1px solid color-mix(in srgb, var(--color-sur-feuille) 12%, transparent);
+    background:
+      radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--t-fond) 30%, transparent) 0%, transparent 62%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-sur-feuille) 6%, transparent) 0%, transparent 55%),
+      color-mix(in srgb, var(--color-sur-feuille) 3%, var(--color-feuille));
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 10%, transparent),
+      0 18px 40px color-mix(in srgb, var(--color-encre) 12%, transparent);
+    color: var(--color-sur-feuille);
+    text-align: left;
+    animation: none;
+    transition:
+      transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      border-color 300ms ease;
+  }
+
+  .tuile-campus[data-rang="1"],
+  .tuile-campus[data-rang="2"],
+  .tuile-campus[data-rang="3"] {
+    --t-icone: var(--color-encre);
+  }
+
+  .tuile-campus[data-rang="4"] {
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 10%, transparent),
+      0 18px 40px color-mix(in srgb, var(--color-encre) 12%, transparent);
+  }
+
+  /* Le voile de couleur qui balaie le verre, sous le texte */
+  .tuile-campus::before {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--t-fond) 30%, transparent) 45%, transparent 90%);
+    content: "";
+    pointer-events: none;
+    transform: translateX(-100%);
+    transition: transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .tuile-campus > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tuile-campus-repere {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: auto;
+    border-radius: 999px;
+    background: var(--t-fond);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 40%, transparent),
+      0 6px 16px color-mix(in srgb, var(--t-fond) 35%, transparent);
+    color: var(--t-icone);
+  }
+
+  .tuile-campus-texte {
+    color: var(--color-sur-feuille-doux);
+  }
+
+  .tuile-campus:focus-visible::before {
+    transform: translateX(100%);
+  }
+
+  @media (hover: hover) {
+    .tuile-campus:not(.tuile-campus-info):hover {
+      border-color: color-mix(in srgb, var(--t-fond) 70%, transparent);
+      transform: translateY(-6px);
+    }
+
+    .tuile-campus:not(.tuile-campus-info):hover::before {
+      transform: translateX(100%);
+    }
+  }
+
+  /* L'accueil range ses campus dans la même grille que le reste du site */
+  .ep-campus.choix-campus {
+    display: grid;
+    width: 100%;
+    max-width: 1120px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tuile-campus,
+    .tuile-campus::before {
+      transition: none;
+    }
+
+    .tuile-campus::before {
+      display: none;
+    }
+
+    .tuile-campus:hover {
+      transform: none;
+    }
+  }
+}

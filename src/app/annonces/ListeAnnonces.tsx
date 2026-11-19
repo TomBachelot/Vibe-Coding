@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import IconeCategorie from "../../components/IconeCategorie";
 import Objets3D from "../../components/Objets3D";
+import RepereCampus from "../../components/RepereCampus";
 import { CATEGORIES, TYPES_ANNONCE } from "../../lib/annonces";
 import { CAMPUS, libelleCampus, lireCampus, type Campus } from "../../lib/campus";
 import { adresseFiltres, lireFiltres, type Filtres } from "../../lib/filtres";
@@ -137,7 +138,8 @@ function ChoixCampusVisiteur() {
       <ul className="choix-campus" aria-label="Campus de l’ESP">
         {CAMPUS.map((c, i) => (
           <li key={c.id}>
-            <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i} style={{ animationDelay: `${i * 50}ms` }}>
+            <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i}>
+              <RepereCampus />
               <span className="tuile-campus-nom">{c.libelle}</span>
               <span className="tuile-campus-texte">Voir les annonces</span>
             </Link>
