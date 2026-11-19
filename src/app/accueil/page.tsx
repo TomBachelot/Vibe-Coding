@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
 import IconeCategorie from "../../components/IconeCategorie";
+import CarteEtape from "../../components/accueil/CarteEtape";
 import Mouvements from "../../components/accueil/Mouvements";
 import VideoFond from "../../components/accueil/VideoFond";
 import { ETAPES } from "../../components/etapes";
@@ -164,22 +165,16 @@ export default function Page() {
           <Chiffres />
         </Suspense>
 
-        <section aria-labelledby="ac-etapes" className="ep-section revele">
+        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="ep-section revele">
           <div className="ep-entete">
             <h2 id="ac-etapes" className="ep-titre">
               Comment ça marche
             </h2>
             <p className="ep-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus.</p>
           </div>
-          <ol className="ep-colonnes">
+          <ol className="ep-colonnes ep-etapes">
             {ETAPES.map((etape, i) => (
-              <li key={etape.numero} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
-                <span aria-hidden="true" className="ep-numero">
-                  {etape.numero}
-                </span>
-                <h3 className="ep-sous-titre">{etape.titre}</h3>
-                <p className="ep-texte">{etape.texte}</p>
-              </li>
+              <CarteEtape key={etape.numero} {...etape} rang={i} />
             ))}
           </ol>
         </section>
@@ -293,7 +288,7 @@ export default function Page() {
             <Link href="/annonces/publier" className="lien-jaune">
               Publier
             </Link>
-            <Link href="/comment-ca-marche" className="lien-jaune">
+            <Link href="/accueil#comment-ca-marche" className="lien-jaune">
               Comment ça marche
             </Link>
             <Link href="/mentions-legales" className="lien-jaune">
