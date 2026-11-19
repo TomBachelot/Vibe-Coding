@@ -682,3 +682,8 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Plus sûr :** seuls des libellés du dictionnaire peuvent sortir d'un CV. Une consigne cachée ne peut rien faire, et plus aucune donnée ne part vers un autre service. Les pages Confidentialité et Mentions légales le disent.
 - **Retiré :** le SDK d'Anthropic, ses prompts et l'écran « IA pas encore disponible ». La clé `ANTHROPIC_API_KEY` n'est plus nécessaire.
 - **Vérifié :** les critères de la fiche, sur les vrais fichiers de test. Le CV normal donne des compétences cohérentes, sans email ni numéro ; le CV presque vide donne une liste vide et la saisie à la main ; le CV à texte caché voit sa consigne ignorée. Les 3 phrases de test passent. 1 093 tests, lint, types et build.
+
+### 47. Point sécurité des dépendances (19/11)
+- **Ce qui a été trouvé :** `npm audit` signalait 8 failles de gravité moyenne. Deux concernaient Next.js, dans le site en ligne (fuites possibles par le cache) ; les autres, des outils de vérification du code, absents du site.
+- **Ce qui a été fait :** Next.js mis à jour en 16.4.6, même version majeure ; outils de vérification mis à jour sans changement majeur. Il ne reste aucune faille. La fiche F-02 est dans `FAILLES.md`.
+- **Vérifié :** 1 093 tests, lint, types et construction. Les 72 captures (18 pages, ordinateur et téléphone, nuit et jour) sont identiques avant et après.

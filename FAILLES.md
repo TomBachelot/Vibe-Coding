@@ -26,3 +26,14 @@ Une fiche par faille, trouvée par moi, par un voisin ou pendant la chasse aux f
   - le compte d'essai hors de l'école, jamais confirmé, a été supprimé.
 - **Tests qui la vérifient :** `migration-ecole.test.ts` (adresses refusées, adresses pièges, écriture directe dans la base, changement d'adresse, rôle de Supabase Auth, nettoyage) et `inscription-regles.test.ts` (même règle dans le formulaire).
 - **Attaque refaite :** en local, oui : écrire directement un compte `pirate@gmail.com` dans la base échoue. En ligne, non : à refaire avec la requête directe à Supabase, qui doit renvoyer une erreur sans créer de compte.
+
+### F-02 — Dépendances avec des failles connues (Next.js, outils de vérification)
+- **Trouvée par / le :** Claude, le 19/11, avec `npm audit` (et un avertissement de Next.js pendant la construction du site).
+- **Ce qui a été fait :** `npm audit` sur le dépôt.
+- **Ce qui a été vu :** 8 failles de gravité moyenne, aucune haute ni critique :
+  - **Next.js 16.4.2, dans le site en ligne :** deux fuites possibles de données entre visiteurs par le cache des fonctions `use cache` (GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8). Trokéo n'écrit aucune fonction `use cache`, mais le cache des composants est activé ;
+  - **typescript-eslint et minimatch, outils de vérification du code seulement (absents du site) :** blocage possible de l'outil par un motif piégé (GHSA-g3hv-75wg-m249).
+- **Pourquoi c'est grave :** une fuite par le cache pourrait montrer à une personne une page préparée pour une autre. C'est une protection de base de la confidentialité, même sans exploitation connue ici.
+- **Correction :** Next.js et eslint-config-next passent en 16.4.6, version fixée et de même version majeure ; les outils de vérification sont mis à jour par `npm audit fix`, sans changement majeur.
+- **Tests qui la vérifient :** `npm audit` donne 0 faille. Les 1 093 tests, le lint, les types et la construction passent. Les 72 captures (18 pages, ordinateur et téléphone, nuit et jour) sont identiques avant et après, au pixel près.
+- **Attaque refaite :** sans objet (failles de dépendances). Contrôle refait : `npm audit` donne 0 faille, et la construction ne signale plus de faille Next.js.
