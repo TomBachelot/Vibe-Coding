@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
 import IconeCategorie from "../../components/IconeCategorie";
-import RepereCampus from "../../components/RepereCampus";
+import MonumentCampus from "../../components/MonumentCampus";
 import CarteEtape from "../../components/accueil/CarteEtape";
 import Mouvements from "../../components/accueil/Mouvements";
 import VideoFond from "../../components/accueil/VideoFond";
@@ -400,7 +400,7 @@ async function DernieresAnnonces() {
           {CAMPUS.map((c, i) => (
             <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
               <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i}>
-                <RepereCampus />
+                <MonumentCampus campus={c.id} />
                 <span className="tuile-campus-nom">{c.libelle}</span>
                 <span className="tuile-campus-texte">Voir les annonces</span>
               </Link>
@@ -506,7 +506,7 @@ async function CampusPourCompte() {
       <ul className="choix-campus ep-campus" aria-label="Campus de l’ESP">
         {CAMPUS.map((c, i) => (
           <li key={c.id} className="tuile-campus tuile-campus-info" data-rang={i} style={{ "--rang": i } as React.CSSProperties}>
-            <RepereCampus />
+            <MonumentCampus campus={c.id} />
             <span className="tuile-campus-nom">{c.libelle}</span>
             <span className="tuile-campus-texte">Campus ESP</span>
           </li>
