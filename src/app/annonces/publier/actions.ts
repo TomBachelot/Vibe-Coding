@@ -1,7 +1,6 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { iaConfiguree } from "../../../lib/ia/claude";
 import { consommerIA, resteIA } from "../../../lib/ia/limites";
 import { proposerAnnonce } from "../../../lib/ia/redaction";
 import { creerClientServeur } from "../../../lib/supabase/serveur";
@@ -96,7 +95,6 @@ export async function redigerAvecIA(brut: unknown): Promise<EtatRedaction> {
   const n = longueur(texte);
   if (n < TEXTE_VRAC_MIN) return { ok: false, message: MESSAGES_REDACTION.court };
   if (n > TEXTE_VRAC_MAX) return { ok: false, message: MESSAGES_REDACTION.long };
-  if (!iaConfiguree()) return { ok: false, message: MESSAGES_REDACTION.indisponible };
 
   const sansCoordonnees = masquerCoordonnees(texte);
   // Dernière sécurité : un texte où une coordonnée resterait visible ne part pas
@@ -112,9 +110,8 @@ export async function redigerAvecIA(brut: unknown): Promise<EtatRedaction> {
     if (accord === "erreur") return { ok: false, message: MESSAGES_REDACTION.reseau };
     if (accord === "limite") return { ok: false, message: MESSAGES_REDACTION.limite, reste: 0 };
 
-    const proposition = await proposerAnnonce(sansCoordonnees);
+    const proposition = proposerAnnonce(sansCoordonnees);
     const reste = await resteIA(supabase, "redaction");
-    if (!proposition.ok) return { ok: false, message: proposition.erreur === "delai" ? MESSAGES_REDACTION.delai : MESSAGES_REDACTION.panne, reste };
     return { ok: true, valeurs: proposition.valeurs, incomplet: proposition.incomplet, reste };
   } catch {
     return { ok: false, message: MESSAGES_REDACTION.reseau };

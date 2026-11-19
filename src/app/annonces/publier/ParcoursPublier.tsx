@@ -31,7 +31,7 @@ const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 // Publier une annonce en 4 étapes plein écran (B2, refonte du 02/11) : type, univers, texte avec la carte qui
 // se remplit, puis l'aperçu et « Publier ». Les mêmes règles qu'avant (validerAnnonce), revérifiées sur le
 // serveur et dans la base ; une erreur du serveur ramène à l'étape concernée.
-type IA = { rediger: (texte: string) => Promise<EtatRedaction>; disponible: boolean; reste: number | null };
+type IA = { rediger: (texte: string) => Promise<EtatRedaction>; reste: number | null };
 
 export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: { action: Action; prenom?: string; campus?: string; ia?: IA }) {
   const [saisie, setSaisie] = useState<ChampsAnnonce>({ type: "", categorie: "", titre: "", description: "" });
@@ -182,7 +182,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
           </p>
         ) : null}
 
-        {etape === 1 && ia ? <RedactionIA rediger={ia.rediger} iaDisponible={ia.disponible} reste={ia.reste} onProposition={recevoirProposition} onSansIA={garderTexte} /> : null}
+        {etape === 1 && ia ? <RedactionIA rediger={ia.rediger} reste={ia.reste} onProposition={recevoirProposition} onSansIA={garderTexte} /> : null}
 
         {etape === 1 ? (
           <div className="choix-types">

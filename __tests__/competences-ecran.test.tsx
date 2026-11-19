@@ -11,7 +11,7 @@ afterEach(cleanup);
 const ecran = (props: Partial<Parameters<typeof EditeurCompetences>[0]> = {}) => {
   const analyser = vi.fn<(e: EtatCv, d: FormData) => Promise<EtatCv>>(async () => ({ statut: "repos" }));
   const enregistrer = vi.fn<(e: EtatCompetences, d: FormData) => Promise<EtatCompetences>>(async () => ({ statut: "saisie" }));
-  render(<EditeurCompetences initiales={[]} iaDisponible reste={5} bienvenue={false} prenom="Sam" analyser={analyser} enregistrer={enregistrer} {...props} />);
+  render(<EditeurCompetences initiales={[]} reste={5} bienvenue={false} prenom="Sam" analyser={analyser} enregistrer={enregistrer} {...props} />);
   return { analyser, enregistrer };
 };
 const envoyees = () => [...document.querySelectorAll<HTMLInputElement>('input[type="hidden"][name="competence"]')].map((i) => i.value);
@@ -74,11 +74,11 @@ describe("écran « Tes compétences »", () => {
     expect(enregistrer).not.toHaveBeenCalled();
   });
 
-  test("IA pas encore disponible : explication et saisie à la main, sans champ de fichier", () => {
-    ecran({ iaDisponible: false, reste: null });
-    expect(screen.getByText(/arrive bientôt/)).toBeDefined();
-    expect(screen.queryByLabelText("Ton CV (PDF, 4 Mo au plus)")).toBeNull();
+  test("IA maison toujours là : le dépôt du CV et la saisie à la main, avec la promesse « jamais envoyé ailleurs »", () => {
+    ecran({ reste: null });
+    expect(screen.getByLabelText("Ton CV (PDF, 4 Mo au plus)")).toBeDefined();
     expect(screen.getByLabelText("Ajouter une compétence")).toBeDefined();
+    expect(screen.getByText(/jamais enregistré ni envoyé ailleurs/)).toBeDefined();
   });
 
   test("juste après l'activation : accueil personnalisé et « Passer » vers l'accueil ; depuis le profil : « Annuler »", () => {

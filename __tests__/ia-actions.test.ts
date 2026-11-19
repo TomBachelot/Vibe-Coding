@@ -2,17 +2,15 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // Actions serveur du lot D : l'ordre des vérifications (fichier, compte, limite du jour, puis IA), la limite
-// qui empêche l'appel, et l'enregistrement des compétences. Supabase et l'IA sont simulés ; la RLS et les
-// limites elles-mêmes sont prouvées par migration-competences-ia.test.ts.
-const create = vi.fn();
+// qui empêche l'appel, et l'enregistrement des compétences. Supabase est simulé, l'IA maison observée (19/11) ;
+// la RLS et les limites elles-mêmes sont prouvées par migration-competences-ia.test.ts, l'IA par ia-maison.test.ts.
 vi.mock("server-only", () => ({}));
-vi.mock("@anthropic-ai/sdk", () => {
-  class APIConnectionTimeoutError extends Error {}
-  class APIUserAbortError extends Error {}
-  class Anthropic {
-    messages = { create: (...args: unknown[]) => create(...args) };
-  }
-  return { default: Anthropic, APIConnectionTimeoutError, APIUserAbortError };
+const analyserCv = vi.fn();
+vi.mock("../src/lib/ia/cv", () => ({ analyserCv: (...args: unknown[]) => analyserCv(...args) }));
+const proposerAnnonce = vi.fn();
+vi.mock("../src/lib/ia/redaction", async (original) => {
+  const vrai = await original<typeof import("../src/lib/ia/redaction")>();
+  return { ...vrai, proposerAnnonce: (texte: string) => proposerAnnonce(texte) ?? vrai.proposerAnnonce(texte) };
 });
 
 const MOI = "8f6c2a3e-1b4d-4c5e-9f00-112233445566";
@@ -45,13 +43,12 @@ const base = ({ accord = true, reste = 4 } = {}) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubEnv("ANTHROPIC_API_KEY", "cle-de-test");
   getClaims.mockResolvedValue({ data: { claims: { sub: MOI } }, error: null });
   base();
 });
 
 afterEach(() => {
-  vi.unstubAllEnvs();
+  proposerAnnonce.mockReset();
 });
 
 describe("analyse du CV (D2, D3)", () => {
@@ -60,20 +57,14 @@ describe("analyse du CV (D2, D3)", () => {
     expect(await analyserMonCv({ statut: "repos" }, avecCv(fichierPdf("x".repeat(4 * 1024 * 1024 + 1))))).toEqual({ statut: "erreur", message: MESSAGES_CV.trop });
     expect(await analyserMonCv({ statut: "repos" }, avecCv(fichierPdf("x", "cv.docx", "application/msword")))).toEqual({ statut: "erreur", message: MESSAGES_CV.format });
     expect(rpc).not.toHaveBeenCalled();
-    expect(create).not.toHaveBeenCalled();
+    expect(analyserCv).not.toHaveBeenCalled();
   });
 
   test("une image renommée en .pdf est refusée : ni compteur, ni IA", async () => {
     const faux = new File([new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46])], "cv.pdf", { type: "application/pdf" });
     expect(await analyserMonCv({ statut: "repos" }, avecCv(faux))).toEqual({ statut: "erreur", message: MESSAGES_CV.format });
     expect(rpc).not.toHaveBeenCalled();
-    expect(create).not.toHaveBeenCalled();
-  });
-
-  test("sans clé IA : message clair, rien n'est compté", async () => {
-    vi.stubEnv("ANTHROPIC_API_KEY", "");
-    expect(await analyserMonCv({ statut: "repos" }, avecCv(fichierPdf()))).toEqual({ statut: "erreur", message: MESSAGES_CV_IA.indisponible });
-    expect(rpc).not.toHaveBeenCalled();
+    expect(analyserCv).not.toHaveBeenCalled();
   });
 
   test("session expirée : rien n'est compté ni envoyé", async () => {
@@ -86,19 +77,21 @@ describe("analyse du CV (D2, D3)", () => {
     base({ accord: false });
     expect(await analyserMonCv({ statut: "repos" }, avecCv(fichierPdf()))).toEqual({ statut: "erreur", message: MESSAGES_CV_IA.limite, reste: 0 });
     expect(rpc).toHaveBeenCalledWith("consommer_ia", { quoi: "cv" });
-    expect(create).not.toHaveBeenCalled();
+    expect(analyserCv).not.toHaveBeenCalled();
   });
 
   test("CV analysé : les compétences proposées reviennent pour la relecture (rien n'est enregistré)", async () => {
-    create.mockResolvedValueOnce({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ competences: ["Photo", "Vidéo"] }) }] });
+    analyserCv.mockResolvedValueOnce({ ok: true, competences: ["Photo", "Vidéo"] });
     expect(await analyserMonCv({ statut: "repos" }, avecCv(fichierPdf()))).toEqual({ statut: "propose", competences: ["Photo", "Vidéo"], reste: 4 });
     expect(from).not.toHaveBeenCalled();
   });
 
-  test("IA en panne ou CV presque vide : message clair et saisie à la main", async () => {
-    create.mockRejectedValueOnce(new Error("panne"));
+  test("PDF illisible, trop lent ou CV presque vide : message clair et saisie à la main", async () => {
+    analyserCv.mockResolvedValueOnce({ ok: false, erreur: "panne" });
     expect(await analyserMonCv({ statut: "repos" }, avecCv(fichierPdf()))).toMatchObject({ statut: "erreur", message: MESSAGES_CV_IA.panne });
-    create.mockResolvedValueOnce({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify({ competences: [] }) }] });
+    analyserCv.mockResolvedValueOnce({ ok: false, erreur: "delai" });
+    expect(await analyserMonCv({ statut: "repos" }, avecCv(fichierPdf()))).toMatchObject({ statut: "erreur", message: MESSAGES_CV_IA.delai });
+    analyserCv.mockResolvedValueOnce({ ok: true, competences: [] });
     expect(await analyserMonCv({ statut: "repos" }, avecCv(fichierPdf()))).toMatchObject({ statut: "erreur", message: MESSAGES_CV_IA.vide });
   });
 });
@@ -142,39 +135,34 @@ describe("enregistrer ses compétences (D1)", () => {
 });
 
 describe("IA de rédaction (D4, D5)", () => {
-  test("les coordonnées sont retirées AVANT l'envoi : rien ne part vers l'IA avec « 06 12 34 56 78 »", async () => {
-    create.mockResolvedValueOnce({
-      stop_reason: "end_turn",
-      content: [{ type: "text", text: JSON.stringify({ type: "propose", categorie: "video", titre: "Montage de tes vidéos", description: "Je monte tes vidéos de soirée ou d’asso, rapidement." }) }],
-    });
+  test("les coordonnées sont retirées AVANT l'IA : elle ne voit jamais « 06 12 34 56 78 » ; la proposition revient", async () => {
     const r = await redigerAvecIA("Je monte des vidéos, appelle-moi au 06 12 34 56 78 ou sam@mail-esd.com");
     expect(r).toMatchObject({ ok: true, incomplet: false, valeurs: { type: "propose", categorie: "video" }, reste: 4 });
-    const envoye = JSON.stringify(create.mock.calls[0][0].messages);
-    expect(envoye).not.toMatch(/06 12|mail-esd|@/);
-    expect(envoye).toContain("[coordonnée retirée]");
+    const recu = proposerAnnonce.mock.calls[0][0] as string;
+    expect(recu).not.toMatch(/06 12|mail-esd|@/);
+    expect(recu).toContain("[coordonnée retirée]");
+    expect(JSON.stringify(r)).not.toMatch(/06 12|mail-esd|@/);
   });
 
-  test("texte trop court ou trop long, sans clé, sans session : message, et ni compteur ni IA", async () => {
+  test("texte trop court ou trop long, sans session : message, et ni compteur ni IA", async () => {
     expect(await redigerAvecIA("coloc")).toEqual({ ok: false, message: MESSAGES_REDACTION.court });
     expect(await redigerAvecIA("a".repeat(1001))).toEqual({ ok: false, message: MESSAGES_REDACTION.long });
     expect(await redigerAvecIA(42)).toEqual({ ok: false, message: MESSAGES_REDACTION.court });
     getClaims.mockResolvedValueOnce({ data: null, error: null });
     expect(await redigerAvecIA("je cherche une coloc près du campus")).toEqual({ ok: false, message: MESSAGES_REDACTION.connexion });
-    vi.stubEnv("ANTHROPIC_API_KEY", "");
-    expect(await redigerAvecIA("je cherche une coloc près du campus")).toEqual({ ok: false, message: MESSAGES_REDACTION.indisponible });
     expect(rpc).not.toHaveBeenCalled();
-    expect(create).not.toHaveBeenCalled();
+    expect(proposerAnnonce).not.toHaveBeenCalled();
   });
 
   test("au-delà de 20 rédactions dans la journée : message clair, et l'IA n'est pas appelée", async () => {
     base({ accord: false });
     expect(await redigerAvecIA("je cherche une coloc près du campus")).toEqual({ ok: false, message: MESSAGES_REDACTION.limite, reste: 0 });
     expect(rpc).toHaveBeenCalledWith("consommer_ia", { quoi: "redaction" });
-    expect(create).not.toHaveBeenCalled();
+    expect(proposerAnnonce).not.toHaveBeenCalled();
   });
 
-  test("IA en panne : message clair, l'étudiant remplit son annonce lui-même", async () => {
-    create.mockRejectedValueOnce(new Error("panne"));
-    expect(await redigerAvecIA("je cherche une coloc près du campus")).toMatchObject({ ok: false, message: MESSAGES_REDACTION.panne });
+  test("réseau coupé : message clair, l'étudiant remplit son annonce lui-même", async () => {
+    rpc.mockRejectedValueOnce(new TypeError("fetch failed"));
+    expect(await redigerAvecIA("je cherche une coloc près du campus")).toMatchObject({ ok: false, message: MESSAGES_REDACTION.reseau });
   });
 });

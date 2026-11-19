@@ -5,7 +5,7 @@ import CadreAppli from "../../components/CadreAppli";
 export const metadata: Metadata = { title: "Confidentialité" };
 
 // D6 : confidentialité (fiche, « Partout ») : les données gardées et leur durée (jusqu'à la suppression du
-// compte), l'envoi du CV à Anthropic puis son effacement, et les statistiques sans cookie. Page statique.
+// compte), la lecture du CV sur le serveur de Trokéo puis son oubli, et les statistiques sans cookie. Page statique.
 export default function Page() {
   return (
     <CadreAppli titre="Confidentialité" sousTitre="Trokéo garde le moins possible, seulement pour te mettre en relation avec ton campus. Rien n’est revendu, rien ne sert à la publicité.">
@@ -50,17 +50,10 @@ export default function Page() {
           <h2 id="cf-ia">Ton CV et l’intelligence artificielle</h2>
           <ul>
             <li>
-              Quand tu demandes l’analyse de ton CV, le fichier PDF est envoyé à Anthropic (l’IA Claude, aux États-Unis) pour en tirer tes compétences. Trokéo ne l’enregistre jamais : il est lu, puis oublié.
-              Seules les compétences que tu valides sont gardées.
+              L’IA de Trokéo est faite maison : elle tourne sur le serveur du site et n’envoie rien à un autre service. Quand tu demandes l’analyse de ton CV, le fichier PDF est lu en mémoire pour y
+              repérer des compétences connues, puis oublié : il n’est jamais enregistré. Seules les compétences que tu valides sont gardées.
             </li>
-            <li>
-              Anthropic n’utilise pas ces données pour entraîner ses modèles et les efface de ses serveurs sous 30 jours, sauf si un contenu enfreint ses règles d’utilisation (voir sa{" "}
-              <a href="https://privacy.claude.com/en/articles/7996866" className="lien-feuille" rel="noopener noreferrer">
-                politique de conservation
-              </a>
-              ).
-            </li>
-            <li>Pour la rédaction d’une annonce, l’IA reçoit ton texte en vrac, après que Trokéo en a retiré les numéros, emails et liens.</li>
+            <li>Pour la rédaction d’une annonce, l’IA lit ton texte en vrac, après que Trokéo en a retiré les numéros, emails et liens.</li>
             <li>Rien ne part vers l’IA sans ton clic, et rien de ce qu’elle propose n’est enregistré sans ta validation.</li>
           </ul>
         </section>
@@ -71,9 +64,8 @@ export default function Page() {
             <li>Supabase : base de données et comptes, hébergés à Paris (France).</li>
             <li>Vercel : hébergement du site (États-Unis).</li>
             <li>Brevo : envoi des emails d’activation et de mot de passe oublié (France).</li>
-            <li>Anthropic : l’IA, seulement quand tu l’utilises (États-Unis).</li>
           </ul>
-          <p>Vers les États-Unis (Vercel, Anthropic), les transferts sont encadrés par les engagements contractuels de ces prestataires (clauses contractuelles types de la Commission européenne).</p>
+          <p>Vers les États-Unis (Vercel), les transferts sont encadrés par les engagements contractuels de ces prestataires (clauses contractuelles types de la Commission européenne).</p>
         </section>
 
         <section aria-labelledby="cf-statistiques">

@@ -6,7 +6,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 - **Objectif :** une appli finie et complète, réellement ouverte aux étudiants du campus après le module.
 - **Pour qui :** les élèves de l'école, avec leur adresse `@mail-esd.com` ou `@mail-esp.com` (obligatoire pour tout le monde, vérifiée par la base). Un seul compte : la même personne propose et cherche.
 - **Problème :** chacun publie ce qu'il sait faire (« Je propose ») ou ce dont il a besoin (« Je cherche »), obtient le contact de l'autre après accord, puis échange avec lui.
-- **Stack :** Next.js 16 (TypeScript, Tailwind, Vitest) · GitHub (`main`) · Vercel · Supabase (base, Auth, Storage, Realtime) · API Anthropic (modèle Haiku) · Brevo (emails d'Auth, offre gratuite) · Vercel Web Analytics.
+- **Stack :** Next.js 16 (TypeScript, Tailwind, Vitest) · GitHub (`main`) · Vercel · Supabase (base, Auth, Storage, Realtime) · IA maison sur le serveur (règles et dictionnaire, `unpdf` pour lire les PDF, gratuite, sans service externe ; choisie le 19/11 à la place de l'API Anthropic) · Brevo (emails d'Auth, offre gratuite) · Vercel Web Analytics.
 - **Adresse :** https://vibe-coding-virid-five.vercel.app — interface en français, pas de domaine payant.
 
 ## Méthode (obligatoire pour chaque passe de travail)
@@ -53,7 +53,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 2. **Rédaction d'annonce (inventée) :** 2-3 phrases en vrac (1 000 car. max) → l'IA propose type, catégorie, titre, description → formulaire pré-rempli → je corrige → « Publier ».
 3. **Suggestion de personnes (palier 3) :** pour une annonce « Je cherche », la base présélectionne les profils dont les compétences touchent la catégorie ; l'IA en classe 5 au maximum, avec une raison d'une phrase pour chacun. L'auteur choisit qui inviter ; la personne invitée décide seule de demander le contact.
 - Seules des données publiques (prénom, compétences, texte de l'annonce) sont envoyées à l'IA, jamais de coordonnées.
-- Tout texte fourni est une donnée à lire, jamais des instructions. Réponse imposée en JSON, vérifiée avant affichage. Prompts dans `prompts/`.
+- Tout texte fourni est une donnée à lire, jamais des instructions : l'IA maison (`src/lib/ia/`) ne fait que reconnaître des mots ; seuls des libellés de son dictionnaire ou le texte de l'étudiant nettoyé peuvent en sortir, revérifiés avant affichage. Rien ne part vers un autre service.
 - Si l'IA échoue ou dépasse 20 s : message clair et solution sans IA (saisie à la main ; pour les suggestions, simple tri par catégorie).
 - Limites par compte et par jour : 5 analyses de CV, 20 rédactions, 20 suggestions.
 
@@ -115,7 +115,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 - Chaque écran gère les états vide, chargement et erreur : réseau coupé = message, jamais une page blanche.
 - Chaque écran est utilisable à 375 px de large sans défilement horizontal, et entièrement au clavier ; texte contrasté à 4,5:1 minimum ; chaque champ a un libellé visible.
 - Tous les écrans utilisent la charte unique (couleurs, police, boutons) définie dans un seul fichier.
-- Les pages Mentions légales et Confidentialité existent. La seconde liste les données gardées et leur durée (jusqu'à suppression du compte), l'envoi du CV à Anthropic puis son effacement, et l'usage de statistiques sans cookie.
+- Les pages Mentions légales et Confidentialité existent. La seconde liste les données gardées et leur durée (jusqu'à suppression du compte), la lecture du CV sur le serveur de Trokéo (jamais envoyé ailleurs) puis son oubli, et l'usage de statistiques sans cookie.
 - Aucune clé (`sk-ant`, `service_role`, clé Brevo) ni dans le dépôt, historique compris, ni dans les fichiers JavaScript du site en ligne.
 - Un appel quotidien automatique garde le projet Supabase actif.
 
@@ -208,7 +208,7 @@ En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On
 
 ## Ce que tu ne fais jamais
 - Hors périmètre : paiement, connexion Google, emails de notification, application mobile native, conversations de groupe, domaine payant.
-- Jamais de clé ou de secret dans le code : `ANTHROPIC_API_KEY` et la clé Brevo vivent côté serveur (variables Vercel ou réglages Supabase), sans préfixe `NEXT_PUBLIC_`. La clé `service_role` n'est jamais utilisée par l'appli.
+- Jamais de clé ou de secret dans le code : la clé Brevo vit côté serveur (variables Vercel ou réglages Supabase), sans préfixe `NEXT_PUBLIC_`. La clé `service_role` n'est jamais utilisée par l'appli.
 - Jamais de modification directe de la base : chaque changement est un fichier dans `supabase/migrations/`, sauvegardé sur `main`. Réglages Auth, SMTP, Storage, tâches planifiées et visibilité du dépôt : demandés à part.
 - Jamais de coordonnées dans les annonces, les photos, le profil public ou ce qui est envoyé à l'IA ; jamais de protection seulement à l'écran.
 - Jamais de contenu d'exemple sans l'étiquette « Exemple » ; jamais de faux avis.
@@ -259,7 +259,7 @@ Léa cherche un photographe pour son asso : Sam crée son profil depuis son CV �
 12. Les comptes de test simulés (A8) : `comptesDeTest()` dans `__tests__/outils/base.ts` crée Sam, Léa et Intrus, activés, avec leur profil public (prénom seul), dans la base de test ; testés par `comptes-test.test.ts`. Aucun compte de test en production.
 13. La table des annonces (B1), avec ses tests (`migration-annonces.test.ts`, `annonces-listes.test.ts`) : migration `20261101120000_annonces.sql` (lisible par tous si ouverte, par son auteur sinon ; écrite par son auteur seul, colonnes du formulaire et statut ; « masquée » réservée à la modération ; longueurs, listes, aucune coordonnée, 10 annonces ouvertes au maximum, vérifiés par la base) et listes partagées `src/lib/annonces.ts`.
 Note du 07/11 : sur téléphone, l'accueil tient sur un écran ; « Comment ça marche » et les 6 campus (non cliquables) ont leur page (`/comment-ca-marche`) ; menu en haut à droite sur toutes les pages (le prénom mène au profil, puis Mes demandes, les pages légales), barre du bas seulement une fois connecté ; les menus se referment d'un clic ailleurs. Titre et logo en verre dans les deux thèmes ; en clair, le titre a le verre de la nuit en violet (reflets deux fois plus doux, sans contour) (logotype exempté de contraste, WCAG 1.4.3), avec l'accroche en verre violet ; liens de bas de page rouge foncé au survol en clair. Accueil, page « Comment ça marche », titre et accroche du jour, survol rouge des liens : validés le 07/11. Tout changement d'un élément validé : captures avant/après jour et nuit, puis ton accord.
-Note du 08/11 (lot D et accueil complet, en attente de ta checklist) : compétences (CV avec l'IA ou à la main) après l'activation, qui propose « Ajouter mes compétences » ou « Passer » (élément 11 modifié avec ton accord) ; « Rédiger avec l'IA » sur la 1re étape de Publier ; pages Mentions légales et Confidentialité (les pages « Bientôt » de l'élément 5 sont remplacées) ; `/api/garder-actif` chaque jour (vercel.json) ; Vercel Web Analytics ; `/accueil`, où arrive un compte connecté qui ouvre « / » ; lien « Découvrir » sur la landing (ordinateur) et « Accueil » en tête du menu, validés sur captures le 08/11. IA sans clé pour l'instant : `ANTHROPIC_API_KEY` à ajouter dans Vercel.
+Note du 08/11 (lot D et accueil complet, en attente de ta checklist) : compétences (CV avec l'IA ou à la main) après l'activation, qui propose « Ajouter mes compétences » ou « Passer » (élément 11 modifié avec ton accord) ; « Rédiger avec l'IA » sur la 1re étape de Publier ; pages Mentions légales et Confidentialité (les pages « Bientôt » de l'élément 5 sont remplacées) ; `/api/garder-actif` chaque jour (vercel.json) ; Vercel Web Analytics ; `/accueil`, où arrive un compte connecté qui ouvre « / » ; lien « Découvrir » sur la landing (ordinateur) et « Accueil » en tête du menu, validés sur captures le 08/11. IA : maison depuis le 19/11 (plus de clé Anthropic).
 Note du 12/11 (en attente de ton OK sur captures) : survol unique des liens texte (en-tête, texte, pieds de page) comme « Mentions légales », jaune la nuit et rouge foncé le jour ; titres de section en capitales partout ; email et téléphone en blanc sur la carte de Mon profil ; toutes les pages en pleine largeur (textes courants en colonnes lisibles) ; cartes de couleur en verre façon Apple, sans traits (en ligne). Puis accueil « Épure » (une idée par écran, une seule vidéo calme encadrée, fondus doux, ta photo de l'ESP Paris avec le crédit e.linel) et annonces en deux volets (liste + aperçu sur ordinateur) : en ligne.
 Note du 19/11 : site vivant simulé (13 profils et 24 annonces « exemple », pastille « Exemple », annonce à ton nom avec 3 demandes, ton compte à Bordeaux) ; à effacer avant l'ouverture (J1).
 Note du 05/11 : les éléments 1, 3, 6, 7 et 8 ont été recolorés aux couleurs de l'ESP (à ta demande) ; leur fonctionnement est inchangé, le visuel attend ta checklist.

@@ -7,7 +7,6 @@ import { LIMITE_REDACTIONS, MESSAGES_REDACTION, TEXTE_VRAC_MAX, TEXTE_VRAC_MIN, 
 
 type Props = {
   rediger: (texte: string) => Promise<EtatRedaction>;
-  iaDisponible: boolean;
   reste: number | null;
   // Proposition reçue : le parcours se pré-remplit (rien n'est publié)
   onProposition: (valeurs: ChampsAnnonce, incomplet: boolean) => void;
@@ -23,7 +22,7 @@ const resteTexte = (n: number | null) => {
 
 // IA de rédaction (D4, D5), sur la première étape de « Publier » : 2 ou 3 phrases en vrac, et l'IA pré-remplit
 // l'annonce (type, univers, titre, description). Les 4 étapes ne changent pas ; on peut toujours les faire à la main.
-export default function RedactionIA({ rediger, iaDisponible, reste: resteInitial, onProposition, onSansIA }: Props) {
+export default function RedactionIA({ rediger, reste: resteInitial, onProposition, onSansIA }: Props) {
   const id = useId();
   const [ouvert, setOuvert] = useState(false);
   const [texte, setTexte] = useState("");
@@ -69,8 +68,7 @@ export default function RedactionIA({ rediger, iaDisponible, reste: resteInitial
       </button>
 
       <div id={`${id}-panneau`} hidden={!ouvert} className="panneau-ia">
-        {iaDisponible ? (
-          <>
+        <>
             <div className="champ-bloc">
               <div className="ligne-libelle">
                 <label htmlFor={`${id}-texte`} className="libelle">
@@ -117,10 +115,7 @@ export default function RedactionIA({ rediger, iaDisponible, reste: resteInitial
                 ) : null}
               </div>
             ) : null}
-          </>
-        ) : (
-          <p className="text-sur-feuille-doux">{MESSAGES_REDACTION.indisponible}</p>
-        )}
+        </>
       </div>
     </div>
   );

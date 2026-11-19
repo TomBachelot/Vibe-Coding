@@ -12,11 +12,10 @@ export const MESSAGES_CV = {
 export const LIMITE_CV = 5;
 export const MESSAGES_CV_IA = {
   connexion: "Ta session a expiré : reconnecte-toi pour utiliser l’IA.",
-  indisponible: "L’analyse du CV par l’IA n’est pas encore disponible : ajoute tes compétences à la main.",
   limite: `Tu as utilisé tes ${LIMITE_CV} analyses de CV aujourd’hui : reviens demain, ou ajoute tes compétences à la main.`,
-  delai: "L’IA a mis plus de 20 secondes à répondre : ajoute tes compétences à la main, ou réessaie plus tard.",
-  panne: "L’IA ne peut pas lire ton CV pour le moment : ajoute tes compétences à la main.",
-  vide: "L’IA n’a trouvé aucune compétence dans ce document : ajoute-les à la main.",
+  delai: "La lecture de ton CV a pris plus de 20 secondes : ajoute tes compétences à la main, ou réessaie plus tard.",
+  panne: "Ce PDF ne peut pas être lu (protégé ou abîmé) : ajoute tes compétences à la main.",
+  vide: "L’IA n’a trouvé aucune compétence dans ce document (un CV scanné en image ne peut pas être lu) : ajoute-les à la main.",
   reseau: "Connexion impossible pour le moment : vérifie ta connexion, puis réessaie.",
 } as const;
 

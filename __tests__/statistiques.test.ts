@@ -16,7 +16,9 @@ describe("statistiques sans cookie (D8)", () => {
   test("la dépendance est fixée à une version précise (acceptée le 08/11)", () => {
     const paquet = JSON.parse(lire("package.json")) as { dependencies: Record<string, string> };
     expect(paquet.dependencies["@vercel/analytics"]).toMatch(/^\d+\.\d+\.\d+$/);
-    expect(paquet.dependencies["@anthropic-ai/sdk"]).toMatch(/^\d+\.\d+\.\d+$/);
+    // IA maison (19/11) : plus de dépendance Anthropic ; unpdf (acceptée le 19/11) lit le texte des CV
+    expect(paquet.dependencies["@anthropic-ai/sdk"]).toBeUndefined();
+    expect(paquet.dependencies.unpdf).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
   test("aucun cookie déposé par les statistiques : la page Confidentialité le dit", () => {

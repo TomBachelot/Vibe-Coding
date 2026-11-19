@@ -11,8 +11,8 @@ afterEach(cleanup);
 
 // « Publier » avec l'IA de rédaction (D4, D5) : un bouton sur la première étape, les 4 étapes inchangées.
 const action = vi.fn(async (): Promise<EtatPublication> => ({ statut: "saisie" }));
-const parcours = (rediger: (t: string) => Promise<EtatRedaction>, disponible = true) =>
-  render(<ParcoursPublier action={action} prenom="Léa" campus="Paris" ia={{ rediger, disponible, reste: 20 }} />);
+const parcours = (rediger: (t: string) => Promise<EtatRedaction>) =>
+  render(<ParcoursPublier action={action} prenom="Léa" campus="Paris" ia={{ rediger, reste: 20 }} />);
 const champs = () => Object.fromEntries(["type", "categorie", "titre", "description"].map((n) => [n, (document.querySelector(`input[name="${n}"]`) as HTMLInputElement).value]));
 
 async function demander(texte: string) {
@@ -59,10 +59,10 @@ describe("Publier : rédiger avec l'IA", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Dans quel univers ?" })).toBeDefined();
   });
 
-  test("IA en panne : message clair, et le texte peut devenir la description (solution sans IA)", async () => {
-    parcours(vi.fn(async () => ({ ok: false as const, message: MESSAGES_REDACTION.panne, reste: 19 })));
+  test("échec (réseau coupé) : message clair, et le texte peut devenir la description (solution sans IA)", async () => {
+    parcours(vi.fn(async () => ({ ok: false as const, message: MESSAGES_REDACTION.reseau, reste: 19 })));
     await demander("Je donne des cours de guitare le mardi soir.");
-    expect(screen.getByRole("alert").textContent).toContain(MESSAGES_REDACTION.panne);
+    expect(screen.getByRole("alert").textContent).toContain(MESSAGES_REDACTION.reseau);
     fireEvent.click(screen.getByRole("button", { name: "Garder mon texte comme description" }));
     expect(champs().description).toBe("Je donne des cours de guitare le mardi soir.");
   });
@@ -73,12 +73,5 @@ describe("Publier : rédiger avec l'IA", () => {
     await demander("coloc");
     expect(screen.getByRole("alert").textContent).toBe(MESSAGES_REDACTION.court);
     expect(rediger).not.toHaveBeenCalled();
-  });
-
-  test("IA pas encore disponible : explication, les étapes à la main restent là", () => {
-    parcours(vi.fn(), false);
-    fireEvent.click(screen.getByRole("button", { name: /Rédiger avec l’IA/ }));
-    expect(screen.getByText(MESSAGES_REDACTION.indisponible)).toBeDefined();
-    expect(screen.queryByLabelText("Décris ton annonce en vrac (2 ou 3 phrases)")).toBeNull();
   });
 });

@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { validerCompetences, type EtatCompetences, type EtatCv } from "../../../lib/competences";
 import { cheminSuite } from "../../../lib/connexion";
 import { MESSAGES_CV, MESSAGES_CV_IA, erreurFichierCv, estUnPdf } from "../../../lib/cv";
-import { iaConfiguree } from "../../../lib/ia/claude";
 import { analyserCv } from "../../../lib/ia/cv";
 import { consommerIA, resteIA } from "../../../lib/ia/limites";
 import { creerClientServeur } from "../../../lib/supabase/serveur";
@@ -12,15 +11,14 @@ import { creerClientServeur } from "../../../lib/supabase/serveur";
 type ErreurBase = { code?: string; message?: string; name?: string; status?: number };
 const estCoupure = (e: ErreurBase | null | undefined) => Boolean(e && (e.name === "AuthRetryableFetchError" || e.status === 0));
 
-// D2-D3 : analyse du CV par l'IA. L'ordre compte : fichier vérifié (taille, vrai PDF) et compte connecté avant
-// toute chose ; puis la base dit si la limite du jour le permet ; alors seulement l'IA est appelée. Le PDF reste
+// D2-D3 : analyse du CV par l'IA maison (19/11). L'ordre compte : fichier vérifié (taille, vrai PDF) et compte
+// connecté avant toute chose ; puis la base dit si la limite du jour le permet ; alors seulement le CV est lu. Le PDF reste
 // en mémoire le temps de l'analyse : il n'est jamais enregistré, ni sur le serveur, ni dans la base.
 export async function analyserMonCv(_precedent: EtatCv, donnees: FormData): Promise<EtatCv> {
   const brut = donnees.get("cv");
   const fichier = brut instanceof File ? brut : null;
   const erreurFichier = erreurFichierCv(fichier);
   if (erreurFichier || !fichier) return { statut: "erreur", message: erreurFichier ?? MESSAGES_CV.absent };
-  if (!iaConfiguree()) return { statut: "erreur", message: MESSAGES_CV_IA.indisponible };
 
   try {
     const supabase = await creerClientServeur();

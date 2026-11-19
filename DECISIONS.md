@@ -42,18 +42,15 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
   - Fidèle aux « rencontres » du cours : on suggère des personnes, pas seulement des annonces.
   - La base présélectionne les profils, l'IA classe et explique ses choix.
   - L'humain invite, et l'invité décide seul de demander le contact. La règle d'or 1 tient donc toujours.
-- **Les 3 IA suivent les mêmes règles :**
-  - réponse imposée en JSON ;
-  - texte fourni traité comme une donnée, jamais comme des instructions (OWASP LLM01) ;
-  - solution sans IA en cas d'échec ;
-  - limites quotidiennes par compte, pour maîtriser le coût et les abus.
-- **Fournisseur : API Anthropic.** Elle lit les PDF directement, donc pas de bibliothèque d'extraction à ajouter.
-- **Lot D (08/11) : Haiku 5.5, par le SDK officiel d'Anthropic, côté serveur seulement (ton accord).**
-  - **Réponse :** imposée en JSON par l'API (`output_config.format`), puis revérifiée par le serveur avec les mêmes règles que les formulaires.
-  - **Délai :** 20 secondes au plus, sans nouvel essai automatique.
-  - **Sans clé `ANTHROPIC_API_KEY` :** l'IA est « pas encore disponible ». Rien n'est appelé ni compté.
-- **Coordonnées retirées avant l'envoi.** Le texte de la rédaction part sans numéro, email, lien ni @pseudo (`masquerCoordonnees`). Pour le CV, qu'on ne peut pas nettoyer avant, c'est la réponse qui est filtrée, et rien n'est gardé sans « Valider ».
-- **Limites comptées par la base, au départ de l'appel.** Un essai compte même si l'IA échoue. Sinon, un appel direct pourrait remettre le compteur à zéro. La table `usages_ia` n'est écrite que par la fonction `consommer_ia`.
+- **IA maison, sans service externe (19/11, ton choix : « je ne dois rien payer »).** Elle remplace l'API Anthropic, retirée avec son SDK.
+  - **CV :** le texte du PDF est lu sur notre serveur (`unpdf`, dépendance acceptée le 19/11), en mémoire seulement, puis comparé à un dictionnaire de compétences (`src/lib/ia/dictionnaire.ts`). La rubrique « Compétences » passe en premier, une compétence par ligne à tour de rôle ; les centres d'intérêt sont ignorés ; 10 au plus.
+  - **Rédaction :** des mots-clés donnent le type (le premier indice trouvé l'emporte) et l'univers (le plus cité). Le titre vient de la première phrase, et la description est le texte de l'étudiant mis au propre : rien n'est inventé.
+  - **Sécurité :** seuls des libellés du dictionnaire, ou le texte nettoyé de l'étudiant, peuvent sortir. Une consigne cachée ne peut donc rien faire, et aucune donnée ne quitte Trokéo.
+  - **Limites :** gardées (5 CV et 20 rédactions par jour), comptées par la base, contre les abus.
+  - **Contreparties :** l'IA ne comprend pas le sens, et un CV scanné en image ne peut pas être lu. L'étudiant relit et corrige toujours avant de valider. Si le cours exige un vrai modèle d'IA, on pourra revenir à une API.
+- **Règles communes aux 3 IA :** le texte fourni est une donnée, jamais une instruction (OWASP LLM01) ; la proposition est revérifiée avec les règles des formulaires ; la saisie à la main reste toujours possible.
+- **Coordonnées retirées avant l'IA.** Le texte de la rédaction est lu sans numéro, email, lien ni @pseudo (`masquerCoordonnees`). Pour le CV, seuls des libellés du dictionnaire peuvent sortir, et rien n'est gardé sans « Valider ».
+- **Limites comptées par la base, au départ de l'analyse.** Un essai compte même si l'analyse échoue. Sinon, un appel direct pourrait remettre le compteur à zéro. La table `usages_ia` n'est écrite que par la fonction `consommer_ia`.
 
 ## Sécurité et données
 - **Domaine de l'école vérifié par la base, pas seulement à l'écran.** Un déclencheur sur `auth.users` refuse toute création de compte, ou tout changement d'adresse, hors `@mail-esd.com`, quel que soit le chemin. Il est actif dès sa migration, sans réglage à activer. La comparaison porte sur le domaine exact, en minuscules : ni sous-domaine, ni adresse piège comme `…@mail-esd.com.pirate.fr` (liste blanche, OWASP *Input Validation*). La règle est écrite une seule fois, dans une fonction que le crochet « Before User Created » de Supabase pourra aussi utiliser ; un test vérifie que le formulaire emploie le même domaine. Écarté : le crochet seul, qui demande un réglage à la main dans Supabase et disparaît si on le désactive.

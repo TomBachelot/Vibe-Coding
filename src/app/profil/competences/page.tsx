@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import CadreAppli from "../../../components/CadreAppli";
-import { iaConfiguree } from "../../../lib/ia/claude";
 import { resteIA } from "../../../lib/ia/limites";
 import { lireSession } from "../../../lib/session";
 import { creerClientServeur } from "../../../lib/supabase/serveur";
@@ -38,7 +37,6 @@ async function Contenu({ searchParams }: Props) {
   if (!session) redirect(`/connexion?suite=${encodeURIComponent("/profil/competences")}`);
   const recherche = await searchParams;
   const bienvenue = recherche.bienvenue === "1";
-  const ia = iaConfiguree();
 
   let competences: string[] | null = null;
   let reste: number | null = null;
@@ -46,7 +44,7 @@ async function Contenu({ searchParams }: Props) {
     const supabase = await creerClientServeur();
     const { data, error } = await supabase.from("profils").select("competences").eq("id", session.id).maybeSingle();
     if (!error && data) competences = ((data as { competences?: unknown }).competences as string[] | undefined) ?? [];
-    if (ia) reste = await resteIA(supabase, "cv");
+    reste = await resteIA(supabase, "cv");
   } catch {
     competences = null;
   }
@@ -61,7 +59,6 @@ async function Contenu({ searchParams }: Props) {
   return (
     <EditeurCompetences
       initiales={competences}
-      iaDisponible={ia}
       reste={reste}
       bienvenue={bienvenue}
       prenom={session.prenom}

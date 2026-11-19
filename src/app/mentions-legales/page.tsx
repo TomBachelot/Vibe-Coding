@@ -33,7 +33,6 @@ export default function Page() {
           <ul>
             <li>Base de données et comptes : Supabase, données hébergées à Paris (France).</li>
             <li>Emails d’activation et de mot de passe oublié : Brevo (France).</li>
-            <li>Intelligence artificielle, seulement quand tu l’utilises : Anthropic (États-Unis).</li>
             <li>Statistiques de visite, sans cookie : Vercel Web Analytics.</li>
           </ul>
         </section>

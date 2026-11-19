@@ -9,7 +9,6 @@ type Analyser = (etat: EtatCv, donnees: FormData) => Promise<EtatCv>;
 type Enregistrer = (etat: EtatCompetences, donnees: FormData) => Promise<EtatCompetences>;
 type Props = {
   initiales: string[];
-  iaDisponible: boolean;
   reste: number | null;
   bienvenue: boolean;
   prenom: string;
@@ -32,7 +31,7 @@ const resteTexte = (n: number | null | undefined) => {
 
 // Écran « Tes compétences » (D1-D3) : l'IA propose depuis le CV (marquées ✨), l'étudiant relit, retire, ajoute
 // à la main, puis valide. Rien n'est enregistré avant « Valider mes compétences ».
-export default function EditeurCompetences({ initiales, iaDisponible, reste, bienvenue, prenom, analyser, enregistrer }: Props) {
+export default function EditeurCompetences({ initiales, reste, bienvenue, prenom, analyser, enregistrer }: Props) {
   const id = useId();
   const [liste, setListe] = useState<string[]>(initiales);
   const [proposees, setProposees] = useState<string[]>([]);
@@ -127,7 +126,6 @@ export default function EditeurCompetences({ initiales, iaDisponible, reste, bie
         <h2 id={`${id}-cv-titre`} className="titre-section-feuille">
           Depuis ton CV <span className="pastille-ia">✨ IA</span>
         </h2>
-        {iaDisponible ? (
           <form onSubmit={analyserCv} noValidate className="flex flex-col gap-3">
             <div className="champ-bloc">
               <label htmlFor={`${id}-cv`} className="libelle">
@@ -162,7 +160,7 @@ export default function EditeurCompetences({ initiales, iaDisponible, reste, bie
               ) : null}
             </div>
             <p id={`${id}-cv-aide`} className="encart-prive">
-              🔒 Ton CV est lu par l’IA d’Anthropic, puis oublié : il n’est jamais enregistré. Seules les compétences que tu valides apparaissent sur ton profil.
+              🔒 Ton CV est lu sur le serveur de Trokéo, puis oublié : il n’est jamais enregistré ni envoyé ailleurs. Seules les compétences que tu valides apparaissent sur ton profil.
             </p>
             <button type="submit" disabled={analyseEnCours || resteAffiche === 0} className="btn btn-contour-feuille self-start" aria-describedby={`${id}-reste`}>
               {analyseEnCours ? "Analyse en cours…" : "Analyser mon CV"}
@@ -179,9 +177,6 @@ export default function EditeurCompetences({ initiales, iaDisponible, reste, bie
               </p>
             ) : null}
           </form>
-        ) : (
-          <p className="text-sur-feuille-doux">L’analyse de ton CV par l’IA arrive bientôt. En attendant, ajoute tes compétences à la main : c’est rapide.</p>
-        )}
       </section>
 
       <section aria-labelledby={`${id}-liste-titre`} className="carte-profil carte-liste apparition apparition-2">

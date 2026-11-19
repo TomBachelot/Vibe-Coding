@@ -671,3 +671,14 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Honnêteté :** chaque annonce simulée porte une petite pastille « Exemple », et sa fiche dit que personne n'y répondra, car de vrais étudiants commencent à s'inscrire.
 - **Respect des règles :** tout est marqué « exemple » dans la base et s'efface d'un coup avant l'ouverture au campus (lot J1). Aucune règle de la base n'est contournée : le campus est posé par la base, la limite de 10 annonces s'applique, et personne ne peut demander le contact sur sa propre annonce.
 - **Vérifié :** 1 094 tests, dont 7 sur la simulation (base sans compte réel : rien n'est créé ; effacement complet possible) ; pastille vérifiée sur captures, en jour et en nuit.
+
+### 46. Une IA maison, gratuite (19/11)
+- **Pourquoi :** l'API Anthropic est payante, et tu ne dois rien payer. Les trois IA deviennent donc « maison » : elles tournent sur le serveur de Trokéo, sans aucun service externe ni clé.
+- **Profil depuis le CV :**
+  - le PDF est lu en mémoire sur notre serveur, puis oublié ;
+  - ses mots sont comparés à un dictionnaire d'une centaine de compétences (photo, vidéo, design, code, réseaux sociaux, langues, études…) ;
+  - la rubrique « Compétences » du CV passe en premier, les centres d'intérêt sont ignorés, et il y a 10 compétences au plus, à relire puis valider comme avant.
+- **Rédaction d'annonce :** le type (« je propose » ou « je cherche ») et l'univers sont devinés à partir de mots-clés ; le titre vient de la première phrase et la description est ton texte mis au propre. Les coordonnées sont retirées avant.
+- **Plus sûr :** seuls des libellés du dictionnaire peuvent sortir d'un CV. Une consigne cachée ne peut rien faire, et plus aucune donnée ne part vers un autre service. Les pages Confidentialité et Mentions légales le disent.
+- **Retiré :** le SDK d'Anthropic, ses prompts et l'écran « IA pas encore disponible ». La clé `ANTHROPIC_API_KEY` n'est plus nécessaire.
+- **Vérifié :** les critères de la fiche, sur les vrais fichiers de test. Le CV normal donne des compétences cohérentes, sans email ni numéro ; le CV presque vide donne une liste vide et la saisie à la main ; le CV à texte caché voit sa consigne ignorée. Les 3 phrases de test passent. 1 093 tests, lint, types et build.
