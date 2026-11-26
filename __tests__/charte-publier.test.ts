@@ -11,7 +11,7 @@ const ajout = charte.slice(debut);
 
 // Empreinte de la charte d'origine (avant les ajouts de B2), recalculée le 05/11 pour la seule palette ESP
 // demandée (valeurs des couleurs et commentaires ; aucune règle ajoutée ni retirée), puis le 07/11 pour le verre lavande du titre en clair. Avant : f06ed5b5…
-const EMPREINTE_AVANT_B2 = "e381f4066f0ceb168e8c3ff874088c411ea640a8588f5fd2dacd8c7372b3e681"; // 26/11 : styles de la fenêtre « Comment ça marche » retirés avec elle
+const EMPREINTE_AVANT_B2 = "8741a2db146aad5e4623e7b6a04602142ed65ceab84a09db8a642e30aa48ba25"; // 26/11 : fenêtre « Comment ça marche » retirée ; survols réservés à la souris (rien au toucher)
 
 const SOMBRE: Record<string, string> = {
   feuille: "#171717",

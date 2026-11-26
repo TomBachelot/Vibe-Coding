@@ -782,3 +782,18 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - plus de pointillés sur « + Ton univers ».
 - **Corrigé en route :** les lumières qui dérivent élargissaient la page sur ordinateur (défilement horizontal) ; elles sont maintenant rognées aux bords.
 - **Vérifié :** 1 096 tests, lint, types et build ; captures sur ordinateur, de jour et de nuit, et sur téléphone, sans débordement.
+
+### 55. Téléphone et finitions (26/11, tes retours)
+- **Premier écran sur téléphone :**
+  - il prend exactement la hauteur visible sous l'en-tête (et au-dessus de la barre du bas d'un compte), sans défilement, même sur un petit téléphone ;
+  - textes un peu plus petits, bouton principal sur toute la largeur et les deux autres côte à côte ;
+  - la vidéo garde ses proportions dans la place restante (masquée sous 600 px de haut) ;
+  - les raccourcis d'un compte sont masqués : la barre du bas y mène déjà.
+- **Plus aucun survol sur téléphone, sur tout le site (ta demande) :** les 14 règles de survol qui s'appliquaient encore au toucher sont réservées aux appareils avec souris ; le focus au clavier n'est pas touché. Conséquence voulue : le survol rouge du menu en version jour (demandé le 26/11) ne s'affiche plus que sur ordinateur, puisqu'il n'y a pas de survol au doigt. L'empreinte de la charte figée est recalculée.
+- **Univers (ordinateur) :** au survol, toute la carte prend la couleur de son univers, sans contour.
+- **La nuit :** la fine ligne claire entre l'en-tête et le premier écran (un reflet en haut de la feuille) est retirée.
+- **Revenir en haut, sur ordinateur et téléphone :**
+  - un bouton rond avec une flèche apparaît après un écran de défilement, au-dessus de la barre du bas sur téléphone, sur toutes les pages de l'appli ;
+  - il remonte en douceur en 0,7 s (saut direct si le mouvement est réduit), puis le curseur clavier revient au logo ;
+  - le haut de la page devient un point d'arrêt de l'aimantation du téléphone, qui sautait jusqu'au premier écran au chargement.
+- **Vérifié :** 1 099 tests (dont 3 nouveaux pour le bouton), lint, types et build ; essai sur trois tailles de téléphone (premier écran qui tient, bouton qui ramène tout en haut) et sur ordinateur (survol des univers, haut de page la nuit).

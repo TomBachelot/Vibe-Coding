@@ -213,11 +213,6 @@
     text-decoration: none;
   }
 
-  .lien:hover {
-    color: var(--lien-survol);
-    text-decoration-line: var(--lien-survol-trait);
-  }
-
   /* Logo (lien vers l'accueil) : jamais souligné. Sur écran tactile, aucun effet : un toucher le laisserait affiché */
   .logo.lien:hover {
     color: inherit;
@@ -227,6 +222,12 @@
   /* Avec une souris : le logo prend le verre vert d'eau du grand titre, traversé une fois par un rayon de lumière
      (pas d'agrandissement : un texte qui change d'échelle devient flou) */
   @media (hover: hover) {
+    /* Survol des liens texte : seulement avec une souris (26/11, rien au toucher sur téléphone) */
+    .lien:hover {
+      color: var(--lien-survol);
+      text-decoration-line: var(--lien-survol-trait);
+    }
+
     .logo.lien {
       transition: filter 0.3s ease;
     }
@@ -671,8 +672,10 @@
     text-decoration: none;
   }
 
-  .menu-panneau a:hover {
-    color: var(--color-citron);
+  @media (hover: hover) {
+    .menu-panneau a:hover {
+      color: var(--color-citron);
+    }
   }
 
   /* Menu du compte (A6) : prénom dans l'en-tête sur ordinateur, « Se déconnecter » dans le panneau foncé */
@@ -706,8 +709,10 @@
     cursor: pointer;
   }
 
-  .menu-panneau button:hover {
-    color: var(--color-citron);
+  @media (hover: hover) {
+    .menu-panneau button:hover {
+      color: var(--color-citron);
+    }
   }
 
   .menu-prenom {
@@ -847,8 +852,10 @@
     text-underline-offset: 4px;
   }
 
-  .lien-feuille:hover {
-    color: var(--color-sur-feuille);
+  @media (hover: hover) {
+    .lien-feuille:hover {
+      color: var(--color-sur-feuille);
+    }
   }
 
   /* Apparition douce, moins d'une seconde */
@@ -1223,8 +1230,10 @@
     transition: none;
   }
 
-  .logo.lien:hover {
-    animation: none;
+  @media (hover: hover) {
+    .logo.lien:hover {
+      animation: none;
+    }
   }
 
   .apparition,
@@ -1924,8 +1933,10 @@
       animation: none;
     }
 
-    .choix:hover > span {
-      transform: none;
+    @media (hover: hover) {
+      .choix:hover > span {
+        transform: none;
+      }
     }
 
     .confettis {
@@ -2613,12 +2624,18 @@
     }
 
     .carte-liste,
-    .carte-liste:hover,
-    .carte-liste:focus-within,
-    .ligne-demande:hover,
-    .filtre:hover {
+    .carte-liste:focus-within {
       transform: none;
       transition: none;
+    }
+
+    @media (hover: hover) {
+      .carte-liste:hover,
+    .ligne-demande:hover,
+    .filtre:hover {
+        transform: none;
+        transition: none;
+      }
     }
   }
 }
@@ -3010,11 +3027,16 @@
       transition: none;
     }
 
-    .carte-univers:hover,
     .carte-univers:focus-within,
-    .carte-univers:hover .icone-heros,
     .carte-univers:focus-within .icone-heros {
       transform: none;
+    }
+
+    @media (hover: hover) {
+      .carte-univers:hover,
+    .carte-univers:hover .icone-heros {
+        transform: none;
+      }
     }
 
     .icone-heros {
@@ -3480,14 +3502,19 @@
       transition: none;
     }
 
-    .carte-type:hover,
-    .tuile-univers:hover,
     .carte-type:active,
-    .tuile-univers:active,
+    .tuile-univers:active {
+      transform: none;
+    }
+
+    @media (hover: hover) {
+      .carte-type:hover,
+    .tuile-univers:hover,
     .pastille-modifier:hover,
     .carte-type:hover .carte-type-emoji,
     .tuile-univers:hover .tuile-icone {
-      transform: none;
+        transform: none;
+      }
     }
   }
 }
@@ -3834,9 +3861,14 @@
       transition: none;
     }
 
-    .tuile-campus:hover,
     .tuile-campus:active {
       transform: none;
+    }
+
+    @media (hover: hover) {
+      .tuile-campus:hover {
+        transform: none;
+      }
     }
 
   }
@@ -5662,10 +5694,15 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ep-etape-carte,
-    .ep-etape-carte[data-retournee],
-    .ep-etape:hover .ep-etape-carte {
+    .ep-etape-carte[data-retournee] {
       transform: none;
       transition: none;
+    }
+    @media (hover: hover) {
+      .ep-etape:hover .ep-etape-carte {
+        transform: none;
+        transition: none;
+      }
     }
 
     .ep-etape-face {
@@ -5894,11 +5931,16 @@
       transition: none;
     }
 
-    .tuile-campus:hover,
-    .tuile-campus:hover .tuile-campus-photo,
-    .tuile-campus:focus-visible .tuile-campus-photo,
-    .tuile-campus:hover .tuile-campus-pilule > span {
+    .tuile-campus:focus-visible .tuile-campus-photo {
       transform: none;
+    }
+
+    @media (hover: hover) {
+      .tuile-campus:hover,
+    .tuile-campus:hover .tuile-campus-photo,
+    .tuile-campus:hover .tuile-campus-pilule > span {
+        transform: none;
+      }
     }
   }
 }
@@ -7235,9 +7277,14 @@
       opacity: 0;
     }
 
-    .accueil-plein .tuile-campus,
-    .accueil-plein .tuile-campus:hover {
+    .accueil-plein .tuile-campus {
       transform: none;
+    }
+
+    @media (hover: hover) {
+      .accueil-plein .tuile-campus:hover {
+        transform: none;
+      }
     }
 
     .ecran-demo-cadre {
@@ -7668,6 +7715,212 @@
   @media (prefers-reduced-motion: reduce) {
     .cadre-appli.cadre-plein::before {
       animation: none;
+    }
+  }
+}
+
+/* === Accueil sur téléphone : le premier écran tient sur un seul écran (26/11, ta demande) =================
+   Il prend exactement la hauteur visible sous l'en-tête (et au-dessus de la barre du bas d'un compte) ; textes un
+   peu plus petits, bouton principal sur toute la largeur et les deux autres côte à côte ; la vidéo prend la place
+   qui reste, quelle que soit la hauteur du téléphone. Les raccourcis d'un compte sont déjà dans la barre du bas. */
+@layer components {
+  @media (max-width: 47.99rem) {
+    .accueil-plein .dia-heros {
+      --h-dispo: calc(100svh - 82px);
+      justify-content: flex-start;
+      height: var(--h-dispo);
+      min-height: 0;
+      padding: 48px 20px 14px;
+    }
+
+    .cadre-appli.cadre-plein:has(.barre-bas) .accueil-plein .dia-heros {
+      --h-dispo: calc(100svh - 82px - 92px);
+    }
+
+    .dia-heros .dia-etiquettes {
+      top: 16px;
+    }
+
+    .dia-heros .dia-heros-grille {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .dia-heros .ep-heros-texte {
+      gap: 10px;
+    }
+
+    .dia-heros .ep-surtitre {
+      font-size: 13px;
+    }
+
+    .dia-heros .dia-titre-geant {
+      font-size: clamp(30px, 9vw, 40px);
+    }
+
+    .dia-heros .ep-chapo {
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .dia-heros .ep-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+    }
+
+    .dia-heros .ep-actions .btn {
+      justify-content: center;
+      width: 100%;
+      min-height: 44px;
+      padding-inline: 12px;
+      font-size: 15px;
+    }
+
+    .dia-heros .ep-actions .btn:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .dia-heros .ep-promesse {
+      font-size: 12px;
+    }
+
+    .dia-heros .ecran-demo {
+      flex: 1 1 0;
+      justify-content: center;
+      min-height: 96px;
+      padding: 0;
+    }
+
+    /* La vidéo garde ses proportions, centrée dans la place qui reste */
+    .dia-heros .ecran-demo-cadre {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      aspect-ratio: 16 / 10;
+      transform: none;
+    }
+
+    /* Le haut de la page est un point d'arrêt de l'aimantation : au chargement et après « Revenir en haut »,
+       la page reste tout en haut, en-tête compris */
+    .cadre-appli.cadre-plein .bandeau-appli {
+      scroll-snap-align: start;
+    }
+
+    .dia-heros .ep-raccourcis {
+      display: none;
+    }
+  }
+
+  /* Très petits téléphones : la vidéo s'efface plutôt que de serrer le texte */
+  @media (max-width: 47.99rem) and (max-height: 600px) {
+    .dia-heros .ecran-demo {
+      display: none;
+    }
+  }
+}
+
+/* === Retouches du 26/11 (suite) : univers en couleur pleine au survol, plus de ligne sous l'en-tête la nuit,
+   bouton « Revenir en haut » ================================================================================= */
+@layer components {
+  /* Univers (ordinateur) : au survol, toute la carte prend la couleur de son univers, sans contour */
+  .bento-tuile {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  @media (hover: hover) {
+    .bento-tuile:hover {
+      background: var(--u);
+      box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--u) 70%, transparent);
+      color: var(--u-texte);
+    }
+
+    .bento-tuile:hover :is(.bento-texte, .bento-defile) {
+      color: var(--u-texte);
+    }
+
+    .bento-tuile:hover .bento-defile {
+      background: color-mix(in srgb, var(--u-texte) 14%, transparent);
+    }
+
+    .bento-tuile:hover .bento-pastille {
+      background: var(--u-texte);
+      box-shadow: none;
+    }
+
+    .bento-plus:hover {
+      --u: var(--color-citron);
+      --u-texte: var(--color-encre);
+    }
+  }
+
+  /* La nuit, le reflet clair en haut de la feuille dessinait une ligne entre l'en-tête et le premier écran */
+  .cadre-appli.cadre-plein .feuille-appli {
+    box-shadow: none;
+  }
+
+  /* --- Revenir en haut : un rond de verre en bas à droite, au-dessus de la barre du bas d'un compte --- */
+  .bouton-haut {
+    position: fixed;
+    right: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-encre) 78%, transparent);
+    box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--color-encre) 60%, transparent);
+    color: var(--color-blanc);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px) scale(0.9);
+    transition:
+      opacity 250ms ease,
+      transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 200ms ease;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .bouton-haut[data-visible] {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .bouton-haut:focus-visible {
+    outline: 3px solid var(--color-citron);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .bouton-haut:hover {
+      background: var(--color-encre);
+    }
+  }
+
+  /* Téléphone avec la barre du bas : le bouton se pose au-dessus */
+  @media (max-width: 47.99rem) {
+    .cadre-appli:has(.barre-bas) .bouton-haut {
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 84px);
+    }
+  }
+
+  /* Accueil sur ordinateur : les points de navigation sont au milieu à droite, le bouton reste en bas */
+  @media (prefers-reduced-motion: reduce) {
+    .bouton-haut {
+      transition: opacity 150ms ease;
+      transform: none;
     }
   }
 }
