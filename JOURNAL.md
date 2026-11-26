@@ -837,3 +837,8 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - une seule barre : le campus et le nombre d'annonces sur une ligne, puis le type et les univers sur une seule ligne séparés par un filet (sur 1 440 px et plus ; plus étroit, les univers passent sur leur propre ligne) ;
   - l'aperçu est plus compact (marges, objet 3D, titre) et tient toujours dans l'écran.
 - **Vérifié :** 1 099 tests, lint, types et build ; captures à 1 280, 1 440 et 1 920 px et sur téléphone, jour et nuit ; aucun défilement horizontal.
+
+### 61. Annonces : les campus sur toute la largeur (26/11, ta capture)
+- **Pourquoi :** sur un grand écran, les six cartes restaient dans une colonne de 1 120 px à gauche : toute la droite de la page était vide.
+- **Ce qui change :** les six cartes se partagent toute la largeur de la page (environ 280 px chacune sur 1 920 px, 205 px sur 1 440 px) ; le nom, les infos et la pilule grandissent un peu avec la carte. Tout tient dans l'écran, sans défilement (bas des cartes à 837 px sur un écran de 878 px). L'écran « Ton campus » suit la même grille ; l'accueil ne change pas.
+- **Vérifié :** 1 099 tests, lint, types et build ; mesures à 1 280, 1 440 et 1 920 px (aucune pilule coupée, aucun défilement horizontal).

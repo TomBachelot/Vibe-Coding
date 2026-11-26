@@ -8102,18 +8102,13 @@
     animation-duration: 260ms;
   }
 
-  /* --- Cartes des campus : la taille de l'accueil (ta remarque « trop grosses ») : une ligne de six sur grand
-     écran, dans une largeur de 1 120 px au plus ; survol simple (la carte monte un peu), plus rapide --- */
-  @media (min-width: 64rem) {
-    .choix-campus:not(.ep-campus) {
-      max-width: 1120px;
-    }
-  }
-
+  /* --- Cartes des campus (tes remarques « trop grosses », puis « regarde ma capture ») : une ligne de six sur
+     toute la largeur de la page, jamais de colonne étroite qui laisse la droite vide ; textes qui grandissent un
+     peu avec la carte ; survol simple (la carte monte un peu), plus rapide --- */
   @media (min-width: 80rem) {
     .choix-campus:not(.ep-campus) {
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 16px;
+      gap: clamp(16px, 1.2vw, 24px);
     }
 
     /* Six cartes de même hauteur, la pilule en bas ; textes à la taille d'une carte étroite (sans flèche) */
@@ -8137,7 +8132,7 @@
     }
 
     .choix-campus:not(.ep-campus) .tuile-campus-nom {
-      font-size: 26px;
+      font-size: clamp(26px, 1.75vw, 34px);
     }
 
     .choix-campus:not(.ep-campus) .tuile-campus-texte {
@@ -8148,12 +8143,12 @@
       flex-direction: column;
       gap: 4px;
       margin: 10px 0 14px;
-      font-size: 13px;
+      font-size: clamp(13px, 0.8vw, 15px);
     }
 
     .choix-campus:not(.ep-campus) .tuile-campus-pilule {
       padding: 11px 8px;
-      font-size: 14px;
+      font-size: clamp(14px, 0.85vw, 16px);
     }
 
     .choix-campus:not(.ep-campus) .tuile-campus-pilule:not([data-choisi]) > span {
