@@ -189,6 +189,9 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
   - **Affichage :** une pastille « Exemple » sur les annonces simulées (ta règle, confirmée quand de vrais étudiants ont commencé à s'inscrire), et une phrase sur leur fiche : personne n'y répondra.
   - **Effacement (lot J1) :** `delete from public.annonces where exemple; delete from auth.users where raw_app_meta_data ->> 'exemple' = 'true';`
 
+- **Une seule page pour « Comment ça marche » : l'accueil (26/11, ton choix).** La page à part répétait l'accueil. Elle est supprimée, et son adresse redirige de façon permanente (308) vers `/accueil#comment-ca-marche`, pour ne casser aucun lien déjà partagé. Les étapes deviennent des cartes qui se retournent : le détail est là sans alourdir l'écran.
+- **Cartes de campus avec photos libres (26/11, ton exemple).** Photos de Wikimedia Commons sous licence CC BY-SA, gratuites. La licence demande de créditer l'auteur : son nom est sur la carte, la licence et le lien dans les mentions légales. Les photos sont recadrées en 800 × 640, en WebP d'environ 60 Ko, sans métadonnées (pas de position GPS). Les données sont dans `src/lib/campus-photos.ts`. Pilule encre sur les cartes claires, blanche sur les foncées, pour rester lisible.
+
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
 - **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.

@@ -687,3 +687,15 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Ce qui a été trouvé :** `npm audit` signalait 8 failles de gravité moyenne. Deux concernaient Next.js, dans le site en ligne (fuites possibles par le cache) ; les autres, des outils de vérification du code, absents du site.
 - **Ce qui a été fait :** Next.js mis à jour en 16.4.6, même version majeure ; outils de vérification mis à jour sans changement majeur. Il ne reste aucune faille. La fiche F-02 est dans `FAILLES.md`.
 - **Vérifié :** 1 093 tests, lint, types et construction. Les 72 captures (18 pages, ordinateur et téléphone, nuit et jour) sont identiques avant et après.
+
+### 48. Accueil fusionné, étapes détaillées, cartes de campus (19/11 → 26/11)
+- **Pourquoi :** ton check-up des pages 1 et 2. La page « Comment ça marche » répétait l'accueil, les 3 étapes manquaient de détails, et les pastilles des campus n'étaient pas belles.
+- **« Comment ça marche » fusionnée dans l'accueil (ton choix « Tout vers l'accueil ») :** la page est supprimée ; son ancienne adresse et les liens du menu mènent à la section « Comment ça marche » de l'accueil (`/accueil#comment-ca-marche`). La fenêtre des 3 étapes de la page d'entrée reste.
+- **Étapes en cartes qui se retournent (ton choix) :** au clic, ou au survol sur ordinateur, chaque étape montre au dos 3 points précis (comment publier avec ou sans l’IA, la demande et sa limite de 500 caractères, ce que chacun voit après accord). Le bouton annonce au lecteur d'écran si le détail est ouvert. Si le mouvement est réduit, le dos apparaît en fondu.
+- **Cartes de campus façon carte de voyage (d'après ton exemple, partout) :**
+  - une photo libre de chaque ville en haut (Wikimedia Commons, recadrée, sans données de position), puis le nom, « Campus ESP », le lieu et le photographe ;
+  - une pilule d'action (« Voir les annonces », « Choisir ce campus », « Ton campus ✓ ») ;
+  - un aplat de la couleur du campus, sans effet ;
+  - les crédits complets (licence et lien d'origine) dans les mentions légales.
+- **Essais écartés en chemin :** verre neutre, épingle, monuments 3D. Leur code et leurs fichiers ont été retirés.
+- **Vérifié :** 1 095 tests (redirection de l'ancienne adresse, liens du menu, carte qui se retourne), lint, types et build ; captures en jour et en nuit, sur ordinateur et téléphone, sans débordement à 390 px.
