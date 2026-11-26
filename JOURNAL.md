@@ -812,3 +812,9 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Doublon de couleur :** « + Ton univers » ne prend plus le jaune de Community management au survol, mais un gris neutre du thème.
 - **Téléphone :** les cartes ne se soulèvent plus quand on les touche. L'effet suivait le « focus » que déclenche le doigt ; il ne suit plus que le focus au clavier. Le flash bleu du toucher est retiré. L'enfoncement des boutons à l'appui reste : c'est un retour du toucher, pas un survol.
 - **Vérifié :** 1 099 tests, lint et build ; captures du survol de chaque bouton et de chaque carte des univers, de jour et de nuit.
+
+### 58. Univers de même taille, dernier bouton, points de navigation (26/11, tes retours)
+- **Univers :** les sept cartes ont la même taille (ton choix), quatre puis trois, centrées. Plus de « grande » carte Photo : aucune n'est mise en avant sans raison.
+- **Dernier bouton (« Créer mon compte » / « Publier une annonce ») :** son survol semblait étrange. La règle d'apparition de la partie remplaçait les transitions propres au bouton. Le bouton apparaît maintenant avec son conteneur, et garde son survol, identique à tous les autres, de jour comme de nuit.
+- **Points de navigation à droite (ordinateur, jour) :** points pleins, sans contour noir ; la nuit ne change pas.
+- **Vérifié :** 1 099 tests, lint, types et build ; captures du survol du bouton pas à pas, de la grille des univers et des points, de jour et de nuit.

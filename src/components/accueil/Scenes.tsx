@@ -7,7 +7,7 @@ import { CATEGORIES, DESCRIPTIONS_UNIVERS, type Categorie } from "../../lib/anno
 // sont masquées aux lecteurs d'écran, qui lisent le titre et la phrase de chaque carte. Les animations ne tournent
 // que lorsque la partie est à l'écran, et jamais si l'appareil demande moins de mouvement (globals.css).
 
-// --- Univers en bento : des cartes simples, comme celles des annonces (pastille de la couleur de l'univers),
+// --- Univers : sept cartes simples de même taille (26/11, ton choix), comme celles des annonces (pastille de la couleur de l'univers),
 // avec l'objet 3D nacré de l'univers à droite (rendu une fois en image : public/univers/) et de vrais titres
 // d'annonces qui défilent dans une pilule ---
 const EXEMPLES: Record<Categorie, string[]> = {
@@ -19,7 +19,6 @@ const EXEMPLES: Record<Categorie, string[]> = {
   covoiturage: ["Paris → Lyon vendredi", "Retour du week-end", "Trajet vers le stage"],
   autre: ["Cours de guitare", "Recettes du monde", "Échanges de langues"],
 };
-const FORMES: Partial<Record<Categorie, string>> = { photo: "grande", video: "large", "logement-coloc": "large" };
 
 export function BentoUnivers({ titres, libres }: { titres: Partial<Record<string, string[]>>; libres: string[] }) {
   const base = CATEGORIES.filter((c) => c.id !== "autre");
@@ -28,8 +27,8 @@ export function BentoUnivers({ titres, libres }: { titres: Partial<Record<string
       {base.map((c, rang) => {
         const exemples = (titres[c.id]?.length ? titres[c.id]! : EXEMPLES[c.id]).slice(0, 3);
         return (
-          <li key={c.id} className="bento-tuile" data-univers={c.id} data-forme={FORMES[c.id] ?? "petite"} style={{ "--rang": rang } as React.CSSProperties}>
-            <Image src={`/univers/${c.id}.webp`} alt="" aria-hidden="true" width={440} height={440} sizes="(min-width: 64rem) 220px, 120px" className="bento-objet" />
+          <li key={c.id} className="bento-tuile" data-univers={c.id} style={{ "--rang": rang } as React.CSSProperties}>
+            <Image src={`/univers/${c.id}.webp`} alt="" aria-hidden="true" width={440} height={440} sizes="120px" className="bento-objet" />
             <Link href={`/annonces?categorie=${c.id}`} className="bento-lien">
               <span aria-hidden="true" className="bento-pastille" />
               <span className="bento-nom">{c.libelle.replace("/", "/\u200B")}</span>
@@ -48,8 +47,8 @@ export function BentoUnivers({ titres, libres }: { titres: Partial<Record<string
           </li>
         );
       })}
-      <li className="bento-tuile bento-plus" data-univers="autre" data-forme="petite" style={{ "--rang": base.length } as React.CSSProperties}>
-        <Image src="/univers/autre.webp" alt="" aria-hidden="true" width={440} height={440} sizes="(min-width: 64rem) 200px, 110px" className="bento-objet" />
+      <li className="bento-tuile bento-plus" data-univers="autre" style={{ "--rang": base.length } as React.CSSProperties}>
+        <Image src="/univers/autre.webp" alt="" aria-hidden="true" width={440} height={440} sizes="120px" className="bento-objet" />
         <Link href="/annonces/publier" className="bento-lien">
           <span className="bento-nom">+ Ton univers</span>
           <span className="bento-texte">Crée le tien en publiant.</span>

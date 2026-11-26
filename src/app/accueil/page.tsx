@@ -470,10 +470,13 @@ async function AppelFinal() {
           <Mots texte={titre} />
         </h2>
         <p className="ep-intro">{session ? "Une annonce prend deux minutes, et l’IA peut la rédiger pour toi." : "Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi."}</p>
-        <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron">
-          {session ? "Publier une annonce" : "Créer mon compte"}
-          {FLECHE}
-        </Link>
+        {/* Le bouton est dans un conteneur : c'est lui qui apparaît, le bouton garde ses propres transitions au survol */}
+        <div className="ep-actions">
+          <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron">
+            {session ? "Publier une annonce" : "Créer mon compte"}
+            {FLECHE}
+          </Link>
+        </div>
       </div>
       <footer className="pied-accueil dia-contenu">
         <p className="pied-accueil-signature">Trokéo — l’entraide des étudiants de l’ESP</p>
