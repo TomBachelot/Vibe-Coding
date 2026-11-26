@@ -2180,7 +2180,7 @@
     transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 260ms ease, border-color 260ms ease;
   }
 
-  .carte-liste:focus-within {
+  .carte-liste:has(:focus-visible) {
     transform: translateY(-4px) rotate(-0.4deg);
     border-color: var(--color-feuille-accent);
     box-shadow: 0 22px 44px color-mix(in srgb, var(--color-encre) 30%, transparent);
@@ -2624,7 +2624,7 @@
     }
 
     .carte-liste,
-    .carte-liste:focus-within {
+    .carte-liste:has(:focus-visible) {
       transform: none;
       transition: none;
     }
@@ -2817,11 +2817,11 @@
     color: var(--u-texte);
   }
 
-  .carte-univers:focus-within {
+  .carte-univers:has(:focus-visible) {
     transform: translateY(-6px) rotate(-1deg);
   }
 
-  .carte-univers:focus-within .icone-heros {
+  .carte-univers:has(:focus-visible) .icone-heros {
     transform: rotate(4deg) scale(1.12) translateY(-6px);
   }
 
@@ -3027,8 +3027,8 @@
       transition: none;
     }
 
-    .carte-univers:focus-within,
-    .carte-univers:focus-within .icone-heros {
+    .carte-univers:has(:focus-visible),
+    .carte-univers:has(:focus-visible) .icone-heros {
       transform: none;
     }
 
@@ -6732,7 +6732,7 @@
     }
   }
 
-  .bento-tuile:focus-within {
+  .bento-tuile:has(:focus-visible) {
     outline: 3px solid var(--color-encre);
     outline-offset: 3px;
   }
@@ -7708,7 +7708,7 @@
     }
   }
 
-  .bento-tuile:focus-within {
+  .bento-tuile:has(:focus-visible) {
     outline: 3px solid var(--color-sur-feuille);
   }
 
@@ -7854,9 +7854,10 @@
       box-shadow: none;
     }
 
+    /* « + Ton univers » : un gris neutre du thème, qui ne reprend la couleur d'aucun univers */
     .bento-plus:hover {
-      --u: var(--color-citron);
-      --u-texte: var(--color-encre);
+      --u: color-mix(in srgb, var(--color-sur-feuille) 16%, var(--color-feuille));
+      --u-texte: var(--color-sur-feuille);
     }
   }
 
@@ -7968,6 +7969,53 @@
   @media (prefers-reduced-motion: reduce) {
     :root[data-menu-flottant] .entete-appli .menu-mobile {
       animation: none;
+    }
+  }
+}
+
+/* === Contrastes de nuit (26/11, ta remarque) ==============================================================
+   Rien de noir sur noir : la nuit, l'encre du bouton principal au survol devient blanche (texte noir), le bouton
+   « Revenir en haut » et le menu flottant du téléphone sont clairs, et l'univers Vidéo (noir) se remplit de blanc
+   au survol ; sa pastille, noire au repos, devient blanche. Le jour, rien ne change. Plus de flash bleu au toucher. */
+@layer components {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :root:not([data-theme="clair"]) .btn-citron {
+    --encre-bouton: var(--color-blanc);
+  }
+
+  @media (hover: hover) {
+    :root:not([data-theme="clair"]) .btn-citron:hover {
+      background-color: var(--color-blanc);
+      color: var(--color-encre);
+      box-shadow: 0 10px 26px color-mix(in srgb, var(--color-blanc) 18%, transparent);
+    }
+  }
+
+  :root:not([data-theme="clair"]) .bouton-haut,
+  :root:not([data-theme="clair"])[data-menu-flottant] .entete-appli .menu-mobile > summary {
+    background: color-mix(in srgb, var(--color-blanc) 90%, transparent);
+    box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--color-encre) 80%, transparent);
+    color: var(--color-encre);
+  }
+
+  @media (hover: hover) {
+    :root:not([data-theme="clair"]) .bouton-haut:hover {
+      background: var(--color-blanc);
+    }
+  }
+
+  :root:not([data-theme="clair"]) .bento-tuile[data-univers="video"] .bento-pastille {
+    background: var(--color-blanc);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-blanc) 20%, transparent);
+  }
+
+  @media (hover: hover) {
+    :root:not([data-theme="clair"]) .bento-tuile[data-univers="video"]:hover {
+      --u: var(--color-blanc);
+      --u-texte: var(--color-encre);
     }
   }
 }

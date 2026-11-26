@@ -802,3 +802,13 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Le souci :** l'accueil sur téléphone sautait au premier écran dès le chargement (corrigé à l'étape 55), ce qui cachait l'en-tête et son bouton de menu ; et en défilant, l'en-tête remonte de toute façon avec la page.
 - **Ce qui change :** dès que l'en-tête sort de l'écran, le bouton rond du menu se fixe en haut à droite, sur un fond sombre lisible sur toutes les parties, sur toutes les pages de l'appli ; son menu s'ouvre dessous. Il reprend sa place quand l'en-tête revient. Sans JavaScript, le menu reste dans l'en-tête.
 - **Vérifié :** 1 099 tests, lint, types et build ; essai sur téléphone après défilement (accueil en visiteur et avec un compte, mentions légales) : le bouton est devant la page et le menu s'ouvre lisiblement.
+
+### 57. Contrastes de nuit, doublons de couleur, plus aucun survol au toucher (26/11, ta remarque)
+- **Pourquoi :** trois règles du projet n'étaient pas tenues partout : rien de noir sur noir (contraste), deux cartes jamais de la même couleur, et aucun survol sur téléphone.
+- **Nuit :**
+  - au survol, l'encre du bouton principal devient blanche (texte noir) au lieu de noire ; le jour ne change pas ;
+  - le bouton « Revenir en haut » et le menu flottant du téléphone sont clairs (ils étaient noirs sur fond noir) ;
+  - l'univers Vidéo (noir) se remplit de blanc au survol, et sa pastille noire devient blanche.
+- **Doublon de couleur :** « + Ton univers » ne prend plus le jaune de Community management au survol, mais un gris neutre du thème.
+- **Téléphone :** les cartes ne se soulèvent plus quand on les touche. L'effet suivait le « focus » que déclenche le doigt ; il ne suit plus que le focus au clavier. Le flash bleu du toucher est retiré. L'enfoncement des boutons à l'appui reste : c'est un retour du toucher, pas un survol.
+- **Vérifié :** 1 099 tests, lint et build ; captures du survol de chaque bouton et de chaque carte des univers, de jour et de nuit.
