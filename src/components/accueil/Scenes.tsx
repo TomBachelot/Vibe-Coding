@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import ObjetUnivers from "../ObjetUnivers";
 import { CATEGORIES, DESCRIPTIONS_UNIVERS, type Categorie } from "../../lib/annonces";
 
 // Parties visuelles de l'accueil en plein écran (26/11, tes choix) : univers en bento,
@@ -8,7 +8,7 @@ import { CATEGORIES, DESCRIPTIONS_UNIVERS, type Categorie } from "../../lib/anno
 // que lorsque la partie est à l'écran, et jamais si l'appareil demande moins de mouvement (globals.css).
 
 // --- Univers : sept cartes simples de même taille (26/11, ton choix), comme celles des annonces (pastille de la couleur de l'univers),
-// avec l'objet 3D nacré de l'univers à droite (rendu une fois en image : public/univers/) et de vrais titres
+// avec l'objet 3D de l'univers à droite (rendu une fois en image : nacré la nuit, rouge le jour, ObjetUnivers.tsx) et de vrais titres
 // d'annonces qui défilent dans une pilule ---
 const EXEMPLES: Record<Categorie, string[]> = {
   photo: ["Shooting pour ton book", "Photos du gala de l’asso", "Portraits LinkedIn"],
@@ -28,7 +28,7 @@ export function BentoUnivers({ titres, libres }: { titres: Partial<Record<string
         const exemples = (titres[c.id]?.length ? titres[c.id]! : EXEMPLES[c.id]).slice(0, 3);
         return (
           <li key={c.id} className="bento-tuile" data-univers={c.id} style={{ "--rang": rang } as React.CSSProperties}>
-            <Image src={`/univers/${c.id}.webp`} alt="" aria-hidden="true" width={440} height={440} sizes="120px" className="bento-objet" />
+            <ObjetUnivers univers={c.id} taille="120px" className="bento-objet" />
             <Link href={`/annonces?categorie=${c.id}`} className="bento-lien">
               <span aria-hidden="true" className="bento-pastille" />
               <span className="bento-nom">{c.libelle.replace("/", "/\u200B")}</span>
@@ -48,7 +48,7 @@ export function BentoUnivers({ titres, libres }: { titres: Partial<Record<string
         );
       })}
       <li className="bento-tuile bento-plus" data-univers="autre" style={{ "--rang": base.length } as React.CSSProperties}>
-        <Image src="/univers/autre.webp" alt="" aria-hidden="true" width={440} height={440} sizes="120px" className="bento-objet" />
+        <ObjetUnivers univers="autre" taille="120px" className="bento-objet" />
         <Link href="/annonces/publier" className="bento-lien">
           <span className="bento-nom">+ Ton univers</span>
           <span className="bento-texte">Crée le tien en publiant.</span>

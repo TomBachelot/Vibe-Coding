@@ -8472,3 +8472,28 @@
     }
   }
 }
+
+/* === Accueil, partie « Univers » : les objets suivent le thème, comme sur Annonces (26/11, ton accord) ======
+   Le jour, l'objet rouge laqué au repos ; sur une tuile remplie de sa couleur (survol), l'objet qui se détache le
+   mieux : nacré sur les fonds foncés, rouge sur le jaune et la lavande, et sur Vidéo la nuit (fond blanc). */
+@layer components {
+  @media (hover: hover) {
+    :root .bento-tuile:hover .objet-nuit {
+      display: block;
+    }
+
+    :root .bento-tuile:hover .objet-jour {
+      display: none;
+    }
+
+    :root .bento-tuile:is([data-univers="community-management"], [data-univers="logement-coloc"]):hover .objet-nuit,
+    :root:not([data-theme="clair"]) .bento-tuile[data-univers="video"]:hover .objet-nuit {
+      display: none;
+    }
+
+    :root .bento-tuile:is([data-univers="community-management"], [data-univers="logement-coloc"]):hover .objet-jour,
+    :root:not([data-theme="clair"]) .bento-tuile[data-univers="video"]:hover .objet-jour {
+      display: block;
+    }
+  }
+}
