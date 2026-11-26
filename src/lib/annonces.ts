@@ -35,6 +35,47 @@ export const DESCRIPTIONS_UNIVERS: Record<Categorie, string> = {
 };
 export type StatutAnnonce = (typeof STATUTS_ANNONCE)[number];
 
+// Univers libres (26/11) : une annonce « Autre » peut porter son propre univers (« Musique », « Cuisine »…). Mêmes
+// règles que la base (migration *_univers_libres.sql) : 2 à 24 caractères, lettres, chiffres, espaces et tirets,
+// remis en forme ; un nom d'univers de base devient cette catégorie (pas de doublon « Photo »).
+export const UNIVERS_MIN = 2;
+export const UNIVERS_MAX = 24;
+const LETTRE = "A-Za-z0-9À-ÖØ-öø-ÿŒœ";
+export const MOTIF_UNIVERS = new RegExp(`^[${LETTRE}]([${LETTRE} -]*[${LETTRE}])?$`);
+
+const UNIVERS_DE_BASE: Record<string, Categorie> = {
+  photo: "photo",
+  video: "video",
+  dev: "dev",
+  covoiturage: "covoiturage",
+  covoit: "covoiturage",
+  autre: "autre",
+  "community management": "community-management",
+  "community-management": "community-management",
+  logement: "logement-coloc",
+  coloc: "logement-coloc",
+  "logement-coloc": "logement-coloc",
+  "logement coloc": "logement-coloc",
+  colocation: "logement-coloc",
+};
+
+// Espaces au bord et en double retirés, première lettre en capitale, le reste en minuscules
+export function miseEnFormeUnivers(brut: string): string {
+  const t = brut.normalize("NFC").replace(/\s+/g, " ").trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : "";
+}
+
+// L'univers de base que désigne ce nom, s'il y en a un
+export function universDeBase(nom: string): Categorie | null {
+  const cle = nom.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return UNIVERS_DE_BASE[cle] ?? null;
+}
+
+// Nom affiché d'un univers : l'univers libre s'il y en a un, sinon le libellé de la catégorie
+export function nomUnivers(categorie: string, univers?: string | null): string {
+  return univers || (CATEGORIES.find((c) => c.id === categorie)?.libelle ?? "Autre");
+}
+
 // Longueurs en caractères (un accent ou un emoji compte pour un)
 export const TITRE_MIN = 5;
 export const TITRE_MAX = 80;

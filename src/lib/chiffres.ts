@@ -14,7 +14,7 @@ export function chiffresAffiches(annonces: number | null, etudiants: number | nu
   // Sous le seuil : ce qui est toujours vrai
   const fixes: Chiffre[] = [
     { valeur: 6, libelle: "campus ESP" },
-    { valeur: 7, libelle: "univers à troquer" },
+    { valeur: 7, libelle: "univers de base, et sans limite" },
     { valeur: 3, libelle: "étapes, pas une de plus" },
   ];
   return [...vivants, ...fixes].slice(0, 3);

@@ -52,7 +52,7 @@ async function Modifier({ params }: Props) {
     <FormulairePublier
       action={modifierAnnonce}
       prenom={session.prenom}
-      initial={{ type: a.type, categorie: a.categorie, titre: a.titre, description: a.description }}
+      initial={{ type: a.type, categorie: a.categorie, titre: a.titre, description: a.description, univers: a.univers ?? "" }}
       annonce={a.id}
       bouton="Enregistrer"
       enCoursTexte="Enregistrement…"

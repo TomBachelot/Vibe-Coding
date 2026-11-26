@@ -47,7 +47,8 @@ describe("lire une annonce dans la base", () => {
     // L'identifiant de l'auteur sert à lui montrer ses actions (B5, B6) ; ce n'est pas une coordonnée
     // campus (05/11) : celui de l'auteur, affiché sur la fiche ; ce n'est pas une coordonnée
     // exemple (19/11) : annonce de la simulation, signalée par une pastille ; ce n'est pas une coordonnée
-    expect(colonnes).toBe("id, type, categorie, titre, description, statut, cree_le, auteur, campus, exemple, profils(prenom)");
+    // univers (26/11) : univers libre d'une annonce « Autre », sans coordonnées (vérifié par la base)
+    expect(colonnes).toBe("id, type, categorie, univers, titre, description, statut, cree_le, auteur, campus, exemple, profils(prenom)");
     expect(colonnes).not.toMatch(/email|telephone|coordonnees/);
     expect(eq).toHaveBeenCalledWith("id", ID);
   });

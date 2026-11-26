@@ -6,7 +6,7 @@ import CarteUnivers from "../../../components/CarteUnivers";
 import IconeCategorie from "../../../components/IconeCategorie";
 import Objets3D from "../../../components/Objets3D";
 import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
-import { CATEGORIES, DESCRIPTIONS_UNIVERS, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, type Categorie } from "../../../lib/annonces";
+import { CATEGORIES, DESCRIPTIONS_UNIVERS, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, UNIVERS_MAX, nomUnivers, type Categorie } from "../../../lib/annonces";
 import { annonceLimite, longueur, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
 import type { EtatRedaction } from "../../../lib/redaction";
 import RedactionIA from "./RedactionIA";
@@ -34,7 +34,7 @@ const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 type IA = { rediger: (texte: string) => Promise<EtatRedaction>; reste: number | null };
 
 export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: { action: Action; prenom?: string; campus?: string; ia?: IA }) {
-  const [saisie, setSaisie] = useState<ChampsAnnonce>({ type: "", categorie: "", titre: "", description: "" });
+  const [saisie, setSaisie] = useState<ChampsAnnonce>({ type: "", categorie: "", titre: "", description: "", univers: "" });
   const [etape, setEtape] = useState<Etape>(1);
   const [sens, setSens] = useState<"avant" | "arriere">("avant");
   const [quittes, setQuittes] = useState<Set<"titre" | "description">>(new Set());
@@ -53,7 +53,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
       if (r.valeurs) setSaisie(r.valeurs);
       setModifies(new Set());
       // Une erreur du serveur ramène à l'étape du champ concerné (on revient toujours en arrière depuis l'aperçu)
-      const cible: Etape | undefined = r.erreurs?.type ? 1 : r.erreurs?.categorie ? 2 : r.erreurs?.titre || r.erreurs?.description ? 3 : undefined;
+      const cible: Etape | undefined = r.erreurs?.type ? 1 : r.erreurs?.categorie || r.erreurs?.univers ? 2 : r.erreurs?.titre || r.erreurs?.description ? 3 : undefined;
       if (cible) {
         setSens("arriere");
         setEtape(cible);
@@ -90,9 +90,12 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
   };
   const choisir = (nom: "type" | "categorie", valeur: string, suite: Etape) => {
     changer(nom, valeur);
+    // Un univers libre n'existe que sous « Autre »
+    if (nom === "categorie" && valeur !== "autre") changer("univers", "");
     setSens("avant");
     setEtape(suite);
   };
+  const erreurUnivers = serveur("univers") ?? (saisie.univers?.trim() ? verifie.erreurs.univers : undefined);
   const continuerTexte = () => {
     setQuittes(new Set(["titre", "description"]));
     if (!verifie.erreurs.titre && !verifie.erreurs.description) aller(4);
@@ -117,6 +120,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
     <CarteUnivers
       type={saisie.type}
       categorie={saisie.categorie}
+      univers={verifie.erreurs.univers ? undefined : verifie.valeurs.univers}
       titre={saisie.titre.trim()}
       description={saisie.description.trim()}
       prenom={prenom}
@@ -144,6 +148,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
       <input type="hidden" name="categorie" value={saisie.categorie} />
       <input type="hidden" name="titre" value={saisie.titre} />
       <input type="hidden" name="description" value={saisie.description} />
+      <input type="hidden" name="univers" value={saisie.categorie === "autre" ? (saisie.univers ?? "") : ""} />
 
       <div className="parcours-progression" aria-hidden="true">
         {[1, 2, 3, 4].map((n) => (
@@ -205,16 +210,50 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
                 key={c.id}
                 type="button"
                 aria-pressed={saisie.categorie === c.id}
-                onClick={() => choisir("categorie", c.id, 3)}
+                onClick={() => choisir("categorie", c.id, c.id === "autre" ? 2 : 3)}
                 className="tuile-univers fond-univers"
                 data-univers={c.id}
                 style={{ animationDelay: `${i * 40}ms` }}
               >
                 <IconeCategorie categorie={c.id} taille={44} className="tuile-icone" />
                 <span className="tuile-nom">{c.libelle.replace("/", "/\u200B")}</span>
-                <span className="tuile-texte">{UNIVERS[c.id]}</span>
+                <span className="tuile-texte">{c.id === "autre" ? "Crée ton univers" : UNIVERS[c.id]}</span>
               </button>
             ))}
+          </div>
+        ) : null}
+
+        {/* Univers libre (26/11) : sous « Autre », chacun nomme son univers (Musique, Cuisine, Langues…) */}
+        {etape === 2 && saisie.categorie === "autre" ? (
+          <div className="univers-libre">
+            <div className="champ-bloc">
+              <label htmlFor={`${id}-u`} className="libelle">
+                Ton univers <span className="font-normal">(facultatif)</span>
+              </label>
+              <input
+                id={`${id}-u`}
+                type="text"
+                autoComplete="off"
+                maxLength={UNIVERS_MAX * 3}
+                placeholder="Ex. : Musique, Cuisine, Langues"
+                value={saisie.univers ?? ""}
+                onChange={(e) => changer("univers", e.target.value)}
+                aria-invalid={Boolean(erreurUnivers)}
+                aria-describedby={`${id}-ua${erreurUnivers ? ` ${id}-ue` : ""}`}
+                className="champ"
+              />
+              <p id={`${id}-ua`} className="aide-champ">
+                Les étudiants pourront le retrouver dans les filtres. Laisse vide pour « Autre ».
+              </p>
+              {erreurUnivers ? (
+                <p id={`${id}-ue`} className="erreur-champ">
+                  {erreurUnivers}
+                </p>
+              ) : null}
+            </div>
+            <button type="button" onClick={() => !verifie.erreurs.univers && aller(3)} className="btn btn-citron self-start" data-pret={!verifie.erreurs.univers}>
+              Continuer →
+            </button>
           </div>
         ) : null}
 
@@ -302,7 +341,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
                   ✏️ {TYPES_ANNONCE.find((t) => t.id === saisie.type)?.libelle}
                 </button>
                 <button type="button" onClick={() => aller(2)} className="pastille-modifier">
-                  ✏️ {categorie?.libelle}
+                  ✏️ {nomUnivers(saisie.categorie, verifie.erreurs.univers ? null : verifie.valeurs.univers)}
                 </button>
                 <button type="button" onClick={() => aller(3)} className="pastille-modifier">
                   ✏️ Le texte

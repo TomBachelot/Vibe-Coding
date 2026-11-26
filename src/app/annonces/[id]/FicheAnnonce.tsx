@@ -100,7 +100,7 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
           <p className="pastilles-univers">
             <span className="pastille-univers">{type?.libelle}</span>
             <span className="sr-only">{" · "}</span>
-            <span className="pastille-univers pastille-univers-claire">{categorie?.libelle}</span>
+            <span className="pastille-univers pastille-univers-claire">{a.univers || categorie?.libelle}</span>
             {a.campus ? (
               <>
                 <span className="sr-only">{" · "}</span>

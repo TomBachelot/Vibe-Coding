@@ -720,3 +720,27 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Démo :** 28 secondes filmées sur une copie locale du site, jamais sur la vraie base (liste des annonces, aperçu, puis « Publier » avec l'IA de rédaction). Elle passe dans un écran d'ordinateur incliné, muette, avec son bouton pause, et pèse 830 Ko. L'ancienne vidéo et la photo sont retirées.
 - **Animations :** les titres montent mot par mot (les espaces restent lues par les lecteurs d'écran, vérifié par un test), le reste arrive l'un après l'autre et les chiffres défilent jusqu'à leur valeur. Rien ne bouge si le mouvement est réduit.
 - **Vérifié :** 1 089 tests, lint, types et build ; captures de chaque partie sur ordinateur et téléphone, en jour et en nuit, sans débordement ; un essai à la molette, dans les deux sens, s'arrête au début de chaque partie.
+
+### 51. Univers libres et accueil plus vivant (26/11, ton check-up, page 2)
+- **Univers libres (ton choix, après alerte) :**
+  - les 7 univers de base restent la catégorie vérifiée par la base ;
+  - une annonce « Autre » peut maintenant porter son propre univers (« Musique », « Cuisine »…), vérifié par la base : 2 à 24 caractères, lettres, chiffres, espaces et tirets, sans coordonnées ni lien, remis en forme ;
+  - un nom d'univers de base est ramené à celui-ci : « photo » devient Photo, sans doublon ;
+  - la liste des annonces propose en filtre les univers libres les plus utilisés sur le campus.
+  - Tests d'abord avec Sam, Léa et Intrus : Intrus ne peut pas changer l'univers d'une annonce de Sam, et chacun ne compte que son campus.
+  - Les deux tests de sécurité qui listent les colonnes de la table des annonces ont reçu « univers », avec ta décision en commentaire ; le reste de ces tests est inchangé.
+- **Pourquoi tu ne voyais pas d'animation :** une sécurité montrait toutes les parties au bout de 6 secondes. Le temps de lire le premier écran, tout était déjà affiché. Elle est retirée (tout reste montré à l'impression). De plus, chaque partie s'anime maintenant quand elle occupe vraiment l'écran, et plus pendant le glissement. Les apparitions sont plus franches : les mots montent de derrière leur ligne, et les cartes arrivent l'une après l'autre en sortant du flou.
+- **Premier écran :** l'écran de la démo a un cadre aluminium façon Studio Display, avec bord noir, reflet de vitre, pied incliné et ombre au sol ; il se redresse au survol. La légende est retirée.
+- **Numérotation :** elle est comptée par la page, donc de 01 à 09 pour un visiteur et de 01 à 10 pour un compte, sans trou.
+- **Campus :** au survol, la carte s'incline vers la souris, un reflet suit le curseur, la photo s'approche et le fond de la partie prend la couleur du campus.
+- **Chiffres :** les chiffres roulent jusqu'à leur valeur et une jauge rouge et jaune se remplit. Le libellé devient « 7 univers de base, et sans limite ».
+- **Partie Univers :** une grille « bento » façon Apple, avec une tuile par univers de base, de tailles différentes. De vrais titres d'annonces y défilent, et une tuile « + Ton univers » montre les univers libres du moment.
+- **Parties IA et Protections :** des mini-interfaces animées :
+  - un CV qui devient des compétences ;
+  - une phrase qui devient une annonce ;
+  - une suggestion qui s'allume ;
+  - des coordonnées floues qui apparaissent après « Accepter » ;
+  - « Refusé » pour quelqu'un d'autre ;
+  - deux bulles de conversation que personne d'autre ne voit.
+  - Elles tournent seulement quand la partie est à l'écran, et montrent leur état final si le mouvement est réduit.
+- **Vérifié :** 1 099 tests, lint, types et build ; captures de chaque partie sur ordinateur et téléphone, en jour et en nuit ; images d'une partie pendant son arrivée (mots, tuiles) ; le champ « Ton univers » essayé dans le navigateur (ponctuation refusée, mise en forme).

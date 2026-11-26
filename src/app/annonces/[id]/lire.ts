@@ -13,6 +13,8 @@ export type Annonce = {
   campus?: string | null;
   // Annonce de la simulation (19/11), signalée par une pastille « Exemple »
   exemple?: boolean;
+  // Univers libre d'une annonce « Autre » (26/11)
+  univers?: string | null;
   profils: { prenom: string } | null;
 };
 export type Lecture = { statut: "ok"; annonce: Annonce } | { statut: "introuvable" } | { statut: "erreur" };
@@ -20,7 +22,7 @@ export type Lecture = { statut: "ok"; annonce: Annonce } | { statut: "introuvabl
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // Seules les colonnes affichées, l'identifiant de l'auteur (pour lui montrer ses actions) et son prénom (profil
 // public) : jamais une coordonnée
-const COLONNES = "id, type, categorie, titre, description, statut, cree_le, auteur, campus, exemple, profils(prenom)";
+const COLONNES = "id, type, categorie, univers, titre, description, statut, cree_le, auteur, campus, exemple, profils(prenom)";
 
 // Lit une annonce telle que la RLS la montre au visiteur : ouverte pour tous, ou à son auteur dans tous les cas.
 // Rien de lisible (absente, supprimée, ou réservée à un autre) : « introuvable », sans dire pourquoi.

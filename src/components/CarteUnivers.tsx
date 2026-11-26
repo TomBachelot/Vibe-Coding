@@ -5,6 +5,8 @@ import IconeCategorie from "./IconeCategorie";
 type Props = {
   type: string;
   categorie: string;
+  // Univers libre d'une annonce « Autre » (26/11), affiché à la place de « Autre »
+  univers?: string;
   titre: string;
   description: string;
   prenom: string;
@@ -22,7 +24,7 @@ type Props = {
 
 // Carte d'annonce aux couleurs de son univers (inspiration : fond saturé, objet en héros, panneau blanc arrondi).
 // Le texte passe par React : un titre « <script> » s'affiche comme du texte.
-export default function CarteUnivers({ type, categorie, titre, description, prenom, quand, href, heros, titreVide, descriptionVide, className = "" }: Props) {
+export default function CarteUnivers({ type, categorie, univers: libre, titre, description, prenom, quand, href, heros, titreVide, descriptionVide, className = "" }: Props) {
   const t = TYPES_ANNONCE.find((x) => x.id === type);
   const c = CATEGORIES.find((x) => x.id === categorie);
   const univers = (c?.id ?? "autre") as Categorie;
@@ -32,7 +34,7 @@ export default function CarteUnivers({ type, categorie, titre, description, pren
         <p className="pastilles-univers">
           <span className="pastille-univers">{t?.libelle ?? "Je propose ou je cherche ?"}</span>
           <span className="sr-only">{" · "}</span>
-          <span className="pastille-univers pastille-univers-claire">{c?.libelle ?? "Univers ?"}</span>
+          <span className="pastille-univers pastille-univers-claire">{libre || (c?.libelle ?? "Univers ?")}</span>
         </p>
         <div className="carte-univers-heros" aria-hidden="true">
           {heros ?? <IconeCategorie categorie={univers} taille={76} className="icone-heros" />}

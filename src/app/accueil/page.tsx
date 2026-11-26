@@ -2,21 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
-import IconeCategorie from "../../components/IconeCategorie";
 import CarteCampus from "../../components/CarteCampus";
 import CarteEtape from "../../components/accueil/CarteEtape";
 import Diapos from "../../components/accueil/Diapos";
+import EffetsCampus from "../../components/accueil/EffetsCampus";
+import { BentoUnivers, Compteur, ScenesIA, ScenesProtections } from "../../components/accueil/Scenes";
 import Mouvements from "../../components/accueil/Mouvements";
 import VideoFond from "../../components/accueil/VideoFond";
 import { ETAPES } from "../../components/etapes";
-import { CATEGORIES, DESCRIPTIONS_UNIVERS, TYPES_ANNONCE, type Categorie } from "../../lib/annonces";
+import { CATEGORIES, TYPES_ANNONCE, nomUnivers, type Categorie } from "../../lib/annonces";
 import { CAMPUS, libelleCampus } from "../../lib/campus";
 import { lireChiffres } from "../../lib/chiffres";
 import { lireMonCampus } from "../../lib/mon-campus";
 import { lireSession } from "../../lib/session";
 import { creerClientServeur } from "../../lib/supabase/serveur";
 import { ilYa } from "../../lib/temps";
-import { lireAnnonces } from "../annonces/lire-liste";
+import { lireAnnonces, lireUniversLibres } from "../annonces/lire-liste";
 
 export const metadata: Metadata = {
   title: "Accueil",
@@ -29,48 +30,6 @@ const FLECHE = (
     <path d="m13 6 6 6-6 6" />
   </svg>
 );
-
-const IA = [
-  {
-    emoji: "📄",
-    titre: "Ton profil depuis ton CV",
-    texte: "Dépose ton CV : l’IA en tire tes compétences, tu les relis et tu valides. Ton CV n’est jamais enregistré.",
-    href: "/profil/competences",
-    lien: "Ajouter mes compétences",
-  },
-  {
-    emoji: "✍️",
-    titre: "Ton annonce rédigée pour toi",
-    texte: "Deux ou trois phrases en vrac : l’IA propose le titre, la description et l’univers. Tu corriges, tu publies.",
-    href: "/annonces/publier",
-    lien: "Publier une annonce",
-  },
-  {
-    emoji: "🧭",
-    titre: "Les bonnes personnes",
-    texte: "Sur une annonce « Je cherche », l’IA te suggérera les étudiants qui ont le talent qu’il te faut.",
-    href: null,
-    lien: null,
-  },
-];
-
-const REGLES = [
-  {
-    emoji: "🔒",
-    titre: "Tes coordonnées après ton accord",
-    texte: "Ton email et ton téléphone ne sont montrés qu’à la personne dont tu acceptes la demande. Jamais avant.",
-  },
-  {
-    emoji: "✋",
-    titre: "Tes contenus sont à toi",
-    texte: "Toi seul peux modifier ou supprimer tes annonces, tes compétences et ton compte.",
-  },
-  {
-    emoji: "💬",
-    titre: "Tes échanges restent privés",
-    texte: "Le message d’une demande n’est lisible que par vous deux.",
-  },
-];
 
 const FAQ = [
   {
@@ -106,21 +65,22 @@ function Mots({ texte }: { texte: string }) {
     <>
       {texte.split(" ").flatMap((mot, i) => [
         i > 0 ? " " : null,
-        <span key={i} className="mot" style={{ "--i": i } as React.CSSProperties}>
-          {mot}
+        <span key={i} className="mot-masque">
+          <span className="mot" style={{ "--i": i } as React.CSSProperties}>
+            {mot}
+          </span>
         </span>,
       ])}
     </>
   );
 }
 
-// Étiquettes éditoriales des coins d'une partie (« 03 / Comment ça marche », à droite un repère)
-function Etiquettes({ numero, nom, droite }: { numero: string; nom: string; droite?: string }) {
+// Étiquettes éditoriales des coins d'une partie (« 03 / Comment ça marche », à droite un repère). Le numéro est
+// compté par la page (compteur CSS) : il suit les parties réellement affichées, avec ou sans compte.
+function Etiquettes({ nom, droite }: { nom: string; droite?: string }) {
   return (
     <div aria-hidden="true" className="dia-etiquettes">
-      <span>
-        {numero} / {nom}
-      </span>
+      <span className="dia-num">{nom}</span>
       <span>{droite ?? "Trokéo · ESP"}</span>
     </div>
   );
@@ -136,9 +96,10 @@ export default function Page() {
     <CadreAppli plein>
       <Mouvements />
       <Diapos />
+      <EffetsCampus />
       <div className="epure accueil-plein">
         <section aria-labelledby="ac-titre" className="dia dia-heros revele" data-ton="rouge" data-dia="Trokéo">
-          <Etiquettes numero="01" nom="Trokéo" droite="L’entraide des étudiants de l’ESP" />
+          <Etiquettes nom="Trokéo" droite="L’entraide des étudiants de l’ESP" />
           <div className="dia-contenu dia-heros-grille">
             <div className="ep-heros-texte">
               <Suspense fallback={<p className="ep-surtitre">L’entraide des étudiants de l’ESP</p>}>
@@ -158,12 +119,14 @@ export default function Page() {
                 <span aria-hidden="true">🔒</span> Tes coordonnées restent cachées jusqu’à ton accord.
               </p>
             </div>
-            <figure className="ecran-demo">
+            <div className="ecran-demo">
               <div className="ecran-demo-cadre">
-                <VideoFond src="/videos/demo-trokeo.mp4" poster="/videos/demo-trokeo.webp" className="ecran-demo-video" etiquette="la démo de Trokéo : parcourir les annonces, puis publier avec l’IA" />
+                <div className="ecran-demo-dalle">
+                  <VideoFond src="/videos/demo-trokeo.mp4" poster="/videos/demo-trokeo.webp" className="ecran-demo-video" etiquette="la démo de Trokéo : parcourir les annonces, puis publier avec l’IA" />
+                </div>
               </div>
-              <figcaption className="ecran-demo-legende">Démo : les annonces du campus, puis une annonce rédigée par l’IA en quelques secondes.</figcaption>
-            </figure>
+              <span aria-hidden="true" className="ecran-demo-pied" />
+            </div>
           </div>
           <Suspense fallback={null}>
             <Raccourcis />
@@ -171,7 +134,7 @@ export default function Page() {
         </section>
 
         <section aria-labelledby="ac-annonces" className="dia revele" data-ton="feuille" data-dia="Annonces">
-          <Etiquettes numero="02" nom="Annonces" />
+          <Etiquettes nom="Annonces" />
           <div className="dia-contenu">
             <Suspense
               fallback={
@@ -195,7 +158,7 @@ export default function Page() {
         </Suspense>
 
         <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="feuille" data-dia="Comment ça marche">
-          <Etiquettes numero="04" nom="Comment ça marche" droite="3 étapes" />
+          <Etiquettes nom="Comment ça marche" droite="3 étapes" />
           <div className="dia-contenu">
             <div className="ep-entete">
               <h2 id="ac-etapes" className="dia-titre">
@@ -212,32 +175,22 @@ export default function Page() {
         </section>
 
         <section aria-labelledby="ac-univers" className="dia revele" data-ton="lavande" data-dia="Univers">
-          <Etiquettes numero="05" nom="Univers" droite="7 univers" />
+          <Etiquettes nom="Univers" droite="Sans limite" />
           <div className="dia-contenu">
             <div className="ep-entete">
               <h2 id="ac-univers" className="dia-titre">
-                <Mots texte="Sept univers" />
+                <Mots texte="Des univers sans limite" />
               </h2>
-              <p className="ep-intro">Photo, vidéo, code, réseaux, logement, trajets… Ce que les étudiants s’échangent le plus.</p>
+              <p className="ep-intro">Sept univers pour commencer, et tous ceux que vous inventez : musique, cuisine, langues… Chaque annonce peut créer le sien.</p>
             </div>
-            <ul className="ep-univers">
-              {CATEGORIES.map((c, i) => (
-                <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
-                  <Link href={`/annonces?categorie=${c.id}`} className="ep-univers-lien" data-univers={c.id}>
-                    <span aria-hidden="true" className="ep-univers-icone">
-                      <IconeCategorie categorie={c.id} taille={24} />
-                    </span>
-                    <span className="ep-univers-nom">{c.libelle}</span>
-                    <span className="ep-univers-texte">{DESCRIPTIONS_UNIVERS[c.id]}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <Suspense fallback={<BentoUnivers titres={{}} libres={[]} />}>
+              <Univers />
+            </Suspense>
           </div>
         </section>
 
         <section aria-labelledby="ac-ia" className="dia revele" data-ton="feuille" data-dia="IA">
-          <Etiquettes numero="06" nom="IA" droite="Tu décides" />
+          <Etiquettes nom="IA" droite="Tu décides" />
           <div className="dia-contenu">
             <div className="ep-entete">
               <h2 id="ac-ia" className="dia-titre">
@@ -245,29 +198,12 @@ export default function Page() {
               </h2>
               <p className="ep-intro">L’IA propose, tu relis : rien n’est enregistré ni envoyé sans ton clic, et elle ne reçoit jamais tes coordonnées.</p>
             </div>
-            <ul className="ep-colonnes">
-              {IA.map((carte, i) => (
-                <li key={carte.titre} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
-                  <span aria-hidden="true" className="ep-emoji">
-                    {carte.emoji}
-                  </span>
-                  <h3 className="ep-sous-titre">{carte.titre}</h3>
-                  <p className="ep-texte">{carte.texte}</p>
-                  {carte.href ? (
-                    <Link href={carte.href} className="lien-feuille">
-                      {carte.lien}
-                    </Link>
-                  ) : (
-                    <span className="pastille-bientot">Bientôt</span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <ScenesIA />
           </div>
         </section>
 
         <section aria-labelledby="ac-regles" className="dia revele" data-ton="nuit" data-dia="Protections">
-          <Etiquettes numero="07" nom="Protections" droite="3 règles d’or" />
+          <Etiquettes nom="Protections" droite="3 règles d’or" />
           <div className="dia-contenu">
             <div className="ep-entete">
               <h2 id="ac-regles" className="dia-titre">
@@ -275,17 +211,7 @@ export default function Page() {
               </h2>
               <p className="ep-intro">Trois règles d’or, garanties par la base de données elle-même, pas seulement à l’écran.</p>
             </div>
-            <ul className="ep-colonnes">
-              {REGLES.map((regle, i) => (
-                <li key={regle.titre} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
-                  <span aria-hidden="true" className="ep-emoji">
-                    {regle.emoji}
-                  </span>
-                  <h3 className="ep-sous-titre">{regle.titre}</h3>
-                  <p className="ep-texte">{regle.texte}</p>
-                </li>
-              ))}
-            </ul>
+            <ScenesProtections />
           </div>
         </section>
 
@@ -295,7 +221,7 @@ export default function Page() {
         </Suspense>
 
         <section aria-labelledby="ac-faq" className="dia revele" data-ton="feuille" data-dia="Questions">
-          <Etiquettes numero="09" nom="Questions" />
+          <Etiquettes nom="Questions" />
           <div className="dia-contenu dia-faq-grille">
             <div className="ep-entete">
               <h2 id="ac-faq" className="dia-titre">
@@ -406,6 +332,20 @@ async function Raccourcis() {
   );
 }
 
+// Univers en bento : de vrais titres d'annonces ouvertes (le campus du compte, ou tous pour un visiteur) défilent
+// dans chaque tuile, et les univers libres les plus utilisés sont proposés ; en cas de panne, des exemples
+async function Univers() {
+  const [lecture, libres] = await Promise.all([lireAnnonces({ type: null, categorie: null }), lireUniversLibres()]);
+  const titres: Record<string, string[]> = {};
+  if (lecture.statut === "ok") {
+    for (const a of lecture.annonces) {
+      const liste = (titres[a.categorie] ??= []);
+      if (liste.length < 3) liste.push(a.titre);
+    }
+  }
+  return <BentoUnivers titres={titres} libres={libres} />;
+}
+
 // Les 6 dernières annonces du campus du compte ; un visiteur choisit d'abord son campus
 async function DernieresAnnonces() {
   const session = await lireSession();
@@ -465,7 +405,7 @@ async function DernieresAnnonces() {
         <ul className="ep-annonces" aria-label="Dernières annonces">
           {lecture.annonces.slice(0, 6).map((a, i) => {
             const categorie = (CATEGORIES.find((c) => c.id === a.categorie)?.id ?? "autre") as Categorie;
-            const univers = CATEGORIES.find((c) => c.id === categorie)?.libelle ?? "Autre";
+            const univers = nomUnivers(categorie, a.univers);
             const type = TYPES_ANNONCE.find((t) => t.id === a.type)?.libelle ?? "";
             return (
               <li key={a.id} style={{ "--rang": i } as React.CSSProperties}>
@@ -494,23 +434,18 @@ async function DernieresAnnonces() {
   );
 }
 
-// Trois chiffres géants, qui défilent jusqu'à leur valeur quand la partie arrive (Mouvements.tsx) ; sans
-// JavaScript ou avec moins de mouvement, la valeur est simplement là. Chiffres vivants à partir de 20 (src/lib/chiffres.ts)
+// Trois chiffres géants, dont les chiffres roulent jusqu'à leur valeur quand la partie arrive, avec une jauge qui
+// se remplit ; sans JavaScript ou avec moins de mouvement, la valeur est simplement là. Chiffres vivants à partir de 20 (src/lib/chiffres.ts)
 async function Chiffres() {
   const session = await lireSession();
   const chiffres = await lireChiffres(Boolean(session));
   return (
     <section aria-label="Trokéo en chiffres" className="dia ep-chiffres revele" data-ton="rouge" data-dia="Chiffres">
-      <Etiquettes numero="03" nom="En chiffres" />
+      <Etiquettes nom="En chiffres" />
       <div className="dia-contenu">
         <ul className="ep-colonnes">
           {chiffres.map((c, i) => (
-            <li key={c.libelle} className="ep-chiffre" style={{ "--rang": i } as React.CSSProperties}>
-              <span className="ep-chiffre-valeur" data-compte={c.valeur}>
-                {c.valeur.toLocaleString("fr-FR")}
-              </span>
-              <span className="ep-chiffre-libelle">{c.libelle}</span>
-            </li>
+            <Compteur key={c.libelle} valeur={c.valeur} libelle={c.libelle} rang={i} />
           ))}
         </ul>
       </div>
@@ -523,7 +458,7 @@ async function CampusPourCompte() {
   if (!session) return null;
   return (
     <section aria-labelledby="ac-campus" className="dia revele" data-ton="feuille" data-dia="Campus">
-      <Etiquettes numero="08" nom="Campus" droite="6 campus ESP" />
+      <Etiquettes nom="Campus" droite="6 campus ESP" />
       <div className="dia-contenu">
       <div className="ep-entete">
         <h2 id="ac-campus" className="dia-titre">
@@ -549,7 +484,7 @@ async function AppelFinal() {
   const titre = session ? "Ton talent manque au campus." : "Ton campus t’attend.";
   return (
     <section aria-labelledby="ac-appel" className="dia ep-appel revele" data-ton="rouge" data-dia="À toi">
-      <Etiquettes numero="10" nom="À toi" />
+      <Etiquettes nom="À toi" />
       <div className="dia-contenu dia-appel-contenu">
         <h2 id="ac-appel" className="dia-titre dia-titre-geant">
           <Mots texte={titre} />

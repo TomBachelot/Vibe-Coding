@@ -194,6 +194,9 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 
 - **Accueil en diapos (26/11, tes choix).** Sur ordinateur, la molette et le clavier sont pris en charge par `Diapos.tsx` seulement quand la partie en cours tient dans l'écran ; une partie plus haute défile normalement jusqu'à son bord, pour ne jamais rendre un contenu inaccessible. Sur téléphone, un simple aimant CSS (`scroll-snap-type: y proximity`) : un saut forcé gênerait la lecture des parties longues. Les points de droite sont de vrais liens (clavier, lecteurs d'écran). La démo est une vraie capture de l'interface, filmée sur une copie locale avec une fausse base, sans aucune donnée réelle.
 
+- **Univers libres sans toucher à la liste fermée (26/11, ton choix après alerte).** La catégorie reste une des 7 de la base (le critère « catégorie hors liste refusée » tient toujours). L'univers libre est une colonne à part, seulement sous « Autre », vérifiée par la base : longueur, caractères permis, sans coordonnées, remise en forme, et un nom d'univers de base est ramené à celui-ci. Les filtres comptent les univers par une fonction de la base soumise à la RLS. Les mots déplacés ne sont pas filtrés automatiquement : ce sera le rôle du signalement et de la modération (lot F).
+- **Apparitions déclenchées par la position, sans minuterie (26/11).** Une partie s'anime quand son haut atteint les deux tiers de l'écran. La minuterie de secours de 6 s est retirée, car elle révélait tout avant qu'on fasse défiler ; seule l'impression montre tout d'un coup.
+
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
 - **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.

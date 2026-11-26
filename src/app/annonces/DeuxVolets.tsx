@@ -7,12 +7,12 @@ import { CATEGORIES, TYPES_ANNONCE, type Categorie } from "../../lib/annonces";
 
 // Ce qu'une ligne montre : des données publiques seulement (jamais une coordonnée), déjà lues par le serveur
 // exemple : annonce de la simulation (19/11), signalée par une pastille « Exemple »
-export type LigneAnnonce = { id: string; type: string; categorie: string; titre: string; description: string; prenom: string; quand: string; exemple?: boolean };
+export type LigneAnnonce = { id: string; type: string; categorie: string; titre: string; description: string; prenom: string; quand: string; exemple?: boolean; univers?: string | null };
 
 const ORDINATEUR = "(min-width: 64rem)";
 
 const univers = (categorie: string) => (CATEGORIES.find((c) => c.id === categorie)?.id ?? "autre") as Categorie;
-const libelleUnivers = (categorie: string) => CATEGORIES.find((c) => c.id === categorie)?.libelle ?? "Autre";
+const libelleUnivers = (categorie: string, libre?: string | null) => libre || (CATEGORIES.find((c) => c.id === categorie)?.libelle ?? "Autre");
 const libelleType = (type: string) => TYPES_ANNONCE.find((t) => t.id === type)?.libelle ?? "";
 
 // Liste des annonces en deux volets (12/11, ton choix) : sur ordinateur, la liste compacte à gauche et l'annonce
@@ -51,7 +51,7 @@ export default function DeuxVolets({ annonces }: { annonces: LigneAnnonce[] }) {
                       <span className="pastille-exemple">Exemple</span>{" "}
                     </>
                   ) : null}
-                  {libelleType(a.type)} · {libelleUnivers(a.categorie)} · {a.prenom} · {a.quand}
+                  {libelleType(a.type)} · {libelleUnivers(a.categorie, a.univers)} · {a.prenom} · {a.quand}
                 </p>
               </div>
             </article>
@@ -73,7 +73,7 @@ export default function DeuxVolets({ annonces }: { annonces: LigneAnnonce[] }) {
               <p className="apercu-etiquettes">
                 <span className="apercu-type">{libelleType(apercu.type)}</span>
                 <span className="sr-only"> · </span>
-                <span>{libelleUnivers(apercu.categorie)}</span>
+                <span>{libelleUnivers(apercu.categorie, apercu.univers)}</span>
                 {apercu.exemple ? (
                   <>
                     <span className="sr-only"> · </span>

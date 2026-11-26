@@ -1,9 +1,10 @@
 // Règles du formulaire « Publier une annonce » (B2), les mêmes à l'écran (aide pendant la saisie) et sur le
 // serveur. La base applique les mêmes règles (migration *_annonces.sql, B1) : c'est elle qui protège ; un test
 // vérifie que l'appli et la base rendent le même verdict.
-import { CATEGORIES, DESCRIPTION_MAX, DESCRIPTION_MIN, TITRE_MAX, TITRE_MIN, TYPES_ANNONCE } from "./annonces";
+import { CATEGORIES, DESCRIPTION_MAX, DESCRIPTION_MIN, MOTIF_UNIVERS, TITRE_MAX, TITRE_MIN, TYPES_ANNONCE, UNIVERS_MAX, UNIVERS_MIN, miseEnFormeUnivers, universDeBase } from "./annonces";
 
-export type ChampsAnnonce = { type: string; categorie: string; titre: string; description: string };
+// univers : l'univers libre d'une annonce « Autre » (26/11), vide sinon
+export type ChampsAnnonce = { type: string; categorie: string; titre: string; description: string; univers?: string };
 export type ErreursAnnonce = Partial<Record<keyof ChampsAnnonce, string>>;
 // État de l'écran, renvoyé par l'action serveur quand l'annonce n'est pas publiée (sinon : la fiche s'ouvre)
 export type EtatPublication = { statut: "saisie"; valeurs?: ChampsAnnonce; erreurs?: ErreursAnnonce; message?: string };
@@ -65,7 +66,7 @@ function erreurLongueur(valeur: string, min: number, max: number, nom: string): 
   if (n > max) return `${nom} doit faire ${nombre(max)} caractères au plus (${nombre(n)} pour l’instant).`;
 }
 
-export function validerAnnonce(brut: { type: unknown; categorie: unknown; titre: unknown; description: unknown }) {
+export function validerAnnonce(brut: { type: unknown; categorie: unknown; titre: unknown; description: unknown; univers?: unknown }) {
   const valeurs: ChampsAnnonce = {
     type: texte(brut.type),
     categorie: texte(brut.categorie),
@@ -76,6 +77,20 @@ export function validerAnnonce(brut: { type: unknown; categorie: unknown; titre:
 
   if (!TYPES_ANNONCE.some((t) => t.id === valeurs.type)) erreurs.type = "Choisis « Je propose » ou « Je cherche ».";
   if (!CATEGORIES.some((c) => c.id === valeurs.categorie)) erreurs.categorie = "Choisis une catégorie.";
+
+  // Univers libre : seulement sous « Autre » ; un nom d'univers de base devient cette catégorie
+  const univers = miseEnFormeUnivers(texte(brut.univers));
+  if (univers && valeurs.categorie === "autre") {
+    const deBase = universDeBase(univers);
+    if (deBase) valeurs.categorie = deBase;
+    else {
+      valeurs.univers = univers;
+      const n = longueur(univers);
+      if (n < UNIVERS_MIN || n > UNIVERS_MAX) erreurs.univers = `Ton univers doit faire de ${UNIVERS_MIN} à ${UNIVERS_MAX} caractères.`;
+      else if (contientCoordonnees(univers)) erreurs.univers = MESSAGE_COORDONNEES;
+      else if (!MOTIF_UNIVERS.test(univers)) erreurs.univers = "Ton univers : des lettres, des chiffres, des espaces ou des tirets seulement.";
+    }
+  }
 
   if (!valeurs.titre) erreurs.titre = "Donne un titre à ton annonce.";
   else erreurs.titre = erreurLongueur(valeurs.titre, TITRE_MIN, TITRE_MAX, "Ton titre") ?? (contientCoordonnees(valeurs.titre) ? MESSAGE_COORDONNEES : undefined);

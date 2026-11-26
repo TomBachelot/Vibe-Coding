@@ -10,7 +10,7 @@ import { lireMonCampus } from "../../lib/mon-campus";
 import { lireSession } from "../../lib/session";
 import { ilYa } from "../../lib/temps";
 import DeuxVolets from "./DeuxVolets";
-import { lireAnnonces } from "./lire-liste";
+import { lireAnnonces, lireUniversLibres } from "./lire-liste";
 
 type Recherche = Promise<Record<string, string | string[] | undefined>>;
 
@@ -33,8 +33,8 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
   }
   // Un visiteur garde son campus dans l'adresse des filtres ; pour un compte, la base filtre déjà
   const filtres: Filtres = session ? lus : { ...lus, campus };
-  const lecture = await lireAnnonces({ ...lus, campus });
-  const filtre = Boolean(filtres.type || filtres.categorie);
+  const [lecture, libres] = await Promise.all([lireAnnonces({ ...lus, campus }), lireUniversLibres(campus)]);
+  const filtre = Boolean(filtres.type || filtres.categorie || filtres.univers);
 
   return (
     <div className="flex flex-col gap-6">
@@ -52,7 +52,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
           )}
         </p>
       ) : null}
-      <BarreFiltres filtres={filtres} />
+      <BarreFiltres filtres={filtres} libres={libres} />
 
       {lecture.statut === "erreur" ? (
         <div role="alert" className="message-erreur">
@@ -65,7 +65,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
           </span>
         </div>
       ) : lecture.annonces.length === 0 ? (
-        <EtatVide filtre={filtre} toutes={adresseFiltres({ type: null, categorie: null, campus: filtres.campus })} campus={libelleCampus(campus)} />
+        <EtatVide filtre={filtre} toutes={adresseFiltres({ type: null, categorie: null, univers: null, campus: filtres.campus })} campus={libelleCampus(campus)} />
       ) : (
         <>
           <p className="compte-annonces">
@@ -82,6 +82,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
               prenom: a.profils?.prenom ?? "Un élève",
               quand: ilYa(new Date(a.cree_le)),
               exemple: Boolean(a.exemple),
+              univers: a.univers ?? null,
             }))}
           />
         </>
@@ -90,7 +91,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
   );
 }
 
-function BarreFiltres({ filtres }: { filtres: Filtres }) {
+function BarreFiltres({ filtres, libres }: { filtres: Filtres; libres: string[] }) {
   const pastille = (actif: boolean, href: string, contenu: React.ReactNode, cle: string) => (
     <Link key={cle} href={href} aria-current={actif ? "true" : undefined} className="filtre" scroll={false}>
       {contenu}
@@ -103,11 +104,11 @@ function BarreFiltres({ filtres }: { filtres: Filtres }) {
         {TYPES_ANNONCE.map((t) => pastille(filtres.type === t.id, adresseFiltres({ ...filtres, type: t.id }), t.libelle, t.id))}
       </div>
       <div className="filtres-ligne filtres-defilants" role="group" aria-label="Catégorie">
-        {pastille(!filtres.categorie, adresseFiltres({ ...filtres, categorie: null }), "Toutes", "toutes")}
+        {pastille(!filtres.categorie, adresseFiltres({ ...filtres, categorie: null, univers: null }), "Toutes", "toutes")}
         {CATEGORIES.map((c) =>
           pastille(
-            filtres.categorie === c.id,
-            adresseFiltres({ ...filtres, categorie: c.id }),
+            filtres.categorie === c.id && !filtres.univers,
+            adresseFiltres({ ...filtres, categorie: c.id, univers: null }),
             <>
               <span className="pastille-icone" data-univers={c.id}>
                 <IconeCategorie categorie={c.id} taille={14} />
@@ -115,6 +116,20 @@ function BarreFiltres({ filtres }: { filtres: Filtres }) {
               {c.libelle}
             </>,
             c.id,
+          ),
+        )}
+        {/* Univers libres (26/11) créés par les étudiants du campus, les plus utilisés d'abord */}
+        {libres.map((u) =>
+          pastille(
+            filtres.univers === u,
+            adresseFiltres({ ...filtres, categorie: "autre", univers: u }),
+            <>
+              <span className="pastille-icone" data-univers="autre">
+                <IconeCategorie categorie="autre" taille={14} />
+              </span>
+              {u}
+            </>,
+            `u-${u}`,
           ),
         )}
       </div>

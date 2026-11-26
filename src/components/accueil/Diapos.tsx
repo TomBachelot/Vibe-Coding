@@ -80,7 +80,7 @@ export default function Diapos() {
       const h = window.innerHeight;
       const y = window.scrollY;
       const haut = (s: HTMLElement) => s.getBoundingClientRect().top + y;
-      let i = liste.findIndex((s) => haut(s) <= y + 4 && haut(s) + s.offsetHeight > y + 4);
+      const i = liste.findIndex((s) => haut(s) <= y + 4 && haut(s) + s.offsetHeight > y + 4);
       if (i < 0) {
         // Avant la première partie (l'en-tête) : la première partie
         if (liste.length && y < haut(liste[0])) return sens === 1 ? haut(liste[0]) : null;

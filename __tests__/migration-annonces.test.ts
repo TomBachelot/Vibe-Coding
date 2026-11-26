@@ -146,7 +146,8 @@ describe("lire les annonces", () => {
     );
     expect(rows.map((r) => r.column_name).sort()).toEqual(
       // campus (05/11) : celui de l'auteur, posé par la base ; ce n'est pas une coordonnée (migration *_campus.sql)
-      ["auteur", "campus", "categorie", "cree_le", "description", "exemple", "id", "modifie_le", "statut", "titre", "type"].sort(),
+      // univers (26/11, ton choix après alerte) : univers libre d'une annonce « Autre », sans coordonnées (*_univers_libres.sql)
+      ["auteur", "campus", "categorie", "cree_le", "description", "exemple", "id", "modifie_le", "statut", "titre", "type", "univers"].sort(),
     );
   });
 });
@@ -415,7 +416,8 @@ describe("protections de la table", () => {
     expect(await droits("anon", "INSERT")).toEqual([]);
     expect(await droits("anon", "UPDATE")).toEqual([]);
     expect((await base.query("select has_table_privilege('anon', 'public.annonces', 'DELETE') as d")).rows).toEqual([{ d: false }]);
-    expect(await droits("authenticated", "INSERT")).toEqual(["categorie", "description", "titre", "type"]);
-    expect(await droits("authenticated", "UPDATE")).toEqual(["categorie", "description", "statut", "titre", "type"]);
+    // univers (26/11, ton choix après alerte) : une colonne du formulaire de plus, vérifiée par la base
+    expect(await droits("authenticated", "INSERT")).toEqual(["categorie", "description", "titre", "type", "univers"]);
+    expect(await droits("authenticated", "UPDATE")).toEqual(["categorie", "description", "statut", "titre", "type", "univers"]);
   });
 });

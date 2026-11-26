@@ -6,15 +6,15 @@ import CarteUnivers from "../../../components/CarteUnivers";
 import IconeCategorie from "../../../components/IconeCategorie";
 import Objets3D from "../../../components/Objets3D";
 import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
-import { CATEGORIES, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, type Categorie } from "../../../lib/annonces";
+import { CATEGORIES, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, UNIVERS_MAX, type Categorie } from "../../../lib/annonces";
 import { annonceLimite, longueur, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
 
 type Action = (etat: EtatPublication, donnees: FormData) => Promise<EtatPublication>;
 type Champ = keyof ChampsAnnonce;
 
 const MESSAGE_RESEAU = "Connexion impossible pour le moment : vérifie ta connexion, puis réessaie.";
-const ORDRE: Champ[] = ["type", "categorie", "titre", "description"];
-const VIDE: ChampsAnnonce = { type: "", categorie: "", titre: "", description: "" };
+const ORDRE: Champ[] = ["type", "categorie", "univers", "titre", "description"];
+const VIDE: ChampsAnnonce = { type: "", categorie: "", titre: "", description: "", univers: "" };
 const ETAPES: { champ: Champ; nom: string }[] = [
   { champ: "type", nom: "Type" },
   { champ: "categorie", nom: "Catégorie" },
@@ -82,7 +82,7 @@ export default function FormulairePublier({ action, prenom = "Toi", initial, ann
   };
   // Un champ vide qu'on quitte sans rien taper n'est pas une erreur
   const quitter = (nom: Champ) => () => {
-    if (saisie[nom].trim()) setQuittes((q) => (q.has(nom) ? q : new Set(q).add(nom)));
+    if ((saisie[nom] ?? "").trim()) setQuittes((q) => (q.has(nom) ? q : new Set(q).add(nom)));
   };
   const idErreur = (nom: Champ) => `${id}-${nom}-erreur`;
   const decrit = (nom: Champ, ...autres: string[]) => [...autres, erreurs[nom] ? idErreur(nom) : ""].filter(Boolean).join(" ") || undefined;
@@ -160,6 +160,30 @@ export default function FormulairePublier({ action, prenom = "Toi", initial, ann
 
         {choix("type", "Type d’annonce", TYPES_ANNONCE, (t) => <IconeType type={t} />, "Tu proposes un talent, ou tu cherches un coup de main ?")}
         {choix("categorie", "Catégorie", CATEGORIES, (c) => <IconeCategorie categorie={c as Categorie} />)}
+
+        {/* Univers libre (26/11) : seulement sous « Autre » */}
+        {saisie.categorie === "autre" ? (
+          <div className="champ-bloc">
+            <label htmlFor={`${id}-univers`} className="libelle">
+              Ton univers <span className="font-normal">(facultatif)</span>
+            </label>
+            <input
+              id={`${id}-univers`}
+              name="univers"
+              type="text"
+              autoComplete="off"
+              maxLength={UNIVERS_MAX * 3}
+              placeholder="Ex. : Musique, Cuisine, Langues"
+              value={saisie.univers ?? ""}
+              onChange={(e) => changer("univers", e.target.value)}
+              onBlur={quitter("univers")}
+              aria-invalid={Boolean(erreurs.univers)}
+              aria-describedby={decrit("univers")}
+              className="champ"
+            />
+            {erreur("univers")}
+          </div>
+        ) : null}
 
         <div className="champ-bloc">
           <div className="ligne-libelle">
@@ -282,6 +306,7 @@ function Apercu({ saisie, prenom }: { saisie: ChampsAnnonce; prenom: string }) {
       <CarteUnivers
         type={saisie.type}
         categorie={saisie.categorie}
+        univers={saisie.categorie === "autre" ? saisie.univers?.trim() : undefined}
         titre={saisie.titre.trim()}
         description={saisie.description.trim()}
         prenom={prenom}

@@ -362,7 +362,8 @@ describe("parcours « Publier une annonce » en 4 étapes", () => {
     await envoyer();
     expect(action).toHaveBeenCalledTimes(1);
     const donnees = action.mock.calls[0][1];
-    expect([...donnees.keys()].sort()).toEqual(["categorie", "description", "titre", "type"]);
+    // univers (26/11) : vide hors « Autre »
+    expect([...donnees.keys()].sort()).toEqual(["categorie", "description", "titre", "type", "univers"]);
     expect(donnees.get("type")).toBe("cherche");
     expect(donnees.get("categorie")).toBe("photo");
     expect(donnees.get("titre")).toBe("Photographe pour le gala");

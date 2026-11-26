@@ -39,9 +39,9 @@ describe("une seule famille de survol pour les liens", () => {
 });
 
 describe("chiffres de l'accueil", () => {
-  test("sous 20, rien de vivant : ce qui est toujours vrai (6 campus, 7 univers, 3 étapes)", () => {
+  test("sous 20, rien de vivant : ce qui est toujours vrai (6 campus, 7 univers de base, 3 étapes)", () => {
     expect(chiffresAffiches(3, 12, true).map((c) => c.valeur)).toEqual([6, 7, 3]);
-    expect(chiffresAffiches(null, null, false).map((c) => c.libelle)).toEqual(["campus ESP", "univers à troquer", "étapes, pas une de plus"]);
+    expect(chiffresAffiches(null, null, false).map((c) => c.libelle)).toEqual(["campus ESP", "univers de base, et sans limite", "étapes, pas une de plus"]);
   });
 
   test("à partir de 20 : les annonces ouvertes et les étudiants inscrits, puis les campus", () => {
@@ -51,7 +51,7 @@ describe("chiffres de l'accueil", () => {
       { valeur: 140, libelle: "étudiants inscrits" },
       { valeur: 6, libelle: "campus ESP" },
     ]);
-    expect(chiffresAffiches(19, 25, false).map((c) => c.libelle)).toEqual(["étudiants inscrits", "campus ESP", "univers à troquer"]);
+    expect(chiffresAffiches(19, 25, false).map((c) => c.libelle)).toEqual(["étudiants inscrits", "campus ESP", "univers de base, et sans limite"]);
   });
 });
 

@@ -14,8 +14,8 @@ vi.mock("../src/lib/session", () => ({ lireSession: async () => session }));
 vi.mock("../src/lib/compte", () => ({ lireCompte: async () => (session ? { prenom: session.prenom } : null) }));
 vi.mock("../src/components/BadgeNotifications", () => ({ default: () => null }));
 vi.mock("../src/lib/mon-campus", () => ({ lireMonCampus: async () => ({ statut: "ok", campus: "paris" }) }));
-vi.mock("../src/app/annonces/lire-liste", () => ({ lireAnnonces: async () => lecture }));
-vi.mock("../src/lib/chiffres", async (original) => ({ ...(await original<typeof import("../src/lib/chiffres")>()), lireChiffres: async () => [{ valeur: 42, libelle: "annonces ouvertes sur ton campus" }, { valeur: 6, libelle: "campus ESP" }, { valeur: 7, libelle: "univers à troquer" }] }));
+vi.mock("../src/app/annonces/lire-liste", () => ({ lireAnnonces: async () => lecture, lireUniversLibres: async () => [] }));
+vi.mock("../src/lib/chiffres", async (original) => ({ ...(await original<typeof import("../src/lib/chiffres")>()), lireChiffres: async () => [{ valeur: 42, libelle: "annonces ouvertes sur ton campus" }, { valeur: 6, libelle: "campus ESP" }, { valeur: 7, libelle: "univers de base, et sans limite" }] }));
 vi.mock("../src/lib/supabase/serveur", () => ({
   creerClientServeur: async () => ({
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { competences }, error: null }) }) }) }),
@@ -60,7 +60,8 @@ describe("accueil complet (/accueil)", () => {
     expect(video?.getAttribute("aria-hidden")).toBe("true");
     expect(video?.getAttribute("poster")).toBe("/videos/demo-trokeo.webp");
     expect(video?.querySelector("source")?.getAttribute("src")).toBe("/videos/demo-trokeo.mp4");
-    expect(within(region).getByText(/^Démo : les annonces du campus/)).toBeDefined();
+    // Plus de légende sous l’écran (26/11, à ta demande)
+    expect(within(region).queryByText(/^Démo :/)).toBeNull();
     expect(video?.muted).toBe(true);
     expect(video?.hasAttribute("autoplay")).toBe(false);
     expect(within(region).getByRole("button", { name: /^Mettre en pause la vidéo/ }).getAttribute("aria-pressed")).toBe("false");
@@ -111,7 +112,7 @@ describe("accueil complet (/accueil)", () => {
   test("toutes les sections, chacune avec son titre", async () => {
     await afficher();
     const titres = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    for (const attendu of ["Comment ça marche", "Sept univers", "Tes protections", "Questions fréquentes", "Ton campus t’attend."]) expect(titres).toContain(attendu);
+    for (const attendu of ["Comment ça marche", "Des univers sans limite", "Tes protections", "Questions fréquentes", "Ton campus t’attend."]) expect(titres).toContain(attendu);
     expect(titres.some((t) => t?.startsWith("L’IA t’aide, tu décides"))).toBe(true);
     expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(expect.arrayContaining(["Publie", "Demande", "Échange"]));
   });
@@ -160,10 +161,14 @@ describe("accueil complet (/accueil)", () => {
     expect(chiffres.getByText("annonces ouvertes sur ton campus")).toBeDefined();
   });
 
-  test("les 7 univers mènent à la liste filtrée ; les questions sont des details natifs", async () => {
+  test("univers sans limite : les 6 univers de base mènent à la liste filtrée, « + Ton univers » à la publication ; les questions sont des details natifs", async () => {
     await afficher();
     const univers = screen.getAllByRole("link").filter((l) => l.getAttribute("href")?.startsWith("/annonces?categorie="));
-    expect(univers).toHaveLength(7);
+    expect(univers).toHaveLength(6);
+    expect(screen.getByRole("link", { name: /\+ Ton univers/ }).getAttribute("href")).toBe("/annonces/publier");
+    // IA et protections : chaque mini-interface a son titre et sa phrase, la scène est décorative
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(expect.arrayContaining(["Ton profil depuis ton CV", "Tes coordonnées après ton accord"]));
+    for (const scene of document.querySelectorAll(".scene-ecran")) expect(scene.getAttribute("aria-hidden")).toBe("true");
     expect(document.querySelectorAll("details.faq-item")).toHaveLength(6);
   });
 

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { consommerIA, resteIA } from "../../../lib/ia/limites";
 import { proposerAnnonce } from "../../../lib/ia/redaction";
 import { creerClientServeur } from "../../../lib/supabase/serveur";
-import { MESSAGE_COORDONNEES, contientCoordonnees, longueur, masquerCoordonnees, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
+import { MESSAGE_COORDONNEES, contientCoordonnees, longueur, masquerCoordonnees, validerAnnonce, type EtatPublication } from "../../../lib/publier";
 import { MESSAGES_REDACTION, TEXTE_VRAC_MAX, TEXTE_VRAC_MIN, type EtatRedaction } from "../../../lib/redaction";
 
 const MESSAGE_RESEAU = "Connexion impossible pour le moment : vérifie ta connexion, puis réessaie.";
@@ -36,6 +36,7 @@ export async function publierAnnonce(_precedent: EtatPublication, donnees: FormD
     categorie: donnees.get("categorie"),
     titre: donnees.get("titre"),
     description: donnees.get("description"),
+    univers: donnees.get("univers"),
   });
   if (!valide) return { statut: "saisie", valeurs, erreurs };
 
@@ -46,7 +47,7 @@ export async function publierAnnonce(_precedent: EtatPublication, donnees: FormD
     if (erreurSession && (erreurSession.name === "AuthRetryableFetchError" || erreurSession.status === 0)) return { statut: "saisie", valeurs, message: MESSAGE_RESEAU };
     if (!session?.claims?.sub) return { statut: "saisie", valeurs, message: MESSAGE_SESSION };
 
-    const ligne: ChampsAnnonce = { type: valeurs.type, categorie: valeurs.categorie, titre: valeurs.titre, description: valeurs.description };
+    const ligne = { type: valeurs.type, categorie: valeurs.categorie, titre: valeurs.titre, description: valeurs.description, ...(valeurs.univers ? { univers: valeurs.univers } : {}) };
     const { data, error } = await supabase.from("annonces").insert(ligne).select("id").single();
     if (error || !data) return { statut: "saisie", valeurs, message: traduire(error ?? {}) };
     id = (data as { id: string }).id;
@@ -68,12 +69,14 @@ export async function modifierAnnonce(_precedent: EtatPublication, donnees: Form
     categorie: donnees.get("categorie"),
     titre: donnees.get("titre"),
     description: donnees.get("description"),
+    univers: donnees.get("univers"),
   });
   if (!UUID.test(id)) return { statut: "saisie", valeurs, message: "Cette annonce est introuvable." };
   if (!valide) return { statut: "saisie", valeurs, erreurs };
   try {
     const supabase = await creerClientServeur();
-    const ligne: ChampsAnnonce = { type: valeurs.type, categorie: valeurs.categorie, titre: valeurs.titre, description: valeurs.description };
+    // Univers toujours envoyé à la modification : quitter « Autre » l'efface
+    const ligne = { type: valeurs.type, categorie: valeurs.categorie, titre: valeurs.titre, description: valeurs.description, univers: valeurs.univers || null };
     const { data, error } = await supabase.from("annonces").update(ligne).eq("id", id).select("id");
     if (error) return { statut: "saisie", valeurs, message: traduire(error) };
     if (!data?.length) return { statut: "saisie", valeurs, message: "Cette annonce est introuvable, ou tu ne peux pas la modifier." };
