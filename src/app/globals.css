@@ -8291,3 +8291,184 @@
     }
   }
 }
+
+/* === Annonces : contraste des objets, téléphone, espace (26/11, tes remarques) ============================
+   1. Objets 3D des univers : nacrés la nuit, rouge laqué le jour (ObjetUnivers.tsx), comme les objets de l'accueil
+      en clair ; sur une ligne remplie de sa couleur, l'objet qui se détache le mieux de ce fond (nacré sur les
+      fonds foncés, rouge sur les fonds clairs et sur Vidéo, blanc la nuit).
+   2. Téléphone : la liste ne prend jamais plus que la largeur de l'écran (un titre long, gardé sur une ligne, la
+      faisait déborder et le téléphone dézoomait toute la page à 502 px).
+   3. Plus d'air, comme l'accueil : entre l'en-tête et le contenu, la barre et la liste, les lignes, et dans l'aperçu. */
+@layer components {
+  /* --- 1. Objets 3D selon le thème --- */
+  .objet-jour {
+    display: none;
+  }
+
+  :root[data-theme="clair"] .objet-jour {
+    display: block;
+  }
+
+  :root[data-theme="clair"] .objet-nuit {
+    display: none;
+  }
+
+  /* Ligne remplie de sa couleur (survol, ou annonce ouverte sur ordinateur) : l'objet nacré par défaut... */
+  @media (hover: hover) {
+    :root .ligne-annonce:hover .objet-nuit {
+      display: block;
+    }
+
+    :root .ligne-annonce:hover .objet-jour {
+      display: none;
+    }
+
+    /* ... le rouge sur les fonds clairs (jaune, lavande) et sur Vidéo la nuit (fond blanc) */
+    :root .ligne-annonce:is([data-univers="community-management"], [data-univers="logement-coloc"]):hover .objet-nuit,
+    :root:not([data-theme="clair"]) .ligne-annonce[data-univers="video"]:hover .objet-nuit {
+      display: none;
+    }
+
+    :root .ligne-annonce:is([data-univers="community-management"], [data-univers="logement-coloc"]):hover .objet-jour,
+    :root:not([data-theme="clair"]) .ligne-annonce[data-univers="video"]:hover .objet-jour {
+      display: block;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    :root .ligne-annonce[data-choisie] .objet-nuit {
+      display: block;
+    }
+
+    :root .ligne-annonce[data-choisie] .objet-jour {
+      display: none;
+    }
+
+    :root .ligne-annonce:is([data-univers="community-management"], [data-univers="logement-coloc"])[data-choisie] .objet-nuit,
+    :root:not([data-theme="clair"]) .ligne-annonce[data-univers="video"][data-choisie] .objet-nuit {
+      display: none;
+    }
+
+    :root .ligne-annonce:is([data-univers="community-management"], [data-univers="logement-coloc"])[data-choisie] .objet-jour,
+    :root:not([data-theme="clair"]) .ligne-annonce[data-univers="video"][data-choisie] .objet-jour {
+      display: block;
+    }
+  }
+
+  /* --- 2. Téléphone et tablette : une seule colonne, jamais plus large que l'écran --- */
+  @media (max-width: 63.99rem) {
+    .deux-volets {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .volet-liste > li {
+    min-width: 0;
+  }
+
+  /* --- 3. De l'air --- */
+  .liste-annonces {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .barre-annonces {
+    gap: 20px;
+  }
+
+  .barre-annonces .barre-filtres {
+    gap: 14px;
+  }
+
+  .volet-liste {
+    gap: 8px;
+  }
+
+  .ligne-annonce {
+    gap: 18px;
+    padding: 16px 14px;
+    border-radius: 20px;
+  }
+
+  .ligne-annonce-objet {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ligne-annonce-meta {
+    margin-top: 2px;
+  }
+
+  @media (min-width: 48rem) {
+    .feuille-appli {
+      padding-top: 48px;
+    }
+
+    .sous-titre-appli {
+      margin-top: 16px;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .liste-annonces {
+      gap: 48px;
+    }
+
+    .barre-annonces {
+      gap: 24px 32px;
+    }
+
+    .barre-annonces .barre-filtres {
+      gap: 14px 0;
+    }
+
+    .deux-volets {
+      gap: clamp(40px, 4vw, 80px);
+    }
+
+    .ligne-annonce {
+      padding: 18px 20px;
+    }
+
+    .ligne-annonce-titre {
+      font-size: 18px;
+    }
+
+    .volet-apercu {
+      padding: clamp(36px, 3vw, 56px);
+    }
+
+    .apercu-contenu {
+      gap: 24px;
+    }
+
+    .apercu-objet {
+      width: 88px;
+      height: 88px;
+    }
+  }
+}
+
+/* Pastilles claires (jaune, lavande) sur fond blanc : un fin anneau foncé pour qu'elles se détachent (version jour) */
+@layer components {
+  :root[data-theme="clair"] .pastille-point:is([data-univers="community-management"], [data-univers="logement-coloc"]) {
+    box-shadow:
+      inset 0 0 0 1.5px color-mix(in srgb, var(--color-encre) 45%, transparent),
+      0 0 0 3px color-mix(in srgb, var(--u) 22%, transparent);
+  }
+}
+
+/* Téléphone et tablette : le titre d'une annonce tient sur deux lignes au lieu d'être coupé */
+@layer components {
+  @media (max-width: 63.99rem) {
+    .ligne-annonce-titre {
+      display: -webkit-box;
+      overflow: hidden;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+  }
+}

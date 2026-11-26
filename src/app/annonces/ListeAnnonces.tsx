@@ -38,7 +38,7 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
   const nombre = lecture.statut === "ok" ? lecture.annonces.length : 0;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="liste-annonces">
       {/* Une seule barre (26/11, « optimisation de l'espace ») : sur ordinateur, le campus et le nombre d'annonces
           sur une ligne, les filtres (type puis univers) sur la suivante */}
       <div className="barre-annonces">

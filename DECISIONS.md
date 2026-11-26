@@ -200,6 +200,7 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Étapes une par une, sans bloquer la page (26/11, ton choix).** Sur ordinateur, `Diapos.tsx` fait entrer une carte par coup de molette seulement quand on arrive sur « Comment ça marche » par le haut ; en y revenant par le bas, ou par les points de navigation, les trois cartes sont déjà là. Sur téléphone, pas de blocage du défilement (gênant au doigt) : chaque carte apparaît en entrant à l'écran. Sans JavaScript, tout est visible.
 
 - **Un cadre plat pour toute l'appli (26/11, ton choix).** La feuille des pages (Annonces, fiche, Publier, Mes demandes, Profil, pages légales) n'a plus de coins arrondis en haut ni de reflet clair, comme l'accueil. Les retouches validées sur l'accueil (objets 3D des univers, pastilles de couleur, carte qui prend toute la couleur de son univers, Vidéo en blanc la nuit, cartes simples) sont reprises sur chaque page au fil du check-up.
+- **Objets des univers en deux versions (26/11).** Nacrés la nuit, rouge laqué le jour (`public/univers/jour/`), rendus une fois avec la scène 3D de l'appli plutôt que teintés à l'écran : le contraste des éléments graphiques (3:1) est mesuré sur l'image elle-même. Tout nouvel écran qui montre un objet d'univers passe par `ObjetUnivers.tsx`.
 
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
