@@ -20,6 +20,9 @@ type Props = {
   action?: React.ReactNode;
   // Objets 3D qui flottent dans le bandeau vert (ordinateur et tablette)
   decor?: ObjetPlace[];
+  // Accueil en plein écran (26/11) : la feuille n'a plus de coins arrondis en haut ni de marges, chaque partie
+  // de la page gère sa propre largeur
+  plein?: boolean;
   children: React.ReactNode;
 };
 
@@ -53,16 +56,16 @@ function Icone({ page }: { page: PageActive }) {
 // Cadre des écrans de l'appli (maquette Annonces) : un bandeau vert en verre sur toute la largeur (en-tête, grand
 // titre, objets 3D), puis la feuille du contenu, qui le recouvre en arrondi. Ordinateur : navigation en haut.
 // Téléphone : la barre du bas de la maquette (Annonces, +, Demandes, Profil), avec le badge des notifications.
-export default function CadreAppli({ titre, sousTitre, actif, action, decor, children }: Props) {
+export default function CadreAppli({ titre, sousTitre, actif, action, decor, plein = false, children }: Props) {
   const compte = lireCompte();
   const courant = (page: PageActive) => (actif === page ? "page" : undefined);
   return (
-    <div className="cadre-appli">
+    <div className={plein ? "cadre-appli cadre-plein" : "cadre-appli"}>
       <div className="bandeau-appli">
         {decor ? <Objets3D objets={decor} className="decor-bandeau" media="(min-width: 48rem)" /> : null}
         <header className="entete-appli conteneur-appli">
           <span className="flex items-center gap-2">
-            <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
+            <Link href="/accueil" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
               TROKÉO
             </Link>
             <TagEcole />

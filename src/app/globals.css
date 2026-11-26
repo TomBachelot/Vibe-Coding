@@ -4754,8 +4754,6 @@
     display: flex;
   }
 
-
-
   /* Inclinaison vers la souris (Mouvements.tsx), sur les cartes marquées data-incline */
   [data-incline] {
     transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -4980,15 +4978,7 @@
     --ep-accent: var(--color-feuille-accent);
   }
 
-  /* Le haut : le titre centré, puis la vidéo dans son cadre */
-  .ep-heros {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(48px, 8vh, 96px);
-    align-items: center;
-    padding-top: clamp(32px, 8vh, 104px);
-    text-align: center;
-  }
+
 
   .ep-heros-texte {
     display: flex;
@@ -5002,21 +4992,6 @@
     color: var(--color-sur-feuille-doux);
     font-size: 16px;
     font-weight: 500;
-  }
-
-  .ep-titre-page {
-    color: var(--color-sur-feuille);
-    font-family: var(--font-titre);
-    font-size: clamp(42px, 5.2vw, 78px);
-    font-weight: 700;
-    line-height: 0.96;
-    text-transform: uppercase;
-    text-wrap: balance;
-  }
-
-  .ep-titre-page em {
-    color: var(--ep-accent);
-    font-style: normal;
   }
 
   .ep-chapo {
@@ -5037,63 +5012,6 @@
   .ep-promesse {
     color: var(--color-sur-feuille-doux);
     font-size: 14px;
-  }
-
-  /* Cadres arrondis : la vidéo, puis la photo de l'ESP */
-  .ep-cadre {
-    position: relative;
-    width: 100%;
-    max-width: 1280px;
-    margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--ep-trait);
-    border-radius: clamp(24px, 3vw, 40px);
-    background: var(--color-feuille-champ);
-    box-shadow: 0 30px 80px color-mix(in srgb, var(--color-encre) 22%, transparent);
-  }
-
-  .ep-cadre-video {
-    aspect-ratio: 1 / 1;
-  }
-
-  @media (min-width: 40rem) {
-    .ep-cadre-video {
-      aspect-ratio: 16 / 9;
-    }
-  }
-
-  .ep-video,
-  .ep-photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .ep-video {
-    filter: saturate(0.92);
-  }
-
-  .ep-photo {
-    aspect-ratio: 4 / 3;
-  }
-
-  @media (min-width: 40rem) {
-    .ep-photo {
-      aspect-ratio: 16 / 9;
-    }
-  }
-
-  .ep-credit {
-    position: absolute;
-    right: 14px;
-    bottom: 14px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--color-encre) 60%, transparent);
-    color: var(--color-blanc);
-    font-size: 12px;
-    backdrop-filter: blur(8px);
   }
 
   /* Bouton pause de la vidéo : un rond de verre sombre, en bas à droite du cadre */
@@ -5121,15 +5039,7 @@
     }
   }
 
-  /* Une section = un écran calme : un titre moyen, une phrase, puis son contenu */
-  .ep-section {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(36px, 5vh, 64px);
-    align-items: center;
-    padding-block: clamp(88px, 15vh, 176px);
-    text-align: center;
-  }
+
 
   .ep-entete {
     display: flex;
@@ -5137,16 +5047,6 @@
     gap: 14px;
     align-items: center;
     max-width: 720px;
-  }
-
-  .ep-titre {
-    color: var(--color-sur-feuille);
-    font-family: var(--font-titre);
-    font-size: clamp(32px, 3.4vw, 52px);
-    font-weight: 700;
-    line-height: 1;
-    text-transform: uppercase;
-    text-wrap: balance;
   }
 
   .ep-intro {
@@ -5358,16 +5258,7 @@
     text-align: left;
   }
 
-  /* La phrase, posée sur la page, puis ta photo de l'ESP Paris */
-  .ep-phrase-texte {
-    max-width: 24ch;
-    color: var(--color-sur-feuille);
-    font-family: var(--font-titre);
-    font-size: clamp(30px, 3.6vw, 54px);
-    font-weight: 600;
-    line-height: 1.1;
-    text-wrap: balance;
-  }
+
 
   /* Les chiffres : trois nombres, côte à côte même sur téléphone */
   .ep-chiffres .ep-colonnes {
@@ -5474,10 +5365,6 @@
     padding-bottom: clamp(104px, 18vh, 208px);
   }
 
-  .ep-titre-appel {
-    font-size: clamp(36px, 4.4vw, 64px);
-  }
-
   @media (hover: hover) {
     .ep-raccourci:hover,
     .ep-univers-lien:hover {
@@ -5496,9 +5383,6 @@
 
   /* Téléphone : un peu moins de vide, les boutons du haut l'un sous l'autre */
   @media (max-width: 39.99rem) {
-    .ep-section {
-      padding-block: 80px;
-    }
 
     .ep-actions {
       flex-direction: column;
@@ -6140,6 +6024,530 @@
     :root[data-theme="clair"] .menu-panneau a:hover,
     :root[data-theme="clair"] .menu-panneau button:hover {
       color: color-mix(in srgb, var(--color-univers-photo) 65%, var(--color-blanc));
+    }
+  }
+}
+
+/* === Accueil en plein écran, façon éditoriale (26/11, tes choix) =========================================
+   Chaque partie (.dia) occupe tout l'écran, avec une lecture simple : étiquettes dans les coins (« 04 / Comment ça
+   marche »), un grand titre condensé, un seul sujet. Fonds par partie (data-ton) : rouge ESP vers noir (comme ton
+   exemple), nuit, lavande, ou la feuille du thème. Dans les parties rouge, nuit et lavande, les rôles de couleur de
+   la feuille sont redéfinis localement : les composants (boutons, liens, cartes) y restent lisibles dans les deux
+   thèmes. La feuille n'a plus de coins arrondis ni de marges. Ordinateur : la démo dans un écran incliné, et des
+   points à droite pour aller d'une partie à l'autre (Diapos.tsx). Téléphone : le défilement s'aimante. */
+@layer components {
+  .cadre-appli.cadre-plein .bandeau-appli {
+    padding-bottom: 14px;
+  }
+
+  .cadre-appli.cadre-plein .feuille-appli {
+    margin-top: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .accueil-plein {
+    --gouttiere-dia: 20px;
+  }
+
+  .dia {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: clamp(76px, 11vh, 120px) var(--gouttiere-dia) clamp(56px, 8vh, 96px);
+    overflow: clip;
+    background: var(--color-feuille);
+    color: var(--color-sur-feuille);
+    text-align: left;
+    scroll-snap-align: start;
+  }
+
+  .dia[data-ton="rouge"],
+  .dia[data-ton="nuit"] {
+    --color-sur-feuille: var(--color-blanc);
+    --color-sur-feuille-doux: color-mix(in srgb, var(--color-blanc) 80%, transparent);
+    --color-feuille-accent: var(--color-citron);
+    --color-feuille-surface: color-mix(in srgb, var(--color-blanc) 8%, transparent);
+    --color-feuille-bord: color-mix(in srgb, var(--color-blanc) 22%, transparent);
+    --color-feuille-filet: color-mix(in srgb, var(--color-blanc) 16%, transparent);
+    --ep-accent: var(--color-citron);
+    --ep-trait: color-mix(in srgb, var(--color-blanc) 16%, transparent);
+  }
+
+  .dia[data-ton="rouge"] {
+    background:
+      radial-gradient(110% 85% at 88% 108%, var(--color-univers-photo) 0%, var(--color-rouge-fonce) 40%, transparent 78%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-encre) 92%, var(--color-rouge-fonce)) 0%, var(--color-encre) 100%);
+  }
+
+  .dia[data-ton="nuit"] {
+    background:
+      radial-gradient(70% 60% at 10% 0%, color-mix(in srgb, var(--color-univers-dev) 30%, transparent) 0%, transparent 70%),
+      var(--color-encre);
+  }
+
+  .dia[data-ton="lavande"] {
+    --color-sur-feuille: var(--color-encre);
+    --color-sur-feuille-doux: color-mix(in srgb, var(--color-encre) 78%, transparent);
+    --color-feuille-accent: var(--color-univers-dev);
+    --ep-accent: var(--color-univers-dev);
+    --ep-trait: color-mix(in srgb, var(--color-encre) 14%, transparent);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-univers-logement) 55%, var(--color-blanc)) 0%, var(--color-univers-logement) 100%);
+  }
+
+  .dia-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4.5vh, 56px);
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  /* Étiquettes des coins, petites capitales espacées */
+  .dia-etiquettes {
+    position: absolute;
+    top: clamp(22px, 3.4vh, 36px);
+    right: var(--gouttiere-dia);
+    left: var(--gouttiere-dia);
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    color: var(--color-sur-feuille-doux);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .dia-etiquettes > span:last-child {
+    text-align: right;
+  }
+
+  /* Grands titres condensés */
+  .dia-titre {
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: clamp(46px, 7vw, 124px);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 0.92;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .dia-titre-geant {
+    font-size: clamp(54px, 8.6vw, 168px);
+  }
+
+  .dia-titre em {
+    color: var(--ep-accent);
+    font-style: normal;
+  }
+
+  .mot {
+    display: inline-block;
+  }
+
+  .accueil-plein .ep-entete {
+    align-items: flex-start;
+    max-width: none;
+    text-align: left;
+  }
+
+  .accueil-plein .ep-intro {
+    max-width: 56ch;
+    text-align: left;
+  }
+
+  /* Premier écran : le titre à gauche, la démo à droite (dessous sur téléphone) */
+  .dia-heros {
+    min-height: calc(100svh - 72px);
+  }
+
+  .dia-heros-grille {
+    display: grid;
+    gap: clamp(40px, 6vh, 72px);
+    align-items: center;
+  }
+
+  .dia-heros .ep-heros-texte {
+    align-items: flex-start;
+    max-width: none;
+    text-align: left;
+  }
+
+  .dia-heros .dia-titre-geant {
+    font-size: clamp(52px, 6.6vw, 128px);
+  }
+
+  .dia-heros .ep-actions {
+    justify-content: flex-start;
+  }
+
+  .dia-heros .ep-raccourcis {
+    margin-top: clamp(32px, 5vh, 56px);
+  }
+
+  @media (min-width: 64rem) {
+    .dia-heros-grille {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    }
+  }
+
+  /* La démo dans un écran d'ordinateur incliné, sur son pied */
+  .ecran-demo {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(56px, 7vh, 84px);
+    align-items: center;
+    margin: 0;
+    perspective: 1800px;
+  }
+
+  .ecran-demo-cadre {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    padding: clamp(6px, 0.8vw, 12px);
+    border-radius: clamp(14px, 1.6vw, 22px);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--color-encre) 82%, var(--color-blanc)) 0%, var(--color-encre) 60%);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-blanc) 14%, transparent),
+      0 50px 100px -30px color-mix(in srgb, var(--color-encre) 85%, transparent);
+    transform-style: preserve-3d;
+    transition: transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  /* Le pied et le socle */
+  .ecran-demo-cadre::before,
+  .ecran-demo-cadre::after {
+    position: absolute;
+    left: 50%;
+    content: "";
+    transform: translateX(-50%);
+  }
+
+  .ecran-demo-cadre::before {
+    top: 100%;
+    width: 16%;
+    height: clamp(26px, 3.4vw, 52px);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-encre) 70%, var(--color-blanc)), var(--color-encre));
+    clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+  }
+
+  .ecran-demo-cadre::after {
+    top: calc(100% + clamp(26px, 3.4vw, 52px));
+    width: 32%;
+    height: 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-encre) 70%, var(--color-blanc));
+    box-shadow: 0 10px 24px color-mix(in srgb, var(--color-encre) 70%, transparent);
+  }
+
+  .ecran-demo-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: clamp(8px, 0.9vw, 12px);
+    background: var(--color-encre);
+    object-fit: cover;
+  }
+
+  .ecran-demo-legende {
+    max-width: 44ch;
+    color: var(--color-sur-feuille-doux);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media (min-width: 64rem) {
+    .ecran-demo-cadre {
+      transform: rotateY(-16deg) rotateX(4deg);
+    }
+
+    .ecran-demo:hover .ecran-demo-cadre {
+      transform: rotateY(-6deg) rotateX(2deg);
+    }
+  }
+
+  /* Toute la largeur de l'écran : les grilles de l'accueil ne gardent plus de colonne étroite */
+  .accueil-plein :is(.ep-colonnes, .ep-annonces, .ep-etapes, .ep-raccourcis, .ep-univers, .ep-campus) {
+    max-width: none;
+  }
+
+  .accueil-plein .dia-heros .ep-raccourcis {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .accueil-plein .ep-sous-titre {
+    font-size: clamp(18px, 1.5vw, 22px);
+  }
+
+  .accueil-plein .ep-texte {
+    font-size: clamp(15px, 1.15vw, 17px);
+  }
+
+  @media (min-width: 64rem) {
+    .accueil-plein .ep-univers {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .accueil-plein .ep-univers > li {
+      width: auto;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .accueil-plein .ep-campus.choix-campus {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .accueil-plein .ep-etape-face {
+      min-height: clamp(270px, 40vh, 440px);
+    }
+  }
+
+  /* Chiffres géants */
+  .accueil-plein .ep-chiffres .ep-colonnes {
+    gap: clamp(16px, 3vw, 48px);
+  }
+
+  .accueil-plein .ep-chiffre {
+    align-items: flex-start;
+    padding-top: 18px;
+    border-top: 1px solid var(--ep-trait);
+    text-align: left;
+  }
+
+  .accueil-plein .ep-chiffre-valeur {
+    font-size: clamp(72px, 14vw, 232px);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 0.86;
+  }
+
+  .accueil-plein .ep-chiffre-libelle {
+    font-size: clamp(12px, 1.1vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Univers : sur la lavande, leurs pastilles gardent un liseré pour ne pas se fondre dans le fond */
+  .accueil-plein .ep-univers {
+    justify-content: flex-start;
+    max-width: none;
+  }
+
+  .dia[data-ton="lavande"] .ep-univers-icone {
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 40%, transparent),
+      0 0 0 2px color-mix(in srgb, var(--color-encre) 16%, transparent);
+  }
+
+  .accueil-plein .ep-colonne {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .accueil-plein .ep-campus {
+    max-width: none;
+  }
+
+  /* Questions : le titre à gauche, les réponses à droite sur ordinateur */
+  @media (min-width: 64rem) {
+    .dia-faq-grille {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+    }
+  }
+
+  .accueil-plein .ep-faq {
+    max-width: none;
+  }
+
+  /* Dernier écran : l'appel en très grand, le pied de page en bas */
+  .ep-appel {
+    justify-content: space-between;
+  }
+
+  .dia-appel-contenu {
+    flex: 1;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .ep-appel .pied-accueil {
+    margin-top: clamp(32px, 6vh, 64px);
+  }
+
+  @media (max-width: 47.99rem) {
+    .cadre-appli.cadre-plein:has(.barre-bas) .ep-appel {
+      padding-bottom: 132px;
+    }
+
+    .dia-etiquettes > span:last-child {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .accueil-plein {
+      --gouttiere-dia: clamp(32px, 5vw, 96px);
+    }
+  }
+
+  /* Points de navigation, à droite (ordinateur) : le nom de la partie apparaît au survol ou au clavier */
+  .dia-points {
+    display: none;
+  }
+
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .dia-points {
+      position: fixed;
+      top: 50%;
+      right: 22px;
+      z-index: 30;
+      display: block;
+      transform: translateY(-50%);
+    }
+
+    .dia-points ol {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    .dia-points a {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 24px;
+      min-height: 24px;
+      color: var(--color-blanc);
+      text-decoration: none;
+    }
+
+    .dia-points a::after {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--color-blanc);
+      box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-encre) 55%, transparent);
+      content: "";
+      opacity: 0.55;
+      transition:
+        height 300ms ease,
+        opacity 300ms ease;
+    }
+
+    .dia-points a[aria-current="true"]::after {
+      height: 26px;
+      opacity: 1;
+    }
+
+    .dia-point-nom {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--color-encre) 80%, transparent);
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateX(6px);
+      transition:
+        opacity 200ms ease,
+        transform 200ms ease;
+      pointer-events: none;
+    }
+
+    .dia-points a:hover .dia-point-nom,
+    .dia-points a:focus-visible .dia-point-nom {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Téléphone et tablette : le défilement s'aimante au début de chaque partie */
+  @media (max-width: 63.99rem) {
+    :root[data-diapos] {
+      scroll-snap-type: y proximity;
+    }
+  }
+
+  /* Apparitions : la partie ne bouge pas (son fond reste en place) ; ses titres montent mot par mot, puis le reste
+     arrive l'un après l'autre */
+  :root[data-revele] .accueil-plein .dia.revele,
+  :root[data-revele] .accueil-plein .dia.revele:not([data-vu]) {
+    opacity: 1;
+    transform: none;
+  }
+
+  :root[data-revele] .accueil-plein .dia .mot {
+    transition:
+      opacity 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 900ms ease;
+    transition-delay: calc(var(--i, 0) * 70ms + 120ms);
+  }
+
+  :root[data-revele] .accueil-plein .dia:not([data-vu]) .mot {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.55em) rotate(2deg);
+  }
+
+  :root[data-revele] .accueil-plein .dia :is(.dia-etiquettes, .ep-surtitre, .ep-intro, .ep-chapo, .ep-actions, .ep-promesse, .faq, .pied-accueil, .dia-appel-contenu > .btn, .ep-entete > .lien-feuille) {
+    transition:
+      opacity 900ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: 420ms;
+  }
+
+  :root[data-revele] .accueil-plein .dia:not([data-vu]) :is(.dia-etiquettes, .ep-surtitre, .ep-intro, .ep-chapo, .ep-actions, .ep-promesse, .faq, .pied-accueil, .dia-appel-contenu > .btn, .ep-entete > .lien-feuille) {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  :root[data-revele] .accueil-plein .dia .ecran-demo {
+    transition:
+      opacity 1200ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 1200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: 300ms;
+  }
+
+  :root[data-revele] .accueil-plein .dia:not([data-vu]) .ecran-demo {
+    opacity: 0;
+    transform: translateY(48px) scale(0.94);
+  }
+
+  :root[data-revele] .accueil-plein .dia .ep-raccourcis > li {
+    transition:
+      opacity 800ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: calc(var(--rang, 0) * 90ms + 700ms);
+  }
+
+  :root[data-revele] .accueil-plein .dia:not([data-vu]) .ep-raccourcis > li {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ecran-demo-cadre {
+      transition: none;
     }
   }
 }

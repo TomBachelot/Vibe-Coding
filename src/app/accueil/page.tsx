@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
 import IconeCategorie from "../../components/IconeCategorie";
 import CarteCampus from "../../components/CarteCampus";
 import CarteEtape from "../../components/accueil/CarteEtape";
+import Diapos from "../../components/accueil/Diapos";
 import Mouvements from "../../components/accueil/Mouvements";
 import VideoFond from "../../components/accueil/VideoFond";
 import { ETAPES } from "../../components/etapes";
@@ -17,7 +17,6 @@ import { lireSession } from "../../lib/session";
 import { creerClientServeur } from "../../lib/supabase/serveur";
 import { ilYa } from "../../lib/temps";
 import { lireAnnonces } from "../annonces/lire-liste";
-import photo from "./photo-etudiants-esp-paris.webp";
 
 export const metadata: Metadata = {
   title: "Accueil",
@@ -100,153 +99,194 @@ const FAQ = [
   },
 ];
 
-// Accueil complet, version « Épure » (12/11, ton choix) : la page d'accueil du site, à côté de la landing validée
-// (« / ») ; un compte connecté qui ouvre « / » arrive ici (src/proxy.ts). Tout le contenu est gardé, mais une seule
-// idée par écran, centrée, avec beaucoup de vide : des titres moyens, presque pas de boîtes (seules les annonces
-// sont des cartes), une seule vidéo calme dans un grand cadre arrondi. Chaque bloc apparaît en fondu doux quand il
-// arrive à l'écran ; rien ne bouge si l'appareil demande moins de mouvement, et la vidéo a son bouton pause.
+// Titre qui apparaît mot par mot (chaque mot monte, l'un après l'autre). Le texte reste identique pour les lecteurs
+// d'écran : les espaces sont de vrais espaces, posés entre les mots et jamais à l'intérieur d'un mot animé.
+function Mots({ texte }: { texte: string }) {
+  return (
+    <>
+      {texte.split(" ").flatMap((mot, i) => [
+        i > 0 ? " " : null,
+        <span key={i} className="mot" style={{ "--i": i } as React.CSSProperties}>
+          {mot}
+        </span>,
+      ])}
+    </>
+  );
+}
+
+// Étiquettes éditoriales des coins d'une partie (« 03 / Comment ça marche », à droite un repère)
+function Etiquettes({ numero, nom, droite }: { numero: string; nom: string; droite?: string }) {
+  return (
+    <div aria-hidden="true" className="dia-etiquettes">
+      <span>
+        {numero} / {nom}
+      </span>
+      <span>{droite ?? "Trokéo · ESP"}</span>
+    </div>
+  );
+}
+
+// Accueil complet en plein écran (26/11, ton choix) : chaque partie occupe tout l'écran, avec une lecture simple
+// (étiquettes dans les coins, grand titre, un seul sujet). Sur ordinateur, un coup de molette ou une flèche du
+// clavier passe à la partie suivante (Diapos.tsx) ; sur téléphone, le défilement s'aimante au début de chaque
+// partie. Les titres montent mot par mot et les éléments arrivent l'un après l'autre (Mouvements.tsx) ; rien ne
+// bouge si l'appareil demande moins de mouvement. Le premier écran montre une démo réelle de Trokéo.
 export default function Page() {
   return (
-    <CadreAppli>
+    <CadreAppli plein>
       <Mouvements />
-      <div className="epure">
-        <section aria-labelledby="ac-titre" className="ep-heros">
-          <div className="ep-heros-texte">
-            <Suspense fallback={<p className="ep-surtitre">L’entraide des étudiants de l’ESP</p>}>
-              <Surtitre />
-            </Suspense>
-            <h1 id="ac-titre" className="ep-titre-page">
-              Troque tes <em>talents</em> avec ton campus.
-            </h1>
-            <p className="ep-chapo">Un shooting contre un montage, un site contre des cours d’anglais, une place en coloc ou en covoit’ : propose ce que tu sais faire, trouve ce dont tu as besoin.</p>
-            <Suspense fallback={<div className="ep-actions" />}>
-              <ActionsHeros />
-            </Suspense>
-            <p className="ep-promesse">
-              <span aria-hidden="true">🔒</span> Tes coordonnées restent cachées jusqu’à ton accord.
-            </p>
-          </div>
-          <div className="ep-cadre ep-cadre-video revele">
-            <VideoFond src="/videos/etudiants-entraide.mp4" poster={photo.src} className="ep-video" etiquette="des étudiants s’entraident autour d’une table" vitesse={0.8} />
-          </div>
-        </section>
-
-        <Suspense fallback={null}>
-          <Raccourcis />
-        </Suspense>
-
-        <section aria-labelledby="ac-annonces" className="ep-section revele">
-          <Suspense
-            fallback={
-              <div className="ep-entete">
-                <h2 id="ac-annonces" className="ep-titre">
-                  Les dernières annonces
-                </h2>
-                <p role="status" className="ep-intro">
-                  Chargement des annonces…
-                </p>
+      <Diapos />
+      <div className="epure accueil-plein">
+        <section aria-labelledby="ac-titre" className="dia dia-heros revele" data-ton="rouge" data-dia="Trokéo">
+          <Etiquettes numero="01" nom="Trokéo" droite="L’entraide des étudiants de l’ESP" />
+          <div className="dia-contenu dia-heros-grille">
+            <div className="ep-heros-texte">
+              <Suspense fallback={<p className="ep-surtitre">L’entraide des étudiants de l’ESP</p>}>
+                <Surtitre />
+              </Suspense>
+              <h1 id="ac-titre" className="dia-titre dia-titre-geant">
+                <Mots texte="Troque tes" /> <em>
+                  <Mots texte="talents" />
+                </em>{" "}
+                <Mots texte="avec ton campus." />
+              </h1>
+              <p className="ep-chapo">Un shooting contre un montage, un site contre des cours d’anglais, une place en coloc ou en covoit’ : propose ce que tu sais faire, trouve ce dont tu as besoin.</p>
+              <Suspense fallback={<div className="ep-actions" />}>
+                <ActionsHeros />
+              </Suspense>
+              <p className="ep-promesse">
+                <span aria-hidden="true">🔒</span> Tes coordonnées restent cachées jusqu’à ton accord.
+              </p>
+            </div>
+            <figure className="ecran-demo">
+              <div className="ecran-demo-cadre">
+                <VideoFond src="/videos/demo-trokeo.mp4" poster="/videos/demo-trokeo.webp" className="ecran-demo-video" etiquette="la démo de Trokéo : parcourir les annonces, puis publier avec l’IA" />
               </div>
-            }
-          >
-            <DernieresAnnonces />
+              <figcaption className="ecran-demo-legende">Démo : les annonces du campus, puis une annonce rédigée par l’IA en quelques secondes.</figcaption>
+            </figure>
+          </div>
+          <Suspense fallback={null}>
+            <Raccourcis />
           </Suspense>
         </section>
 
-        <section aria-labelledby="ac-phrase" className="ep-section ep-phrase revele">
-          <h2 id="ac-phrase" className="ep-phrase-texte">
-            Ici, ton talent vaut de l’or. Un shooting contre un montage, un site contre des cours d’anglais : tu donnes, tu reçois, entre étudiants de l’ESP.
-          </h2>
-          <figure className="ep-cadre ep-cadre-photo">
-            <Image src={photo} alt="Des étudiantes et étudiants de l’ESP travaillent ensemble autour d’un canapé jaune, au campus de Paris." sizes="(min-width: 80rem) 1200px, 100vw" placeholder="blur" className="ep-photo" />
-            <figcaption className="ep-credit">Photo : e.linel · ESP Paris</figcaption>
-          </figure>
+        <section aria-labelledby="ac-annonces" className="dia revele" data-ton="feuille" data-dia="Annonces">
+          <Etiquettes numero="02" nom="Annonces" />
+          <div className="dia-contenu">
+            <Suspense
+              fallback={
+                <div className="ep-entete">
+                  <h2 id="ac-annonces" className="dia-titre">
+                    Les dernières annonces
+                  </h2>
+                  <p role="status" className="ep-intro">
+                    Chargement des annonces…
+                  </p>
+                </div>
+              }
+            >
+              <DernieresAnnonces />
+            </Suspense>
+          </div>
         </section>
 
         <Suspense fallback={null}>
           <Chiffres />
         </Suspense>
 
-        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="ep-section revele">
-          <div className="ep-entete">
-            <h2 id="ac-etapes" className="ep-titre">
-              Comment ça marche
-            </h2>
-            <p className="ep-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus.</p>
+        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="feuille" data-dia="Comment ça marche">
+          <Etiquettes numero="04" nom="Comment ça marche" droite="3 étapes" />
+          <div className="dia-contenu">
+            <div className="ep-entete">
+              <h2 id="ac-etapes" className="dia-titre">
+                <Mots texte="Comment ça marche" />
+              </h2>
+              <p className="ep-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus. Retourne une carte pour le détail.</p>
+            </div>
+            <ol className="ep-colonnes ep-etapes">
+              {ETAPES.map((etape, i) => (
+                <CarteEtape key={etape.numero} {...etape} rang={i} />
+              ))}
+            </ol>
           </div>
-          <ol className="ep-colonnes ep-etapes">
-            {ETAPES.map((etape, i) => (
-              <CarteEtape key={etape.numero} {...etape} rang={i} />
-            ))}
-          </ol>
         </section>
 
-        <section aria-labelledby="ac-univers" className="ep-section revele">
-          <div className="ep-entete">
-            <h2 id="ac-univers" className="ep-titre">
-              Sept univers
-            </h2>
-            <p className="ep-intro">Photo, vidéo, code, réseaux, logement, trajets… Ce que les étudiants s’échangent le plus.</p>
-          </div>
-          <ul className="ep-univers">
-            {CATEGORIES.map((c, i) => (
-              <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
-                <Link href={`/annonces?categorie=${c.id}`} className="ep-univers-lien" data-univers={c.id}>
-                  <span aria-hidden="true" className="ep-univers-icone">
-                    <IconeCategorie categorie={c.id} taille={24} />
-                  </span>
-                  <span className="ep-univers-nom">{c.libelle}</span>
-                  <span className="ep-univers-texte">{DESCRIPTIONS_UNIVERS[c.id]}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section aria-labelledby="ac-ia" className="ep-section revele">
-          <div className="ep-entete">
-            <h2 id="ac-ia" className="ep-titre">
-              L’IA t’aide, tu décides <span className="pastille-ia">✨ IA</span>
-            </h2>
-            <p className="ep-intro">L’IA propose, tu relis : rien n’est enregistré ni envoyé sans ton clic, et elle ne reçoit jamais tes coordonnées.</p>
-          </div>
-          <ul className="ep-colonnes">
-            {IA.map((carte, i) => (
-              <li key={carte.titre} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
-                <span aria-hidden="true" className="ep-emoji">
-                  {carte.emoji}
-                </span>
-                <h3 className="ep-sous-titre">{carte.titre}</h3>
-                <p className="ep-texte">{carte.texte}</p>
-                {carte.href ? (
-                  <Link href={carte.href} className="lien-feuille">
-                    {carte.lien}
+        <section aria-labelledby="ac-univers" className="dia revele" data-ton="lavande" data-dia="Univers">
+          <Etiquettes numero="05" nom="Univers" droite="7 univers" />
+          <div className="dia-contenu">
+            <div className="ep-entete">
+              <h2 id="ac-univers" className="dia-titre">
+                <Mots texte="Sept univers" />
+              </h2>
+              <p className="ep-intro">Photo, vidéo, code, réseaux, logement, trajets… Ce que les étudiants s’échangent le plus.</p>
+            </div>
+            <ul className="ep-univers">
+              {CATEGORIES.map((c, i) => (
+                <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
+                  <Link href={`/annonces?categorie=${c.id}`} className="ep-univers-lien" data-univers={c.id}>
+                    <span aria-hidden="true" className="ep-univers-icone">
+                      <IconeCategorie categorie={c.id} taille={24} />
+                    </span>
+                    <span className="ep-univers-nom">{c.libelle}</span>
+                    <span className="ep-univers-texte">{DESCRIPTIONS_UNIVERS[c.id]}</span>
                   </Link>
-                ) : (
-                  <span className="pastille-bientot">Bientôt</span>
-                )}
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
-        <section aria-labelledby="ac-regles" className="ep-section revele">
-          <div className="ep-entete">
-            <h2 id="ac-regles" className="ep-titre">
-              Tes protections
-            </h2>
-            <p className="ep-intro">Trois règles d’or, garanties par la base de données elle-même, pas seulement à l’écran.</p>
+        <section aria-labelledby="ac-ia" className="dia revele" data-ton="feuille" data-dia="IA">
+          <Etiquettes numero="06" nom="IA" droite="Tu décides" />
+          <div className="dia-contenu">
+            <div className="ep-entete">
+              <h2 id="ac-ia" className="dia-titre">
+                <Mots texte="L’IA t’aide, tu décides" /> <span className="pastille-ia">✨ IA</span>
+              </h2>
+              <p className="ep-intro">L’IA propose, tu relis : rien n’est enregistré ni envoyé sans ton clic, et elle ne reçoit jamais tes coordonnées.</p>
+            </div>
+            <ul className="ep-colonnes">
+              {IA.map((carte, i) => (
+                <li key={carte.titre} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
+                  <span aria-hidden="true" className="ep-emoji">
+                    {carte.emoji}
+                  </span>
+                  <h3 className="ep-sous-titre">{carte.titre}</h3>
+                  <p className="ep-texte">{carte.texte}</p>
+                  {carte.href ? (
+                    <Link href={carte.href} className="lien-feuille">
+                      {carte.lien}
+                    </Link>
+                  ) : (
+                    <span className="pastille-bientot">Bientôt</span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="ep-colonnes">
-            {REGLES.map((regle, i) => (
-              <li key={regle.titre} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
-                <span aria-hidden="true" className="ep-emoji">
-                  {regle.emoji}
-                </span>
-                <h3 className="ep-sous-titre">{regle.titre}</h3>
-                <p className="ep-texte">{regle.texte}</p>
-              </li>
-            ))}
-          </ul>
+        </section>
+
+        <section aria-labelledby="ac-regles" className="dia revele" data-ton="nuit" data-dia="Protections">
+          <Etiquettes numero="07" nom="Protections" droite="3 règles d’or" />
+          <div className="dia-contenu">
+            <div className="ep-entete">
+              <h2 id="ac-regles" className="dia-titre">
+                <Mots texte="Tes protections" />
+              </h2>
+              <p className="ep-intro">Trois règles d’or, garanties par la base de données elle-même, pas seulement à l’écran.</p>
+            </div>
+            <ul className="ep-colonnes">
+              {REGLES.map((regle, i) => (
+                <li key={regle.titre} className="ep-colonne" style={{ "--rang": i } as React.CSSProperties}>
+                  <span aria-hidden="true" className="ep-emoji">
+                    {regle.emoji}
+                  </span>
+                  <h3 className="ep-sous-titre">{regle.titre}</h3>
+                  <p className="ep-texte">{regle.texte}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* Les 6 campus : un visiteur les a déjà plus haut (pour choisir) ; un compte les voit ici */}
@@ -254,52 +294,34 @@ export default function Page() {
           <CampusPourCompte />
         </Suspense>
 
-        <section aria-labelledby="ac-faq" className="ep-section revele">
-          <div className="ep-entete">
-            <h2 id="ac-faq" className="ep-titre">
-              Questions fréquentes
-            </h2>
-            <p className="ep-intro">Tout ce qu’on nous demande, en deux lignes.</p>
-          </div>
-          <div className="faq ep-faq">
-            {FAQ.map((item) => (
-              <details key={item.q} className="faq-item">
-                <summary className="faq-question">
-                  <span>{item.q}</span>
-                  <svg className="faq-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p className="faq-reponse">{item.r}</p>
-              </details>
-            ))}
+        <section aria-labelledby="ac-faq" className="dia revele" data-ton="feuille" data-dia="Questions">
+          <Etiquettes numero="09" nom="Questions" />
+          <div className="dia-contenu dia-faq-grille">
+            <div className="ep-entete">
+              <h2 id="ac-faq" className="dia-titre">
+                <Mots texte="Questions fréquentes" />
+              </h2>
+              <p className="ep-intro">Tout ce qu’on nous demande, en deux lignes.</p>
+            </div>
+            <div className="faq ep-faq">
+              {FAQ.map((item) => (
+                <details key={item.q} className="faq-item">
+                  <summary className="faq-question">
+                    <span>{item.q}</span>
+                    <svg className="faq-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </summary>
+                  <p className="faq-reponse">{item.r}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
         <Suspense fallback={null}>
           <AppelFinal />
         </Suspense>
-
-        <footer className="pied-accueil">
-          <p className="pied-accueil-signature">Trokéo — l’entraide des étudiants de l’ESP</p>
-          <nav aria-label="Liens du pied de page" className="pied-accueil-liens">
-            <Link href="/annonces" className="lien-jaune">
-              Annonces
-            </Link>
-            <Link href="/annonces/publier" className="lien-jaune">
-              Publier
-            </Link>
-            <Link href="/accueil#comment-ca-marche" className="lien-jaune">
-              Comment ça marche
-            </Link>
-            <Link href="/mentions-legales" className="lien-jaune">
-              Mentions légales
-            </Link>
-            <Link href="/confidentialite" className="lien-jaune">
-              Confidentialité
-            </Link>
-          </nav>
-        </footer>
       </div>
     </CadreAppli>
   );
@@ -345,7 +367,7 @@ async function ActionsHeros() {
   );
 }
 
-// Juste sous la vidéo, pour un compte : trois raccourcis, en simple texte
+// En bas du premier écran, pour un compte : trois raccourcis, en simple texte
 async function Raccourcis() {
   const session = await lireSession();
   if (!session) return null;
@@ -368,7 +390,7 @@ async function Raccourcis() {
     },
   ];
   return (
-    <ul className="ep-raccourcis revele" aria-label="Raccourcis">
+    <ul className="ep-raccourcis" aria-label="Raccourcis">
       {liens.map((l, i) => (
         <li key={l.href} style={{ "--rang": i } as React.CSSProperties}>
           <Link href={l.href} className="ep-raccourci">
@@ -391,8 +413,8 @@ async function DernieresAnnonces() {
     return (
       <>
         <div className="ep-entete">
-          <h2 id="ac-annonces" className="ep-titre">
-            Les annonces de ton campus
+          <h2 id="ac-annonces" className="dia-titre">
+            <Mots texte="Les annonces de ton campus" />
           </h2>
           <p className="ep-intro">Choisis un campus pour voir ce que ses étudiants proposent et cherchent en ce moment.</p>
         </div>
@@ -415,8 +437,8 @@ async function DernieresAnnonces() {
   return (
     <>
       <div className="ep-entete">
-        <h2 id="ac-annonces" className="ep-titre">
-          {nom ? `Les dernières annonces à ${nom}` : "Les dernières annonces"}
+        <h2 id="ac-annonces" className="dia-titre">
+          <Mots texte={nom ? `Les dernières annonces à ${nom}` : "Les dernières annonces"} />
         </h2>
         <Link href="/annonces" className="lien-feuille">
           Voir toutes les annonces
@@ -472,20 +494,26 @@ async function DernieresAnnonces() {
   );
 }
 
-// Trois chiffres, posés simplement ; les chiffres vivants seulement à partir de 20 (src/lib/chiffres.ts)
+// Trois chiffres géants, qui défilent jusqu'à leur valeur quand la partie arrive (Mouvements.tsx) ; sans
+// JavaScript ou avec moins de mouvement, la valeur est simplement là. Chiffres vivants à partir de 20 (src/lib/chiffres.ts)
 async function Chiffres() {
   const session = await lireSession();
   const chiffres = await lireChiffres(Boolean(session));
   return (
-    <section aria-label="Trokéo en chiffres" className="ep-section ep-chiffres revele">
-      <ul className="ep-colonnes">
-        {chiffres.map((c, i) => (
-          <li key={c.libelle} className="ep-chiffre" style={{ "--rang": i } as React.CSSProperties}>
-            <span className="ep-chiffre-valeur">{c.valeur.toLocaleString("fr-FR")}</span>
-            <span className="ep-chiffre-libelle">{c.libelle}</span>
-          </li>
-        ))}
-      </ul>
+    <section aria-label="Trokéo en chiffres" className="dia ep-chiffres revele" data-ton="rouge" data-dia="Chiffres">
+      <Etiquettes numero="03" nom="En chiffres" />
+      <div className="dia-contenu">
+        <ul className="ep-colonnes">
+          {chiffres.map((c, i) => (
+            <li key={c.libelle} className="ep-chiffre" style={{ "--rang": i } as React.CSSProperties}>
+              <span className="ep-chiffre-valeur" data-compte={c.valeur}>
+                {c.valeur.toLocaleString("fr-FR")}
+              </span>
+              <span className="ep-chiffre-libelle">{c.libelle}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -494,10 +522,12 @@ async function CampusPourCompte() {
   const session = await lireSession();
   if (!session) return null;
   return (
-    <section aria-labelledby="ac-campus" className="ep-section revele">
+    <section aria-labelledby="ac-campus" className="dia revele" data-ton="feuille" data-dia="Campus">
+      <Etiquettes numero="08" nom="Campus" droite="6 campus ESP" />
+      <div className="dia-contenu">
       <div className="ep-entete">
-        <h2 id="ac-campus" className="ep-titre">
-          6 campus ESP
+        <h2 id="ac-campus" className="dia-titre">
+          <Mots texte="6 campus ESP" />
         </h2>
         <p className="ep-intro">Chaque campus a ses annonces : tu échanges avec les étudiants que tu croises. Tu peux changer de campus dans ton profil.</p>
       </div>
@@ -508,23 +538,48 @@ async function CampusPourCompte() {
           </li>
         ))}
       </ul>
+      </div>
     </section>
   );
 }
 
-// Le dernier appel : publier (compte) ou rejoindre (visiteur), centré, sans rien autour
+// Le dernier appel : publier (compte) ou rejoindre (visiteur), en très grand, puis le pied de page
 async function AppelFinal() {
   const session = await lireSession();
+  const titre = session ? "Ton talent manque au campus." : "Ton campus t’attend.";
   return (
-    <section aria-labelledby="ac-appel" className="ep-section ep-appel revele">
-      <h2 id="ac-appel" className="ep-titre ep-titre-appel">
-        {session ? "Ton talent manque au campus." : "Ton campus t’attend."}
-      </h2>
-      <p className="ep-intro">{session ? "Une annonce prend deux minutes, et l’IA peut la rédiger pour toi." : "Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi."}</p>
-      <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron">
-        {session ? "Publier une annonce" : "Créer mon compte"}
-        {FLECHE}
-      </Link>
+    <section aria-labelledby="ac-appel" className="dia ep-appel revele" data-ton="rouge" data-dia="À toi">
+      <Etiquettes numero="10" nom="À toi" />
+      <div className="dia-contenu dia-appel-contenu">
+        <h2 id="ac-appel" className="dia-titre dia-titre-geant">
+          <Mots texte={titre} />
+        </h2>
+        <p className="ep-intro">{session ? "Une annonce prend deux minutes, et l’IA peut la rédiger pour toi." : "Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi."}</p>
+        <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron">
+          {session ? "Publier une annonce" : "Créer mon compte"}
+          {FLECHE}
+        </Link>
+      </div>
+      <footer className="pied-accueil dia-contenu">
+        <p className="pied-accueil-signature">Trokéo — l’entraide des étudiants de l’ESP</p>
+        <nav aria-label="Liens du pied de page" className="pied-accueil-liens">
+          <Link href="/annonces" className="lien-jaune">
+            Annonces
+          </Link>
+          <Link href="/annonces/publier" className="lien-jaune">
+            Publier
+          </Link>
+          <Link href="/accueil#comment-ca-marche" className="lien-jaune">
+            Comment ça marche
+          </Link>
+          <Link href="/mentions-legales" className="lien-jaune">
+            Mentions légales
+          </Link>
+          <Link href="/confidentialite" className="lien-jaune">
+            Confidentialité
+          </Link>
+        </nav>
+      </footer>
     </section>
   );
 }

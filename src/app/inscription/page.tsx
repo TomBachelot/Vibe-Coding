@@ -32,7 +32,7 @@ export default function Page() {
       <header className="entete-inscription grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-5 pt-[clamp(2px,calc(2svh-8px),8px)] pb-4 md:pointer-events-none md:absolute md:inset-x-0 md:top-0 md:z-10 md:flex md:justify-between md:px-[clamp(28px,4vw,64px)] md:pt-[clamp(12px,3svh,32px)]">
         <span aria-hidden="true" className="md:hidden" />
         <span className="pointer-events-auto flex items-center gap-2">
-          <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
+          <Link href="/accueil" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
             TROKÉO
           </Link>
           <TagEcole />

@@ -48,7 +48,7 @@ describe("page d'accueil", () => {
 
   test("le logo ramène à l'accueil", () => {
     render(<Home />);
-    expect(adresse(screen.getByRole("link", { name: "Trokéo, accueil" }))).toBe("/");
+    expect(adresse(screen.getByRole("link", { name: "Trokéo, accueil" }))).toBe("/accueil");
   });
 
   test("la page d'entrée n'a plus aucun « Comment ça marche » : ni section, ni lien, ni fenêtre (26/11, à ta demande) ; les étapes sont sur l'accueil complet", () => {

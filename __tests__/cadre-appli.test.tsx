@@ -29,7 +29,7 @@ async function rendre(props: Partial<React.ComponentProps<typeof CadreAppli>> = 
 describe("cadre des écrans de l'appli", () => {
   test("un bandeau sur toute la largeur (logo, navigation, soleil/lune, compte), puis le contenu sur la feuille", async () => {
     const { container } = await rendre({ titre: "Publier une annonce", sousTitre: "Lance-toi.", actif: "publier" });
-    expect(screen.getByRole("link", { name: "Trokéo, accueil" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("link", { name: "Trokéo, accueil" }).getAttribute("href")).toBe("/accueil");
     expect(screen.getByRole("heading", { level: 1, name: "Publier une annonce" })).toBeDefined();
     expect(screen.getByText("Lance-toi.")).toBeDefined();
     const feuille = container.querySelector("main.feuille")!;

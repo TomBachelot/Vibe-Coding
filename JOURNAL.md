@@ -705,3 +705,18 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Téléphone :** le lien « Comment ça marche » est retiré du menu (sur toutes les pages). En version jour, le survol des liens du menu passe en rouge : un rouge ESP éclairci, lisible à 5,3:1 sur le panneau foncé (le rouge vif n'y atteindrait que 3,4:1). La nuit garde le jaune.
 - **Ménage :** la fenêtre, ses styles et ses tests sont retirés, ainsi que le composant « Bientôt », inutilisé depuis les pages légales. L'empreinte de la charte figée est recalculée, puisque les styles de la fenêtre en faisaient partie.
 - **Vérifié :** 1 088 tests, lint, types et build ; captures de l'en-tête sur ordinateur et du menu du téléphone en jour, survol compris.
+
+### 50. Accueil en plein écran, façon éditoriale (26/11, ton check-up, page 2)
+- **Tes choix :** défilement en diapos sur ordinateur et aimanté sur téléphone ; une démo de Trokéo à la place de la vidéo ; toutes les parties gardées sauf la phrase et la photo de l'ESP ; le logo mène à l'accueil complet sur toutes les pages.
+- **Chaque partie prend tout l'écran,** avec une lecture simple, d'après ton exemple :
+  - des étiquettes dans les coins (« 04 / Comment ça marche ») ;
+  - un grand titre condensé et un seul sujet par écran ;
+  - un fond par partie : rouge ESP vers noir, nuit, lavande, ou la feuille du thème.
+  - Sur ordinateur, la page prend toute la largeur et toute la hauteur, sans coins arrondis en haut : 6 campus et 7 univers sur une ligne.
+- **Défilement :**
+  - sur ordinateur, un coup de molette, Page suivante, Espace ou une flèche amène au début de la partie voisine, dans un glissement de 0,8 s ; des points à droite montrent la partie en cours et permettent d'y aller ;
+  - sur téléphone, le défilement s'aimante au début de chaque partie ;
+  - si le mouvement est réduit, le saut est immédiat.
+- **Démo :** 28 secondes filmées sur une copie locale du site, jamais sur la vraie base (liste des annonces, aperçu, puis « Publier » avec l'IA de rédaction). Elle passe dans un écran d'ordinateur incliné, muette, avec son bouton pause, et pèse 830 Ko. L'ancienne vidéo et la photo sont retirées.
+- **Animations :** les titres montent mot par mot (les espaces restent lues par les lecteurs d'écran, vérifié par un test), le reste arrive l'un après l'autre et les chiffres défilent jusqu'à leur valeur. Rien ne bouge si le mouvement est réduit.
+- **Vérifié :** 1 089 tests, lint, types et build ; captures de chaque partie sur ordinateur et téléphone, en jour et en nuit, sans débordement ; un essai à la molette, dans les deux sens, s'arrête au début de chaque partie.

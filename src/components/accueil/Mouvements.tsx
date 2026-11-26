@@ -2,10 +2,24 @@
 
 import { useEffect } from "react";
 
-// Fondus doux de l'accueil (12/11, ton choix) : chaque bloc .revele apparaît en fondu, avec un léger glissement,
-// quand il arrive à l'écran (même ceux chargés plus tard, en flux) ; ses éléments arrivent l'un après l'autre
-// (--rang). Rien d'autre ne bouge. Rien du tout si l'appareil demande moins de mouvement ; sans JavaScript, tout
+// Apparitions de l'accueil (12/11, puis plein écran le 26/11) : chaque partie .revele s'anime quand elle arrive à
+// l'écran (même celles chargées plus tard, en flux) : ses titres montent mot par mot, ses éléments arrivent l'un
+// après l'autre (--rang), et ses chiffres [data-compte] défilent jusqu'à leur valeur. Rien du tout si l'appareil demande moins de mouvement ; sans JavaScript, tout
 // est simplement là.
+// Un chiffre défile de 0 à sa valeur en 1,2 s ; le texte final est celui affiché par le serveur
+function compter(el: HTMLElement) {
+  const valeur = Number(el.dataset.compte);
+  if (!Number.isFinite(valeur) || valeur <= 0) return;
+  const final = el.textContent;
+  const t0 = performance.now();
+  const pas = (t: number) => {
+    const p = Math.min(1, (t - t0) / 1200);
+    el.textContent = p < 1 ? Math.round(valeur * (1 - Math.pow(1 - p, 3))).toLocaleString("fr-FR") : final;
+    if (p < 1) requestAnimationFrame(pas);
+  };
+  requestAnimationFrame(pas);
+}
+
 export default function Mouvements() {
   useEffect(() => {
     if (typeof window.matchMedia !== "function" || typeof IntersectionObserver === "undefined") return;
@@ -18,6 +32,7 @@ export default function Mouvements() {
           if (e.isIntersecting) {
             (e.target as HTMLElement).dataset.vu = "1";
             vus.unobserve(e.target);
+            e.target.querySelectorAll<HTMLElement>("[data-compte]").forEach(compter);
           }
         }
       },

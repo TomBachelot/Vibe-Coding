@@ -36,7 +36,7 @@ export default function Home() {
             </nav>
           </div>
           <span className="flex items-center gap-2">
-            <Link href="/" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
+            <Link href="/accueil" aria-label="Trokéo, accueil" className="logo lien inline-flex min-h-11 items-center">
               TROKÉO
             </Link>
             {/* Sous 360 px, l'en-tête n'a plus la place : l'étiquette s'efface */}

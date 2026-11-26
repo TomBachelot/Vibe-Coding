@@ -31,7 +31,7 @@ describe("page d'inscription", () => {
     render(<Page />);
     expect(screen.getByRole("heading", { level: 1, name: "Créer mon compte" })).toBeDefined();
     expect(page.metadata.title).toBe("Inscription");
-    expect(screen.getByRole("link", { name: "Trokéo, accueil" }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("link", { name: "Trokéo, accueil" }).getAttribute("href")).toBe("/accueil");
     expect(screen.getByRole("button", { name: /Passer en thème/ })).toBeDefined();
   });
 
