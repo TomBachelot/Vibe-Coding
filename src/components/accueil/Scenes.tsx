@@ -7,8 +7,9 @@ import { CATEGORIES, DESCRIPTIONS_UNIVERS, type Categorie } from "../../lib/anno
 // sont masquées aux lecteurs d'écran, qui lisent le titre et la phrase de chaque carte. Les animations ne tournent
 // que lorsque la partie est à l'écran, et jamais si l'appareil demande moins de mouvement (globals.css).
 
-// --- Univers en bento : verre sombre éclairé par la couleur de l'univers, son objet 3D nacré qui déborde de la
-// tuile (rendu une fois en image : public/univers/), et de vrais titres d'annonces qui défilent dans une pilule ---
+// --- Univers en bento : des cartes simples, comme celles des annonces (pastille de la couleur de l'univers),
+// avec l'objet 3D nacré de l'univers à droite (rendu une fois en image : public/univers/) et de vrais titres
+// d'annonces qui défilent dans une pilule ---
 const EXEMPLES: Record<Categorie, string[]> = {
   photo: ["Shooting pour ton book", "Photos du gala de l’asso", "Portraits LinkedIn"],
   video: ["Montage de tes réels", "Aftermovie de soirée", "Clip de ton groupe"],
@@ -30,14 +31,18 @@ export function BentoUnivers({ titres, libres }: { titres: Partial<Record<string
           <li key={c.id} className="bento-tuile" data-univers={c.id} data-forme={FORMES[c.id] ?? "petite"} style={{ "--rang": rang } as React.CSSProperties}>
             <Image src={`/univers/${c.id}.webp`} alt="" aria-hidden="true" width={440} height={440} sizes="(min-width: 64rem) 220px, 120px" className="bento-objet" />
             <Link href={`/annonces?categorie=${c.id}`} className="bento-lien">
+              <span aria-hidden="true" className="bento-pastille" />
               <span className="bento-nom">{c.libelle.replace("/", "/\u200B")}</span>
               <span className="bento-texte">{DESCRIPTIONS_UNIVERS[c.id]}</span>
             </Link>
+            {/* La fenêtre a exactement la hauteur d'une ligne : on ne voit jamais la ligne du dessus ni du dessous */}
             <span aria-hidden="true" className="bento-defile">
-              <span className="bento-defile-ruban">
-                {[...exemples, exemples[0]].map((t, k) => (
-                  <span key={k}>{t}</span>
-                ))}
+              <span className="bento-defile-fenetre">
+                <span className="bento-defile-ruban">
+                  {[...exemples, exemples[0]].map((t, k) => (
+                    <span key={k}>{t}</span>
+                  ))}
+                </span>
               </span>
             </span>
           </li>

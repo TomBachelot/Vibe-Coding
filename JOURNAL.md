@@ -769,3 +769,16 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Univers corrigés :** l'objet 3D a sa place à droite, le texte la sienne à gauche, et ils ne se chevauchent plus ; plus de texte coupé ; un survol rapide (0,2 s) sans déplacement de la tuile, ce qui supprime le clignotement (la tuile montait, quittait le curseur, redescendait).
 - **Optimisations :** le flou du verre seulement là où le navigateur le gère ; les boucles d'animation arrêtées hors de l'écran ; les images chargées à l'approche.
 - **Vérifié :** 1 096 tests, lint, types et build ; essai dans le navigateur (projecteur au survol, étapes une par une à la molette, puis passage à la partie suivante) ; captures sur ordinateur et téléphone.
+
+### 54. Accueil plus simple : un seul fond, tailles équilibrées (26/11, tes retours)
+- **En-tête et premier écran :** un seul fond et une seule série de lumières derrière les deux ; il n'y a plus de raccord visible. Les boutons « Voir les annonces » et « Se connecter » sont ceux de la page d'entrée, sans bord.
+- **Démo (ton choix) :** la vidéo seule, coins arrondis, inclinée en 3D, qui se redresse au survol ; plus de cadre ni de reflet.
+- **Projecteur des campus :** la carte arrive en 0,25 s et flotte tout de suite, sans contour blanc.
+- **Échelle de tailles « Apple » (ton choix) :** titres de partie autour de 56 px, premier titre autour de 72 px, textes de 19 à 21 px. Le rapport entre titre et texte est le même partout.
+- **À partir de la 3e partie (ton choix) :** plus aucun dégradé. Le fond est uni, celui du thème, une partie sur deux légèrement teintée, et les cartes sont simples comme celles des annonces, sans contour blanc.
+- **Univers (ton choix) :**
+  - carte simple, avec une pastille de la couleur de l'univers et son objet 3D à droite ;
+  - l'exemple qui défile est dans une fenêtre de la hauteur exacte d'une ligne, donc on ne voit plus la ligne du dessus ni celle du dessous ;
+  - plus de pointillés sur « + Ton univers ».
+- **Corrigé en route :** les lumières qui dérivent élargissaient la page sur ordinateur (défilement horizontal) ; elles sont maintenant rognées aux bords.
+- **Vérifié :** 1 096 tests, lint, types et build ; captures sur ordinateur, de jour et de nuit, et sur téléphone, sans débordement.

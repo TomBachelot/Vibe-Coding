@@ -153,9 +153,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="noir" data-dia="Comment ça marche" data-etapes="3">
-          {/* Une seule lueur blanche douce derrière les cartes de verre */}
-          <span aria-hidden="true" className="dia-lueur" />
+        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="feuille" data-dia="Comment ça marche" data-etapes="3">
           <Etiquettes nom="Comment ça marche" droite="3 étapes" />
           <div className="dia-contenu">
             <div className="ep-entete">
@@ -175,7 +173,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section aria-labelledby="ac-univers" className="dia revele" data-ton="lavande" data-dia="Univers">
+        <section aria-labelledby="ac-univers" className="dia revele" data-ton="feuille" data-dia="Univers">
           <Etiquettes nom="Univers" droite="Sans limite" />
           <div className="dia-contenu">
             <div className="ep-entete">
@@ -203,7 +201,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section aria-labelledby="ac-regles" className="dia revele" data-ton="nuit" data-dia="Protections">
+        <section aria-labelledby="ac-regles" className="dia revele" data-ton="feuille" data-dia="Protections">
           <Etiquettes nom="Protections" droite="3 règles d’or" />
           <div className="dia-contenu">
             <div className="ep-entete">
@@ -282,11 +280,11 @@ async function ActionsHeros() {
           {FLECHE}
         </Link>
       )}
-      <Link href="/annonces" className="btn btn-contour-feuille">
+      <Link href="/annonces" className="btn btn-contour">
         Voir les annonces
       </Link>
       {session ? null : (
-        <Link href="/connexion?suite=%2Faccueil" className="btn btn-contour-feuille">
+        <Link href="/connexion?suite=%2Faccueil" className="btn btn-contour">
           Se connecter
         </Link>
       )}
@@ -465,7 +463,7 @@ async function AppelFinal() {
   const session = await lireSession();
   const titre = session ? "Ton talent manque au campus." : "Ton campus t’attend.";
   return (
-    <section aria-labelledby="ac-appel" className="dia ep-appel revele" data-ton="rouge" data-dia="À toi">
+    <section aria-labelledby="ac-appel" className="dia ep-appel revele" data-ton="feuille" data-dia="À toi">
       <Etiquettes nom="À toi" />
       <div className="dia-contenu dia-appel-contenu">
         <h2 id="ac-appel" className="dia-titre dia-titre-geant">

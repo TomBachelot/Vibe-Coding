@@ -5951,39 +5951,6 @@
     scroll-snap-align: start;
   }
 
-  .dia[data-ton="rouge"],
-  .dia[data-ton="nuit"] {
-    --color-sur-feuille: var(--color-blanc);
-    --color-sur-feuille-doux: color-mix(in srgb, var(--color-blanc) 80%, transparent);
-    --color-feuille-accent: var(--color-citron);
-    --color-feuille-surface: color-mix(in srgb, var(--color-blanc) 8%, transparent);
-    --color-feuille-bord: color-mix(in srgb, var(--color-blanc) 22%, transparent);
-    --color-feuille-filet: color-mix(in srgb, var(--color-blanc) 16%, transparent);
-    --ep-accent: var(--color-citron);
-    --ep-trait: color-mix(in srgb, var(--color-blanc) 16%, transparent);
-  }
-
-  .dia[data-ton="rouge"] {
-    background:
-      radial-gradient(110% 85% at 88% 108%, var(--color-univers-photo) 0%, var(--color-rouge-fonce) 40%, transparent 78%),
-      linear-gradient(180deg, color-mix(in srgb, var(--color-encre) 92%, var(--color-rouge-fonce)) 0%, var(--color-encre) 100%);
-  }
-
-  .dia[data-ton="nuit"] {
-    background:
-      radial-gradient(70% 60% at 10% 0%, color-mix(in srgb, var(--color-univers-dev) 30%, transparent) 0%, transparent 70%),
-      var(--color-encre);
-  }
-
-  .dia[data-ton="lavande"] {
-    --color-sur-feuille: var(--color-encre);
-    --color-sur-feuille-doux: color-mix(in srgb, var(--color-encre) 78%, transparent);
-    --color-feuille-accent: var(--color-univers-dev);
-    --ep-accent: var(--color-univers-dev);
-    --ep-trait: color-mix(in srgb, var(--color-encre) 14%, transparent);
-    background: linear-gradient(165deg, color-mix(in srgb, var(--color-univers-logement) 55%, var(--color-blanc)) 0%, var(--color-univers-logement) 100%);
-  }
-
   .dia-contenu {
     display: flex;
     flex-direction: column;
@@ -6809,12 +6776,6 @@
     font-size: 14px;
   }
 
-  .dia[data-ton="nuit"] .scene-ecran {
-    background:
-      radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--color-blanc) 10%, transparent) 0%, transparent 60%),
-      color-mix(in srgb, var(--color-blanc) 5%, var(--color-encre));
-  }
-
   /* Les boucles tournent seulement quand la partie est à l'écran */
   .scene-ecran * {
     animation-play-state: paused;
@@ -7311,19 +7272,6 @@
     color: var(--color-sur-fond);
   }
 
-  .dia[data-ton="entete"]::after {
-    position: absolute;
-    inset: -20% -10% 0;
-    z-index: 0;
-    background:
-      radial-gradient(30% 40% at 18% 30%, color-mix(in srgb, var(--color-univers-photo) 30%, transparent), transparent 70%),
-      radial-gradient(28% 38% at 82% 40%, color-mix(in srgb, var(--color-univers-logement) 30%, transparent), transparent 70%);
-    content: "";
-    filter: blur(20px);
-    animation: lumieres-ecole 26s ease-in-out infinite alternate;
-    pointer-events: none;
-  }
-
   .dia[data-ton="entete"] > * {
     position: relative;
     z-index: 1;
@@ -7354,33 +7302,6 @@
   }
 
   /* --- Comment ça marche : noir profond, une lueur blanche, verre neutre, numéros jaunes --- */
-  .dia[data-ton="noir"] {
-    --color-sur-feuille: var(--color-blanc);
-    --color-sur-feuille-doux: color-mix(in srgb, var(--color-blanc) 74%, transparent);
-    --color-feuille-accent: var(--color-citron);
-    --ep-accent: var(--color-citron);
-    --ep-trait: color-mix(in srgb, var(--color-blanc) 14%, transparent);
-    background: color-mix(in srgb, var(--color-encre) 70%, black);
-  }
-
-  .dia-lueur {
-    position: absolute;
-    top: 55%;
-    left: 50%;
-    z-index: 0;
-    width: min(70vw, 900px);
-    aspect-ratio: 2 / 1;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-blanc) 22%, transparent), transparent);
-    filter: blur(40px);
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-  }
-
-  .dia-lueur ~ .dia-contenu {
-    position: relative;
-    z-index: 1;
-  }
 
   .accueil-plein .ep-etape-face,
   .accueil-plein .ep-etape-verso {
@@ -7535,6 +7456,218 @@
 
     .dia-heros .dia-titre-geant {
       transform: none;
+    }
+  }
+}
+
+/* === Accueil, retouches du 26/11 (suite, tes choix) ======================================================
+   Un seul fond et une seule série de lumières derrière l'en-tête et le premier écran (plus de raccord visible) ;
+   la démo en vidéo seule, inclinée en 3D ; échelle de tailles « Apple » (titres de partie ~56 px, premier titre
+   ~72 px, textes 19-21 px) ; à partir de la partie suivante, fonds unis du thème en alternance et cartes simples
+   comme celles des annonces, sans dégradé ni contour blanc. */
+@layer components {
+  /* --- En-tête et premier écran : un seul fond --- */
+  .cadre-appli.cadre-plein {
+    position: relative;
+    /* Les lumières qui dérivent ne doivent jamais élargir la page */
+    overflow-x: clip;
+  }
+
+  .cadre-appli.cadre-plein::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 0;
+    height: calc(100svh + 96px);
+    overflow: hidden;
+    background:
+      radial-gradient(30% 32% at 18% 22%, color-mix(in srgb, var(--color-univers-photo) 30%, transparent), transparent 70%),
+      radial-gradient(28% 34% at 82% 30%, color-mix(in srgb, var(--color-univers-logement) 30%, transparent), transparent 70%);
+    content: "";
+    filter: blur(20px);
+    animation: lumieres-ecole 26s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .cadre-appli.cadre-plein .bandeau-appli::before {
+    display: none;
+  }
+
+  /* --- La démo : la vidéo seule, coins arrondis, inclinée en 3D (redressée au survol) --- */
+  .ecran-demo-cadre {
+    padding: 0;
+    border-radius: 18px;
+    background: none;
+    box-shadow: 0 50px 100px -35px color-mix(in srgb, var(--color-encre) 70%, transparent);
+    animation: none;
+  }
+
+  .ecran-demo-dalle {
+    border: 0;
+    border-radius: 18px;
+  }
+
+  .ecran-demo-dalle::after {
+    display: none;
+  }
+
+  /* --- Projecteur des campus : sans latence, sans contour blanc --- */
+  .campus-projecteur {
+    box-shadow: 0 60px 120px -30px color-mix(in srgb, var(--color-encre) 60%, transparent);
+    transition:
+      transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 200ms ease;
+  }
+
+  .campus-projecteur[data-arrivee] {
+    animation-delay: 0ms;
+  }
+
+  /* --- Échelle de tailles : un rapport d'environ 3 entre titre et texte, partout --- */
+  .dia-titre {
+    font-size: clamp(36px, 3.9vw, 56px);
+    line-height: 1;
+  }
+
+  .dia-titre-geant,
+  .dia-heros .dia-titre-geant {
+    font-size: clamp(44px, 5vw, 72px);
+  }
+
+  .accueil-plein :is(.ep-intro, .ep-chapo) {
+    font-size: clamp(18px, 1.45vw, 21px);
+    line-height: 1.5;
+  }
+
+  .accueil-plein .ep-sous-titre {
+    font-size: clamp(19px, 1.5vw, 22px);
+  }
+
+  .accueil-plein .ep-texte {
+    font-size: clamp(16px, 1.2vw, 18px);
+  }
+
+  .bento-nom {
+    font-size: clamp(22px, 2vw, 30px);
+  }
+
+  .bento-tuile[data-forme="grande"] .bento-nom {
+    font-size: clamp(30px, 3vw, 44px);
+  }
+
+  .bento-tuile[data-forme="petite"] .bento-nom {
+    font-size: clamp(20px, 1.6vw, 26px);
+  }
+
+  /* --- Fonds unis du thème, en alternance (sans dégradé) --- */
+  .accueil-plein > .dia:not(.dia-heros) {
+    background: var(--color-feuille);
+  }
+
+  .accueil-plein > .dia:not(.dia-heros):nth-of-type(odd) {
+    --carte-simple: var(--color-feuille);
+    background: color-mix(in srgb, var(--color-sur-feuille) 4%, var(--color-feuille));
+  }
+
+  /* --- Cartes simples, comme celles des annonces (fond de surface, coins arrondis, sans contour blanc) --- */
+  .accueil-plein {
+    --carte-simple: color-mix(in srgb, var(--color-sur-feuille) 4%, var(--color-feuille));
+  }
+
+  .accueil-plein .ep-etape-face,
+  .accueil-plein .ep-etape-verso,
+  .accueil-plein .scene-ecran,
+  .bento-tuile,
+  .bento-plus {
+    border: 0;
+    outline: 0;
+    background: var(--carte-simple);
+    box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--color-encre) 45%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--color-sur-feuille);
+  }
+
+  .accueil-plein .ep-etape-verso {
+    background: color-mix(in srgb, var(--color-feuille-accent) 10%, var(--carte-simple));
+  }
+
+  /* Éléments des mini-interfaces : teintes du thème, lisibles de jour comme de nuit */
+  .accord-fiche,
+  .contenus-carte,
+  .prive-gauche {
+    background: color-mix(in srgb, var(--color-sur-feuille) 7%, transparent);
+  }
+
+  /* Univers : pastille de couleur, texte du thème, objet 3D à droite */
+  .bento-pastille {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: var(--u);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--u) 25%, transparent);
+  }
+
+  .bento-plus .bento-pastille {
+    background: var(--color-sur-feuille);
+  }
+
+  .bento-texte {
+    color: var(--color-sur-feuille-doux);
+  }
+
+  .bento-objet {
+    filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--color-encre) 30%, transparent));
+  }
+
+  /* L'exemple qui défile : une fenêtre de la hauteur exacte d'une ligne */
+  .bento-defile {
+    height: auto;
+    padding: 6px 12px;
+    border: 0;
+    background: color-mix(in srgb, var(--color-sur-feuille) 7%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--color-sur-feuille);
+  }
+
+  .bento-defile-fenetre {
+    display: block;
+    height: 1.4em;
+    overflow: hidden;
+    line-height: 1.4em;
+  }
+
+  .bento-defile-ruban > span {
+    display: block;
+    height: 1.4em;
+    line-height: 1.4em;
+  }
+
+  .bento-libre {
+    background: var(--color-sur-feuille);
+    color: var(--color-feuille);
+  }
+
+  @media (hover: hover) {
+    .bento-tuile:hover {
+      border-color: transparent;
+      box-shadow:
+        inset 0 0 0 2px var(--u),
+        0 24px 48px -32px color-mix(in srgb, var(--color-encre) 45%, transparent);
+    }
+  }
+
+  .bento-tuile:focus-within {
+    outline: 3px solid var(--color-sur-feuille);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cadre-appli.cadre-plein::before {
+      animation: none;
     }
   }
 }
