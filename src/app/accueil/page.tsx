@@ -157,7 +157,13 @@ export default function Page() {
           <Chiffres />
         </Suspense>
 
-        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="feuille" data-dia="Comment ça marche">
+        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="nuit" data-dia="Comment ça marche">
+          {/* Halos de couleur derrière les cartes de verre : le flou du verre a quelque chose à montrer */}
+          <span aria-hidden="true" className="dia-halos">
+            <span />
+            <span />
+            <span />
+          </span>
           <Etiquettes nom="Comment ça marche" droite="3 étapes" />
           <div className="dia-contenu">
             <div className="ep-entete">
@@ -194,7 +200,7 @@ export default function Page() {
           <div className="dia-contenu">
             <div className="ep-entete">
               <h2 id="ac-ia" className="dia-titre">
-                <Mots texte="L’IA t’aide, tu décides" /> <span className="pastille-ia">✨ IA</span>
+                <Mots texte="L’IA t’aide, tu décides" />
               </h2>
               <p className="ep-intro">L’IA propose, tu relis : rien n’est enregistré ni envoyé sans ton clic, et elle ne reçoit jamais tes coordonnées.</p>
             </div>
@@ -440,7 +446,7 @@ async function Chiffres() {
   const session = await lireSession();
   const chiffres = await lireChiffres(Boolean(session));
   return (
-    <section aria-label="Trokéo en chiffres" className="dia ep-chiffres revele" data-ton="rouge" data-dia="Chiffres">
+    <section aria-label="Trokéo en chiffres" className="dia ep-chiffres revele" data-ton="citron" data-dia="Chiffres">
       <Etiquettes nom="En chiffres" />
       <div className="dia-contenu">
         <ul className="ep-colonnes">

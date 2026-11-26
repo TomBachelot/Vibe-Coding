@@ -6544,37 +6544,31 @@
     will-change: transform;
   }
 
-  .accueil-plein .tuile-campus::before {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    border-radius: inherit;
-    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), color-mix(in srgb, var(--color-blanc) 38%, transparent) 0%, transparent 55%);
-    content: "";
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 300ms ease;
-  }
-
   @media (hover: hover) {
     .accueil-plein .tuile-campus:not(.tuile-campus-info):hover {
-      box-shadow: 0 40px 70px -30px color-mix(in srgb, var(--t-fond) 80%, transparent);
-      transform: translateY(-10px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    }
-
-    .accueil-plein .tuile-campus:not(.tuile-campus-info):hover::before {
-      opacity: 1;
+      box-shadow:
+        0 0 0 2px color-mix(in srgb, var(--t-fond) 90%, var(--color-blanc)),
+        0 0 40px 6px color-mix(in srgb, var(--t-fond) 65%, transparent),
+        0 40px 90px -20px color-mix(in srgb, var(--t-fond) 90%, transparent);
+      transform: translateY(-12px) scale(1.03) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     }
 
     .accueil-plein .tuile-campus:not(.tuile-campus-info):hover .tuile-campus-photo {
+      filter: brightness(1.1) saturate(1.15);
       transform: scale(1.08);
     }
+  }
+
+  .accueil-plein .tuile-campus-photo {
+    transition:
+      transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      filter 500ms ease;
   }
 
   .dia:has(.ep-campus)::before {
     position: absolute;
     inset: 0;
-    background: radial-gradient(60% 55% at 50% 70%, color-mix(in srgb, var(--teinte, transparent) 30%, transparent) 0%, transparent 75%);
+    background: radial-gradient(70% 60% at 50% 70%, color-mix(in srgb, var(--teinte, transparent) 45%, transparent) 0%, transparent 78%);
     content: "";
     opacity: 0;
     pointer-events: none;
@@ -6638,87 +6632,121 @@
     border-top: 0;
   }
 
-  /* --- Univers en bento --- */
+  /* --- Univers en bento : verre sombre éclairé par la couleur de l'univers, objet 3D nacré qui déborde --- */
   .bento {
     display: grid;
     grid-auto-flow: dense;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding-top: 26px;
   }
 
   .bento-tuile {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    min-height: 150px;
+    gap: 6px;
+    justify-content: flex-end;
+    min-height: 170px;
     padding: 18px;
-    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 14%, transparent);
     border-radius: 28px;
     background:
-      radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--color-blanc) 28%, transparent) 0%, transparent 55%),
-      var(--u);
+      radial-gradient(90% 85% at 85% 12%, color-mix(in srgb, var(--u) 62%, transparent) 0%, transparent 62%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 7%, transparent) 0%, transparent 40%),
+      color-mix(in srgb, var(--color-encre) 94%, var(--u));
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 40%, transparent),
-      0 24px 50px -30px color-mix(in srgb, var(--color-encre) 60%, transparent);
-    color: var(--u-texte);
-    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 22%, transparent),
+      0 30px 60px -30px color-mix(in srgb, var(--color-encre) 80%, transparent);
+    color: var(--color-blanc);
+    transition:
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 600ms ease;
   }
 
-  .bento-tuile[data-forme="grande"] {
-    grid-column: span 2;
-    min-height: 220px;
+  /* Objet plus discret dans les petites tuiles, pour laisser la place au texte */
+  .bento-tuile[data-forme="petite"] .bento-objet {
+    top: -18px;
+    width: 30%;
+    max-width: 92px;
   }
 
-  .bento-tuile[data-forme="large"] {
-    grid-column: span 2;
+  /* L'objet 3D, en haut à droite, qui sort de la tuile */
+  .bento-objet {
+    position: absolute;
+    top: -26px;
+    right: 6px;
+    width: 46%;
+    max-width: 150px;
+    height: auto;
+    filter: drop-shadow(0 18px 22px color-mix(in srgb, var(--color-encre) 60%, transparent));
+    pointer-events: none;
+    transform: rotate(-6deg);
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bento-tuile[data-forme="grande"] .bento-objet {
+    top: -30px;
+    width: 52%;
+    max-width: 300px;
+  }
+
+  .bento-tuile[data-forme="large"] .bento-objet {
+    width: 30%;
   }
 
   .bento-lien {
-    position: relative;
-    z-index: 2;
     display: flex;
     flex-direction: column;
     gap: 4px;
+    max-width: 62%;
     color: inherit;
     text-decoration: none;
   }
 
-  /* Toute la tuile est cliquable, comme une carte */
+  /* Toute la tuile est cliquable, comme une carte (les pastilles des univers libres restent au-dessus) */
   .bento-lien::after {
     position: absolute;
-    inset: -18px;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
     content: "";
   }
 
   .bento-nom {
     font-family: var(--font-titre);
-    font-size: clamp(26px, 2.4vw, 40px);
+    font-size: clamp(24px, 2.2vw, 38px);
     font-weight: 700;
-    line-height: 1;
+    line-height: 0.95;
     text-transform: uppercase;
   }
 
   .bento-tuile[data-forme="grande"] .bento-nom {
-    font-size: clamp(34px, 4vw, 68px);
+    font-size: clamp(36px, 4.4vw, 76px);
   }
 
   .bento-texte {
-    max-width: 30ch;
+    color: color-mix(in srgb, var(--color-blanc) 78%, transparent);
     font-size: 14px;
     font-weight: 500;
-    opacity: 0.9;
   }
 
-  /* Exemples d'annonces qui défilent */
+  /* Exemples d'annonces qui défilent, dans une pilule de verre */
   .bento-defile {
     position: relative;
     z-index: 1;
     display: block;
-    height: 1.4em;
-    margin-top: auto;
+    align-self: flex-start;
+    max-width: 100%;
+    height: calc(1.4em + 12px);
+    margin-top: 8px;
+    padding: 6px 12px;
     overflow: hidden;
-    font-size: 15px;
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 16%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-blanc) 9%, transparent);
+    backdrop-filter: blur(12px);
+    font-size: 13px;
     font-weight: 600;
   }
 
@@ -6760,25 +6788,12 @@
     }
   }
 
-  .bento-icone {
-    position: absolute;
-    right: -10px;
-    bottom: -14px;
-    opacity: 0.22;
-    transform: rotate(-12deg);
-    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .bento-tuile[data-forme="grande"] .bento-icone {
-    transform: rotate(-12deg) scale(1.8);
-    transform-origin: bottom right;
-  }
-
   .bento-plus {
-    background: color-mix(in srgb, var(--color-blanc) 70%, var(--color-univers-logement));
-    color: var(--color-encre);
-    outline: 2px dashed color-mix(in srgb, var(--color-encre) 30%, transparent);
-    outline-offset: -8px;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--color-blanc) 35%, transparent);
+    background:
+      radial-gradient(90% 85% at 85% 12%, color-mix(in srgb, var(--color-univers-photo) 45%, transparent) 0%, transparent 62%),
+      color-mix(in srgb, var(--color-encre) 90%, var(--color-univers-dev));
   }
 
   .bento-libres {
@@ -6787,14 +6802,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: auto;
+    margin-top: 8px;
   }
 
   .bento-libre {
     padding: 4px 10px;
     border-radius: 999px;
-    background: var(--color-encre);
-    color: var(--color-blanc);
+    background: var(--color-blanc);
+    color: var(--color-encre);
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
@@ -6802,15 +6817,15 @@
 
   @media (hover: hover) {
     .bento-tuile:hover {
-      transform: translateY(-6px) scale(1.01);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 30%, transparent),
+        0 0 0 1px color-mix(in srgb, var(--u) 60%, transparent),
+        0 40px 80px -30px color-mix(in srgb, var(--u) 70%, transparent);
+      transform: translateY(-8px);
     }
 
-    .bento-tuile:hover .bento-icone {
-      transform: rotate(0deg) scale(1.15);
-    }
-
-    .bento-tuile[data-forme="grande"]:hover .bento-icone {
-      transform: rotate(0deg) scale(2);
+    .bento-tuile:hover .bento-objet {
+      transform: rotate(4deg) translateY(-10px) scale(1.08);
     }
   }
 
@@ -6819,16 +6834,40 @@
     outline-offset: 3px;
   }
 
+  /* Téléphone et tablette : une tuile par ligne, l'objet plus petit, à droite du texte */
+  @media (max-width: 63.99rem) {
+    .bento-tuile .bento-objet,
+    .bento-tuile[data-forme="grande"] .bento-objet,
+    .bento-tuile[data-forme="petite"] .bento-objet {
+      top: -16px;
+      width: 32%;
+      max-width: 120px;
+    }
+  }
+
   @media (min-width: 64rem) {
     .bento {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-template-rows: repeat(3, minmax(118px, 17vh));
+      grid-template-rows: repeat(3, minmax(140px, 18vh));
       gap: 16px;
+    }
+
+    .bento-tuile[data-forme="grande"],
+    .bento-tuile[data-forme="large"] {
+      grid-column: span 2;
+    }
+
+    .bento-tuile[data-forme="petite"] .bento-lien {
+      max-width: 100%;
+    }
+
+    .bento-tuile[data-forme="petite"] .bento-nom {
+      font-size: clamp(20px, 1.7vw, 30px);
     }
 
     .bento-tuile {
       min-height: 0;
-      padding: 24px;
+      padding: 22px 24px;
     }
 
     .bento-tuile[data-forme="grande"] {
@@ -7350,6 +7389,106 @@
     .odo-jauge,
     .ecran-demo-cadre {
       transition: none;
+    }
+  }
+}
+
+/* === Accueil, retouches du 26/11 (tes retours) : chiffres sur le jaune ESP, étapes en vrai verre ============
+   Chiffres : un aplat jaune ESP lumineux, chiffres et jauge à l'encre. Comment ça marche : des halos de couleur
+   flous qui bougent lentement derrière des cartes de verre (flou, saturation, liseré clair et reflet en haut). */
+@layer components {
+  .dia[data-ton="citron"] {
+    --color-sur-feuille: var(--color-encre);
+    --color-sur-feuille-doux: color-mix(in srgb, var(--color-encre) 78%, transparent);
+    --ep-accent: var(--color-encre);
+    --ep-trait: color-mix(in srgb, var(--color-encre) 18%, transparent);
+    background:
+      radial-gradient(70% 70% at 85% 10%, color-mix(in srgb, var(--color-blanc) 55%, transparent) 0%, transparent 60%),
+      radial-gradient(60% 60% at 0% 100%, color-mix(in srgb, var(--color-univers-covoiturage) 28%, transparent) 0%, transparent 70%),
+      var(--color-citron);
+  }
+
+  .dia[data-ton="citron"] .odo-jauge {
+    background: var(--color-encre);
+  }
+
+  /* Halos derrière le verre */
+  .dia-halos {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .dia-halos > span {
+    position: absolute;
+    width: clamp(260px, 36vw, 560px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.7;
+    animation: halo 16s ease-in-out infinite alternate;
+  }
+
+  .dia-halos > span:nth-child(1) {
+    top: 34%;
+    left: 4%;
+    background: var(--color-univers-photo);
+  }
+
+  .dia-halos > span:nth-child(2) {
+    top: 48%;
+    left: 38%;
+    background: var(--color-univers-dev);
+    animation-delay: -5s;
+  }
+
+  .dia-halos > span:nth-child(3) {
+    top: 26%;
+    right: 2%;
+    background: var(--color-citron);
+    opacity: 0.45;
+    animation-delay: -10s;
+  }
+
+  @keyframes halo {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+
+    to {
+      transform: translate(6vw, -4vh) scale(1.15);
+    }
+  }
+
+  .dia-halos ~ .dia-contenu {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Cartes de verre */
+  .accueil-plein .ep-etape-face,
+  .accueil-plein .ep-etape-verso {
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 24%, transparent);
+    background:
+      linear-gradient(160deg, color-mix(in srgb, var(--color-blanc) 18%, transparent) 0%, color-mix(in srgb, var(--color-blanc) 5%, transparent) 55%, color-mix(in srgb, var(--color-blanc) 9%, transparent) 100%);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 45%, transparent),
+      inset 0 -1px 0 color-mix(in srgb, var(--color-blanc) 8%, transparent),
+      0 40px 80px -40px color-mix(in srgb, var(--color-encre) 85%, transparent);
+    -webkit-backdrop-filter: blur(28px) saturate(1.7);
+    backdrop-filter: blur(28px) saturate(1.7);
+  }
+
+  .accueil-plein .ep-etape-verso {
+    background:
+      linear-gradient(160deg, color-mix(in srgb, var(--color-blanc) 26%, transparent) 0%, color-mix(in srgb, var(--color-blanc) 10%, transparent) 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dia-halos > span {
+      animation: none;
     }
   }
 }

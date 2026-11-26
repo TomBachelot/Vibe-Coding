@@ -1,5 +1,5 @@
 import Link from "next/link";
-import IconeCategorie from "../IconeCategorie";
+import Image from "next/image";
 import { CATEGORIES, DESCRIPTIONS_UNIVERS, type Categorie } from "../../lib/annonces";
 
 // Parties visuelles de l'accueil en plein écran (26/11, tes choix) : compteurs à rouleaux, univers en bento Apple,
@@ -35,7 +35,8 @@ export function Compteur({ valeur, libelle, rang }: { valeur: number; libelle: s
   );
 }
 
-// --- Univers en bento : une tuile par univers de base, de tailles différentes, avec des exemples qui défilent ---
+// --- Univers en bento : verre sombre éclairé par la couleur de l'univers, son objet 3D nacré qui déborde de la
+// tuile (rendu une fois en image : public/univers/), et de vrais titres d'annonces qui défilent dans une pilule ---
 const EXEMPLES: Record<Categorie, string[]> = {
   photo: ["Shooting pour ton book", "Photos du gala de l’asso", "Portraits LinkedIn"],
   video: ["Montage de tes réels", "Aftermovie de soirée", "Clip de ton groupe"],
@@ -55,27 +56,26 @@ export function BentoUnivers({ titres, libres }: { titres: Partial<Record<string
         const exemples = (titres[c.id]?.length ? titres[c.id]! : EXEMPLES[c.id]).slice(0, 3);
         return (
           <li key={c.id} className="bento-tuile" data-univers={c.id} data-forme={FORMES[c.id] ?? "petite"} style={{ "--rang": rang } as React.CSSProperties}>
+            <Image src={`/univers/${c.id}.webp`} alt="" aria-hidden="true" width={440} height={440} sizes="(min-width: 64rem) 220px, 120px" className="bento-objet" />
             <Link href={`/annonces?categorie=${c.id}`} className="bento-lien">
-              <span className="bento-nom">{c.libelle}</span>
+              <span className="bento-nom">{c.libelle.replace("/", "/\u200B")}</span>
               <span className="bento-texte">{DESCRIPTIONS_UNIVERS[c.id]}</span>
             </Link>
             <span aria-hidden="true" className="bento-defile">
               <span className="bento-defile-ruban">
                 {[...exemples, exemples[0]].map((t, k) => (
-                  <span key={k}>« {t} »</span>
+                  <span key={k}>{t}</span>
                 ))}
               </span>
-            </span>
-            <span aria-hidden="true" className="bento-icone">
-              <IconeCategorie categorie={c.id} taille={120} />
             </span>
           </li>
         );
       })}
       <li className="bento-tuile bento-plus" data-univers="autre" data-forme="petite" style={{ "--rang": base.length } as React.CSSProperties}>
+        <Image src="/univers/autre.webp" alt="" aria-hidden="true" width={440} height={440} sizes="(min-width: 64rem) 200px, 110px" className="bento-objet" />
         <Link href="/annonces/publier" className="bento-lien">
           <span className="bento-nom">+ Ton univers</span>
-          <span className="bento-texte">Musique, cuisine, langues… crée le tien en publiant.</span>
+          <span className="bento-texte">Crée le tien en publiant.</span>
         </Link>
         <span className="bento-libres">
           {(libres.length ? libres : ["Musique", "Cuisine", "Langues"]).slice(0, 4).map((u) =>
@@ -116,9 +116,6 @@ export function ScenesIA() {
         </div>
         <h3 className="ep-sous-titre">Ton profil depuis ton CV</h3>
         <p className="ep-texte">Dépose ton CV : l’IA en tire tes compétences, tu les relis et tu valides. Ton CV n’est jamais enregistré.</p>
-        <Link href="/profil/competences" className="lien-feuille">
-          Ajouter mes compétences
-        </Link>
       </li>
       <li className="scene" style={{ "--rang": 1 } as React.CSSProperties}>
         <div aria-hidden="true" className="scene-ecran scene-redaction">
@@ -135,9 +132,6 @@ export function ScenesIA() {
         </div>
         <h3 className="ep-sous-titre">Ton annonce rédigée pour toi</h3>
         <p className="ep-texte">Deux ou trois phrases en vrac : l’IA propose le titre, la description et l’univers. Tu corriges, tu publies.</p>
-        <Link href="/annonces/publier" className="lien-feuille">
-          Publier une annonce
-        </Link>
       </li>
       <li className="scene" style={{ "--rang": 2 } as React.CSSProperties}>
         <div aria-hidden="true" className="scene-ecran scene-suggestion">

@@ -744,3 +744,16 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - deux bulles de conversation que personne d'autre ne voit.
   - Elles tournent seulement quand la partie est à l'écran, et montrent leur état final si le mouvement est réduit.
 - **Vérifié :** 1 099 tests, lint, types et build ; captures de chaque partie sur ordinateur et téléphone, en jour et en nuit ; images d'une partie pendant son arrivée (mots, tuiles) ; le champ « Ton univers » essayé dans le navigateur (ponctuation refusée, mise en forme).
+
+### 52. Accueil : animations à chaque passage, verre, univers en 3D (26/11, tes retours)
+- **Animations rejouées :** chaque partie se remet à zéro quand elle sort entièrement de l'écran, hors de ta vue, et se rejoue quand tu y reviens (titres, cartes, chiffres).
+- **Partie IA :** sans la pastille « ✨ IA » et sans les liens « Ajouter mes compétences » et « Publier une annonce ».
+- **Campus :** plus de rayon de lumière. Au survol, la carte se soulève et s'agrandit un peu, un halo de la couleur du campus l'entoure, sa photo s'éclaire, et le fond de la partie prend sa couleur plus nettement.
+- **Chiffres :** sur un aplat jaune ESP lumineux, chiffres et jauge à l'encre.
+- **Comment ça marche :** des cartes en vrai verre (flou, saturation, liseré clair, reflet en haut) posées sur des halos rouge, violet et jaune qui bougent lentement derrière.
+- **Univers :**
+  - nouvelle direction : des tuiles de verre sombre éclairées par la couleur de l'univers ;
+  - le grand objet 3D nacré de l'univers déborde de la tuile, le même que dans le reste de l'appli, rendu une fois en image (57 Ko pour les 7) ;
+  - des exemples d'annonces défilent dans une pilule de verre ; le petit logo en filigrane est retiré ;
+  - sur téléphone, une tuile par ligne.
+- **Vérifié :** 1 099 tests, lint, types et build ; captures de chaque partie sur ordinateur et téléphone. La page d'essai qui a servi à rendre les objets 3D a été supprimée tout de suite.
