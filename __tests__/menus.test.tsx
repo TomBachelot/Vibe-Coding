@@ -16,9 +16,9 @@ describe("« Comment ça marche » fusionnée dans l'accueil (19/11)", () => {
     expect(await nextConfig.redirects?.()).toEqual([{ source: "/comment-ca-marche", destination: "/accueil#comment-ca-marche", permanent: true }]);
   });
 
-  test("le menu du téléphone mène à la section de l'accueil", () => {
+  test("le menu du téléphone n'a plus de lien « Comment ça marche » (26/11, à ta demande)", () => {
     render(<MenuMobile />);
-    expect(screen.getByRole("link", { name: "Comment ça marche" }).getAttribute("href")).toBe("/accueil#comment-ca-marche");
+    expect(screen.queryByRole("link", { name: "Comment ça marche" })).toBeNull();
   });
 });
 

@@ -5,7 +5,6 @@ import BoutonTheme from "../components/BoutonTheme";
 import Fond3D from "../components/Fond3D";
 import { CompteEntete, LienConnexion } from "../components/MenuCompte";
 import MenuMobile from "../components/MenuMobile";
-import ModaleEtapes from "../components/ModaleEtapes";
 import { lireCompte } from "../lib/compte";
 import { CampusEcole, TagEcole } from "../components/Ecole";
 
@@ -27,11 +26,10 @@ export default function Home() {
             <div className="md:hidden">
               <BoutonPause />
             </div>
-            {/* Ordinateur : « Comment ça marche » ouvre les étapes dans une fenêtre (elles ne sont pas sur l'accueil).
-                « Annonces » n'est plus ici (05/11, à ta demande) : « Voir les annonces » est au centre.
-                « Découvrir » (08/11) mène à l'accueil complet du site (/accueil). */}
+            {/* « Annonces » n'est plus ici (05/11, à ta demande) : « Voir les annonces » est au centre.
+                « Découvrir » (08/11) mène à l'accueil complet du site (/accueil), où sont les étapes ; la fenêtre
+                « Comment ça marche » est retirée (26/11, à ta demande). */}
             <nav aria-label="Navigation principale" className="hidden flex-wrap gap-3 md:flex">
-              <ModaleEtapes />
               <Link href="/accueil" className="pilule-nav">
                 Découvrir
               </Link>

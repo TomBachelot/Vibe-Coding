@@ -699,3 +699,9 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - les crédits complets (licence et lien d'origine) dans les mentions légales.
 - **Essais écartés en chemin :** verre neutre, épingle, monuments 3D. Leur code et leurs fichiers ont été retirés.
 - **Vérifié :** 1 095 tests (redirection de l'ancienne adresse, liens du menu, carte qui se retourne), lint, types et build ; captures en jour et en nuit, sur ordinateur et téléphone, sans débordement à 390 px.
+
+### 49. Page d'entrée allégée (26/11, ton check-up, page 1)
+- **Ordinateur :** le bouton « Comment ça marche » et sa fenêtre sont retirés. Il reste « Découvrir », qui mène à l'accueil complet, où sont les étapes.
+- **Téléphone :** le lien « Comment ça marche » est retiré du menu (sur toutes les pages). En version jour, le survol des liens du menu passe en rouge : un rouge ESP éclairci, lisible à 5,3:1 sur le panneau foncé (le rouge vif n'y atteindrait que 3,4:1). La nuit garde le jaune.
+- **Ménage :** la fenêtre, ses styles et ses tests sont retirés, ainsi que le composant « Bientôt », inutilisé depuis les pages légales. L'empreinte de la charte figée est recalculée, puisque les styles de la fenêtre en faisaient partie.
+- **Vérifié :** 1 088 tests, lint, types et build ; captures de l'en-tête sur ordinateur et du menu du téléphone en jour, survol compris.

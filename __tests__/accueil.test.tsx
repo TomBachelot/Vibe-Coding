@@ -51,20 +51,22 @@ describe("page d'accueil", () => {
     expect(adresse(screen.getByRole("link", { name: "Trokéo, accueil" }))).toBe("/");
   });
 
-  test("l'accueil du téléphone tient sur un écran : plus de section « Comment ça marche » ; le menu mène à sa section de l'accueil complet (19/11)", () => {
+  test("la page d'entrée n'a plus aucun « Comment ça marche » : ni section, ni lien, ni fenêtre (26/11, à ta demande) ; les étapes sont sur l'accueil complet", () => {
     render(<Home />);
     expect(screen.queryByRole("list", { name: "Comment ça marche" })).toBeNull();
     expect(screen.queryByRole("region", { name: "Comment ça marche" })).toBeNull();
     expect(screen.queryByText("Coordonnées cachées jusqu’à ton accord")).toBeNull();
-    for (const lien of screen.getAllByRole("link", { name: "Comment ça marche" })) expect(adresse(lien)).toBe("/accueil#comment-ca-marche");
+    expect(screen.queryByRole("link", { name: "Comment ça marche" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Comment ça marche" })).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  test("le menu du téléphone contient Accueil (l'accueil complet), Annonces, Comment ça marche, Se connecter, puis les pages légales", () => {
+  test("le menu du téléphone contient Accueil (l'accueil complet), Annonces, Se connecter, puis les pages légales", () => {
     render(<Home />);
     const menu = screen.getByText("Menu").closest("details");
     expect(menu).not.toBeNull();
     const liens = within(menu as HTMLElement).getAllByRole("link");
-    expect(liens.map((lien) => lien.textContent)).toEqual(["Accueil", "Annonces", "Comment ça marche", "Se connecter", "Mentions légales", "Confidentialité"]);
+    expect(liens.map((lien) => lien.textContent)).toEqual(["Accueil", "Annonces", "Se connecter", "Mentions légales", "Confidentialité"]);
     expect(adresse(liens[0])).toBe("/accueil");
   });
 
@@ -84,13 +86,13 @@ describe("page d'accueil", () => {
     expect(screen.getByRole("link", { name: "J’ai déjà un compte" }).className).toContain("lien-jaune");
   });
 
-  test("sur ordinateur, la navigation propose « Comment ça marche », qui ouvre une fenêtre, et « Découvrir », vers l'accueil complet (« Annonces » ferait doublon avec « Voir les annonces »)", () => {
+  test("sur ordinateur, la navigation propose seulement « Découvrir », vers l'accueil complet (« Annonces » ferait doublon avec « Voir les annonces » ; « Comment ça marche » retiré le 26/11)", () => {
     render(<Home />);
     const navOrdinateur = screen.getAllByRole("navigation", { name: "Navigation principale" }).find((n) => n.className.includes("md:flex")) as HTMLElement;
     const liens = within(navOrdinateur).getAllByRole("link");
     expect(liens.map((l) => [l.textContent, adresse(l)])).toEqual([["Découvrir", "/accueil"]]);
     expect(liens[0].className).toContain("pilule-nav");
-    expect(within(navOrdinateur).getByRole("button", { name: "Comment ça marche" }).getAttribute("aria-haspopup")).toBe("dialog");
+    expect(within(navOrdinateur).queryByRole("button")).toBeNull();
   });
 
   test("propose un bouton pause des animations et un fond 3D décoratif", () => {

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 // Feuille selon le thème : vert nuit en thème sombre, blanche en thème clair (toutes les feuilles :
-// formulaires, pages « Bientôt », fenêtre « Comment ça marche »). En clair, rien ne change.
+// formulaires). En clair, rien ne change.
 const racine = join(__dirname, "..");
 const charte = readFileSync(join(racine, "src/app/globals.css"), "utf8");
 const blocClair = charte.match(/\n:root\[data-theme="clair"\]\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
@@ -89,7 +89,7 @@ describe("charte : la feuille suit le thème", () => {
   });
 
   test("les feuilles, les champs, les messages et les liens passent par ces rôles", () => {
-    for (const selecteur of ["\\.feuille", "\\.modale"]) {
+    for (const selecteur of ["\\.feuille"]) {
       expect(regle(selecteur), selecteur).toMatch(/background:\s*var\(--color-feuille\)/);
       expect(regle(selecteur), selecteur).toMatch(/color:\s*var\(--color-sur-feuille\)/);
     }
@@ -113,7 +113,7 @@ describe("charte : la feuille suit le thème", () => {
   });
 
   test("aucun écran posé sur une feuille n'utilise les couleurs réservées à la feuille blanche", () => {
-    for (const fichier of ["src/app/inscription/FormulaireInscription.tsx", "src/components/Bientot.tsx", "src/components/ModaleEtapes.tsx"]) {
+    for (const fichier of ["src/app/inscription/FormulaireInscription.tsx"]) {
       const code = readFileSync(join(racine, fichier), "utf8");
       expect(code, fichier).not.toMatch(/\b(text-texte-doux|text-encre|text-vert|bg-blanc|bg-surface-douce|border-bordure(-forte)?)\b/);
     }

@@ -1,5 +1,5 @@
 // Les 3 étapes de « Comment ça marche » : un seul texte pour l'accueil complet (cartes qui se retournent,
-// CarteEtape.tsx), la fenêtre de la landing (ModaleEtapes.tsx) et le rappel des pages de compte. « details » :
+// CarteEtape.tsx) et le rappel des pages de compte. « details » :
 // le dos des cartes de l'accueil (19/11).
 export const ETAPES = [
   {

@@ -851,31 +851,6 @@
     color: var(--color-sur-feuille);
   }
 
-  /* Fenêtre « Comment ça marche » (ordinateur) : feuille blanche au-dessus de l'accueil assombri.
-     margin: auto la centre (la remise à zéro de Tailwind retire celle du navigateur). */
-  .modale {
-    width: min(560px, calc(100% - 32px));
-    max-height: calc(100svh - 32px);
-    margin: auto;
-    padding: 0;
-    border: 0;
-    border-radius: var(--radius-feuille);
-    background: var(--color-feuille);
-    color: var(--color-sur-feuille);
-    box-shadow: var(--feuille-reflet), 0 40px 100px rgb(0 0 0 / 0.45);
-    overflow: auto;
-  }
-
-  .modale[open] {
-    animation: ouverture 0.25s ease-out both;
-  }
-
-  .modale::backdrop {
-    background: rgb(15 15 15 / 0.55);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-  }
-
   /* Apparition douce, moins d'une seconde */
   .apparition {
     animation: apparition 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -1254,8 +1229,7 @@
 
   .apparition,
   .mot-geant,
-  .bulle,
-  .modale[open] {
+  .bulle {
     animation: none;
   }
 
@@ -6154,6 +6128,18 @@
     .tuile-campus:focus-visible .tuile-campus-photo,
     .tuile-campus:hover .tuile-campus-pilule > span {
       transform: none;
+    }
+  }
+}
+
+/* === Menu du téléphone, version jour : survol rouge (26/11, à ta demande) ===================================
+   Le panneau reste foncé dans les deux thèmes : le rouge ESP y est éclairci (65 % de rouge, 35 % de blanc) pour
+   rester lisible à 5,3:1 sur l'encre ; le rouge vif n'y atteindrait que 3,4:1. La nuit garde le jaune. */
+@layer components {
+  @media (hover: hover) {
+    :root[data-theme="clair"] .menu-panneau a:hover,
+    :root[data-theme="clair"] .menu-panneau button:hover {
+      color: color-mix(in srgb, var(--color-univers-photo) 65%, var(--color-blanc));
     }
   }
 }
