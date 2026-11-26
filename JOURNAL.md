@@ -829,3 +829,11 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Aperçu :** carte simple, sans dégradé ni contour, et une arrivée plus rapide.
 - **Campus (« les cartes sont trop grosses ») :** six cartes sur une ligne, dans 1 120 px au plus, comme sur l'accueil, toutes de même hauteur. Survol simple (la carte monte un peu), plus rapide. La même grille sert à l'écran « Ton campus ». Les cartes de l'accueil ne changent pas (vérifié : 198 × 375 px, comme en ligne).
 - **Vérifié :** 1 099 tests, lint, types et build ; captures ordinateur et téléphone, jour et nuit, visiteur et compte ; survol d'une annonce Vidéo de jour et de nuit ; aucun défilement horizontal.
+
+### 60. Téléphone : le menu reste devant ; Annonces : l'espace mieux utilisé (26/11, tes remarques)
+- **Accueil, téléphone (« l'accueil se met derrière le premier bloc ») :** sur iPhone, un élément en 3D se dessine au-dessus des menus, quel que soit leur ordre. L'écran de démo du premier bloc gardait un réglage 3D, alors qu'il n'est incliné que sur ordinateur : le menu ouvert, dont le lien « Accueil », passait derrière. L'écran est plat sur téléphone et tablette ; le bouton et le panneau du menu sont posés au premier plan en 3D aussi (devant les cartes qui se retournent plus bas). Vérifié sur l'accueil, Annonces, Mes demandes et Profil, en haut et après défilement, visiteur et compte.
+- **Annonces, ordinateur (« optimisation de l'espace ») :** sur 1 440 × 900, la première annonce passait sous 590 px ; elle arrive maintenant à 436 px.
+  - le cadre de l'appli perd la marge qui servait à recouvrir les anciens coins arrondis : bandeau plus court, contenu qui commence plus haut (l'accueil garde ses propres règles) ;
+  - une seule barre : le campus et le nombre d'annonces sur une ligne, puis le type et les univers sur une seule ligne séparés par un filet (sur 1 440 px et plus ; plus étroit, les univers passent sur leur propre ligne) ;
+  - l'aperçu est plus compact (marges, objet 3D, titre) et tient toujours dans l'écran.
+- **Vérifié :** 1 099 tests, lint, types et build ; captures à 1 280, 1 440 et 1 920 px et sur téléphone, jour et nuit ; aucun défilement horizontal.

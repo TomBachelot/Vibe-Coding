@@ -8169,3 +8169,130 @@
     transition-duration: 400ms;
   }
 }
+
+/* === Téléphone : le menu toujours devant (26/11, ta remarque « l'accueil se met derrière le premier bloc ») ===
+   Sur iPhone (Safari), un élément en 3D se dessine au-dessus des menus, quel que soit leur ordre : le panneau du
+   menu (dont le lien « Accueil ») passait derrière l'écran de démo du premier bloc. L'écran n'est incliné que sur
+   ordinateur : sur téléphone et tablette, il redevient plat ; et le menu est posé au premier plan en 3D aussi,
+   devant les cartes qui se retournent plus bas. */
+@layer components {
+  @media (max-width: 63.99rem) {
+    .ecran-demo {
+      perspective: none;
+    }
+
+    .ecran-demo-cadre {
+      transform-style: flat;
+    }
+  }
+
+  /* Posé sur le bouton et le panneau eux-mêmes (propriété translate, à part de leurs animations) : le panneau garde
+     sa position sur l'écran, qu'un transform sur son conteneur lui ferait perdre */
+  .menu-mobile > summary,
+  .menu-mobile .menu-panneau {
+    translate: 0 0 200px;
+  }
+}
+
+/* === Annonces : l'espace mieux utilisé (26/11, ta remarque) ===============================================
+   Cadre de l'appli : la feuille n'a plus de coins à recouvrir, donc le bandeau perd sa marge du bas et la feuille
+   ne remonte plus dessous (l'accueil garde ses propres règles). Annonces : campus et nombre d'annonces sur une
+   ligne, filtres sur la suivante (type, un filet, puis les univers) ; l'aperçu est plus compact et tient dans
+   l'écran. Sur 1 440 × 900, la première annonce passe d'environ 590 px à environ 380 px du haut. */
+@layer components {
+  /* --- Cadre --- */
+  .bandeau-appli {
+    padding-bottom: 28px;
+  }
+
+  .feuille-appli {
+    margin-top: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .bandeau-appli {
+      padding-bottom: 40px;
+    }
+
+    .feuille-appli {
+      padding-top: 32px;
+    }
+  }
+
+  /* --- La barre des annonces --- */
+  .barre-annonces {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .barre-annonces .bandeau-campus {
+    min-height: 48px;
+  }
+
+  @media (min-width: 64rem) {
+    .barre-annonces {
+      display: grid;
+      grid-template-areas:
+        "campus compte"
+        "filtres filtres";
+      grid-template-columns: auto 1fr;
+      gap: 16px 24px;
+      align-items: center;
+    }
+
+    .barre-annonces .bandeau-campus {
+      grid-area: campus;
+    }
+
+    .barre-annonces .compte-annonces {
+      grid-area: compte;
+      justify-self: end;
+    }
+
+    .barre-annonces .barre-filtres {
+      grid-area: filtres;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px 0;
+      align-items: center;
+    }
+
+    /* Écran plus étroit : les univers passent sur leur propre ligne, alignés à gauche */
+    .barre-annonces .filtres-ligne + .filtres-ligne {
+      flex-basis: 100%;
+    }
+
+    /* --- L'aperçu : plus compact, toujours entier à l'écran --- */
+    .volet-apercu {
+      max-height: calc(100svh - 48px);
+      padding: clamp(28px, 2.4vw, 40px);
+      overflow-y: auto;
+    }
+
+    .apercu-contenu {
+      gap: 16px;
+    }
+
+    .apercu-objet {
+      width: 72px;
+      height: 72px;
+    }
+
+    .apercu-titre {
+      font-size: clamp(30px, 2.4vw, 40px);
+    }
+  }
+}
+
+/* Grand écran (1 440 px et plus) : type et univers sur une seule ligne, séparés par un filet */
+@layer components {
+  @media (min-width: 90rem) {
+    .barre-annonces .filtres-ligne + .filtres-ligne {
+      flex-basis: auto;
+      margin-left: 16px;
+      padding-left: 16px;
+      border-left: 1px solid color-mix(in srgb, var(--color-sur-feuille) 16%, transparent);
+    }
+  }
+}

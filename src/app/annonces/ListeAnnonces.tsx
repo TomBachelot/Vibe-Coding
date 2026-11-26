@@ -35,24 +35,35 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
   const filtres: Filtres = session ? lus : { ...lus, campus };
   const [lecture, libres] = await Promise.all([lireAnnonces({ ...lus, campus }), lireUniversLibres(campus)]);
   const filtre = Boolean(filtres.type || filtres.categorie || filtres.univers);
+  const nombre = lecture.statut === "ok" ? lecture.annonces.length : 0;
 
   return (
     <div className="flex flex-col gap-6">
-      {campus ? (
-        <p className="bandeau-campus">
-          <span aria-hidden="true" className="point-campus" />
-          <span>
-            Campus de <strong>{libelleCampus(campus)}</strong>
-          </span>
-          {/* Un compte voit toujours son campus, choisi à l'inscription (rien à choisir ici) ; un visiteur en change */}
-          {session ? null : (
-            <Link href="/annonces" className="lien-feuille">
-              Changer <span className="sr-only">de campus</span>
-            </Link>
-          )}
-        </p>
-      ) : null}
-      <BarreFiltres filtres={filtres} libres={libres} />
+      {/* Une seule barre (26/11, « optimisation de l'espace ») : sur ordinateur, le campus et le nombre d'annonces
+          sur une ligne, les filtres (type puis univers) sur la suivante */}
+      <div className="barre-annonces">
+        {campus ? (
+          <p className="bandeau-campus">
+            <span aria-hidden="true" className="point-campus" />
+            <span>
+              Campus de <strong>{libelleCampus(campus)}</strong>
+            </span>
+            {/* Un compte voit toujours son campus, choisi à l'inscription (rien à choisir ici) ; un visiteur en change */}
+            {session ? null : (
+              <Link href="/annonces" className="lien-feuille">
+                Changer <span className="sr-only">de campus</span>
+              </Link>
+            )}
+          </p>
+        ) : null}
+        <BarreFiltres filtres={filtres} libres={libres} />
+        {nombre > 0 ? (
+          <p className="compte-annonces">
+            {nombre} annonce{nombre > 1 ? "s" : ""}
+            {filtre ? " pour ces filtres" : " en ce moment"}
+          </p>
+        ) : null}
+      </div>
 
       {lecture.statut === "erreur" ? (
         <div role="alert" className="message-erreur">
@@ -68,10 +79,6 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
         <EtatVide filtre={filtre} toutes={adresseFiltres({ type: null, categorie: null, univers: null, campus: filtres.campus })} campus={libelleCampus(campus)} />
       ) : (
         <>
-          <p className="compte-annonces">
-            {lecture.annonces.length} annonce{lecture.annonces.length > 1 ? "s" : ""}
-            {filtre ? " pour ces filtres" : " en ce moment"}
-          </p>
           <DeuxVolets
             annonces={lecture.annonces.map((a) => ({
               id: a.id,
