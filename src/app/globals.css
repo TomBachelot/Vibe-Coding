@@ -8181,10 +8181,11 @@
     }
   }
 
-  /* Posé sur le bouton et le panneau eux-mêmes (propriété translate, à part de leurs animations) : le panneau garde
-     sa position sur l'écran, qu'un transform sur son conteneur lui ferait perdre */
+  /* Posé sur le bouton et sur le panneau ouvert (propriété translate, à part de leurs animations) : le panneau garde
+     sa position sur l'écran, qu'un transform sur son conteneur lui ferait perdre. Jamais sur le panneau fermé :
+     Safari dessine alors le contenu d'un <details> fermé (une barre noire apparaissait sous le bouton du menu). */
   .menu-mobile > summary,
-  .menu-mobile .menu-panneau {
+  .menu-mobile[open] .menu-panneau {
     translate: 0 0 200px;
   }
 }

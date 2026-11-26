@@ -853,3 +853,7 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Pourquoi :** même défaut de contraste qu'Annonces sur l'accueil validé : en version jour, les objets nacrés se perdaient sur les tuiles gris très clair.
 - **Ce qui change :** la partie « Univers » utilise les mêmes objets que la page Annonces (`ObjetUnivers.tsx`) : rouge laqué le jour, nacrés la nuit ; sur une tuile survolée, l'objet qui se détache le mieux de sa couleur (nacré sur le rouge, le noir et le violet ; rouge sur le jaune, la lavande et Vidéo blanc la nuit). La nuit ne change pas, sauf Community management survolée (objet rouge sur le jaune).
 - **Vérifié :** captures avant/après jour et nuit, au repos et au survol, validées par toi ; 1 102 tests, lint, types et build.
+
+### 64. Téléphone : la barre noire sous le menu (26/11, ta capture d'iPhone)
+- **Ce qui s'est passé :** pour garder le menu devant sur iPhone (entrée 60), le panneau du menu avait reçu un réglage 3D en permanence. Safari dessine alors le contenu d'un menu `<details>` même fermé : le haut du panneau noir apparaissait sous les boutons, coupé par le bas de l'en-tête. Chrome ne le fait pas, d'où mes essais passés à côté.
+- **Correction :** le réglage n'est posé que sur le panneau ouvert ; fermé, il n'a plus rien. Vérifié dans Chrome (accueil et Annonces, visiteur et compte, en haut et après défilement : panneau fermé sans réglage, liens du menu ouvert devant) ; Safari n'est pas disponible dans mon environnement, la vérification finale se fait sur ton iPhone.
