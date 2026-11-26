@@ -8,6 +8,8 @@ import { useEffect, useState } from "react";
 //   bord avant de passer à la suivante. Des points à droite montrent où l'on est et permettent d'y aller ;
 // - téléphone et tablette : le défilement s'aimante au début de chaque partie (CSS, :root[data-diapos]).
 // Si l'appareil demande moins de mouvement, le saut est immédiat. Sans JavaScript, la page défile normalement.
+// Étapes une par une (26/11, ton choix) : une partie marquée data-etapes="3" (Comment ça marche), atteinte en
+// descendant, fait entrer une carte à chaque coup de molette (data-pas), puis le défilement reprend normalement.
 type Partie = { id: string; nom: string };
 
 const ORDINATEUR = "(min-width: 64rem) and (hover: hover) and (pointer: fine)";
@@ -74,6 +76,30 @@ export default function Diapos() {
       requestAnimationFrame(pas);
     };
 
+    // Partie dont le haut est en haut de l'écran (à 4 px près)
+    const courante = () => sections().find((s) => Math.abs(s.getBoundingClientRect().top) <= 4) ?? null;
+    // Étapes une par une : vrai si un coup de molette a fait entrer une carte (rien d'autre ne bouge)
+    let finPas = 0;
+    const avancerEtape = (): boolean => {
+      const s = courante();
+      if (!s?.dataset.etapes || s.dataset.pas === undefined) return false;
+      const total = Number(s.dataset.etapes);
+      const pas = Number(s.dataset.pas);
+      if (pas >= total) return false;
+      s.dataset.pas = String(pas + 1);
+      finPas = performance.now();
+      return true;
+    };
+    // En arrivant sur une partie à étapes par le haut, ses cartes attendent la molette ; ailleurs, tout est montré
+    const preparer = (cible: number, sens: 1 | -1) => {
+      for (const s of sections()) {
+        if (!s.dataset.etapes) continue;
+        const haut = s.getBoundingClientRect().top + window.scrollY;
+        if (sens === 1 && Math.abs(haut - cible) < 4) s.dataset.pas = "0";
+        else delete s.dataset.pas;
+      }
+    };
+
     // Renvoie la position où aller, ou null pour laisser le défilement normal (partie plus haute que l'écran)
     const destination = (sens: 1 | -1): number | null => {
       const liste = sections();
@@ -104,9 +130,18 @@ export default function Diapos() {
         return;
       }
       if (Math.abs(e.deltaY) < 4) return;
+      if (sens === 1 && performance.now() - finPas < 600) {
+        e.preventDefault();
+        return;
+      }
+      if (sens === 1 && avancerEtape()) {
+        e.preventDefault();
+        return;
+      }
       const cible = destination(sens);
       if (cible === null) return;
       e.preventDefault();
+      preparer(cible, sens);
       glisser(cible);
     };
 
@@ -116,9 +151,14 @@ export default function Diapos() {
       if (cible?.closest("input, textarea, select, [contenteditable], summary, button, video")) return;
       const sens = ["PageDown", "ArrowDown"].includes(e.key) || (e.key === " " && !e.shiftKey) ? 1 : ["PageUp", "ArrowUp"].includes(e.key) || (e.key === " " && e.shiftKey) ? -1 : 0;
       if (!sens) return;
+      if (!enCours && sens === 1 && avancerEtape()) {
+        e.preventDefault();
+        return;
+      }
       const ou = enCours ? null : destination(sens);
       if (ou === null) return;
       e.preventDefault();
+      preparer(ou, sens);
       glisser(ou);
     };
 

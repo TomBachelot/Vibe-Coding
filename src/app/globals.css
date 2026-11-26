@@ -5238,34 +5238,6 @@
     text-align: left;
   }
 
-  /* Les chiffres : trois nombres, côte à côte même sur téléphone */
-  .ep-chiffres .ep-colonnes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .ep-chiffre {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .ep-chiffre-valeur {
-    color: var(--color-sur-feuille);
-    font-family: var(--font-titre);
-    font-size: clamp(56px, 6vw, 88px);
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  .ep-chiffre-libelle {
-    max-width: 18ch;
-    color: var(--color-sur-feuille-doux);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-
   /* Les 6 campus : de simples pastilles (liens pour un visiteur) */
   .ep-campus {
     display: flex;
@@ -6133,7 +6105,6 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-bottom: clamp(70px, 9vw, 130px);
     perspective: 2200px;
   }
 
@@ -6188,38 +6159,6 @@
     object-fit: cover;
   }
 
-  /* Le pied : une plaque d'aluminium inclinée, puis son ombre au sol */
-  .ecran-demo-pied {
-    position: absolute;
-    bottom: clamp(18px, 2vw, 30px);
-    left: 50%;
-    width: 24%;
-    height: clamp(64px, 8vw, 118px);
-    background: linear-gradient(180deg, color-mix(in srgb, var(--color-blanc) 55%, var(--color-encre)) 0%, color-mix(in srgb, var(--color-blanc) 80%, var(--color-encre)) 45%, color-mix(in srgb, var(--color-blanc) 66%, var(--color-encre)) 100%);
-    clip-path: polygon(16% 0, 84% 0, 100% 100%, 0 100%);
-    transform: translateX(-50%);
-  }
-
-  .ecran-demo-pied::after {
-    position: absolute;
-    inset: auto 0 0;
-    height: 4px;
-    background: color-mix(in srgb, var(--color-encre) 35%, transparent);
-    content: "";
-  }
-
-  .ecran-demo::after {
-    position: absolute;
-    bottom: 4px;
-    left: 50%;
-    width: 46%;
-    height: 26px;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-encre) 70%, transparent), transparent);
-    content: "";
-    transform: translateX(-50%);
-  }
-
   @media (min-width: 64rem) {
     .ecran-demo-cadre {
       transform: rotateY(-14deg) rotateX(3deg);
@@ -6260,32 +6199,6 @@
     .accueil-plein .ep-etape-face {
       min-height: clamp(270px, 40vh, 440px);
     }
-  }
-
-  /* Chiffres géants */
-  .accueil-plein .ep-chiffres .ep-colonnes {
-    gap: clamp(16px, 3vw, 48px);
-  }
-
-  .accueil-plein .ep-chiffre {
-    align-items: flex-start;
-    padding-top: 18px;
-    border-top: 1px solid var(--ep-trait);
-    text-align: left;
-  }
-
-  .accueil-plein .ep-chiffre-valeur {
-    font-size: clamp(72px, 14vw, 232px);
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    line-height: 0.86;
-  }
-
-  .accueil-plein .ep-chiffre-libelle {
-    font-size: clamp(12px, 1.1vw, 15px);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   .accueil-plein .ep-campus {
@@ -6530,106 +6443,87 @@
     transform: translateY(80px) scale(0.9);
   }
 
-  /* --- Cartes de campus : inclinaison vers la souris, reflet qui suit le curseur, fond teinté (EffetsCampus.tsx) --- */
-  .accueil-plein .ep-campus {
-    perspective: 1200px;
-  }
-
+  /* --- Projecteur des campus (EffetsCampus.tsx) : la carte survolée vient au centre de l'écran et flotte, le
+     reste de la partie s'efface, et le fond prend la couleur de la carte --- */
   .accueil-plein .tuile-campus {
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transform-style: preserve-3d;
     transition:
-      transform 450ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 450ms ease;
-    will-change: transform;
-  }
-
-  @media (hover: hover) {
-    .accueil-plein .tuile-campus:not(.tuile-campus-info):hover {
-      box-shadow:
-        0 0 0 2px color-mix(in srgb, var(--t-fond) 90%, var(--color-blanc)),
-        0 0 40px 6px color-mix(in srgb, var(--t-fond) 65%, transparent),
-        0 40px 90px -20px color-mix(in srgb, var(--t-fond) 90%, transparent);
-      transform: translateY(-12px) scale(1.03) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    }
-
-    .accueil-plein .tuile-campus:not(.tuile-campus-info):hover .tuile-campus-photo {
-      filter: brightness(1.1) saturate(1.15);
-      transform: scale(1.08);
-    }
+      opacity 300ms ease,
+      filter 300ms ease;
   }
 
   .accueil-plein .tuile-campus-photo {
-    transition:
-      transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
-      filter 500ms ease;
+    transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .ep-campus[data-projecteur] .tuile-campus {
+    opacity: 0.14;
+    filter: blur(3px) saturate(0.6);
+  }
+
+  .ep-campus[data-projecteur] .tuile-campus[data-eclairee] {
+    opacity: 0.05;
+  }
+
+  .dia[data-projecteur] :is(.dia-etiquettes, .ep-entete) {
+    opacity: 0.12;
+    transition: opacity 300ms ease;
   }
 
   .dia:has(.ep-campus)::before {
     position: absolute;
     inset: 0;
-    background: radial-gradient(70% 60% at 50% 70%, color-mix(in srgb, var(--teinte, transparent) 45%, transparent) 0%, transparent 78%);
+    background:
+      radial-gradient(55% 55% at 50% 50%, color-mix(in srgb, var(--teinte, transparent) 75%, var(--color-blanc)) 0%, var(--teinte, transparent) 70%);
     content: "";
     opacity: 0;
     pointer-events: none;
-    transition: opacity 600ms ease;
+    transition: opacity 450ms ease;
   }
 
-  .dia[data-survol]::before {
+  .dia[data-projecteur]::before {
     opacity: 1;
   }
 
-  .dia:has(.ep-campus) > :not(.dia-etiquettes) {
+  .dia:has(.ep-campus) > :not(.dia-etiquettes, .campus-projecteur) {
     position: relative;
   }
 
-  /* --- Chiffres à rouleaux et jauge --- */
-  .odo {
-    display: inline-flex;
-    line-height: 1;
+  .campus-projecteur {
+    position: absolute;
+    z-index: 30;
+    margin: 0;
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-blanc) 40%, transparent),
+      0 60px 120px -30px color-mix(in srgb, var(--color-encre) 70%, transparent);
+    pointer-events: none;
+    transform: var(--depart);
+    transform-origin: center;
+    transition:
+      transform 650ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 300ms ease;
   }
 
-  .odo-col {
-    display: inline-block;
-    height: 1em;
-    overflow: hidden;
+  .campus-projecteur[data-arrivee] {
+    transform: var(--arrivee);
+    animation: projecteur-flotte 3.6s ease-in-out 650ms infinite alternate;
   }
 
-  .odo-ruban {
-    display: flex;
-    flex-direction: column;
-    transform: translateY(calc((10 + var(--d, 0)) * -1em));
-    transition: transform 1800ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--i, 0) * 160ms + var(--rang, 0) * 200ms + 500ms);
+  .campus-projecteur[data-sortie] {
+    opacity: 0;
+    transform: var(--depart);
+    animation: none;
   }
 
-  .odo-ruban > span {
-    height: 1em;
-  }
+  @keyframes projecteur-flotte {
+    from {
+      translate: 0 0;
+      rotate: -1.2deg;
+    }
 
-  :root[data-revele] .dia:not([data-vu]) .odo-ruban {
-    transform: translateY(0);
-  }
-
-  .odo-jauge {
-    display: block;
-    width: 100%;
-    height: 3px;
-    margin-block: 14px 10px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--color-citron), var(--color-univers-photo));
-    transform-origin: left;
-    transition: transform 1600ms cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--rang, 0) * 200ms + 700ms);
-  }
-
-  :root[data-revele] .dia:not([data-vu]) .odo-jauge {
-    transform: scaleX(0);
-  }
-
-  .accueil-plein .ep-chiffre {
-    padding-top: 0;
-    border-top: 0;
+    to {
+      translate: 0 -14px;
+      rotate: 1.2deg;
+    }
   }
 
   /* --- Univers en bento : verre sombre éclairé par la couleur de l'univers, objet 3D nacré qui déborde --- */
@@ -7385,110 +7279,262 @@
       transform: none;
     }
 
-    .odo-ruban,
-    .odo-jauge,
     .ecran-demo-cadre {
       transition: none;
     }
   }
 }
 
-/* === Accueil, retouches du 26/11 (tes retours) : chiffres sur le jaune ESP, étapes en vrai verre ============
-   Chiffres : un aplat jaune ESP lumineux, chiffres et jauge à l'encre. Comment ça marche : des halos de couleur
-   flous qui bougent lentement derrière des cartes de verre (flou, saturation, liseré clair et reflet en haut). */
+/* === Accueil, retouches du 26/11 (tes retours) ==========================================================
+   Premier écran sur le fond de l'en-tête des pages (le même dégradé et ses lumières qui dérivent), sans pied sous
+   l'écran de démo, qui flotte doucement ; le titre suit un peu la souris. Comment ça marche : noir profond, une seule
+   lueur blanche douce, cartes en verre neutre, numéros en jaune ESP ; les cartes entrent une par une (Diapos.tsx
+   sur ordinateur, au défilement sur téléphone). Univers : tuiles réorganisées (l'objet ne cache plus le texte),
+   survol rapide sans déplacement. Rien ne bouge si le mouvement est réduit. */
 @layer components {
-  .dia[data-ton="citron"] {
-    --color-sur-feuille: var(--color-encre);
-    --color-sur-feuille-doux: color-mix(in srgb, var(--color-encre) 78%, transparent);
-    --ep-accent: var(--color-encre);
-    --ep-trait: color-mix(in srgb, var(--color-encre) 18%, transparent);
-    background:
-      radial-gradient(70% 70% at 85% 10%, color-mix(in srgb, var(--color-blanc) 55%, transparent) 0%, transparent 60%),
-      radial-gradient(60% 60% at 0% 100%, color-mix(in srgb, var(--color-univers-covoiturage) 28%, transparent) 0%, transparent 70%),
-      var(--color-citron);
+  /* --- Premier écran : le fond de l'en-tête, en continu avec lui --- */
+  .cadre-appli.cadre-plein {
+    background: var(--carte-verre), var(--carte-fond);
+    background-repeat: no-repeat;
+    background-size: 100% calc(100svh + 96px);
   }
 
-  .dia[data-ton="citron"] .odo-jauge {
-    background: var(--color-encre);
+  .cadre-appli.cadre-plein .bandeau-appli,
+  .cadre-appli.cadre-plein .feuille-appli {
+    background: transparent;
   }
 
-  /* Halos derrière le verre */
-  .dia-halos {
+  .dia[data-ton="entete"] {
+    --color-sur-feuille: var(--color-sur-fond);
+    --color-sur-feuille-doux: var(--color-sur-fond-doux);
+    background: transparent;
+    color: var(--color-sur-fond);
+  }
+
+  .dia[data-ton="entete"]::after {
     position: absolute;
-    inset: 0;
+    inset: -20% -10% 0;
     z-index: 0;
-    overflow: hidden;
+    background:
+      radial-gradient(30% 40% at 18% 30%, color-mix(in srgb, var(--color-univers-photo) 30%, transparent), transparent 70%),
+      radial-gradient(28% 38% at 82% 40%, color-mix(in srgb, var(--color-univers-logement) 30%, transparent), transparent 70%);
+    content: "";
+    filter: blur(20px);
+    animation: lumieres-ecole 26s ease-in-out infinite alternate;
     pointer-events: none;
   }
 
-  .dia-halos > span {
-    position: absolute;
-    width: clamp(260px, 36vw, 560px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.7;
-    animation: halo 16s ease-in-out infinite alternate;
-  }
-
-  .dia-halos > span:nth-child(1) {
-    top: 34%;
-    left: 4%;
-    background: var(--color-univers-photo);
-  }
-
-  .dia-halos > span:nth-child(2) {
-    top: 48%;
-    left: 38%;
-    background: var(--color-univers-dev);
-    animation-delay: -5s;
-  }
-
-  .dia-halos > span:nth-child(3) {
-    top: 26%;
-    right: 2%;
-    background: var(--color-citron);
-    opacity: 0.45;
-    animation-delay: -10s;
-  }
-
-  @keyframes halo {
-    from {
-      transform: translate(0, 0) scale(1);
-    }
-
-    to {
-      transform: translate(6vw, -4vh) scale(1.15);
-    }
-  }
-
-  .dia-halos ~ .dia-contenu {
+  .dia[data-ton="entete"] > * {
     position: relative;
     z-index: 1;
   }
 
-  /* Cartes de verre */
+  .dia[data-ton="entete"] > .dia-etiquettes {
+    position: absolute;
+  }
+
+  /* L'écran de démo flotte doucement ; le titre suit un peu la souris (EffetsHeros.tsx) */
+  .ecran-demo-cadre {
+    animation: ecran-flotte 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes ecran-flotte {
+    from {
+      translate: 0 0;
+    }
+
+    to {
+      translate: 0 -14px;
+    }
+  }
+
+  .dia-heros .dia-titre-geant {
+    transform: translate(calc(var(--sx, 0) * 10px), calc(var(--sy, 0) * 8px));
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* --- Comment ça marche : noir profond, une lueur blanche, verre neutre, numéros jaunes --- */
+  .dia[data-ton="noir"] {
+    --color-sur-feuille: var(--color-blanc);
+    --color-sur-feuille-doux: color-mix(in srgb, var(--color-blanc) 74%, transparent);
+    --color-feuille-accent: var(--color-citron);
+    --ep-accent: var(--color-citron);
+    --ep-trait: color-mix(in srgb, var(--color-blanc) 14%, transparent);
+    background: color-mix(in srgb, var(--color-encre) 70%, black);
+  }
+
+  .dia-lueur {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    z-index: 0;
+    width: min(70vw, 900px);
+    aspect-ratio: 2 / 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-blanc) 22%, transparent), transparent);
+    filter: blur(40px);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .dia-lueur ~ .dia-contenu {
+    position: relative;
+    z-index: 1;
+  }
+
   .accueil-plein .ep-etape-face,
   .accueil-plein .ep-etape-verso {
-    border: 1px solid color-mix(in srgb, var(--color-blanc) 24%, transparent);
-    background:
-      linear-gradient(160deg, color-mix(in srgb, var(--color-blanc) 18%, transparent) 0%, color-mix(in srgb, var(--color-blanc) 5%, transparent) 55%, color-mix(in srgb, var(--color-blanc) 9%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-blanc) 16%, transparent);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-blanc) 12%, transparent) 0%, color-mix(in srgb, var(--color-blanc) 4%, transparent) 60%);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 45%, transparent),
-      inset 0 -1px 0 color-mix(in srgb, var(--color-blanc) 8%, transparent),
-      0 40px 80px -40px color-mix(in srgb, var(--color-encre) 85%, transparent);
-    -webkit-backdrop-filter: blur(28px) saturate(1.7);
-    backdrop-filter: blur(28px) saturate(1.7);
+      inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 30%, transparent),
+      0 40px 80px -40px black;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .accueil-plein .ep-etape-face,
+    .accueil-plein .ep-etape-verso {
+      -webkit-backdrop-filter: blur(24px) saturate(1.4);
+      backdrop-filter: blur(24px) saturate(1.4);
+    }
   }
 
   .accueil-plein .ep-etape-verso {
-    background:
-      linear-gradient(160deg, color-mix(in srgb, var(--color-blanc) 26%, transparent) 0%, color-mix(in srgb, var(--color-blanc) 10%, transparent) 100%);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-blanc) 18%, transparent) 0%, color-mix(in srgb, var(--color-blanc) 7%, transparent) 100%);
+  }
+
+  /* Étapes une par une (ordinateur) : les cartes pas encore atteintes attendent la molette */
+  .dia[data-pas] .ep-etapes > li {
+    transition:
+      opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 700ms ease !important;
+    transition-delay: 0ms !important;
+  }
+
+  .dia[data-pas="0"] .ep-etapes > li,
+  .dia[data-pas="1"] .ep-etapes > li:nth-child(n + 2),
+  .dia[data-pas="2"] .ep-etapes > li:nth-child(3) {
+    opacity: 0 !important;
+    filter: blur(10px) !important;
+    transform: translateY(80px) scale(0.92) !important;
+  }
+
+  .dia-indice {
+    display: none;
+  }
+
+  .dia[data-pas="0"] .dia-indice,
+  .dia[data-pas="1"] .dia-indice,
+  .dia[data-pas="2"] .dia-indice {
+    display: block;
+    align-self: center;
+    color: var(--color-sur-feuille-doux);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: indice 1.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes indice {
+    to {
+      opacity: 0.4;
+      translate: 0 6px;
+    }
+  }
+
+  /* Téléphone et tablette : chaque carte arrive quand elle entre à l'écran (Mouvements.tsx) */
+  @media (max-width: 63.99rem) {
+    :root[data-revele] .accueil-plein .ep-etapes > li {
+      transition:
+        opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: 0ms;
+    }
+
+    :root[data-revele] .accueil-plein .ep-etapes > li:not([data-vu]) {
+      opacity: 0;
+      transform: translateY(60px) scale(0.94);
+    }
+  }
+
+  /* --- Univers : l'objet a sa place à droite, le texte la sienne à gauche ; survol rapide, sans déplacement --- */
+  .bento-tuile {
+    justify-content: flex-end;
+    overflow: hidden;
+    transition:
+      box-shadow 220ms ease,
+      border-color 220ms ease;
+  }
+
+  .bento-objet,
+  .bento-tuile[data-forme="grande"] .bento-objet,
+  .bento-tuile[data-forme="large"] .bento-objet,
+  .bento-tuile[data-forme="petite"] .bento-objet {
+    top: 50%;
+    right: 4%;
+    width: 34%;
+    max-width: 120px;
+    transform: translateY(-50%) rotate(-6deg);
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bento-tuile[data-forme="grande"] .bento-objet {
+    top: 38%;
+    width: 46%;
+    max-width: 260px;
+  }
+
+  .bento-lien,
+  .bento-tuile[data-forme="petite"] .bento-lien {
+    max-width: 60%;
+  }
+
+  .bento-tuile[data-forme="grande"] .bento-lien {
+    max-width: 54%;
+  }
+
+  .bento-nom {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .bento-defile {
+    max-width: 60%;
+  }
+
+  .bento-tuile[data-forme="petite"] .bento-texte {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .bento-tuile:hover {
+      border-color: color-mix(in srgb, var(--u) 70%, transparent);
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 30%, transparent),
+        0 0 40px -6px color-mix(in srgb, var(--u) 70%, transparent);
+      transform: none;
+    }
+
+    .bento-tuile:hover .bento-objet {
+      transform: translateY(-50%) rotate(4deg) scale(1.12);
+    }
+
+    .accueil-plein .tuile-campus:not(.tuile-campus-info):hover {
+      transform: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .dia-halos > span {
-      animation: none;
+    .dia[data-ton="entete"]::after,
+    .ecran-demo-cadre,
+    .dia-indice {
+      animation: none !important;
+    }
+
+    .dia-heros .dia-titre-geant {
+      transform: none;
     }
   }
 }

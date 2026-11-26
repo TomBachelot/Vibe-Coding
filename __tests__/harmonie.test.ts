@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { SEUIL_CHIFFRES, chiffresAffiches } from "../src/lib/chiffres";
 
 // Harmonisation du 12/11 (ta demande) : une seule famille de survol pour les liens texte, celle de « Mentions
 // légales » (jaune la nuit, rouge foncé le jour) ; et les chiffres de l'accueil, seulement à partir de 20.
@@ -35,23 +34,6 @@ describe("une seule famille de survol pour les liens", () => {
     expect(bloc).toMatch(/\.carte-identite \.identite-detail\s*\{\s*color:\s*var\(--color-blanc\)/);
     const profil = readFileSync(join(racine, "src/app/profil/page.tsx"), "utf8");
     expect(profil).toMatch(/className="identite-detail break-all">\{profil\.email\}/);
-  });
-});
-
-describe("chiffres de l'accueil", () => {
-  test("sous 20, rien de vivant : ce qui est toujours vrai (6 campus, 7 univers de base, 3 étapes)", () => {
-    expect(chiffresAffiches(3, 12, true).map((c) => c.valeur)).toEqual([6, 7, 3]);
-    expect(chiffresAffiches(null, null, false).map((c) => c.libelle)).toEqual(["campus ESP", "univers de base, et sans limite", "étapes, pas une de plus"]);
-  });
-
-  test("à partir de 20 : les annonces ouvertes et les étudiants inscrits, puis les campus", () => {
-    expect(SEUIL_CHIFFRES).toBe(20);
-    expect(chiffresAffiches(20, 140, true)).toEqual([
-      { valeur: 20, libelle: "annonces ouvertes sur ton campus" },
-      { valeur: 140, libelle: "étudiants inscrits" },
-      { valeur: 6, libelle: "campus ESP" },
-    ]);
-    expect(chiffresAffiches(19, 25, false).map((c) => c.libelle)).toEqual(["étudiants inscrits", "campus ESP", "univers de base, et sans limite"]);
   });
 });
 

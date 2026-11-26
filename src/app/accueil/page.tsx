@@ -6,13 +6,13 @@ import CarteCampus from "../../components/CarteCampus";
 import CarteEtape from "../../components/accueil/CarteEtape";
 import Diapos from "../../components/accueil/Diapos";
 import EffetsCampus from "../../components/accueil/EffetsCampus";
-import { BentoUnivers, Compteur, ScenesIA, ScenesProtections } from "../../components/accueil/Scenes";
+import EffetsHeros from "../../components/accueil/EffetsHeros";
+import { BentoUnivers, ScenesIA, ScenesProtections } from "../../components/accueil/Scenes";
 import Mouvements from "../../components/accueil/Mouvements";
 import VideoFond from "../../components/accueil/VideoFond";
 import { ETAPES } from "../../components/etapes";
 import { CATEGORIES, TYPES_ANNONCE, nomUnivers, type Categorie } from "../../lib/annonces";
 import { CAMPUS, libelleCampus } from "../../lib/campus";
-import { lireChiffres } from "../../lib/chiffres";
 import { lireMonCampus } from "../../lib/mon-campus";
 import { lireSession } from "../../lib/session";
 import { creerClientServeur } from "../../lib/supabase/serveur";
@@ -97,8 +97,9 @@ export default function Page() {
       <Mouvements />
       <Diapos />
       <EffetsCampus />
+      <EffetsHeros />
       <div className="epure accueil-plein">
-        <section aria-labelledby="ac-titre" className="dia dia-heros revele" data-ton="rouge" data-dia="Trokéo">
+        <section aria-labelledby="ac-titre" className="dia dia-heros revele" data-ton="entete" data-dia="Trokéo">
           <Etiquettes nom="Trokéo" droite="L’entraide des étudiants de l’ESP" />
           <div className="dia-contenu dia-heros-grille">
             <div className="ep-heros-texte">
@@ -125,7 +126,6 @@ export default function Page() {
                   <VideoFond src="/videos/demo-trokeo.mp4" poster="/videos/demo-trokeo.webp" className="ecran-demo-video" etiquette="la démo de Trokéo : parcourir les annonces, puis publier avec l’IA" />
                 </div>
               </div>
-              <span aria-hidden="true" className="ecran-demo-pied" />
             </div>
           </div>
           <Suspense fallback={null}>
@@ -153,17 +153,9 @@ export default function Page() {
           </div>
         </section>
 
-        <Suspense fallback={null}>
-          <Chiffres />
-        </Suspense>
-
-        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="nuit" data-dia="Comment ça marche">
-          {/* Halos de couleur derrière les cartes de verre : le flou du verre a quelque chose à montrer */}
-          <span aria-hidden="true" className="dia-halos">
-            <span />
-            <span />
-            <span />
-          </span>
+        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="noir" data-dia="Comment ça marche" data-etapes="3">
+          {/* Une seule lueur blanche douce derrière les cartes de verre */}
+          <span aria-hidden="true" className="dia-lueur" />
           <Etiquettes nom="Comment ça marche" droite="3 étapes" />
           <div className="dia-contenu">
             <div className="ep-entete">
@@ -177,6 +169,9 @@ export default function Page() {
                 <CarteEtape key={etape.numero} {...etape} rang={i} />
               ))}
             </ol>
+            <p aria-hidden="true" className="dia-indice">
+              Fais défiler pour l’étape suivante
+            </p>
           </div>
         </section>
 
@@ -437,25 +432,6 @@ async function DernieresAnnonces() {
         </ul>
       )}
     </>
-  );
-}
-
-// Trois chiffres géants, dont les chiffres roulent jusqu'à leur valeur quand la partie arrive, avec une jauge qui
-// se remplit ; sans JavaScript ou avec moins de mouvement, la valeur est simplement là. Chiffres vivants à partir de 20 (src/lib/chiffres.ts)
-async function Chiffres() {
-  const session = await lireSession();
-  const chiffres = await lireChiffres(Boolean(session));
-  return (
-    <section aria-label="Trokéo en chiffres" className="dia ep-chiffres revele" data-ton="citron" data-dia="Chiffres">
-      <Etiquettes nom="En chiffres" />
-      <div className="dia-contenu">
-        <ul className="ep-colonnes">
-          {chiffres.map((c, i) => (
-            <Compteur key={c.libelle} valeur={c.valeur} libelle={c.libelle} rang={i} />
-          ))}
-        </ul>
-      </div>
-    </section>
   );
 }
 

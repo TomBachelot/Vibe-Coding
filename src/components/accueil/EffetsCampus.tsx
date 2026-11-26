@@ -2,10 +2,11 @@
 
 import { useEffect } from "react";
 
-// Survol des cartes de campus de l'accueil (26/11) : la carte s'incline vers la souris, un reflet de lumière suit le
-// curseur, et le fond de la partie prend la couleur du campus survolé. Une seule écoute sur la page (les cartes
-// arrivent en flux, parfois après ce script). Souris seulement, jamais si l'appareil demande moins de mouvement ;
-// sans JavaScript, les cartes gardent leur survol simple.
+// Projecteur des campus de l'accueil (26/11, ton choix) : la carte survolée sort de la grille et vient au centre de
+// l'écran, en grand, où elle flotte doucement ; les autres s'effacent et le fond de la partie prend sa couleur.
+// Elle revient à sa place quand la souris quitte les campus. Le projecteur est une copie décorative (masquée aux
+// lecteurs d'écran, jamais cliquable) : la vraie carte, dans la grille, reste le lien. Souris seulement, jamais si
+// l'appareil demande moins de mouvement ; une seule écoute sur la page (les cartes arrivent en flux).
 const CARTE = ".accueil-plein .ep-campus .tuile-campus";
 
 export default function EffetsCampus() {
@@ -13,43 +14,74 @@ export default function EffetsCampus() {
     if (typeof window.matchMedia !== "function") return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let active: HTMLElement | null = null;
+    let copie: HTMLElement | null = null;
 
-    const lacher = () => {
+    const eteindre = () => {
       if (!active) return;
-      for (const p of ["--rx", "--ry", "--gx", "--gy"]) active.style.removeProperty(p);
       const partie = active.closest<HTMLElement>(".dia");
-      if (partie) delete partie.dataset.survol;
+      const grille = active.closest<HTMLElement>(".ep-campus");
+      if (partie) delete partie.dataset.projecteur;
+      if (grille) delete grille.dataset.projecteur;
+      active.removeAttribute("data-eclairee");
+      const c = copie;
+      if (c) {
+        c.dataset.sortie = "1";
+        window.setTimeout(() => c.remove(), 350);
+      }
       active = null;
+      copie = null;
+    };
+
+    const allumer = (carte: HTMLElement) => {
+      eteindre();
+      const partie = carte.closest<HTMLElement>(".dia");
+      const grille = carte.closest<HTMLElement>(".ep-campus");
+      if (!partie || !grille) return;
+      active = carte;
+      carte.setAttribute("data-eclairee", "");
+      partie.style.setProperty("--teinte", getComputedStyle(carte).getPropertyValue("--t-fond"));
+      partie.dataset.projecteur = "1";
+      grille.dataset.projecteur = "1";
+
+      // La copie part de la place de la carte et rejoint le centre de l'écran
+      const r = carte.getBoundingClientRect();
+      const p = partie.getBoundingClientRect();
+      const c = carte.cloneNode(true) as HTMLElement;
+      c.removeAttribute("href");
+      c.removeAttribute("data-eclairee");
+      c.setAttribute("aria-hidden", "true");
+      c.setAttribute("inert", "");
+      c.classList.add("campus-projecteur");
+      const largeur = Math.min(380, window.innerWidth * 0.32);
+      const echelle = largeur / r.width;
+      c.style.width = `${r.width}px`;
+      c.style.left = `${p.width / 2 - r.width / 2}px`;
+      c.style.top = `${window.innerHeight / 2 - p.top - r.height / 2}px`;
+      const dx = r.left - p.left - (p.width / 2 - r.width / 2);
+      const dy = r.top - p.top - (window.innerHeight / 2 - p.top - r.height / 2);
+      c.style.setProperty("--depart", `translate(${dx}px, ${dy}px) scale(1)`);
+      c.style.setProperty("--arrivee", `translate(0, 0) scale(${echelle.toFixed(3)})`);
+      partie.appendChild(c);
+      copie = c;
+      requestAnimationFrame(() => requestAnimationFrame(() => c.setAttribute("data-arrivee", "")));
     };
 
     const bouger = (e: PointerEvent) => {
-      const carte = (e.target as Element | null)?.closest<HTMLElement>(CARTE) ?? null;
-      if (carte !== active) {
-        lacher();
-        if (!carte) return;
-        active = carte;
-        const partie = carte.closest<HTMLElement>(".dia");
-        if (partie) {
-          partie.style.setProperty("--teinte", getComputedStyle(carte).getPropertyValue("--t-fond"));
-          partie.dataset.survol = "1";
-        }
-      }
-      if (!carte) return;
-      const r = carte.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width;
-      const y = (e.clientY - r.top) / r.height;
-      carte.style.setProperty("--rx", `${((0.5 - y) * 10).toFixed(2)}deg`);
-      carte.style.setProperty("--ry", `${((x - 0.5) * 12).toFixed(2)}deg`);
-      carte.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
-      carte.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+      const cible = e.target as Element | null;
+      if (cible?.closest(".campus-projecteur")) return;
+      const carte = cible?.closest<HTMLElement>(CARTE) ?? null;
+      if (carte && carte !== active) allumer(carte);
+      else if (!carte && active && !cible?.closest(".ep-campus")) eteindre();
     };
 
     document.addEventListener("pointermove", bouger, { passive: true });
-    document.addEventListener("pointerleave", lacher);
+    document.addEventListener("pointerleave", eteindre);
+    window.addEventListener("scroll", eteindre, { passive: true });
     return () => {
       document.removeEventListener("pointermove", bouger);
-      document.removeEventListener("pointerleave", lacher);
-      lacher();
+      document.removeEventListener("pointerleave", eteindre);
+      window.removeEventListener("scroll", eteindre);
+      eteindre();
     };
   }, []);
   return null;

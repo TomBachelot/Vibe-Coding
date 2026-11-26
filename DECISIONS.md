@@ -197,6 +197,8 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 - **Univers libres sans toucher à la liste fermée (26/11, ton choix après alerte).** La catégorie reste une des 7 de la base (le critère « catégorie hors liste refusée » tient toujours). L'univers libre est une colonne à part, seulement sous « Autre », vérifiée par la base : longueur, caractères permis, sans coordonnées, remise en forme, et un nom d'univers de base est ramené à celui-ci. Les filtres comptent les univers par une fonction de la base soumise à la RLS. Les mots déplacés ne sont pas filtrés automatiquement : ce sera le rôle du signalement et de la modération (lot F).
 - **Apparitions déclenchées par la position, sans minuterie (26/11).** Une partie s'anime quand son haut atteint les deux tiers de l'écran. La minuterie de secours de 6 s est retirée, car elle révélait tout avant qu'on fasse défiler ; seule l'impression montre tout d'un coup.
 
+- **Étapes une par une, sans bloquer la page (26/11, ton choix).** Sur ordinateur, `Diapos.tsx` fait entrer une carte par coup de molette seulement quand on arrive sur « Comment ça marche » par le haut ; en y revenant par le bas, ou par les points de navigation, les trois cartes sont déjà là. Sur téléphone, pas de blocage du défilement (gênant au doigt) : chaque carte apparaît en entrant à l'écran. Sans JavaScript, tout est visible.
+
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
 - **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.

@@ -757,3 +757,15 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - des exemples d'annonces défilent dans une pilule de verre ; le petit logo en filigrane est retiré ;
   - sur téléphone, une tuile par ligne.
 - **Vérifié :** 1 099 tests, lint, types et build ; captures de chaque partie sur ordinateur et téléphone. La page d'essai qui a servi à rendre les objets 3D a été supprimée tout de suite.
+
+### 53. Accueil : projecteur des campus, étapes une par une (26/11, tes retours)
+- **Retiré :** la partie « En chiffres », avec son code et ses tests (`src/lib/chiffres.ts`), et le pied sous l'écran de démo.
+- **Premier écran (ton choix) :** il prend le fond de l'en-tête des pages, le même dégradé et ses lumières qui dérivent, en continu avec l'en-tête. L'écran de démo flotte doucement, et le grand titre suit un peu la souris.
+- **Projecteur des campus (ton choix) :** la carte survolée sort de la grille, vient au centre de l'écran, grandit et flotte. Les autres s'effacent et le fond prend la couleur du campus ; la carte revient à sa place quand la souris quitte les campus. La copie au centre est décorative (jamais cliquable, masquée aux lecteurs d'écran) : la vraie carte reste le lien.
+- **Comment ça marche :**
+  - sur ordinateur, la partie reste en place et chaque coup de molette (ou Page suivante) fait entrer une carte ; après la troisième, le défilement reprend normalement ;
+  - sur téléphone, chaque carte arrive quand elle entre à l'écran ;
+  - ambiance noir profond, une seule lueur blanche douce, cartes en verre neutre, numéros en jaune ESP.
+- **Univers corrigés :** l'objet 3D a sa place à droite, le texte la sienne à gauche, et ils ne se chevauchent plus ; plus de texte coupé ; un survol rapide (0,2 s) sans déplacement de la tuile, ce qui supprime le clignotement (la tuile montait, quittait le curseur, redescendait).
+- **Optimisations :** le flou du verre seulement là où le navigateur le gère ; les boucles d'animation arrêtées hors de l'écran ; les images chargées à l'approche.
+- **Vérifié :** 1 096 tests, lint, types et build ; essai dans le navigateur (projecteur au survol, étapes une par une à la molette, puis passage à la partie suivante) ; captures sur ordinateur et téléphone.

@@ -15,7 +15,6 @@ vi.mock("../src/lib/compte", () => ({ lireCompte: async () => (session ? { preno
 vi.mock("../src/components/BadgeNotifications", () => ({ default: () => null }));
 vi.mock("../src/lib/mon-campus", () => ({ lireMonCampus: async () => ({ statut: "ok", campus: "paris" }) }));
 vi.mock("../src/app/annonces/lire-liste", () => ({ lireAnnonces: async () => lecture, lireUniversLibres: async () => [] }));
-vi.mock("../src/lib/chiffres", async (original) => ({ ...(await original<typeof import("../src/lib/chiffres")>()), lireChiffres: async () => [{ valeur: 42, libelle: "annonces ouvertes sur ton campus" }, { valeur: 6, libelle: "campus ESP" }, { valeur: 7, libelle: "univers de base, et sans limite" }] }));
 vi.mock("../src/lib/supabase/serveur", () => ({
   creerClientServeur: async () => ({
     from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { competences }, error: null }) }) }) }),
@@ -72,7 +71,9 @@ describe("accueil complet (/accueil)", () => {
     session = { id: "u1", prenom: "Sam" };
     await afficher();
     const parties = Array.from(document.querySelectorAll<HTMLElement>(".accueil-plein > .dia"));
-    expect(parties.map((p) => p.dataset.dia)).toEqual(["Trokéo", "Annonces", "Chiffres", "Comment ça marche", "Univers", "IA", "Protections", "Campus", "Questions", "À toi"]);
+    expect(parties.map((p) => p.dataset.dia)).toEqual(["Trokéo", "Annonces", "Comment ça marche", "Univers", "IA", "Protections", "Campus", "Questions", "À toi"]);
+    // Plus de partie « En chiffres » (26/11, à ta demande)
+    expect(screen.queryByRole("region", { name: "Trokéo en chiffres" })).toBeNull();
     for (const p of parties) expect(p.querySelector(".dia-etiquettes")?.getAttribute("aria-hidden")).toBe("true");
     expect(screen.queryByText(/Ici, ton talent vaut de l’or/)).toBeNull();
     expect(screen.queryByText(/e\.linel/)).toBeNull();
@@ -152,13 +153,6 @@ describe("accueil complet (/accueil)", () => {
     expect(within(liste).getByText("<script>alert(1)</script>")).toBeDefined();
     expect(document.querySelector("script:not([src])")?.textContent ?? "").not.toContain("alert(1)");
     expect(screen.getByText("Mes compétences")).toBeDefined();
-  });
-
-  test("les chiffres sont posés simplement, en entier", async () => {
-    await afficher();
-    const chiffres = within(screen.getByRole("region", { name: "Trokéo en chiffres" }));
-    expect(chiffres.getByText("42")).toBeDefined();
-    expect(chiffres.getByText("annonces ouvertes sur ton campus")).toBeDefined();
   });
 
   test("univers sans limite : les 6 univers de base mènent à la liste filtrée, « + Ton univers » à la publication ; les questions sont des details natifs", async () => {

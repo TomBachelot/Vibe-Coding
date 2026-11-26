@@ -2,38 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { CATEGORIES, DESCRIPTIONS_UNIVERS, type Categorie } from "../../lib/annonces";
 
-// Parties visuelles de l'accueil en plein écran (26/11, tes choix) : compteurs à rouleaux, univers en bento Apple,
+// Parties visuelles de l'accueil en plein écran (26/11, tes choix) : univers en bento,
 // mini-interfaces animées de l'IA et des protections. Tout est décoratif sauf les textes et les liens : les scènes
 // sont masquées aux lecteurs d'écran, qui lisent le titre et la phrase de chaque carte. Les animations ne tournent
 // que lorsque la partie est à l'écran, et jamais si l'appareil demande moins de mouvement (globals.css).
-
-// --- Chiffres : chaque chiffre roule jusqu'à sa valeur, une jauge se remplit dessous ---
-export function Compteur({ valeur, libelle, rang }: { valeur: number; libelle: string; rang: number }) {
-  const texte = valeur.toLocaleString("fr-FR");
-  let i = 0;
-  return (
-    <li className="ep-chiffre" style={{ "--rang": rang } as React.CSSProperties}>
-      <span className="sr-only">{texte}</span>
-      <span aria-hidden="true" className="ep-chiffre-valeur odo">
-        {[...texte].map((c, k) =>
-          /[0-9]/.test(c) ? (
-            <span key={k} className="odo-col" style={{ "--d": Number(c), "--i": i++ } as React.CSSProperties}>
-              <span className="odo-ruban">
-                {Array.from({ length: 20 }, (_, n) => (
-                  <span key={n}>{n % 10}</span>
-                ))}
-              </span>
-            </span>
-          ) : (
-            <span key={k}>{c}</span>
-          ),
-        )}
-      </span>
-      <span aria-hidden="true" className="odo-jauge" />
-      <span className="ep-chiffre-libelle">{libelle}</span>
-    </li>
-  );
-}
 
 // --- Univers en bento : verre sombre éclairé par la couleur de l'univers, son objet 3D nacré qui déborde de la
 // tuile (rendu une fois en image : public/univers/), et de vrais titres d'annonces qui défilent dans une pilule ---

@@ -30,7 +30,8 @@ export default function Mouvements() {
     );
     const suivis = new WeakSet<Element>();
     const observer = () =>
-      document.querySelectorAll<HTMLElement>(".revele").forEach((el) => {
+      // Les cartes des étapes sont suivies une à une : sur téléphone, elles arrivent l'une après l'autre en défilant
+      document.querySelectorAll<HTMLElement>(".revele, .accueil-plein .ep-etapes > li").forEach((el) => {
         if (suivis.has(el)) return;
         suivis.add(el);
         entree.observe(el);
