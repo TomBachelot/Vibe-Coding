@@ -7,6 +7,7 @@ import Objets3D from "./Objets3D";
 import BadgeNotifications from "./BadgeNotifications";
 import BoutonHaut from "./BoutonHaut";
 import MenuMobile from "./MenuMobile";
+import MenuSuiveur from "./MenuSuiveur";
 import { TagEcole } from "./Ecole";
 import type { ObjetPlace } from "./objets-noms";
 
@@ -113,6 +114,8 @@ export default function CadreAppli({ titre, sousTitre, actif, action, decor, ple
       </main>
       {/* Revenir en haut (26/11) : apparaît après un écran de défilement, sur toutes les pages de l'appli */}
       <BoutonHaut />
+      {/* Téléphone : le bouton du menu suit le défilement quand l'en-tête sort de l'écran (26/11) */}
+      <MenuSuiveur />
       {/* Téléphone : barre de navigation en bas de l'écran, seulement une fois connecté (07/11) */}
       <Suspense fallback={null}>
         <BarreBas compte={compte} actif={actif} />

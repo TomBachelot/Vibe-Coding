@@ -797,3 +797,8 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - il remonte en douceur en 0,7 s (saut direct si le mouvement est réduit), puis le curseur clavier revient au logo ;
   - le haut de la page devient un point d'arrêt de l'aimantation du téléphone, qui sautait jusqu'au premier écran au chargement.
 - **Vérifié :** 1 099 tests (dont 3 nouveaux pour le bouton), lint, types et build ; essai sur trois tailles de téléphone (premier écran qui tient, bouton qui ramène tout en haut) et sur ordinateur (survol des univers, haut de page la nuit).
+
+### 56. Téléphone : le bouton du menu reste à portée (26/11, ton choix)
+- **Le souci :** l'accueil sur téléphone sautait au premier écran dès le chargement (corrigé à l'étape 55), ce qui cachait l'en-tête et son bouton de menu ; et en défilant, l'en-tête remonte de toute façon avec la page.
+- **Ce qui change :** dès que l'en-tête sort de l'écran, le bouton rond du menu se fixe en haut à droite, sur un fond sombre lisible sur toutes les parties, sur toutes les pages de l'appli ; son menu s'ouvre dessous. Il reprend sa place quand l'en-tête revient. Sans JavaScript, le menu reste dans l'en-tête.
+- **Vérifié :** 1 099 tests, lint, types et build ; essai sur téléphone après défilement (accueil en visiteur et avec un compte, mentions légales) : le bouton est devant la page et le menu s'ouvre lisiblement.

@@ -7924,3 +7924,50 @@
     }
   }
 }
+
+/* === Téléphone : le bouton du menu reste à portée (26/11, ton choix) ======================================
+   Quand l'en-tête sort de l'écran (MenuSuiveur.tsx), le bouton rond du menu se fixe en haut à droite, sur un fond
+   sombre lisible sur toutes les parties ; son panneau s'ouvre dessous, comme d'habitude. */
+@layer components {
+  @media (max-width: 47.99rem) {
+    :root[data-menu-flottant] .entete-appli .menu-mobile {
+      /* « relative » (classe utilitaire du composant) passerait sinon devant cette règle */
+      position: fixed !important;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 45;
+      animation: menu-arrive 250ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* L'en-tête (hors de l'écran à ce moment) n'isole plus ses calques : le bouton fixé passe devant la page */
+    :root[data-menu-flottant] .bandeau-appli {
+      isolation: auto;
+    }
+
+    :root[data-menu-flottant] .entete-appli {
+      z-index: 50;
+    }
+
+    :root[data-menu-flottant] .entete-appli .menu-mobile > summary {
+      border-color: transparent;
+      background: color-mix(in srgb, var(--color-encre) 78%, transparent);
+      box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--color-encre) 60%, transparent);
+      color: var(--color-blanc);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+  }
+
+  @keyframes menu-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-menu-flottant] .entete-appli .menu-mobile {
+      animation: none;
+    }
+  }
+}
