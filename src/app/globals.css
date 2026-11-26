@@ -2109,19 +2109,6 @@
     }
   }
 
-  /* --- Filtres de la liste --- */
-  .barre-filtres {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .filtres-ligne {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
   /* Téléphone : les catégories défilent de côté, sans faire défiler la page */
   @media (max-width: 47.99rem) {
     .filtres-defilants {
@@ -2252,12 +2239,6 @@
     gap: 16px;
     align-items: center;
     padding: 24px 0 40px;
-  }
-
-  .etat-vide-objet {
-    width: min(220px, 60vw);
-    aspect-ratio: 1;
-    color: var(--color-sur-feuille-doux);
   }
 
   .etat-vide-simple {
@@ -2942,14 +2923,6 @@
     gap: 20px;
   }
 
-  .barre-filtres {
-    gap: 16px;
-  }
-
-  .filtres-ligne {
-    gap: 10px;
-  }
-
   /* --- Liens de navigation : même survol dans les deux thèmes (la couleur d'accent, un trait qui se dessine) --- */
   .lien-appli::after {
     position: absolute;
@@ -3601,45 +3574,6 @@
 
     to {
       background-position: 0 0;
-    }
-  }
-
-  /* --- Campus : bandeau de la liste, choix des campus --- */
-  .bandeau-campus {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    align-self: stretch;
-    min-height: 52px;
-    padding: 6px 8px 6px 18px;
-    border-radius: 999px;
-    background: var(--color-feuille-surface);
-    font-size: 16px;
-  }
-
-  .bandeau-campus strong {
-    font-family: var(--font-titre);
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-
-  .bandeau-campus > span:nth-child(2) {
-    flex: 1;
-  }
-
-  .bandeau-campus .lien-feuille {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 12px;
-  }
-
-  @media (min-width: 48rem) {
-    .bandeau-campus {
-      align-self: flex-start;
-      padding-right: 14px;
     }
   }
 
@@ -5485,15 +5419,6 @@
     gap: 16px 24px;
     align-items: center;
     padding-top: 8px;
-  }
-
-  /* Filtres allégés : des pastilles fines, sans fond */
-  .barre-filtres-epure .filtre {
-    min-height: 40px;
-    padding: 0 14px;
-    border-width: 1px;
-    border-color: color-mix(in srgb, var(--color-sur-feuille) 18%, transparent);
-    font-size: 14px;
   }
 
   .squelette-ligne {
@@ -8016,10 +7941,6 @@
     --u: var(--color-sur-feuille-doux);
   }
 
-  .barre-filtres-epure .filtre {
-    gap: 8px;
-  }
-
   .filtre[aria-current="true"] .pastille-point {
     background: currentColor;
     box-shadow: none;
@@ -8190,13 +8111,11 @@
   }
 }
 
-/* === Annonces : l'espace mieux utilisé (26/11, ta remarque) ===============================================
-   Cadre de l'appli : la feuille n'a plus de coins à recouvrir, donc le bandeau perd sa marge du bas et la feuille
-   ne remonte plus dessous (l'accueil garde ses propres règles). Annonces : campus et nombre d'annonces sur une
-   ligne, filtres sur la suivante (type, un filet, puis les univers) ; l'aperçu est plus compact et tient dans
-   l'écran. Sur 1 440 × 900, la première annonce passe d'environ 590 px à environ 380 px du haut. */
+/* === Cadre de l'appli sans coins à recouvrir (26/11) =======================================================
+   La feuille n'a plus de coins arrondis : le bandeau perd sa marge du bas et la feuille ne remonte plus dessous
+   (l'accueil garde ses propres règles). Aperçu d'une annonce : son titre à l'échelle de l'accueil, et son contenu
+   défile à l'intérieur s'il est plus haut que l'écran. */
 @layer components {
-  /* --- Cadre --- */
   .bandeau-appli {
     padding-bottom: 28px;
   }
@@ -8215,80 +8134,13 @@
     }
   }
 
-  /* --- La barre des annonces --- */
-  .barre-annonces {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .barre-annonces .bandeau-campus {
-    min-height: 48px;
-  }
-
   @media (min-width: 64rem) {
-    .barre-annonces {
-      display: grid;
-      grid-template-areas:
-        "campus compte"
-        "filtres filtres";
-      grid-template-columns: auto 1fr;
-      gap: 16px 24px;
-      align-items: center;
-    }
-
-    .barre-annonces .bandeau-campus {
-      grid-area: campus;
-    }
-
-    .barre-annonces .compte-annonces {
-      grid-area: compte;
-      justify-self: end;
-    }
-
-    .barre-annonces .barre-filtres {
-      grid-area: filtres;
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 10px 0;
-      align-items: center;
-    }
-
-    /* Écran plus étroit : les univers passent sur leur propre ligne, alignés à gauche */
-    .barre-annonces .filtres-ligne + .filtres-ligne {
-      flex-basis: 100%;
-    }
-
-    /* --- L'aperçu : plus compact, toujours entier à l'écran --- */
     .volet-apercu {
-      max-height: calc(100svh - 48px);
-      padding: clamp(28px, 2.4vw, 40px);
       overflow-y: auto;
-    }
-
-    .apercu-contenu {
-      gap: 16px;
-    }
-
-    .apercu-objet {
-      width: 72px;
-      height: 72px;
     }
 
     .apercu-titre {
       font-size: clamp(30px, 2.4vw, 40px);
-    }
-  }
-}
-
-/* Grand écran (1 440 px et plus) : type et univers sur une seule ligne, séparés par un filet */
-@layer components {
-  @media (min-width: 90rem) {
-    .barre-annonces .filtres-ligne + .filtres-ligne {
-      flex-basis: auto;
-      margin-left: 16px;
-      padding-left: 16px;
-      border-left: 1px solid color-mix(in srgb, var(--color-sur-feuille) 16%, transparent);
     }
   }
 }
@@ -8374,14 +8226,6 @@
     gap: 32px;
   }
 
-  .barre-annonces {
-    gap: 20px;
-  }
-
-  .barre-annonces .barre-filtres {
-    gap: 14px;
-  }
-
   .volet-liste {
     gap: 8px;
   }
@@ -8414,14 +8258,6 @@
   @media (min-width: 64rem) {
     .liste-annonces {
       gap: 48px;
-    }
-
-    .barre-annonces {
-      gap: 24px 32px;
-    }
-
-    .barre-annonces .barre-filtres {
-      gap: 14px 0;
     }
 
     .deux-volets {
@@ -8495,6 +8331,427 @@
     :root .bento-tuile:is([data-univers="community-management"], [data-univers="logement-coloc"]):hover .objet-jour,
     :root:not([data-theme="clair"]) .bento-tuile[data-univers="video"]:hover .objet-jour {
       display: block;
+    }
+  }
+}
+
+/* === Annonces : trois colonnes façon Mail d'Apple, sans défilement de la page (26/11, tes choix) ===========
+   Ordinateur : à gauche le campus et les filtres, au milieu la liste (seule à défiler), à droite l'aperçu ; la
+   page entière tient dans l'écran. Type dans un contrôle segmenté, univers avec leur objet 3D. Textes à l'échelle
+   de l'accueil : titres de rubrique en petites capitales espacées, corps de 17 px, interlignes larges.
+   Téléphone : campus, type et univers (qui défilent de côté) l'un sous l'autre, puis la liste. */
+@layer components {
+  .volet-titre {
+    color: var(--color-sur-feuille-doux);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .liste-annonces {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .volet-filtres {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  /* --- Campus : le nom en grand, « Changer » en pilule discrète --- */
+  .campus-actuel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    align-items: center;
+  }
+
+  .campus-actuel .volet-titre {
+    grid-column: 1 / -1;
+  }
+
+  .campus-actuel-nom {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .lien-changer {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--color-feuille-surface);
+    color: var(--color-sur-feuille);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .lien-changer span[aria-hidden] {
+    transition: transform 180ms ease;
+  }
+
+  /* --- Type : contrôle segmenté --- */
+  .filtres {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .segments {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 3px;
+    border-radius: 12px;
+    background: var(--color-feuille-surface);
+  }
+
+  .segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 8px;
+    border-radius: 9px;
+    color: var(--color-sur-feuille);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .segment[aria-current="true"] {
+    background: var(--color-feuille);
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-encre) 14%, transparent),
+      0 4px 10px -4px color-mix(in srgb, var(--color-encre) 22%, transparent);
+    font-weight: 600;
+  }
+
+  :root:not([data-theme="clair"]) .segment[aria-current="true"] {
+    background: color-mix(in srgb, var(--color-sur-feuille) 18%, var(--color-feuille));
+  }
+
+  /* --- Univers : l'objet 3D et le nom --- */
+  .filtres-titre-univers {
+    display: none;
+  }
+
+  .filtres-univers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filtre-univers {
+    display: inline-flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px 0 8px;
+    border-radius: 999px;
+    background: var(--color-feuille-surface);
+    color: var(--color-sur-feuille);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 180ms ease;
+  }
+
+  .filtre-univers[aria-current="true"] {
+    background: color-mix(in srgb, var(--color-sur-feuille) 14%, var(--color-feuille));
+    box-shadow: inset 0 0 0 1.5px var(--color-sur-feuille);
+    font-weight: 600;
+  }
+
+  .filtre-univers-objet {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  .filtre-univers-tous {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: var(--color-sur-feuille-doux);
+  }
+
+  .filtre-univers-point {
+    margin-inline: 10px;
+  }
+
+  @media (hover: hover) {
+    .lien-changer:hover,
+    .filtre-univers:not([aria-current="true"]):hover {
+      background: color-mix(in srgb, var(--color-sur-feuille) 10%, var(--color-feuille));
+    }
+
+    .lien-changer:hover span[aria-hidden] {
+      transform: translateX(3px);
+    }
+
+    .segment:not([aria-current="true"]):hover {
+      background: color-mix(in srgb, var(--color-sur-feuille) 7%, transparent);
+    }
+  }
+
+  /* --- Liste : son nombre en petites capitales ; textes à l'échelle de l'accueil --- */
+  .volet-gauche {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .compte-annonces {
+    padding-left: 4px;
+    color: var(--color-sur-feuille-doux);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ligne-annonce-titre {
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  .ligne-annonce-meta {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .apercu-description {
+    font-size: clamp(17px, 1.25vw, 19px);
+    line-height: 1.6;
+  }
+
+  /* --- Aucune annonce : la pièce de troc posée, sans cadre --- */
+  .etat-vide {
+    gap: 24px;
+    padding: 32px 0 48px;
+  }
+
+  .etat-vide-piece {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--color-encre) 22%, transparent));
+  }
+
+  .etat-vide-titre {
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: clamp(28px, 2.4vw, 36px);
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .etat-vide-texte {
+    max-width: 44ch;
+    color: var(--color-sur-feuille-doux);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  /* --- Ordinateur : trois colonnes dans la hauteur de l'écran --- */
+  @media (min-width: 64rem) {
+    /* Exactement la hauteur de l'écran (le cadre ne s'étire plus avec son contenu) */
+    .cadre-appli:has(.liste-annonces) {
+      flex: none;
+      height: 100svh;
+      min-height: 0;
+    }
+
+    .cadre-appli:has(.liste-annonces) .feuille-appli {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding-bottom: 32px;
+    }
+
+    .cadre-appli:has(.liste-annonces) .feuille-appli > .conteneur-appli {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .liste-annonces {
+      display: grid;
+      flex: 1;
+      grid-template-columns: 252px minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      gap: 0 clamp(32px, 3vw, 56px);
+      min-height: 0;
+    }
+
+    .volet-filtres {
+      gap: 32px;
+      min-height: 0;
+      padding-right: 6px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .filtres {
+      gap: 12px;
+    }
+
+    .filtres-titre-univers {
+      display: block;
+      margin-top: 20px;
+      padding-left: 6px;
+    }
+
+    .filtres-univers {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 2px;
+    }
+
+    .filtre-univers {
+      width: 100%;
+      padding: 0 12px 0 6px;
+      border-radius: 12px;
+      background: transparent;
+      font-size: 15px;
+    }
+
+    .filtre-univers[aria-current="true"] {
+      background: color-mix(in srgb, var(--color-sur-feuille) 9%, var(--color-feuille));
+      box-shadow: none;
+    }
+
+    .liste-message {
+      align-self: start;
+    }
+
+    .deux-volets {
+      height: 100%;
+      min-height: 0;
+      grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
+      grid-template-rows: minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    .volet-liste {
+      flex: 1;
+      min-height: 0;
+      padding: 2px 6px 2px 2px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    .volet-apercu {
+      position: relative;
+      top: auto;
+      align-self: start;
+      max-height: 100%;
+    }
+  }
+}
+
+/* Annonces, ordinateur : volet plus compact (tous les univers visibles), fondu en bas de ce qui défile, en-tête
+   resserré sur les écrans peu hauts ; le choix du campus tient aussi dans un écran de 768 px */
+@layer components {
+  @media (min-width: 64rem) {
+    .liste-annonces {
+      grid-template-columns: 272px minmax(0, 1fr);
+    }
+
+    .segment {
+      padding: 0 4px;
+    }
+
+    .volet-filtres {
+      gap: 24px;
+    }
+
+    .filtres-titre-univers {
+      margin-top: 12px;
+    }
+
+    .filtre-univers {
+      min-height: 40px;
+    }
+
+    .filtre-univers-objet,
+    .filtre-univers-tous {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Ce qui défile s'efface doucement en bas, au lieu d'être coupé net */
+    .volet-filtres,
+    .volet-liste {
+      padding-bottom: 12px;
+      -webkit-mask-image: linear-gradient(to bottom, var(--color-encre) calc(100% - 28px), transparent);
+      mask-image: linear-gradient(to bottom, var(--color-encre) calc(100% - 28px), transparent);
+    }
+  }
+
+  @media (min-width: 64rem) and (max-height: 860px) {
+    .cadre-appli:has(.liste-annonces, .choix-campus) .titre-appli {
+      font-size: clamp(40px, 4vw, 56px);
+    }
+
+    .cadre-appli:has(.liste-annonces, .choix-campus) .bandeau-titre {
+      margin-top: 8px;
+    }
+
+    .cadre-appli:has(.liste-annonces, .choix-campus) .sous-titre-appli {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+
+    .cadre-appli:has(.liste-annonces, .choix-campus) .bandeau-appli {
+      padding-bottom: 24px;
+    }
+
+    .cadre-appli:has(.liste-annonces, .choix-campus) .feuille-appli {
+      padding-top: 28px;
+      padding-bottom: 28px;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus-cadre {
+      aspect-ratio: 16 / 10;
+    }
+  }
+}
+
+/* Téléphone : les univers sur une seule ligne qui défile de côté (au lieu de cinq lignes de pastilles) */
+@layer components {
+  @media (max-width: 47.99rem) {
+    .filtres-univers.filtres-defilants {
+      flex-wrap: nowrap;
     }
   }
 }

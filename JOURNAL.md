@@ -857,3 +857,12 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 ### 64. Téléphone : la barre noire sous le menu (26/11, ta capture d'iPhone)
 - **Ce qui s'est passé :** pour garder le menu devant sur iPhone (entrée 60), le panneau du menu avait reçu un réglage 3D en permanence. Safari dessine alors le contenu d'un menu `<details>` même fermé : le haut du panneau noir apparaissait sous les boutons, coupé par le bas de l'en-tête. Chrome ne le fait pas, d'où mes essais passés à côté.
 - **Correction :** le réglage n'est posé que sur le panneau ouvert ; fermé, il n'a plus rien. Vérifié dans Chrome (accueil et Annonces, visiteur et compte, en haut et après défilement : panneau fermé sans réglage, liens du menu ouvert devant) ; Safari n'est pas disponible dans mon environnement, la vérification finale se fait sur ton iPhone.
+
+### 65. Annonces : trois colonnes façon Mail d'Apple, sans défilement (26/11, tes choix)
+- **Ce que tu as demandé :** pas de défilement sur ordinateur, un changement de campus et des filtres retravaillés, la pièce sans le carré quand rien ne correspond, des textes aussi lisibles que sur l'accueil.
+- **Ordinateur, trois colonnes (ton choix « Barre latérale ») :** à gauche le campus et les filtres, au milieu la liste, à droite l'aperçu. La page tient exactement dans l'écran : seule la liste défile (et le volet de gauche s'il manque de place), avec un fondu doux en bas au lieu d'une coupure nette. Mesuré : aucun défilement de la page à 1 280 × 720, 1 366 × 768, 1 440 × 900 et 1 920 × 1 080 (compte, visiteur, aucun résultat, choix du campus). Sur les écrans peu hauts, l'en-tête se resserre.
+- **Campus (ton choix « Retour au choix ») :** « Ton campus » ou « Campus » en petites capitales, le nom en grand, et pour un visiteur une pilule « Changer → » qui ramène aux six campus.
+- **Filtres :** le type dans un contrôle segmenté façon Apple (Tout | Je propose | Je cherche) ; les univers avec leur objet 3D (rouge le jour, nacré la nuit), en liste dans le volet sur ordinateur, en pastilles qui défilent de côté sur téléphone.
+- **Aucune annonce :** la pièce de troc est une image posée, sans le carré de la scène 3D qui la coupait.
+- **Lisibilité :** titres de rubrique en petites capitales espacées (comme les étiquettes de l'accueil), titres d'annonce en 17 px, description de l'aperçu en 17 à 19 px avec un interligne large.
+- **Vérifié :** 1 102 tests, lint, types et build ; contraste de tous les textes (ordinateur et téléphone, jour et nuit) ; largeur réelle de 375 px sur les 12 pages au téléphone.

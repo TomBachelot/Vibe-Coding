@@ -19,7 +19,7 @@ const libelleType = (type: string) => TYPES_ANNONCE.find((t) => t.id === type)?.
 // choisie à droite, sans changer de page ; sur téléphone (ou avec Ctrl, Cmd, Maj, ou le clic du milieu), chaque
 // ligne ouvre la fiche, comme un lien ordinaire. Sans JavaScript, les lignes sont de simples liens vers la fiche.
 // Tout le texte passe par React : un titre « <script> » s'affiche comme du texte.
-export default function DeuxVolets({ annonces }: { annonces: LigneAnnonce[] }) {
+export default function DeuxVolets({ annonces, resume }: { annonces: LigneAnnonce[]; resume?: string }) {
   const [choisie, setChoisie] = useState(annonces[0]?.id ?? null);
   const apercu = annonces.find((a) => a.id === choisie) ?? annonces[0];
 
@@ -32,31 +32,35 @@ export default function DeuxVolets({ annonces }: { annonces: LigneAnnonce[] }) {
 
   return (
     <div className="deux-volets">
-      <ul className="volet-liste" aria-label="Annonces">
-        {annonces.map((a, i) => (
-          <li key={a.id} className="apparition" style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}>
-            <article className="ligne-annonce" data-univers={univers(a.categorie)} data-choisie={a.id === apercu?.id || undefined}>
-              {/* L'objet 3D nacré de l'univers, comme sur les cartes de l'accueil (26/11) */}
-              <ObjetUnivers univers={univers(a.categorie)} taille="56px" className="ligne-annonce-objet" />
-              <div className="flex min-w-0 flex-col gap-1">
-                <h3 className="ligne-annonce-titre">
-                  <Link href={`/annonces/${a.id}`} className="lien-carte" onClick={(e) => choisir(e, a.id)}>
-                    <span className="sr-only">Voir l’annonce :</span> {a.titre}
-                  </Link>
-                </h3>
-                <p className="ligne-annonce-meta">
-                  {a.exemple ? (
-                    <>
-                      <span className="pastille-exemple">Exemple</span>{" "}
-                    </>
-                  ) : null}
-                  {libelleType(a.type)} · {libelleUnivers(a.categorie, a.univers)} · {a.prenom} · {a.quand}
-                </p>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
+      {/* La liste et son nombre d'annonces ; sur ordinateur, seule la liste défile */}
+      <div className="volet-gauche">
+        {resume ? <p className="compte-annonces">{resume}</p> : null}
+        <ul className="volet-liste" aria-label="Annonces">
+          {annonces.map((a, i) => (
+            <li key={a.id} className="apparition" style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}>
+              <article className="ligne-annonce" data-univers={univers(a.categorie)} data-choisie={a.id === apercu?.id || undefined}>
+                {/* L'objet 3D nacré de l'univers, comme sur les cartes de l'accueil (26/11) */}
+                <ObjetUnivers univers={univers(a.categorie)} taille="56px" className="ligne-annonce-objet" />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <h3 className="ligne-annonce-titre">
+                    <Link href={`/annonces/${a.id}`} className="lien-carte" onClick={(e) => choisir(e, a.id)}>
+                      <span className="sr-only">Voir l’annonce :</span> {a.titre}
+                    </Link>
+                  </h3>
+                  <p className="ligne-annonce-meta">
+                    {a.exemple ? (
+                      <>
+                        <span className="pastille-exemple">Exemple</span>{" "}
+                      </>
+                    ) : null}
+                    {libelleType(a.type)} · {libelleUnivers(a.categorie, a.univers)} · {a.prenom} · {a.quand}
+                  </p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {apercu ? (
         <section aria-labelledby="apercu-titre" className="volet-apercu" data-univers={univers(apercu.categorie)}>
