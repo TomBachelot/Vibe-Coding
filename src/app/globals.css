@@ -2872,19 +2872,7 @@
     color: var(--u-texte);
   }
 
-  /* --- Pastilles, vignettes et lignes aux couleurs de l'univers --- */
-  .pastille-icone {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--u);
-    color: var(--u-texte);
-  }
-
-  .filtre[aria-current="true"]:has(.pastille-icone) {
+  .filtre[aria-current="true"]:has(.pastille-point) {
     border-color: var(--u-actif, var(--color-feuille-accent));
   }
 
@@ -5375,17 +5363,6 @@
       border-color 200ms ease;
   }
 
-  .ligne-annonce-icone {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 999px;
-    background: var(--u);
-    color: var(--u-texte);
-  }
-
   .ligne-annonce-titre {
     overflow: hidden;
     color: var(--color-sur-feuille);
@@ -5456,17 +5433,6 @@
     display: flex;
     gap: 14px;
     align-items: center;
-  }
-
-  .apercu-icone {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    border-radius: 999px;
-    background: var(--u);
-    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 40%, transparent);
-    color: var(--u-texte);
   }
 
   .apercu-etiquettes {
@@ -8003,5 +7969,203 @@
     :root[data-theme="clair"] .dia-points a[aria-current="true"]::after {
       opacity: 0.9;
     }
+  }
+}
+
+/* === Annonces : les retouches de l'accueil reprises (26/11, ta demande et tes choix) ======================
+   Cadre de toutes les pages de l'appli : la feuille n'a plus de coins arrondis en haut ni de reflet clair (la
+   ligne de nuit). Titres à l'échelle de l'accueil, titres de section en capitales. Univers : l'objet 3D à la
+   place du petit logo, une pastille de couleur dans les filtres ; une annonce survolée ou ouverte prend toute la
+   couleur de son univers (Vidéo en blanc la nuit). Aperçu en carte simple, sans dégradé ni contour. Campus : un
+   survol simple et plus rapide. */
+@layer components {
+  /* --- Cadre --- */
+  .feuille-appli {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* --- Titres --- */
+  .titre-appli {
+    font-size: clamp(44px, 5vw, 72px);
+  }
+
+  .titre-section-appli {
+    color: var(--color-sur-feuille);
+    font-family: var(--font-titre);
+    font-size: clamp(32px, 3.2vw, 48px);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* --- Pastille de couleur de l'univers (filtres, aperçu) --- */
+  .pastille-point {
+    display: inline-block;
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--u, var(--color-sur-feuille));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--u, var(--color-sur-feuille)) 22%, transparent);
+  }
+
+  /* « Autre » n'a pas de couleur vive : sa pastille prend le texte doux du thème, visible de jour comme de nuit */
+  .pastille-point[data-univers="autre"] {
+    --u: var(--color-sur-feuille-doux);
+  }
+
+  .barre-filtres-epure .filtre {
+    gap: 8px;
+  }
+
+  .filtre[aria-current="true"] .pastille-point {
+    background: currentColor;
+    box-shadow: none;
+  }
+
+  /* --- Lignes d'annonce : l'objet 3D de l'univers ; survolée ou ouverte, la ligne prend toute sa couleur --- */
+  .ligne-annonce {
+    border: 0;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .ligne-annonce-objet {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--color-encre) 28%, transparent));
+    transition: transform 200ms ease;
+  }
+
+  @media (min-width: 64rem) {
+    .ligne-annonce[data-choisie] {
+      background: var(--u);
+    }
+
+    .ligne-annonce[data-choisie] :is(.ligne-annonce-titre, .ligne-annonce-meta) {
+      color: var(--u-texte);
+    }
+
+    .ligne-annonce[data-choisie] .pastille-exemple {
+      border-color: currentColor;
+      color: inherit;
+    }
+  }
+
+  @media (hover: hover) {
+    .ligne-annonce:hover {
+      background: var(--u);
+    }
+
+    .ligne-annonce:hover :is(.ligne-annonce-titre, .ligne-annonce-meta) {
+      color: var(--u-texte);
+    }
+
+    .ligne-annonce:hover .pastille-exemple {
+      border-color: currentColor;
+      color: inherit;
+    }
+
+    .ligne-annonce:hover .ligne-annonce-objet {
+      transform: rotate(-6deg) scale(1.08);
+    }
+  }
+
+  /* La nuit, Vidéo (noir) se remplit de blanc, et sa pastille est blanche : jamais noir sur noir */
+  :root:not([data-theme="clair"]) :is(.ligne-annonce, .volet-apercu, .pastille-point)[data-univers="video"] {
+    --u: var(--color-blanc);
+    --u-texte: var(--color-encre);
+  }
+
+  /* --- Aperçu : une carte simple, l'objet 3D en tête, une arrivée rapide --- */
+  @media (min-width: 64rem) {
+    .volet-apercu {
+      border: 0;
+      background: color-mix(in srgb, var(--color-sur-feuille) 4%, var(--color-feuille));
+      box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--color-encre) 45%, transparent);
+    }
+  }
+
+  .apercu-objet {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--color-encre) 30%, transparent));
+  }
+
+  .apercu-contenu {
+    animation-duration: 260ms;
+  }
+
+  /* --- Cartes des campus : la taille de l'accueil (ta remarque « trop grosses ») : une ligne de six sur grand
+     écran, dans une largeur de 1 120 px au plus ; survol simple (la carte monte un peu), plus rapide --- */
+  @media (min-width: 64rem) {
+    .choix-campus:not(.ep-campus) {
+      max-width: 1120px;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .choix-campus:not(.ep-campus) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Six cartes de même hauteur, la pilule en bas ; textes à la taille d'une carte étroite (sans flèche) */
+    .choix-campus:not(.ep-campus) > li {
+      display: flex;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus {
+      flex: 1;
+      padding: 8px;
+      border-radius: 26px;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus-cadre {
+      border-radius: 19px;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus-corps {
+      flex: 1;
+      padding: 12px 6px 4px;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus-nom {
+      font-size: 26px;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus-texte {
+      font-size: 14px;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus-infos {
+      flex-direction: column;
+      gap: 4px;
+      margin: 10px 0 14px;
+      font-size: 13px;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus-pilule {
+      padding: 11px 8px;
+      font-size: 14px;
+    }
+
+    .choix-campus:not(.ep-campus) .tuile-campus-pilule:not([data-choisi]) > span {
+      display: none;
+    }
+  }
+
+  .tuile-campus {
+    transition-duration: 260ms;
+  }
+
+  .tuile-campus-photo {
+    transition-duration: 400ms;
   }
 }

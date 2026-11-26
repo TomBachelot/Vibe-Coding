@@ -818,3 +818,14 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Dernier bouton (« Créer mon compte » / « Publier une annonce ») :** son survol semblait étrange. La règle d'apparition de la partie remplaçait les transitions propres au bouton. Le bouton apparaît maintenant avec son conteneur, et garde son survol, identique à tous les autres, de jour comme de nuit.
 - **Points de navigation à droite (ordinateur, jour) :** points pleins, sans contour noir ; la nuit ne change pas.
 - **Vérifié :** 1 099 tests, lint, types et build ; captures du survol du bouton pas à pas, de la grille des univers et des points, de jour et de nuit.
+
+### 59. Annonces : les retouches de l'accueil reprises (26/11, ta demande et tes choix)
+- **Pourquoi :** ce qui a été corrigé sur l'accueil vaut aussi pour la liste des annonces.
+- **Cadre, sur toutes les pages de l'appli :** plus de coins arrondis en haut de la zone de contenu, plus de ligne claire entre l'en-tête et le contenu la nuit. Titre de page à l'échelle de l'accueil, « Quel campus ? » en capitales.
+- **Univers :**
+  - l'objet 3D de l'univers remplace le petit logo, dans chaque ligne et dans l'aperçu ;
+  - une pastille de couleur dans les filtres (gris doux pour « Autre ») ;
+  - une annonce survolée ou ouverte prend toute la couleur de son univers, au lieu d'un contour ; Vidéo se remplit de blanc la nuit.
+- **Aperçu :** carte simple, sans dégradé ni contour, et une arrivée plus rapide.
+- **Campus (« les cartes sont trop grosses ») :** six cartes sur une ligne, dans 1 120 px au plus, comme sur l'accueil, toutes de même hauteur. Survol simple (la carte monte un peu), plus rapide. La même grille sert à l'écran « Ton campus ». Les cartes de l'accueil ne changent pas (vérifié : 198 × 375 px, comme en ligne).
+- **Vérifié :** 1 099 tests, lint, types et build ; captures ordinateur et téléphone, jour et nuit, visiteur et compte ; survol d'une annonce Vidéo de jour et de nuit ; aucun défilement horizontal.

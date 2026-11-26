@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import IconeCategorie from "../../components/IconeCategorie";
 import { CATEGORIES, TYPES_ANNONCE, type Categorie } from "../../lib/annonces";
 
 // Ce qu'une ligne montre : des données publiques seulement (jamais une coordonnée), déjà lues par le serveur
@@ -36,9 +36,8 @@ export default function DeuxVolets({ annonces }: { annonces: LigneAnnonce[] }) {
         {annonces.map((a, i) => (
           <li key={a.id} className="apparition" style={{ animationDelay: `${Math.min(i, 10) * 35}ms` }}>
             <article className="ligne-annonce" data-univers={univers(a.categorie)} data-choisie={a.id === apercu?.id || undefined}>
-              <span aria-hidden="true" className="ligne-annonce-icone">
-                <IconeCategorie categorie={univers(a.categorie)} taille={20} />
-              </span>
+              {/* L'objet 3D nacré de l'univers, comme sur les cartes de l'accueil (26/11) */}
+              <Image src={`/univers/${univers(a.categorie)}.webp`} alt="" aria-hidden="true" width={440} height={440} sizes="48px" className="ligne-annonce-objet" />
               <div className="flex min-w-0 flex-col gap-1">
                 <h3 className="ligne-annonce-titre">
                   <Link href={`/annonces/${a.id}`} className="lien-carte" onClick={(e) => choisir(e, a.id)}>
@@ -67,10 +66,9 @@ export default function DeuxVolets({ annonces }: { annonces: LigneAnnonce[] }) {
           </p>
           <div key={apercu.id} className="apercu-contenu">
             <div className="apercu-haut">
-              <span aria-hidden="true" className="apercu-icone">
-                <IconeCategorie categorie={univers(apercu.categorie)} taille={30} />
-              </span>
+              <Image src={`/univers/${univers(apercu.categorie)}.webp`} alt="" aria-hidden="true" width={440} height={440} sizes="96px" className="apercu-objet" />
               <p className="apercu-etiquettes">
+                <span aria-hidden="true" className="pastille-point" />
                 <span className="apercu-type">{libelleType(apercu.type)}</span>
                 <span className="sr-only"> · </span>
                 <span>{libelleUnivers(apercu.categorie, apercu.univers)}</span>

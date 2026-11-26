@@ -110,9 +110,7 @@ function BarreFiltres({ filtres, libres }: { filtres: Filtres; libres: string[] 
             filtres.categorie === c.id && !filtres.univers,
             adresseFiltres({ ...filtres, categorie: c.id, univers: null }),
             <>
-              <span className="pastille-icone" data-univers={c.id}>
-                <IconeCategorie categorie={c.id} taille={14} />
-              </span>
+              <span aria-hidden="true" className="pastille-point" data-univers={c.id} />
               {c.libelle}
             </>,
             c.id,
@@ -124,9 +122,7 @@ function BarreFiltres({ filtres, libres }: { filtres: Filtres; libres: string[] 
             filtres.univers === u,
             adresseFiltres({ ...filtres, categorie: "autre", univers: u }),
             <>
-              <span className="pastille-icone" data-univers="autre">
-                <IconeCategorie categorie="autre" taille={14} />
-              </span>
+              <span aria-hidden="true" className="pastille-point" data-univers="autre" />
               {u}
             </>,
             `u-${u}`,
@@ -143,7 +139,7 @@ function ChoixCampusVisiteur() {
   return (
     <section aria-labelledby="titre-choix-campus" className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h2 id="titre-choix-campus" className="titre-annonce text-[32px]">
+        <h2 id="titre-choix-campus" className="titre-section-appli">
           Quel campus ?
         </h2>
         <p className="text-sur-feuille-doux">
