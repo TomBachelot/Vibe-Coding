@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 // - ordinateur (64 rem et plus, souris) : un coup de molette, ou Page suivante, Espace, flèches, passe à la partie
 //   voisine, dans un glissement d'environ 0,8 s. Une partie plus haute que l'écran défile normalement jusqu'à son
 //   bord avant de passer à la suivante. Des points à droite montrent où l'on est et permettent d'y aller ;
-// - téléphone et tablette : le défilement s'aimante au début de chaque partie (CSS, :root[data-diapos]).
+// - téléphone et tablette : le défilement normal du navigateur (12/12, ta demande : plus d'aimantation).
 // Si l'appareil demande moins de mouvement, le saut est immédiat. Sans JavaScript, la page défile normalement.
 // Étapes une par une (26/11, ton choix) : une partie marquée data-etapes="3" (Comment ça marche), atteinte en
 // descendant, fait entrer une carte à chaque coup de molette (data-pas), puis le défilement reprend normalement.
@@ -21,8 +21,6 @@ export default function Diapos() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const racine = document.documentElement;
-    racine.dataset.diapos = "1";
     const sections = () => Array.from(document.querySelectorAll<HTMLElement>(".accueil-plein > .dia"));
     const lister = () =>
       setParties(
@@ -165,7 +163,6 @@ export default function Diapos() {
     window.addEventListener("wheel", molette, { passive: false });
     window.addEventListener("keydown", clavier);
     return () => {
-      delete racine.dataset.diapos;
       arrivees.disconnect();
       window.removeEventListener("scroll", suivi);
       window.removeEventListener("wheel", molette);

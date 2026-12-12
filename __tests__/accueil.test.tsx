@@ -1,6 +1,17 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { act, cleanup, render, screen, within } from "@testing-library/react";
 import Home from "../src/app/page";
+
+// Menu du téléphone en plein écran (12/12) : ses liens n'existent qu'une fois ouvert, posés dans une fenêtre
+async function ouvrirMenu() {
+  await act(async () => {});
+  const menu = screen.getByText("Menu").closest("details") as HTMLDetailsElement;
+  await act(async () => {
+    menu.open = true;
+    menu.dispatchEvent(new Event("toggle"));
+  });
+  return screen.getByRole("dialog", { name: "Menu" });
+}
 
 afterEach(cleanup);
 
@@ -29,10 +40,10 @@ describe("page d'accueil", () => {
     expect(adresse(screen.getByRole("link", { name: "Créer mon compte" }))).toBe("/inscription");
   });
 
-  test("« Voir les annonces » (et « Annonces » du menu du téléphone) mènent à la liste des annonces", () => {
+  test("« Voir les annonces » (et « Annonces » du menu du téléphone) mènent à la liste des annonces", async () => {
     render(<Home />);
     expect(adresse(screen.getByRole("link", { name: "Voir les annonces" }))).toBe("/annonces");
-    const annonces = screen.getAllByRole("link", { name: "Annonces" });
+    const annonces = within(await ouvrirMenu()).getAllByRole("link", { name: "Annonces" });
     expect(annonces.length).toBeGreaterThan(0);
     for (const lien of annonces) expect(adresse(lien)).toBe("/annonces");
   });
@@ -61,11 +72,9 @@ describe("page d'accueil", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  test("le menu du téléphone contient Accueil (l'accueil complet), Annonces, Se connecter, puis les pages légales", () => {
+  test("le menu du téléphone contient Accueil (l'accueil complet), Annonces, Se connecter, puis les pages légales", async () => {
     render(<Home />);
-    const menu = screen.getByText("Menu").closest("details");
-    expect(menu).not.toBeNull();
-    const liens = within(menu as HTMLElement).getAllByRole("link");
+    const liens = within(within(await ouvrirMenu()).getByRole("navigation", { name: "Menu" })).getAllByRole("link");
     expect(liens.map((lien) => lien.textContent)).toEqual(["Accueil", "Annonces", "Se connecter", "Mentions légales", "Confidentialité"]);
     expect(adresse(liens[0])).toBe("/accueil");
   });

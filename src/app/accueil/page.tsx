@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
 import CarteCampus from "../../components/CarteCampus";
 import CarteEtape from "../../components/accueil/CarteEtape";
+import CarrouselUnivers from "../../components/accueil/CarrouselUnivers";
 import Diapos from "../../components/accueil/Diapos";
 import EffetsCampus from "../../components/accueil/EffetsCampus";
 import EffetsHeros from "../../components/accueil/EffetsHeros";
@@ -88,14 +89,14 @@ function Etiquettes({ nom, droite }: { nom: string; droite?: string }) {
 
 // Accueil complet en plein écran (26/11, ton choix) : chaque partie occupe tout l'écran, avec une lecture simple
 // (étiquettes dans les coins, grand titre, un seul sujet). Sur ordinateur, un coup de molette ou une flèche du
-// clavier passe à la partie suivante (Diapos.tsx) ; sur téléphone, le défilement s'aimante au début de chaque
-// partie. Les titres montent mot par mot et les éléments arrivent l'un après l'autre (Mouvements.tsx) ; rien ne
+// clavier passe à la partie suivante (Diapos.tsx) ; sur téléphone, le défilement normal (12/12). Les titres montent mot par mot et les éléments arrivent l'un après l'autre (Mouvements.tsx) ; rien ne
 // bouge si l'appareil demande moins de mouvement. Le premier écran montre une démo réelle de Trokéo.
 export default function Page() {
   return (
     <CadreAppli plein>
       <Mouvements />
       <Diapos />
+      <CarrouselUnivers />
       <EffetsCampus />
       <EffetsHeros />
       <div className="epure accueil-plein">
@@ -158,9 +159,9 @@ export default function Page() {
           <div className="dia-contenu">
             <div className="ep-entete">
               <h2 id="ac-etapes" className="dia-titre">
-                <Mots texte="Comment ça marche" />
+                <Mots texte="Comment ça marche ?" />
               </h2>
-              <p className="ep-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus. Retourne une carte pour le détail.</p>
+              <p className="ep-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus. Chaque carte cache son détail.</p>
             </div>
             <ol className="ep-colonnes ep-etapes">
               {ETAPES.map((etape, i) => (

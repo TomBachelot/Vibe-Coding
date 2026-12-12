@@ -41,7 +41,7 @@ describe("logo TROKÉO", () => {
   });
 
   test("avec une souris, il prend le verre vert d'eau du grand titre, traversé une fois par un rayon de lumière", () => {
-    const souris = charte.match(/@media \(hover: hover\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
+    const souris = charte.match(/@media \(hover: hover\)[^{]*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
     const survol = souris.match(/\.logo\.lien:hover\s*\{([^}]*)\}/)?.[1] ?? "";
     expect(survol).toMatch(/background-image:\s*var\(--logo-reflet\),\s*var\(--logo-verre\)/);
     expect(survol).toMatch(/background-clip:\s*text/);

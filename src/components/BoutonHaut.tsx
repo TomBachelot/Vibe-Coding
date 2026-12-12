@@ -28,18 +28,12 @@ export default function BoutonHaut() {
       fin();
       return;
     }
-    // L'aimantation du défilement (téléphone) est coupée le temps du glissement, sinon elle le ferait sauter
-    const racine = document.documentElement;
-    racine.style.scrollSnapType = "none";
     const t0 = performance.now();
     const pas = (t: number) => {
       const p = Math.min(1, (t - t0) / DUREE);
       window.scrollTo(0, depart * (1 - adoucir(p)));
       if (p < 1) requestAnimationFrame(pas);
-      else {
-        racine.style.removeProperty("scroll-snap-type");
-        fin();
-      }
+      else fin();
     };
     requestAnimationFrame(pas);
   };

@@ -122,8 +122,7 @@ export function ScenesIA() {
           </span>
         </div>
         <h3 className="ep-sous-titre">Les bonnes personnes</h3>
-        <p className="ep-texte">Sur une annonce « Je cherche », l’IA te suggérera les étudiants qui ont le talent qu’il te faut.</p>
-        <span className="pastille-bientot">Bientôt</span>
+        <p className="ep-texte">Sur une annonce « Je cherche », l’IA te suggère les étudiants qui ont le talent qu’il te faut.</p>
       </li>
     </ul>
   );

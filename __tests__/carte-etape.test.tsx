@@ -29,3 +29,27 @@ describe("cartes qui se retournent", () => {
     expect(bouton.getAttribute("aria-expanded")).toBe("false");
   });
 });
+
+describe("à la souris (12/12) : la carte suit le survol et le focus, un clic ne la fige plus", () => {
+  test("survol et focus la retournent, elle revient seule ; le clic ne change rien", () => {
+    const avant = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes("hover: hover"), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+    try {
+      const { container } = carte();
+      const bouton = screen.getByRole("button", { name: "Détail de l’étape « Demande »" });
+      const etape = container.querySelector(".ep-etape")!;
+      fireEvent.mouseEnter(etape);
+      expect(bouton.getAttribute("aria-expanded")).toBe("true");
+      fireEvent.click(bouton);
+      expect(bouton.getAttribute("aria-expanded")).toBe("true");
+      fireEvent.mouseLeave(etape);
+      expect(bouton.getAttribute("aria-expanded")).toBe("false");
+      fireEvent.focus(bouton);
+      expect(bouton.getAttribute("aria-expanded")).toBe("true");
+      fireEvent.blur(bouton);
+      expect(bouton.getAttribute("aria-expanded")).toBe("false");
+    } finally {
+      window.matchMedia = avant;
+    }
+  });
+});

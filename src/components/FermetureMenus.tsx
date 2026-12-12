@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { rendreFocus } from "./MenuTelephone";
 
 const MENUS = "details.menu-mobile[open], details.menu-compte[open]";
 
@@ -19,8 +20,11 @@ export default function FermetureMenus() {
     const touche = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       const ouvert = document.querySelector<HTMLDetailsElement>(MENUS);
+      if (!ouvert) return;
       fermer(null);
-      ouvert?.querySelector("summary")?.focus();
+      // Menu du téléphone : le bouton qu'on voit (flottant après défilement), sans faire remonter la page
+      if (ouvert.classList.contains("menu-mobile")) rendreFocus();
+      else ouvert.querySelector("summary")?.focus();
     };
     document.addEventListener("pointerdown", clic);
     document.addEventListener("keydown", touche);

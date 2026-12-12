@@ -221,7 +221,7 @@
 
   /* Avec une souris : le logo prend le verre vert d'eau du grand titre, traversé une fois par un rayon de lumière
      (pas d'agrandissement : un texte qui change d'échelle devient flou) */
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     /* Survol des liens texte : seulement avec une souris (26/11, rien au toucher sur téléphone) */
     .lien:hover {
       color: var(--lien-survol);
@@ -329,7 +329,7 @@
     transition: background-size 220ms cubic-bezier(0.2, 0, 0, 1), color 180ms ease, border-color 180ms ease, transform 120ms ease;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .btn:hover,
     .btn-rond:hover {
       background-size: 100% 100%;
@@ -672,7 +672,7 @@
     text-decoration: none;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .menu-panneau a:hover {
       color: var(--color-citron);
     }
@@ -709,7 +709,7 @@
     cursor: pointer;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .menu-panneau button:hover {
       color: var(--color-citron);
     }
@@ -852,7 +852,7 @@
     text-underline-offset: 4px;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .lien-feuille:hover {
       color: var(--color-sur-feuille);
     }
@@ -1230,7 +1230,7 @@
     transition: none;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .logo.lien:hover {
       animation: none;
     }
@@ -1613,7 +1613,7 @@
     animation: choix-saut 380ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .choix:hover > span {
       border-color: var(--color-feuille-accent);
       transform: translateY(-1px);
@@ -1933,7 +1933,7 @@
       animation: none;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .choix:hover > span {
         transform: none;
       }
@@ -1970,7 +1970,7 @@
   }
 
   /* Survol : seulement avec une souris (au toucher, rien ne reste affiché) */
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .btn-contour-feuille:hover {
       background-size: 100% 100%;
       color: var(--color-feuille);
@@ -2136,7 +2136,7 @@
     transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .filtre:hover {
       transform: translateY(-1px);
       border-color: var(--color-feuille-accent);
@@ -2173,7 +2173,7 @@
     box-shadow: 0 22px 44px color-mix(in srgb, var(--color-encre) 30%, transparent);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .carte-liste:hover {
       transform: translateY(-4px) rotate(-0.4deg);
       border-color: var(--color-feuille-accent);
@@ -2610,7 +2610,7 @@
       transition: none;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .carte-liste:hover,
     .ligne-demande:hover,
     .filtre:hover {
@@ -2806,7 +2806,7 @@
     transform: rotate(4deg) scale(1.12) translateY(-6px);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .carte-univers:hover {
       transform: translateY(-6px) rotate(-1deg);
       box-shadow: 0 32px 60px color-mix(in srgb, var(--u) 40%, transparent);
@@ -2943,7 +2943,7 @@
     transform: scaleX(1);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .lien-appli:hover {
       color: var(--lien-survol);
       text-decoration: none;
@@ -2993,7 +2993,7 @@
       transform: none;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .carte-univers:hover,
     .carte-univers:hover .icone-heros {
         transform: none;
@@ -3291,7 +3291,7 @@
     }
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .carte-type:hover,
     .tuile-univers:hover {
       transform: translateY(-6px) rotate(-1.2deg);
@@ -3404,7 +3404,7 @@
     transition: border-color 200ms ease, transform 200ms ease;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .pastille-modifier:hover {
       border-color: var(--color-feuille-accent);
       transform: translateY(-2px);
@@ -3468,7 +3468,7 @@
       transform: none;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .carte-type:hover,
     .tuile-univers:hover,
     .pastille-modifier:hover,
@@ -3683,7 +3683,7 @@
     font-weight: 700;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .tuile-campus:hover {
       transform: translateY(-6px) rotate(-1.5deg);
     }
@@ -3750,7 +3750,7 @@
     transition: background-position 700ms ease;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .carte-univers:hover::after {
       background-position: -50% 0;
     }
@@ -3787,7 +3787,7 @@
       transform: none;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .tuile-campus:hover {
         transform: none;
       }
@@ -3933,7 +3933,7 @@
     display: none;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .btn:hover::before,
     .btn-rond:hover::before,
     .pilule-nav:hover::before {
@@ -4082,7 +4082,7 @@
     transform: none;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .btn:hover > svg.chevron {
       transform: none;
     }
@@ -4124,7 +4124,7 @@
     animation: none;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .tuile-campus-info:hover {
       transform: none;
     }
@@ -4221,7 +4221,7 @@
   }
 
   /* Rouge foncé du site de l'ESP : lisible sur la carte lavande (4,5:1 au moins), contrairement au rouge vif */
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     :root[data-theme="clair"] .lien-jaune:hover {
       background-color: transparent;
       box-shadow: none;
@@ -4319,7 +4319,7 @@
       color 160ms ease;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .puce-retirer:hover {
       background: var(--color-feuille-surface);
       color: var(--color-sur-feuille);
@@ -4367,7 +4367,7 @@
     outline-offset: 3px;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .zone-fichier:hover {
       border-color: var(--color-feuille-accent);
     }
@@ -4463,7 +4463,7 @@
     transform: rotate(180deg);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .bouton-ia:hover {
       background: color-mix(in srgb, var(--color-feuille-accent) 24%, transparent);
     }
@@ -4666,7 +4666,7 @@
     transition: color 200ms ease;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .lien-appli:hover,
     .lien-feuille:hover {
       color: var(--color-citron);
@@ -4762,7 +4762,7 @@
     font-size: 15px;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .pied-accueil-liens .lien-jaune:hover {
       color: var(--color-citron);
     }
@@ -4985,7 +4985,7 @@
     transition: background-color 200ms ease;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .bouton-video:hover {
       background: color-mix(in srgb, var(--color-encre) 75%, transparent);
     }
@@ -5211,7 +5211,7 @@
     padding-bottom: clamp(104px, 18vh, 208px);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .ep-raccourci:hover {
       background: color-mix(in srgb, var(--color-sur-feuille) 5%, transparent);
     }
@@ -5323,7 +5323,7 @@
     }
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .ligne-annonce:hover {
       background: color-mix(in srgb, var(--color-sur-feuille) 5%, transparent);
     }
@@ -5562,7 +5562,7 @@
     cursor: pointer;
   }
 
-  @media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
     .ep-etape:hover .ep-etape-carte {
       transform: rotateY(180deg);
     }
@@ -5587,7 +5587,7 @@
       transform: none;
       transition: none;
     }
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .ep-etape:hover .ep-etape-carte {
         transform: none;
         transition: none;
@@ -5750,7 +5750,7 @@
     transform: scale(1.05);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .tuile-campus:not(.tuile-campus-info):hover {
       transform: translateY(-6px);
     }
@@ -5824,7 +5824,7 @@
       transform: none;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .tuile-campus:hover,
     .tuile-campus:hover .tuile-campus-photo,
     .tuile-campus:hover .tuile-campus-pilule > span {
@@ -5838,7 +5838,7 @@
    Le panneau reste foncé dans les deux thèmes : le rouge ESP y est éclairci (65 % de rouge, 35 % de blanc) pour
    rester lisible à 5,3:1 sur l'encre ; le rouge vif n'y atteindrait que 3,4:1. La nuit garde le jaune. */
 @layer components {
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     :root[data-theme="clair"] .menu-panneau a:hover,
     :root[data-theme="clair"] .menu-panneau button:hover {
       color: color-mix(in srgb, var(--color-univers-photo) 65%, var(--color-blanc));
@@ -5879,7 +5879,6 @@
     background: var(--color-feuille);
     color: var(--color-sur-feuille);
     text-align: left;
-    scroll-snap-align: start;
   }
 
   .dia-contenu {
@@ -6062,7 +6061,7 @@
       transform: rotateY(-14deg) rotateX(3deg);
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .ecran-demo:hover .ecran-demo-cadre {
         transform: rotateY(-3deg) rotateX(1deg) translateY(-6px);
       }
@@ -6216,13 +6215,6 @@
     .dia-points a:focus-visible .dia-point-nom {
       opacity: 1;
       transform: none;
-    }
-  }
-
-  /* Téléphone et tablette : le défilement s'aimante au début de chaque partie */
-  @media (max-width: 63.99rem) {
-    :root[data-diapos] {
-      scroll-snap-type: y proximity;
     }
   }
 
@@ -6593,7 +6585,7 @@
     text-decoration: none;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .bento-tuile:hover {
       box-shadow:
         inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 30%, transparent),
@@ -7145,7 +7137,7 @@
       transform: none;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .accueil-plein .tuile-campus:hover {
         transform: none;
       }
@@ -7324,7 +7316,7 @@
     max-width: 60%;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .bento-tuile:hover {
       border-color: color-mix(in srgb, var(--u) 70%, transparent);
       box-shadow:
@@ -7543,7 +7535,7 @@
     color: var(--color-feuille);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .bento-tuile:hover {
       border-color: transparent;
       box-shadow:
@@ -7649,12 +7641,6 @@
       transform: none;
     }
 
-    /* Le haut de la page est un point d'arrêt de l'aimantation : au chargement et après « Revenir en haut »,
-       la page reste tout en haut, en-tête compris */
-    .cadre-appli.cadre-plein .bandeau-appli {
-      scroll-snap-align: start;
-    }
-
     .dia-heros .ep-raccourcis {
       display: none;
     }
@@ -7678,7 +7664,7 @@
       color 200ms ease;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .bento-tuile:hover {
       background: var(--u);
       box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--u) 70%, transparent);
@@ -7748,7 +7734,7 @@
     outline-offset: 3px;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .bouton-haut:hover {
       background: var(--color-encre);
     }
@@ -7770,36 +7756,30 @@
   }
 }
 
-/* === Téléphone : le bouton du menu reste à portée (26/11, ton choix) ======================================
-   Quand l'en-tête sort de l'écran (MenuSuiveur.tsx), le bouton rond du menu se fixe en haut à droite, sur un fond
-   sombre lisible sur toutes les parties ; son panneau s'ouvre dessous, comme d'habitude. */
+/* === Téléphone : le bouton du menu reste à portée (26/11, ton choix ; posé dans la page le 12/12) =========
+   Quand l'en-tête sort de l'écran (MenuSuiveur.tsx), un bouton rond du menu apparaît en haut à droite, sur un fond
+   sombre lisible sur toutes les parties. Il est posé directement dans <body> (MenuTelephone.tsx) : dans Safari,
+   un bouton fixé à l'intérieur de l'en-tête restait caché avec lui. */
 @layer components {
+  .menu-flottant {
+    display: none;
+  }
+
   @media (max-width: 47.99rem) {
-    :root[data-menu-flottant] .entete-appli .menu-mobile {
-      /* « relative » (classe utilitaire du composant) passerait sinon devant cette règle */
-      position: fixed !important;
+    :root[data-menu-flottant] .menu-flottant {
+      position: fixed;
       top: max(12px, env(safe-area-inset-top));
       right: 12px;
       z-index: 45;
-      animation: menu-arrive 250ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    /* L'en-tête (hors de l'écran à ce moment) n'isole plus ses calques : le bouton fixé passe devant la page */
-    :root[data-menu-flottant] .bandeau-appli {
-      isolation: auto;
-    }
-
-    :root[data-menu-flottant] .entete-appli {
-      z-index: 50;
-    }
-
-    :root[data-menu-flottant] .entete-appli .menu-mobile > summary {
+      display: grid;
+      place-items: center;
       border-color: transparent;
       background: color-mix(in srgb, var(--color-encre) 78%, transparent);
       box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--color-encre) 60%, transparent);
       color: var(--color-blanc);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
+      animation: menu-arrive 250ms cubic-bezier(0.16, 1, 0.3, 1);
     }
   }
 
@@ -7811,7 +7791,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    :root[data-menu-flottant] .entete-appli .menu-mobile {
+    :root[data-menu-flottant] .menu-flottant {
       animation: none;
     }
   }
@@ -7830,7 +7810,7 @@
     --encre-bouton: var(--color-blanc);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     :root:not([data-theme="clair"]) .btn-citron:hover {
       background-color: var(--color-blanc);
       color: var(--color-encre);
@@ -7839,13 +7819,13 @@
   }
 
   :root:not([data-theme="clair"]) .bouton-haut,
-  :root:not([data-theme="clair"])[data-menu-flottant] .entete-appli .menu-mobile > summary {
+  :root:not([data-theme="clair"]) .menu-flottant {
     background: color-mix(in srgb, var(--color-blanc) 90%, transparent);
     box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--color-encre) 80%, transparent);
     color: var(--color-encre);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     :root:not([data-theme="clair"]) .bouton-haut:hover {
       background: var(--color-blanc);
     }
@@ -7856,7 +7836,7 @@
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-blanc) 20%, transparent);
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     :root:not([data-theme="clair"]) .bento-tuile[data-univers="video"]:hover {
       --u: var(--color-blanc);
       --u-texte: var(--color-encre);
@@ -7978,7 +7958,7 @@
     }
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .ligne-annonce:hover {
       background: var(--u);
     }
@@ -8156,7 +8136,7 @@
   }
 
   /* Ligne remplie de sa couleur (survol, ou annonce ouverte sur ordinateur) : l'objet nacré par défaut... */
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     :root .ligne-annonce:hover .objet-nuit {
       display: block;
     }
@@ -8303,7 +8283,7 @@
    Le jour, l'objet rouge laqué au repos ; sur une tuile remplie de sa couleur (survol), l'objet qui se détache le
    mieux : nacré sur les fonds foncés, rouge sur le jaune et la lavande, et sur Vidéo la nuit (fond blanc). */
 @layer components {
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     :root .bento-tuile:hover .objet-nuit {
       display: block;
     }
@@ -8493,7 +8473,7 @@
     margin-inline: 10px;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (min-width: 48rem) {
     .lien-changer:hover,
     .filtre-univers:not([aria-current="true"]):hover {
       background: color-mix(in srgb, var(--color-sur-feuille) 10%, var(--color-feuille));
@@ -8852,6 +8832,49 @@
     .menu-plein-liens > a,
     .menu-plein-liens form button {
       animation: none;
+    }
+  }
+}
+
+/* === Accueil sur téléphone : moins de texte, univers en carrousel (12/12, tes choix) ========================
+   Moins d'information à lire : sans les étiquettes des coins, sans le long texte du premier écran, sans les
+   phrases sous les mini-interfaces de l'IA et des protections, sans la description des annonces ; chaque partie
+   garde son titre et sa phrase d'introduction. Univers : une carte à la fois, qu'on fait glisser de côté
+   (CarrouselUnivers.tsx la fait avancer seule toutes les 4 s). Sur ordinateur, rien ne change. */
+@layer components {
+  @media (max-width: 47.99rem) {
+    .accueil-plein .dia-etiquettes,
+    .accueil-plein .dia-heros .ep-chapo,
+    .accueil-plein .scene .ep-texte,
+    .accueil-plein .ep-annonce-texte {
+      display: none;
+    }
+
+    /* Sans étiquettes en haut, le titre de chaque partie remonte un peu */
+    .accueil-plein .dia:not(.dia-heros) {
+      padding-top: 56px;
+    }
+
+    .accueil-plein .bento {
+      display: flex;
+      gap: 12px;
+      margin-inline: calc(-1 * var(--gouttiere-dia));
+      padding-inline: var(--gouttiere-dia);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-padding-inline: var(--gouttiere-dia);
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .accueil-plein .bento::-webkit-scrollbar {
+      display: none;
+    }
+
+    .accueil-plein .bento > .bento-tuile {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
     }
   }
 }

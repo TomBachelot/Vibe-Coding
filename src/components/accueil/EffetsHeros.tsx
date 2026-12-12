@@ -7,7 +7,7 @@ import { useEffect } from "react";
 export default function EffetsHeros() {
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 48rem)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const heros = document.querySelector<HTMLElement>(".dia-heros");
     if (!heros) return;
     let image = 0;

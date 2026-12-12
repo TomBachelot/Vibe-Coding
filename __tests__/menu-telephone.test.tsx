@@ -72,3 +72,23 @@ describe("menu du téléphone en plein écran", () => {
     await waitFor(() => expect(details.open).toBe(false));
   });
 });
+
+describe("bouton flottant du menu (12/12)", () => {
+  test("posé dans <body>, hors de l'en-tête ; il ouvre le même menu en plein écran", async () => {
+    const { container, details } = await ouvrir();
+    await act(async () => {
+      details.open = false;
+      details.dispatchEvent(new Event("toggle"));
+    });
+    const flottant = document.body.querySelector<HTMLButtonElement>(".menu-flottant")!;
+    expect(flottant.parentElement).toBe(document.body);
+    expect(container.querySelector("header")!.contains(flottant)).toBe(false);
+    expect(flottant.getAttribute("aria-label")).toBe("Menu");
+    await act(async () => {
+      fireEvent.click(flottant);
+      details.dispatchEvent(new Event("toggle"));
+    });
+    expect(details.open).toBe(true);
+    expect(screen.getByRole("dialog", { name: "Menu" })).toBeDefined();
+  });
+});

@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 // Fenêtre de dialogue : le focus va sur « Fermer », Tab reste dans le menu, Échap le referme (FermetureMenus.tsx)
 // et rend le focus au bouton ; la page ne défile pas derrière. Sans JavaScript, le petit panneau d'origine s'ouvre
 // sous le bouton.
-export default function MenuTelephone({ bouton, children }: { bouton: React.ReactNode; children: React.ReactNode }) {
+export default function MenuTelephone({ bouton, icone, children }: { bouton: React.ReactNode; icone: React.ReactNode; children: React.ReactNode }) {
   const details = useRef<HTMLDetailsElement>(null);
   const fenetre = useRef<HTMLDivElement>(null);
   const [ouvert, setOuvert] = useState(false);
@@ -25,6 +25,7 @@ export default function MenuTelephone({ bouton, children }: { bouton: React.Reac
 
   const fermer = () => {
     if (details.current) details.current.open = false;
+    rendreFocus();
   };
 
   useEffect(() => {
@@ -88,6 +89,31 @@ export default function MenuTelephone({ bouton, children }: { bouton: React.Reac
           corps,
         )
       ) : null}
+      {/* Après défilement : le bouton flottant, posé lui aussi dans <body> (Safari cachait le bouton fixé dans
+          l'en-tête) ; il n'apparaît que lorsque l'en-tête est sorti de l'écran (MenuSuiveur.tsx) */}
+      {corps
+        ? createPortal(
+            <button
+              type="button"
+              className="btn-rond menu-flottant"
+              aria-label="Menu"
+              aria-expanded={ouvert}
+              onClick={() => {
+                if (details.current) details.current.open = true;
+              }}
+            >
+              {icone}
+            </button>,
+            corps,
+          )
+        : null}
     </details>
   );
+}
+
+// Le focus revient au bouton du menu qu'on voit : le bouton flottant après défilement, sinon celui de l'en-tête
+// (sans faire remonter la page)
+export function rendreFocus() {
+  const flottant = document.documentElement.dataset.menuFlottant ? document.querySelector<HTMLElement>(".menu-flottant") : null;
+  (flottant ?? document.querySelector<HTMLElement>("details.menu-mobile > summary"))?.focus({ preventScroll: true });
 }

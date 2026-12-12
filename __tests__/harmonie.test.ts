@@ -10,7 +10,7 @@ const bloc = charte.slice(charte.indexOf("=== Harmonisation (12/11"));
 
 describe("une seule famille de survol pour les liens", () => {
   test("en-tête et liens dans le texte : jaune la nuit, rouge foncé le jour, à la souris seulement", () => {
-    const souris = bloc.match(/@media \(hover: hover\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
+    const souris = bloc.match(/@media \(hover: hover\)[^{]*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
     expect(souris).toMatch(/\.lien-appli:hover,\s*\.lien-feuille:hover\s*\{\s*color:\s*var\(--color-citron\)/);
     expect(souris).toMatch(/clair"\] \.lien-appli:hover,\s*:root\[data-theme="clair"\] \.lien-feuille:hover\s*\{\s*color:\s*var\(--color-rouge-fonce\)/);
   });

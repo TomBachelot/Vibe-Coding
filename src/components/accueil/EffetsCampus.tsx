@@ -12,7 +12,7 @@ const CARTE = ".accueil-plein .ep-campus .tuile-campus";
 export default function EffetsCampus() {
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 48rem)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let active: HTMLElement | null = null;
     let copie: HTMLElement | null = null;
 

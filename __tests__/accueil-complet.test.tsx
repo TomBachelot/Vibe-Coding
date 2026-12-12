@@ -86,7 +86,7 @@ describe("accueil complet (/accueil)", () => {
     expect(titre.querySelectorAll(".mot").length).toBeGreaterThan(4);
     // Le nom lu par un lecteur d'écran garde ses espaces
     expect(screen.getByRole("heading", { level: 1, name: "Troque tes talents avec ton campus." })).toBe(titre);
-    expect(screen.getByRole("heading", { level: 2, name: "Comment ça marche" })).toBeDefined();
+    expect(screen.getByRole("heading", { level: 2, name: "Comment ça marche\u00a0?" })).toBeDefined();
   });
 
   test("le dernier appel, centré : rejoindre (visiteur) ou publier (compte)", async () => {
@@ -113,7 +113,7 @@ describe("accueil complet (/accueil)", () => {
   test("toutes les sections, chacune avec son titre", async () => {
     await afficher();
     const titres = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    for (const attendu of ["Comment ça marche", "Des univers sans limite", "Tes protections", "Questions fréquentes", "Ton campus t’attend."]) expect(titres).toContain(attendu);
+    for (const attendu of ["Comment ça marche\u00a0?", "Des univers sans limite", "Tes protections", "Questions fréquentes", "Ton campus t’attend."]) expect(titres).toContain(attendu);
     expect(titres.some((t) => t?.startsWith("L’IA t’aide, tu décides"))).toBe(true);
     expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(expect.arrayContaining(["Publie", "Demande", "Échange"]));
   });

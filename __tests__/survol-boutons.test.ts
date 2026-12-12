@@ -39,7 +39,7 @@ const contraste = (a: string, b: string) => {
 };
 // Bloc des boutons refait le 05/11 (à ta demande) : une seule famille de boutons en verre, une seule animation
 const bloc = charte.slice(charte.indexOf("/* === Boutons en verre, une seule animation"));
-const sourisSeule = bloc.match(/@media \(hover: hover\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
+const sourisSeule = bloc.match(/@media \(hover: hover\)[^{]*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
 const reduitBloc = bloc.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n  \}/)?.[1] ?? "";
 const reduit = charte.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 
