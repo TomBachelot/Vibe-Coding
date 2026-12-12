@@ -37,3 +37,15 @@ Une fiche par faille, trouvée par moi, par un voisin ou pendant la chasse aux f
 - **Correction :** Next.js et eslint-config-next passent en 16.4.6, version fixée et de même version majeure ; les outils de vérification sont mis à jour par `npm audit fix`, sans changement majeur.
 - **Tests qui la vérifient :** `npm audit` donne 0 faille. Les 1 093 tests, le lint, les types et la construction passent. Les 72 captures (18 pages, ordinateur et téléphone, nuit et jour) sont identiques avant et après, au pixel près.
 - **Attaque refaite :** sans objet (failles de dépendances). Contrôle refait : `npm audit` donne 0 faille, et la construction ne signale plus de faille Next.js.
+
+### F-03 — Annonces publiées en double (spam)
+- **Trouvée par / le :** Tom, le 12/12, en regardant les annonces du campus de Bordeaux après l'essai d'un utilisateur (Mat).
+- **Ce qui a été fait :** un compte a publié trois fois la même annonce, « Vibe coding », avec la même description.
+- **Ce qui a été vu :** les trois annonces identiques s'affichaient côte à côte dans la liste du campus.
+- **Pourquoi c'est grave :** rien n'empêchait un compte d'inonder la liste de son campus avec la même annonce (spam). La seule limite était 10 annonces ouvertes par compte.
+- **Correction :**
+  - dans la base (migration `20261212120000_annonces_sans_doublon.sql`) : un déclencheur refuse qu'un compte ait deux annonces ouvertes au même titre ou à la même description, en ignorant majuscules, accents et espaces en trop, à la publication, à la modification et à la réouverture, même par requête directe ;
+  - à l'écran : « Tu as déjà une annonce ouverte avec ce titre ou cette description : modifie-la plutôt que d'en publier une autre. » (et un message à la réouverture) ;
+  - les deux doublons « Vibe coding » de Mat les plus récents sont supprimés par la même migration (ton choix après alerte), la première annonce est gardée.
+- **Tests qui la vérifient :** `migration-doublons.test.ts` (titre et description en double refusés même écrits autrement, autre compte autorisé, réouverture et modification d'un doublon refusées, ménage des doublons « Vibe coding ») et `publier-action.test.ts` (message clair).
+- **Attaque refaite :** en local, oui : publier deux fois la même annonce avec le compte de test de Sam échoue. En ligne : à refaire en publiant deux fois la même annonce avec un compte, la seconde doit être refusée avec le message ci-dessus.

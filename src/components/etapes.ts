@@ -7,7 +7,7 @@ export const ETAPES = [
     titre: "Publie",
     texte: "Ce que tu sais faire, ou ce que tu cherches.",
     details: [
-      "Choisis « Je propose » ou « Je cherche », puis l’univers : photo, vidéo, code, coloc…",
+      "Choisis « Talent » (tu proposes) ou « Besoin » (tu cherches), puis l’univers : photo, vidéo, code, coloc…",
       "Écris deux ou trois phrases : l’IA peut rédiger le titre et la description pour toi.",
       "Ton annonce paraît sur ton campus, sans aucune coordonnée.",
     ],

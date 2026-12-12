@@ -29,7 +29,7 @@ describe("listes fermées des annonces : l'appli et la base disent la même chos
   });
 
   test("les deux types et les trois statuts", () => {
-    expect(TYPES_ANNONCE.map((t) => t.libelle)).toEqual(["Je propose", "Je cherche"]);
+    expect(TYPES_ANNONCE.map((t) => t.libelle)).toEqual(["Talent", "Besoin"]);
     expect(sql).toContain(`type in (${liste(TYPES_ANNONCE.map((t) => t.id))})`);
     expect(sql).toContain(`statut in (${liste(STATUTS_ANNONCE)})`);
   });

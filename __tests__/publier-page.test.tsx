@@ -70,7 +70,7 @@ describe("accès à la page « Publier une annonce »", () => {
 
   test("l'aperçu final dit sur quel campus l'annonce paraîtra", () => {
     render(<ParcoursPublier action={vi.fn()} prenom="Léa" campus="Nantes" />);
-    fireEvent.click(screen.getByRole("button", { name: /Je propose/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Talent/ }));
     fireEvent.click(screen.getByRole("button", { name: /^Dev/ }));
     fireEvent.change(screen.getByLabelText("Titre"), { target: { value: "Je code ton site vitrine" } });
     fireEvent.change(screen.getByLabelText("Description"), { target: { value: "Next.js et React, pour le site de ton asso." } });
@@ -83,7 +83,7 @@ describe("formulaire « Modifier mon annonce » (même règles, tout sur un écr
   test("chaque champ a un libellé visible ; type et catégorie sont des choix, aucun coché d'avance", () => {
     afficher();
     const type = screen.getByRole("group", { name: "Type d’annonce" });
-    expect(within(type).getAllByRole("radio").map((r) => (r as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Je propose", "Je cherche"]);
+    expect(within(type).getAllByRole("radio").map((r) => (r as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Talent", "Besoin"]);
     const categorie = screen.getByRole("group", { name: "Catégorie" });
     expect(within(categorie).getAllByRole("radio").map((r) => (r as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual([
       "Photo",
@@ -163,25 +163,25 @@ describe("formulaire « Modifier mon annonce » (même règles, tout sur un écr
     const action = vi.fn<Action>(async () => ({
       statut: "saisie",
       valeurs: { type: "", categorie: "", titre: "Abc", description: "" },
-      erreurs: { type: "Choisis « Je propose » ou « Je cherche ».", categorie: "Choisis une catégorie.", titre: "Ton titre doit faire 5 caractères au moins (3 pour l’instant).", description: "Décris ton annonce." },
+      erreurs: { type: "Choisis « Talent » ou « Besoin ».", categorie: "Choisis une catégorie.", titre: "Ton titre doit faire 5 caractères au moins (3 pour l’instant).", description: "Décris ton annonce." },
     }));
     afficher(action);
     await publier();
     expect(action).toHaveBeenCalledTimes(1);
-    expect(screen.getByText("Choisis « Je propose » ou « Je cherche ».")).toBeDefined();
+    expect(screen.getByText("Choisis « Talent » ou « Besoin ».")).toBeDefined();
     expect(screen.getByText("Choisis une catégorie.")).toBeDefined();
     expect(screen.getByText("Décris ton annonce.")).toBeDefined();
-    expect(document.activeElement).toBe(screen.getByRole("radio", { name: "Je propose" }));
+    expect(document.activeElement).toBe(screen.getByRole("radio", { name: "Talent" }));
     expect(screen.getByRole("group", { name: "Type d’annonce" }).getAttribute("data-erreur")).toBe("true");
   });
 
   test("le choix d'un type ou d'une catégorie efface son erreur", async () => {
-    const action = vi.fn<Action>(async () => ({ statut: "saisie", valeurs: { type: "", categorie: "", titre: "", description: "" }, erreurs: { type: "Choisis « Je propose » ou « Je cherche »." } }));
+    const action = vi.fn<Action>(async () => ({ statut: "saisie", valeurs: { type: "", categorie: "", titre: "", description: "" }, erreurs: { type: "Choisis « Talent » ou « Besoin »." } }));
     afficher(action);
     await publier();
-    fireEvent.click(screen.getByRole("radio", { name: "Je cherche" }));
-    expect((screen.getByRole("radio", { name: "Je cherche" }) as HTMLInputElement).checked).toBe(true);
-    expect(screen.queryByText("Choisis « Je propose » ou « Je cherche ».")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Besoin" }));
+    expect((screen.getByRole("radio", { name: "Besoin" }) as HTMLInputElement).checked).toBe(true);
+    expect(screen.queryByText("Choisis « Talent » ou « Besoin ».")).toBeNull();
   });
 
   test("la saisie nettoyée par le serveur revient dans les champs, avec le message général", async () => {
@@ -195,7 +195,7 @@ describe("formulaire « Modifier mon annonce » (même règles, tout sur un écr
     await publier();
     expect(screen.getByRole("alert").textContent).toContain("Tu as déjà 10 annonces ouvertes");
     expect(titre().value).toBe("Photographe pour le gala");
-    expect((screen.getByRole("radio", { name: "Je cherche" }) as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByRole("radio", { name: "Besoin" }) as HTMLInputElement).checked).toBe(true);
     expect((screen.getByRole("radio", { name: "Photo" }) as HTMLInputElement).checked).toBe(true);
   });
 
@@ -204,12 +204,12 @@ describe("formulaire « Modifier mon annonce » (même règles, tout sur un écr
       throw new TypeError("Failed to fetch");
     });
     afficher(action);
-    fireEvent.click(screen.getByRole("radio", { name: "Je propose" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Talent" }));
     fireEvent.change(titre(), { target: { value: "Photos de soirées" } });
     await publier();
     expect(screen.getByRole("alert").textContent).toContain("Connexion impossible pour le moment");
     expect(titre().value).toBe("Photos de soirées");
-    expect((screen.getByRole("radio", { name: "Je propose" }) as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByRole("radio", { name: "Talent" }) as HTMLInputElement).checked).toBe(true);
   });
 
   test("pendant l'envoi, le bouton est désactivé (pas de double publication) et l'attente est annoncée", async () => {
@@ -237,7 +237,7 @@ describe("formulaire « Modifier mon annonce » (même règles, tout sur un écr
     expect(apercu.getAttribute("aria-hidden")).toBe("true");
     expect(apercu.textContent).not.toContain("Aperçu en direct");
     expect(apercu.textContent).toContain("Ton titre apparaîtra ici");
-    fireEvent.click(screen.getByRole("radio", { name: "Je cherche" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Besoin" }));
     fireEvent.click(screen.getByRole("radio", { name: "Covoiturage" }));
     fireEvent.change(titre(), { target: { value: "<script>alert(1)</script> Lyon 🚗" } });
     fireEvent.change(description(), { target: { value: "Je cherche un covoit' pour Lyon vendredi soir." } });
@@ -247,7 +247,7 @@ describe("formulaire « Modifier mon annonce » (même règles, tout sur un écr
     expect(carte.querySelector(".carte-univers-titre")?.textContent).toBe("<script>alert(1)</script> Lyon 🚗");
     expect(carte.querySelector("script")).toBeNull();
     expect(carte.querySelector(".carte-univers-texte")?.textContent).toBe("Je cherche un covoit' pour Lyon vendredi soir.");
-    expect([...carte.querySelectorAll(".pastille-univers")].map((p) => p.textContent)).toEqual(["Je cherche", "Covoiturage"]);
+    expect([...carte.querySelectorAll(".pastille-univers")].map((p) => p.textContent)).toEqual(["Besoin", "Covoiturage"]);
     // L'objet de la catégorie (ici la voiture), en icône à plat tant que la 3D n'est pas prête
     expect(carte.querySelector("svg[data-categorie='covoiturage']")).not.toBeNull();
   });
@@ -255,7 +255,7 @@ describe("formulaire « Modifier mon annonce » (même règles, tout sur un écr
   test("progression : les 4 étapes se cochent, puis « Tout est bon »", () => {
     afficher();
     expect(screen.getByText("Encore 4 étapes avant de publier")).toBeDefined();
-    fireEvent.click(screen.getByRole("radio", { name: "Je propose" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Talent" }));
     fireEvent.click(screen.getByRole("radio", { name: "Dev" }));
     expect(screen.getByText("Encore 2 étapes avant de publier")).toBeDefined();
     fireEvent.change(titre(), { target: { value: "Je code ton site vitrine" } });
@@ -278,7 +278,7 @@ describe("parcours « Publier une annonce » en 4 étapes", () => {
   const titreEtape = () => screen.getByRole("heading", { level: 1 }).textContent;
   const cache = (nom: string) => (document.querySelector(`input[type=hidden][name=${nom}]`) as HTMLInputElement).value;
   const jusquAuTexte = () => {
-    fireEvent.click(screen.getByRole("button", { name: /Je cherche/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Besoin/ }));
     fireEvent.click(screen.getByRole("button", { name: /^Photo/ }));
   };
   const remplir = (t = "Photographe pour le gala", d = "Je cherche un photographe pour le gala de mon asso, le 12 décembre.") => {
@@ -297,14 +297,14 @@ describe("parcours « Publier une annonce » en 4 étapes", () => {
     expect(titreEtape()).toBe("Tu proposes ou tu cherches ?");
     expect(screen.getByText("Étape 1 sur 4")).toBeDefined();
     const cartes = screen.getAllByRole("button").filter((b) => b.classList.contains("carte-type"));
-    expect(cartes.map((c) => c.querySelector(".carte-type-titre")?.textContent)).toEqual(["Je propose", "Je cherche"]);
+    expect(cartes.map((c) => c.querySelector(".carte-type-titre")?.textContent)).toEqual(["Talent", "Besoin"]);
     for (const c of cartes) expect(c.getAttribute("aria-pressed")).toBe("false");
     expect(screen.getByRole("link", { name: "Annuler" }).getAttribute("href")).toBe("/annonces");
   });
 
   test("un choix fait passer à l'étape suivante, le curseur va sur son titre (lu par les lecteurs d'écran)", () => {
     ouvrir();
-    fireEvent.click(screen.getByRole("button", { name: /Je cherche/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Besoin/ }));
     expect(titreEtape()).toBe("Dans quel univers ?");
     expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
     expect(screen.getByText("Étape 2 sur 4 : Dans quel univers ?")).toBeDefined();
@@ -313,7 +313,7 @@ describe("parcours « Publier une annonce » en 4 étapes", () => {
 
   test("étape 2 : les 7 univers de la liste, chacun dans sa couleur", () => {
     ouvrir();
-    fireEvent.click(screen.getByRole("button", { name: /Je propose/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Talent/ }));
     const tuiles = [...document.querySelectorAll(".tuile-univers")];
     expect(tuiles.map((t) => t.querySelector(".tuile-nom")?.textContent?.replace("\u200B", ""))).toEqual(["Photo", "Vidéo", "Dev", "Community management", "Logement/coloc", "Covoiturage", "Autre"]);
     expect(tuiles.map((t) => t.getAttribute("data-univers"))).toEqual(["photo", "video", "dev", "community-management", "logement-coloc", "covoiturage", "autre"]);
@@ -377,7 +377,7 @@ describe("parcours « Publier une annonce » en 4 étapes", () => {
     expect(titreEtape()).toBe("Dans quel univers ?");
     expect(screen.getByRole("button", { name: /^Photo/ }).getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(screen.getByRole("button", { name: "← Retour" }));
-    expect(screen.getByRole("button", { name: /Je cherche/ }).getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("button", { name: /Besoin/ }).getAttribute("aria-pressed")).toBe("true");
     expect(cache("titre")).toBe("Photographe pour le gala");
   });
 

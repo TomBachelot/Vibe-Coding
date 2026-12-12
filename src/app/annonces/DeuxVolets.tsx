@@ -72,7 +72,6 @@ export default function DeuxVolets({ annonces, resume }: { annonces: LigneAnnonc
             <div className="apercu-haut">
               <ObjetUnivers univers={univers(apercu.categorie)} taille="88px" className="apercu-objet" />
               <p className="apercu-etiquettes">
-                <span aria-hidden="true" className="pastille-point" />
                 <span className="apercu-type">{libelleType(apercu.type)}</span>
                 <span className="sr-only"> · </span>
                 <span>{libelleUnivers(apercu.categorie, apercu.univers)}</span>
@@ -95,11 +94,9 @@ export default function DeuxVolets({ annonces, resume }: { annonces: LigneAnnonc
             </p>
             <p className="apercu-description">{apercu.description}</p>
             <div className="apercu-actions">
+              {/* Un seul bouton (12/12, ton choix) : il ouvre la fiche, formulaire de contact en vue */}
               <Link href={`/annonces/${apercu.id}#contact`} className="btn btn-citron">
                 Demander le contact
-              </Link>
-              <Link href={`/annonces/${apercu.id}`} className="lien-feuille">
-                Ouvrir l’annonce
               </Link>
             </div>
           </div>

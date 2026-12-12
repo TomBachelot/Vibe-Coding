@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
-import IconeCategorie from "../../../components/IconeCategorie";
-import Objets3D from "../../../components/Objets3D";
-import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
+import ObjetUnivers from "../../../components/ObjetUnivers";
 import { CATEGORIES, TYPES_ANNONCE } from "../../../lib/annonces";
 import { lireSession } from "../../../lib/session";
 import { basculerStatut, demanderContact, supprimerAnnonce } from "./actions";
@@ -40,9 +38,7 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
     const erreur = lecture.statut === "erreur";
     return (
       <div className="fiche-vide">
-        <Objets3D objets={[{ nom: "piece", x: 0, y: 0, taille: 0.7 }]} className="fiche-vide-objet">
-          <IconeCategorie categorie="autre" taille={72} />
-        </Objets3D>
+        <ObjetUnivers univers="autre" taille="140px" className="etat-vide-piece" />
         <div className="flex flex-col gap-4">
           <h1 className="titre-annonce">{erreur ? "Annonce" : "Annonce introuvable"}</h1>
           {erreur ? (
@@ -95,49 +91,52 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
         </p>
       ) : null}
 
-      <ViewTransition name={`annonce-${a.id}`} share="morph" default="none">
-        <div className="heros-fiche" data-univers={categorie?.id ?? "autre"}>
-          <p className="pastilles-univers">
-            <span className="pastille-univers">{type?.libelle}</span>
-            <span className="sr-only">{" · "}</span>
-            <span className="pastille-univers pastille-univers-claire">{a.univers || categorie?.libelle}</span>
-            {a.campus ? (
-              <>
-                <span className="sr-only">{" · "}</span>
-                <span className="pastille-univers pastille-univers-claire">Campus de {libelleCampus(a.campus)}</span>
-              </>
-            ) : null}
-            {a.exemple ? (
-              <>
-                <span className="sr-only">{" · "}</span>
-                <span className="pastille-univers pastille-exemple">Exemple</span>
-              </>
-            ) : null}
-          </p>
-          <Objets3D objets={[{ nom: categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece", x: 0, y: -0.02, taille: 0.66 }]} className="heros-fiche-objet">
-            <IconeCategorie categorie={categorie?.id ?? "autre"} taille={110} className="icone-heros" />
-          </Objets3D>
-        </div>
-      </ViewTransition>
+      {/* Retour à la liste du campus de l'annonce (12/12) : un visiteur retrouve « son » campus, pas le choix des campus */}
+      <Link href={session || !a.campus ? "/annonces" : `/annonces?campus=${a.campus}`} className="fiche-retour lien-feuille">
+        <span aria-hidden="true">←</span> {a.campus ? `Annonces de ${libelleCampus(a.campus)}` : "Toutes les annonces"}
+      </Link>
 
-      <div className="fiche-corps">
-        {ETATS[a.statut] ? <p className="message-ok">{ETATS[a.statut]}</p> : null}
-        <h1 className="titre-annonce">{a.titre}</h1>
-        <p className="texte-annonce">{a.description}</p>
-        <div className="auteur-fiche">
-          <span aria-hidden="true" className="avatar avatar-grand">
-            {[...prenom][0]?.toUpperCase()}
-          </span>
-          <p>{`Publiée par ${prenom} le ${date.format(new Date(a.cree_le))}`}</p>
+      {/* Fiche éditoriale (12/12, ton choix) : la colonne de lecture (univers, titre, qui et quand, description), et à
+          côté l'encart de l'auteur avec la demande de contact (dessous sur téléphone) */}
+      <div className="fiche-grille">
+        <div className="fiche-principale">
+          <ViewTransition name={`annonce-${a.id}`} share="morph" default="none">
+            <p className="pastilles-univers fiche-surtitre" data-univers={categorie?.id ?? "autre"}>
+              <ObjetUnivers univers={categorie?.id ?? "autre"} taille="44px" className="fiche-surtitre-objet" />
+              <span>{type?.libelle}</span>
+              {" · "}
+              <span>{a.univers || categorie?.libelle}</span>
+              {a.exemple ? (
+                <>
+                  {" · "}
+                  <span className="pastille-exemple">Exemple</span>
+                </>
+              ) : null}
+            </p>
+          </ViewTransition>
+          {ETATS[a.statut] ? <p className="message-ok">{ETATS[a.statut]}</p> : null}
+          <h1 className="titre-annonce fiche-titre">{a.titre}</h1>
+          <p className="fiche-qui">
+            {`Publiée par ${prenom} le ${date.format(new Date(a.cree_le))}`}
+            {a.campus ? ` · Campus de ${libelleCampus(a.campus)}` : ""}
+          </p>
+          <p className="texte-annonce fiche-texte">{a.description}</p>
+          {a.exemple && !auteur ? <p className="encart-prive">Annonce d’exemple : elle montre à quoi ressemble Trokéo, personne n’y répondra.</p> : null}
         </div>
-        {/* Ancre « #contact » : l'aperçu de la liste (deux volets) y mène directement */}
-        {a.exemple && !auteur ? <p className="encart-prive">Annonce d’exemple : elle montre à quoi ressemble Trokéo, personne n’y répondra.</p> : null}
-        <div id="contact" className="ancre-contact">
+
+        {/* Ancre « #contact » : l'aperçu de la liste y mène directement */}
+        <aside id="contact" className="fiche-encart ancre-contact" aria-label={`Contacter ${prenom}`}>
+          <div className="fiche-auteur">
+            <span aria-hidden="true" className="avatar avatar-grand">
+              {[...prenom][0]?.toUpperCase()}
+            </span>
+            <p>
+              <strong>{prenom}</strong>
+              <span>{type?.id === "cherche" ? "cherche de l’aide" : "propose son talent"}</span>
+            </p>
+          </div>
           <Actions annonce={a} prenom={prenom} connecte={Boolean(session)} auteur={auteur} maDemande={maDemande} erreur={typeof recherche.erreur === "string" ? recherche.erreur : undefined} />
-        </div>
-        <Link href="/annonces" className="lien-feuille self-start">
-          Toutes les annonces
-        </Link>
+        </aside>
       </div>
     </article>
   );
@@ -145,6 +144,7 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
 
 const ERREURS: Record<string, string> = {
   limite: "Tu as déjà 10 annonces ouvertes : clos-en une avant d’en rouvrir une autre.",
+  doublon: "Tu as déjà une annonce ouverte avec ce titre ou cette description : clos-la avant de rouvrir celle-ci.",
   statut: "Le statut n’a pas pu changer. Réessaie dans un instant.",
   suppression: "L’annonce n’a pas pu être supprimée. Réessaie dans un instant.",
   reseau: "Connexion impossible pour le moment : vérifie ta connexion, puis réessaie.",

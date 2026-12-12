@@ -47,7 +47,6 @@ export default async function ListeAnnonces({ searchParams }: { searchParams: Re
           <div className="campus-actuel" data-campus={campus}>
             <p className="volet-titre">{session ? "Ton campus" : "Campus"}</p>
             <p className="campus-actuel-nom">
-              <span aria-hidden="true" className="point-campus" />
               <span>
                 <span className="sr-only">Campus de </span>
                 {libelleCampus(campus)}
@@ -107,7 +106,7 @@ function BarreFiltres({ filtres, libres }: { filtres: Filtres; libres: string[] 
         </Link>
         {TYPES_ANNONCE.map((t) => (
           <Link key={t.id} href={adresseFiltres({ ...filtres, type: t.id })} aria-current={filtres.type === t.id ? "true" : undefined} className="segment" scroll={false}>
-            {t.libelle}
+            {t.pluriel}
           </Link>
         ))}
       </div>
@@ -147,7 +146,6 @@ function BarreFiltres({ filtres, libres }: { filtres: Filtres; libres: string[] 
             className="filtre-univers"
             scroll={false}
           >
-            <span aria-hidden="true" className="pastille-point filtre-univers-point" data-univers="autre" />
             {u}
           </Link>
         ))}

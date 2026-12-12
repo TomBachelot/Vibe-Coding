@@ -51,7 +51,7 @@ export async function basculerStatut(donnees: FormData) {
   try {
     const supabase = await creerClientServeur();
     const { data, error } = await supabase.from("annonces").update({ statut }).eq("id", id).select("id");
-    if (error) suite = `/annonces/${id}?erreur=${error.message.includes("annonces ouvertes") ? "limite" : "statut"}`;
+    if (error) suite = `/annonces/${id}?erreur=${error.message.includes("en double") ? "doublon" : error.message.includes("annonces ouvertes") ? "limite" : "statut"}`;
     else if (!data?.length) suite = `/annonces/${id}`;
   } catch {
     suite = `/annonces/${id}?erreur=reseau`;

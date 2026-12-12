@@ -11,6 +11,8 @@ const MESSAGE_RESEAU = "Connexion impossible pour le moment : vérifie ta connex
 const MESSAGE_INATTENDU = "Une erreur est survenue. Réessaie dans un instant.";
 const MESSAGE_SESSION = "Ta session a expiré : reconnecte-toi dans un autre onglet, puis publie à nouveau.";
 const MESSAGE_LIMITE = "Tu as déjà 10 annonces ouvertes : clos-en une avant d’en publier une autre.";
+// Anti-spam (12/12) : la base refuse un titre ou une description déjà utilisés dans une autre de tes annonces ouvertes
+const MESSAGE_DOUBLON = "Tu as déjà une annonce ouverte avec ce titre ou cette description : modifie-la plutôt que d’en publier une autre.";
 
 type ErreurBase = { code?: string; message?: string };
 
@@ -18,6 +20,7 @@ type ErreurBase = { code?: string; message?: string };
 // que si une saisie a échappé aux règles de l'appli, ou si la session n'est plus valable.
 function traduire(erreur: ErreurBase): string {
   const message = erreur.message ?? "";
+  if (erreur.code === "23514" && message.includes("en double")) return MESSAGE_DOUBLON;
   if (erreur.code === "23514" && message.includes("annonces ouvertes")) return MESSAGE_LIMITE;
   if (erreur.code === "23514" && message.includes("annonce_sans_coordonnees")) return MESSAGE_COORDONNEES;
   // Campus (05/11) : un compte sans campus ne peut pas publier (la page le lui demande avant, en principe)

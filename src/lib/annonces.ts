@@ -1,9 +1,11 @@
 // Listes fermées et limites des annonces, partagées par les écrans (B2 à B6). La base applique les mêmes règles
 // (migration *_annonces.sql) : un test vérifie que les deux restent identiques.
 
+// Libellés (12/12, ton choix) : « Talent » (quelqu'un propose ce qu'il sait faire) ou « Besoin » (quelqu'un cherche
+// de l'aide) sur une annonce, « Talents » et « Besoins » dans les filtres. Les identifiants de la base ne changent pas.
 export const TYPES_ANNONCE = [
-  { id: "propose", libelle: "Je propose" },
-  { id: "cherche", libelle: "Je cherche" },
+  { id: "propose", libelle: "Talent", pluriel: "Talents", aide: "Je propose ce que je sais faire" },
+  { id: "cherche", libelle: "Besoin", pluriel: "Besoins", aide: "Je cherche de l’aide" },
 ] as const;
 
 // Catégories de la fiche : identifiant ASCII (base, adresses des filtres) et libellé affiché

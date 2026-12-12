@@ -75,7 +75,7 @@ export function validerAnnonce(brut: { type: unknown; categorie: unknown; titre:
   };
   const erreurs: ErreursAnnonce = {};
 
-  if (!TYPES_ANNONCE.some((t) => t.id === valeurs.type)) erreurs.type = "Choisis « Je propose » ou « Je cherche ».";
+  if (!TYPES_ANNONCE.some((t) => t.id === valeurs.type)) erreurs.type = "Choisis « Talent » ou « Besoin ».";
   if (!CATEGORIES.some((c) => c.id === valeurs.categorie)) erreurs.categorie = "Choisis une catégorie.";
 
   // Univers libre : seulement sous « Autre » ; un nom d'univers de base devient cette catégorie

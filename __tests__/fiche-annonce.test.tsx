@@ -81,10 +81,10 @@ describe("fiche d'une annonce", () => {
 
   test("affiche type, catégorie, titre, description, auteur et date", async () => {
     await afficher();
-    // Deux pastilles dans le héros aux couleurs de l'univers : le type et la catégorie (lues « Je cherche · Photo »)
-    const heros = document.querySelector(".heros-fiche")!;
-    expect(heros.getAttribute("data-univers")).toBe("photo");
-    expect(heros.querySelector(".pastilles-univers")?.textContent).toBe("Je cherche · Photo");
+    // Fiche éditoriale (12/12) : au-dessus du titre, l'univers avec son objet 3D, puis le type et la catégorie
+    const surtitre = document.querySelector(".fiche-surtitre")!;
+    expect(surtitre.getAttribute("data-univers")).toBe("photo");
+    expect(surtitre.textContent).toBe("Besoin · Photo");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(ANNONCE.titre);
     expect(screen.getByText(/Je cherche un photographe pour le gala/).textContent).toBe(ANNONCE.description);
     expect(screen.getByText("Publiée par Léa le 1 novembre 2026")).toBeDefined();
@@ -93,7 +93,7 @@ describe("fiche d'une annonce", () => {
   test("annonce d'exemple (simulation) : la pastille « Exemple » et une phrase qui dit que personne n'y répondra", async () => {
     maybeSingle.mockResolvedValue({ data: { ...ANNONCE, exemple: true }, error: null });
     await afficher();
-    expect(document.querySelector(".heros-fiche .pastilles-univers")?.textContent).toBe("Je cherche · Photo · Exemple");
+    expect(document.querySelector(".fiche-surtitre")?.textContent).toBe("Besoin · Photo · Exemple");
     expect(screen.getByText(/Annonce d’exemple/).textContent).toMatch(/personne n’y répondra/);
   });
 
@@ -117,11 +117,12 @@ describe("fiche d'une annonce", () => {
     expect(container.querySelectorAll(".confettis span").length).toBeGreaterThan(10);
   });
 
-  test("la vignette porte l'objet de la catégorie (icône à plat tant que la 3D n'est pas prête), sur le fond de son type", async () => {
+  test("l'objet 3D de la catégorie accompagne l'univers (image décorative, nacrée la nuit, rouge le jour)", async () => {
     const { container } = render(await FicheAnnonce({ params: Promise.resolve({ id: ID }), searchParams: Promise.resolve({}) }));
     expect(container.querySelector("article")?.getAttribute("data-type")).toBe("cherche");
-    expect(container.querySelector(".heros-fiche svg[data-categorie='photo']")).not.toBeNull();
-    expect(container.querySelector(".heros-fiche canvas")?.getAttribute("aria-hidden")).toBe("true");
+    const objets = [...container.querySelectorAll(".fiche-surtitre img")];
+    expect(objets.map((i) => decodeURIComponent(i.getAttribute("src") ?? ""))).toEqual([expect.stringContaining("/univers/photo.webp"), expect.stringContaining("/univers/jour/photo.webp")]);
+    for (const i of objets) expect(i.getAttribute("aria-hidden")).toBe("true");
   });
 
   test("sans ce retour, pas de message de publication", async () => {
@@ -151,5 +152,13 @@ describe("fiche d'une annonce", () => {
     maybeSingle.mockRejectedValue(new TypeError("fetch failed"));
     await afficher();
     expect(screen.getByRole("alert").textContent).toContain("Impossible de charger l’annonce");
+  });
+});
+
+describe("retour à la liste (12/12)", () => {
+  test("un visiteur revient aux annonces du campus de l'annonce, pas au choix des campus", async () => {
+    maybeSingle.mockResolvedValue({ data: { ...ANNONCE, campus: "bordeaux" }, error: null });
+    await afficher();
+    expect(screen.getByRole("link", { name: /Annonces de Bordeaux/ }).getAttribute("href")).toBe("/annonces?campus=bordeaux");
   });
 });

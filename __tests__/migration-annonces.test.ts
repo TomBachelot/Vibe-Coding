@@ -285,7 +285,8 @@ describe("règles du formulaire, appliquées aussi par la base (requête directe
     await commeCompte(base, comptes.sam);
     const categories = ["photo", "video", "dev", "community-management", "logement-coloc", "covoiturage", "autre"];
     for (const [i, categorie] of categories.entries()) {
-      await publier({ categorie, type: i % 2 ? "cherche" : "propose" });
+      // Textes numérotés : deux annonces ouvertes identiques d'un même compte sont refusées (anti-doublon, 12/12)
+      await publier({ categorie, type: i % 2 ? "cherche" : "propose", titre: `${ANNONCE.titre} ${i + 1}`, description: `${ANNONCE.description} (${i + 1})` });
     }
     await commeAdministrateur(base);
     expect((await base.query("select count(*)::int as n from public.annonces")).rows).toEqual([{ n: 7 }]);
@@ -302,7 +303,7 @@ describe("règles du formulaire, appliquées aussi par la base (requête directe
   test("compte en caractères, pas en octets : 80 emojis ou lettres accentuées passent", async () => {
     await commeCompte(base, comptes.sam);
     await publier({ titre: "é".repeat(80) });
-    await publier({ titre: "📸".repeat(80) });
+    await publier({ titre: "📸".repeat(80), description: `${ANNONCE.description} (2)` });
   });
 });
 
@@ -362,7 +363,8 @@ describe("10 annonces ouvertes au maximum par compte (contre le spam par requêt
   async function dixAnnoncesDeSam() {
     await commeCompte(base, comptes.sam);
     const ids: string[] = [];
-    for (let i = 0; i < 10; i++) ids.push(await publier({ titre: `Annonce numéro ${String.fromCharCode(65 + i)}` }));
+    // Descriptions numérotées comme les titres : deux annonces ouvertes identiques sont refusées (anti-doublon, 12/12)
+    for (let i = 0; i < 10; i++) ids.push(await publier({ titre: `Annonce numéro ${String.fromCharCode(65 + i)}`, description: `${ANNONCE.description} (${String.fromCharCode(65 + i)})` }));
     return ids;
   }
 

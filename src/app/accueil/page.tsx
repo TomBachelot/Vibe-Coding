@@ -16,7 +16,6 @@ import { CATEGORIES, TYPES_ANNONCE, nomUnivers, type Categorie } from "../../lib
 import { CAMPUS, libelleCampus } from "../../lib/campus";
 import { lireMonCampus } from "../../lib/mon-campus";
 import { lireSession } from "../../lib/session";
-import { creerClientServeur } from "../../lib/supabase/serveur";
 import { ilYa } from "../../lib/temps";
 import { lireAnnonces, lireUniversLibres } from "../annonces/lire-liste";
 
@@ -67,9 +66,9 @@ function Mots({ texte }: { texte: string }) {
       {texte.split(" ").flatMap((mot, i) => [
         i > 0 ? " " : null,
         <span key={i} className="mot-masque">
-          <span className="mot" style={{ "--i": i } as React.CSSProperties}>
-            {mot}
-          </span>
+      <span className="mot" style={{ "--i": i } as React.CSSProperties}>
+        {mot}
+      </span>
         </span>,
       ])}
     </>
@@ -100,156 +99,231 @@ export default function Page() {
       <EffetsCampus />
       <EffetsHeros />
       <div className="epure accueil-plein">
-        <section aria-labelledby="ac-titre" className="dia dia-heros revele" data-ton="entete" data-dia="Trokéo">
-          <Etiquettes nom="Trokéo" droite="L’entraide des étudiants de l’ESP" />
-          <div className="dia-contenu dia-heros-grille">
-            <div className="ep-heros-texte">
-              <Suspense fallback={<p className="ep-surtitre">L’entraide des étudiants de l’ESP</p>}>
-                <Surtitre />
-              </Suspense>
-              <h1 id="ac-titre" className="dia-titre dia-titre-geant">
-                <Mots texte="Troque tes" /> <em>
-                  <Mots texte="talents" />
-                </em>{" "}
-                <Mots texte="avec ton campus." />
-              </h1>
-              <p className="ep-chapo">Un shooting contre un montage, un site contre des cours d’anglais, une place en coloc ou en covoit’ : propose ce que tu sais faire, trouve ce dont tu as besoin.</p>
-              <Suspense fallback={<div className="ep-actions" />}>
-                <ActionsHeros />
-              </Suspense>
-              <p className="ep-promesse">
-                <span aria-hidden="true">🔒</span> Tes coordonnées restent cachées jusqu’à ton accord.
-              </p>
-            </div>
-            <div className="ecran-demo">
-              <div className="ecran-demo-cadre">
-                <div className="ecran-demo-dalle">
-                  <VideoFond src="/videos/demo-trokeo.mp4" poster="/videos/demo-trokeo.webp" className="ecran-demo-video" etiquette="la démo de Trokéo : parcourir les annonces, puis publier avec l’IA" />
-                </div>
-              </div>
-            </div>
-          </div>
-          <Suspense fallback={null}>
-            <Raccourcis />
-          </Suspense>
-        </section>
-
-        <section aria-labelledby="ac-annonces" className="dia revele" data-ton="feuille" data-dia="Annonces">
-          <Etiquettes nom="Annonces" />
-          <div className="dia-contenu">
-            <Suspense
-              fallback={
-                <div className="ep-entete">
-                  <h2 id="ac-annonces" className="dia-titre">
-                    Les dernières annonces
-                  </h2>
-                  <p role="status" className="ep-intro">
-                    Chargement des annonces…
-                  </p>
-                </div>
-              }
-            >
-              <DernieresAnnonces />
-            </Suspense>
-          </div>
-        </section>
-
-        <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="feuille" data-dia="Comment ça marche" data-etapes="3">
-          <Etiquettes nom="Comment ça marche" droite="3 étapes" />
-          <div className="dia-contenu">
-            <div className="ep-entete">
-              <h2 id="ac-etapes" className="dia-titre">
-                <Mots texte="Comment ça marche ?" />
-              </h2>
-              <p className="ep-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus. Chaque carte cache son détail.</p>
-            </div>
-            <ol className="ep-colonnes ep-etapes">
-              {ETAPES.map((etape, i) => (
-                <CarteEtape key={etape.numero} {...etape} rang={i} />
-              ))}
-            </ol>
-            <p aria-hidden="true" className="dia-indice">
-              Fais défiler pour l’étape suivante
-            </p>
-          </div>
-        </section>
-
-        <section aria-labelledby="ac-univers" className="dia revele" data-ton="feuille" data-dia="Univers">
-          <Etiquettes nom="Univers" droite="Sans limite" />
-          <div className="dia-contenu">
-            <div className="ep-entete">
-              <h2 id="ac-univers" className="dia-titre">
-                <Mots texte="Des univers sans limite" />
-              </h2>
-              <p className="ep-intro">Sept univers pour commencer, et tous ceux que vous inventez : musique, cuisine, langues… Chaque annonce peut créer le sien.</p>
-            </div>
-            <Suspense fallback={<BentoUnivers titres={{}} libres={[]} />}>
-              <Univers />
-            </Suspense>
-          </div>
-        </section>
-
-        <section aria-labelledby="ac-ia" className="dia revele" data-ton="feuille" data-dia="IA">
-          <Etiquettes nom="IA" droite="Tu décides" />
-          <div className="dia-contenu">
-            <div className="ep-entete">
-              <h2 id="ac-ia" className="dia-titre">
-                <Mots texte="L’IA t’aide, tu décides" />
-              </h2>
-              <p className="ep-intro">L’IA propose, tu relis : rien n’est enregistré ni envoyé sans ton clic, et elle ne reçoit jamais tes coordonnées.</p>
-            </div>
-            <ScenesIA />
-          </div>
-        </section>
-
-        <section aria-labelledby="ac-regles" className="dia revele" data-ton="feuille" data-dia="Protections">
-          <Etiquettes nom="Protections" droite="3 règles d’or" />
-          <div className="dia-contenu">
-            <div className="ep-entete">
-              <h2 id="ac-regles" className="dia-titre">
-                <Mots texte="Tes protections" />
-              </h2>
-              <p className="ep-intro">Trois règles d’or, garanties par la base de données elle-même, pas seulement à l’écran.</p>
-            </div>
-            <ScenesProtections />
-          </div>
-        </section>
-
-        {/* Les 6 campus : un visiteur les a déjà plus haut (pour choisir) ; un compte les voit ici */}
         <Suspense fallback={null}>
-          <CampusPourCompte />
-        </Suspense>
-
-        <section aria-labelledby="ac-faq" className="dia revele" data-ton="feuille" data-dia="Questions">
-          <Etiquettes nom="Questions" />
-          <div className="dia-contenu dia-faq-grille">
-            <div className="ep-entete">
-              <h2 id="ac-faq" className="dia-titre">
-                <Mots texte="Questions fréquentes" />
-              </h2>
-              <p className="ep-intro">Tout ce qu’on nous demande, en deux lignes.</p>
-            </div>
-            <div className="faq ep-faq">
-              {FAQ.map((item) => (
-                <details key={item.q} className="faq-item">
-                  <summary className="faq-question">
-                    <span>{item.q}</span>
-                    <svg className="faq-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
-                  </summary>
-                  <p className="faq-reponse">{item.r}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <Suspense fallback={null}>
-          <AppelFinal />
+          <Contenu />
         </Suspense>
       </div>
     </CadreAppli>
+  );
+}
+
+// Visiteur ou compte (12/12, ta demande) : un visiteur découvre tout Trokéo ; un compte connecté a un accueil à lui,
+// seulement le bonjour et le titre, les dernières annonces de son campus et les questions fréquentes.
+async function Contenu() {
+  const session = await lireSession();
+  return session ? <AccueilCompte /> : <AccueilVisiteur />;
+}
+
+function AccueilVisiteur() {
+  return (
+    <>
+      <section aria-labelledby="ac-titre" className="dia dia-heros revele" data-ton="entete" data-dia="Trokéo">
+        <Etiquettes nom="Trokéo" droite="L’entraide des étudiants de l’ESP" />
+        <div className="dia-contenu dia-heros-grille">
+          <div className="ep-heros-texte">
+            <Suspense fallback={<p className="ep-surtitre">L’entraide des étudiants de l’ESP</p>}>
+              <Surtitre />
+            </Suspense>
+            <h1 id="ac-titre" className="dia-titre dia-titre-geant">
+              <Mots texte="Troque tes" /> <em>
+                <Mots texte="talents" />
+              </em>{" "}
+              <Mots texte="avec ton campus." />
+            </h1>
+            <p className="ep-chapo">Un shooting contre un montage, un site contre des cours d’anglais, une place en coloc ou en covoit’ : propose ce que tu sais faire, trouve ce dont tu as besoin.</p>
+            <Suspense fallback={<div className="ep-actions" />}>
+              <ActionsHeros />
+            </Suspense>
+            <p className="ep-promesse">
+              <span aria-hidden="true">🔒</span> Tes coordonnées restent cachées jusqu’à ton accord.
+            </p>
+          </div>
+          <div className="ecran-demo">
+            <div className="ecran-demo-cadre">
+              <div className="ecran-demo-dalle">
+                <VideoFond src="/videos/demo-trokeo.mp4" poster="/videos/demo-trokeo.webp" className="ecran-demo-video" etiquette="la démo de Trokéo : parcourir les annonces, puis publier avec l’IA" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ac-annonces" className="dia revele" data-ton="feuille" data-dia="Annonces">
+        <Etiquettes nom="Annonces" />
+        <div className="dia-contenu">
+          <Suspense
+            fallback={
+              <div className="ep-entete">
+                <h2 id="ac-annonces" className="dia-titre">
+                  Les dernières annonces
+                </h2>
+                <p role="status" className="ep-intro">
+                  Chargement des annonces…
+                </p>
+              </div>
+            }
+          >
+            <DernieresAnnonces />
+          </Suspense>
+        </div>
+      </section>
+
+      <section id="comment-ca-marche" aria-labelledby="ac-etapes" className="dia revele" data-ton="feuille" data-dia="Comment ça marche" data-etapes="3">
+        <Etiquettes nom="Comment ça marche" droite="3 étapes" />
+        <div className="dia-contenu">
+          <div className="ep-entete">
+            <h2 id="ac-etapes" className="dia-titre">
+              <Mots texte="Comment ça marche ?" />
+            </h2>
+            <p className="ep-intro">Trois étapes, et tu échanges avec quelqu’un de ton campus. Chaque carte cache son détail.</p>
+          </div>
+          <ol className="ep-colonnes ep-etapes">
+            {ETAPES.map((etape, i) => (
+              <CarteEtape key={etape.numero} {...etape} rang={i} />
+            ))}
+          </ol>
+          <p aria-hidden="true" className="dia-indice">
+            Fais défiler pour l’étape suivante
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="ac-univers" className="dia revele" data-ton="feuille" data-dia="Univers">
+        <Etiquettes nom="Univers" droite="Sans limite" />
+        <div className="dia-contenu">
+          <div className="ep-entete">
+            <h2 id="ac-univers" className="dia-titre">
+              <Mots texte="Des univers sans limite" />
+            </h2>
+            <p className="ep-intro">Sept univers pour commencer, et tous ceux que vous inventez : musique, cuisine, langues… Chaque annonce peut créer le sien.</p>
+          </div>
+          <Suspense fallback={<BentoUnivers titres={{}} libres={[]} />}>
+            <Univers />
+          </Suspense>
+        </div>
+      </section>
+
+      <section aria-labelledby="ac-ia" className="dia revele" data-ton="feuille" data-dia="IA">
+        <Etiquettes nom="IA" droite="Tu décides" />
+        <div className="dia-contenu">
+          <div className="ep-entete">
+            <h2 id="ac-ia" className="dia-titre">
+              <Mots texte="L’IA t’aide, tu décides" />
+            </h2>
+            <p className="ep-intro">L’IA propose, tu relis : rien n’est enregistré ni envoyé sans ton clic, et elle ne reçoit jamais tes coordonnées.</p>
+          </div>
+          <ScenesIA />
+        </div>
+      </section>
+
+      <section aria-labelledby="ac-regles" className="dia revele" data-ton="feuille" data-dia="Protections">
+        <Etiquettes nom="Protections" droite="3 règles d’or" />
+        <div className="dia-contenu">
+          <div className="ep-entete">
+            <h2 id="ac-regles" className="dia-titre">
+              <Mots texte="Tes protections" />
+            </h2>
+            <p className="ep-intro">Trois règles d’or, garanties par la base de données elle-même, pas seulement à l’écran.</p>
+          </div>
+          <ScenesProtections />
+        </div>
+      </section>
+
+      <section aria-labelledby="ac-faq" className="dia revele" data-ton="feuille" data-dia="Questions">
+        <Etiquettes nom="Questions" />
+        <div className="dia-contenu dia-faq-grille">
+          <div className="ep-entete">
+            <h2 id="ac-faq" className="dia-titre">
+              <Mots texte="Questions fréquentes" />
+            </h2>
+            <p className="ep-intro">Tout ce qu’on nous demande, en deux lignes.</p>
+          </div>
+          <div className="faq ep-faq">
+            {FAQ.map((item) => (
+              <details key={item.q} className="faq-item">
+                <summary className="faq-question">
+                  <span>{item.q}</span>
+                  <svg className="faq-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </summary>
+                <p className="faq-reponse">{item.r}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <AppelFinal />
+    </>
+  );
+}
+
+function AccueilCompte() {
+  return (
+    <>
+      <section aria-labelledby="ac-titre" className="dia dia-heros dia-heros-compte revele" data-ton="entete" data-dia="Trokéo">
+        <Etiquettes nom="Trokéo" droite="L’entraide des étudiants de l’ESP" />
+        <div className="dia-contenu">
+          <div className="ep-heros-texte">
+            <Suspense fallback={<p className="ep-surtitre">L’entraide des étudiants de l’ESP</p>}>
+              <Surtitre />
+            </Suspense>
+            <h1 id="ac-titre" className="dia-titre dia-titre-geant">
+              <Mots texte="Troque tes" /> <em>
+                <Mots texte="talents" />
+              </em>{" "}
+              <Mots texte="avec ton campus." />
+            </h1>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="ac-annonces" className="dia revele" data-ton="feuille" data-dia="Annonces">
+        <Etiquettes nom="Annonces" />
+        <div className="dia-contenu">
+          <Suspense
+            fallback={
+              <div className="ep-entete">
+                <h2 id="ac-annonces" className="dia-titre">
+                  Les dernières annonces
+                </h2>
+                <p role="status" className="ep-intro">
+                  Chargement des annonces…
+                </p>
+              </div>
+            }
+          >
+            <DernieresAnnonces />
+          </Suspense>
+        </div>
+      </section>
+
+      <section aria-labelledby="ac-faq" className="dia revele" data-ton="feuille" data-dia="Questions">
+        <Etiquettes nom="Questions" />
+        <div className="dia-contenu dia-faq-grille">
+          <div className="ep-entete">
+            <h2 id="ac-faq" className="dia-titre">
+              <Mots texte="Questions fréquentes" />
+            </h2>
+            <p className="ep-intro">Tout ce qu’on nous demande, en deux lignes.</p>
+          </div>
+          <div className="faq ep-faq">
+            {FAQ.map((item) => (
+              <details key={item.q} className="faq-item">
+                <summary className="faq-question">
+                  <span>{item.q}</span>
+                  <svg className="faq-plus" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                </summary>
+                <p className="faq-reponse">{item.r}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <PiedAccueil />
+      </section>
+    </>
   );
 }
 
@@ -266,72 +340,24 @@ async function Surtitre() {
   );
 }
 
-async function ActionsHeros() {
-  const session = await lireSession();
+function ActionsHeros() {
   return (
     <div className="ep-actions">
-      {session ? (
-        <Link href="/annonces/publier" className="btn btn-citron">
-          Publier une annonce
-          {FLECHE}
-        </Link>
-      ) : (
-        <Link href="/inscription" className="btn btn-citron">
-          Créer mon compte
-          {FLECHE}
-        </Link>
-      )}
+      <Link href="/inscription" className="btn btn-citron">
+        Créer mon compte
+        {FLECHE}
+      </Link>
       <Link href="/annonces" className="btn btn-contour">
         Voir les annonces
       </Link>
-      {session ? null : (
-        <Link href="/connexion?suite=%2Faccueil" className="btn btn-contour">
-          Se connecter
-        </Link>
-      )}
+      <Link href="/connexion?suite=%2Faccueil" className="btn btn-contour">
+        Se connecter
+      </Link>
     </div>
   );
 }
 
 // En bas du premier écran, pour un compte : trois raccourcis, en simple texte
-async function Raccourcis() {
-  const session = await lireSession();
-  if (!session) return null;
-  let competences: number | null = null;
-  try {
-    const supabase = await creerClientServeur();
-    const { data } = await supabase.from("profils").select("competences").eq("id", session.id).maybeSingle();
-    competences = ((data as { competences?: string[] } | null)?.competences ?? []).length;
-  } catch {
-    competences = null;
-  }
-  const liens = [
-    { href: "/annonces/publier", emoji: "➕", titre: "Publier une annonce", texte: "Ce que tu proposes ou ce que tu cherches" },
-    { href: "/demandes", emoji: "💬", titre: "Mes demandes", texte: "Reçues et envoyées, coordonnées après accord" },
-    {
-      href: "/profil/competences",
-      emoji: "✨",
-      titre: competences ? "Mes compétences" : "Ajoute tes compétences",
-      texte: competences ? `${competences} sur ton profil public` : "Depuis ton CV ou à la main : les autres te trouveront",
-    },
-  ];
-  return (
-    <ul className="ep-raccourcis" aria-label="Raccourcis">
-      {liens.map((l, i) => (
-        <li key={l.href} style={{ "--rang": i } as React.CSSProperties}>
-          <Link href={l.href} className="ep-raccourci">
-            <span aria-hidden="true" className="ep-raccourci-emoji">
-              {l.emoji}
-            </span>
-            <span className="ep-raccourci-titre">{l.titre}</span>
-            <span className="ep-raccourci-texte">{l.texte}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 // Univers en bento : de vrais titres d'annonces ouvertes (le campus du compte, ou tous pour un visiteur) défilent
 // dans chaque tuile, et les univers libres les plus utilisés sont proposés ; en cas de panne, des exemples
 async function Univers() {
@@ -353,19 +379,19 @@ async function DernieresAnnonces() {
     return (
       <>
         <div className="ep-entete">
-          <h2 id="ac-annonces" className="dia-titre">
-            <Mots texte="Les annonces de ton campus" />
-          </h2>
-          <p className="ep-intro">Choisis un campus pour voir ce que ses étudiants proposent et cherchent en ce moment.</p>
+      <h2 id="ac-annonces" className="dia-titre">
+        <Mots texte="Les annonces de ton campus" />
+      </h2>
+      <p className="ep-intro">Choisis un campus pour voir ce que ses étudiants proposent et cherchent en ce moment.</p>
         </div>
         <ul className="choix-campus ep-campus" aria-label="Choisir un campus">
-          {CAMPUS.map((c, i) => (
-            <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
-              <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i}>
-                <CarteCampus campus={c.id} libelle={c.libelle} action="Voir les annonces" />
-              </Link>
-            </li>
-          ))}
+      {CAMPUS.map((c, i) => (
+        <li key={c.id} style={{ "--rang": i } as React.CSSProperties}>
+          <Link href={`/annonces?campus=${c.id}`} className="tuile-campus" data-rang={i}>
+            <CarteCampus campus={c.id} libelle={c.libelle} action="Voir les annonces" />
+          </Link>
+        </li>
+      ))}
         </ul>
       </>
     );
@@ -378,127 +404,107 @@ async function DernieresAnnonces() {
     <>
       <div className="ep-entete">
         <h2 id="ac-annonces" className="dia-titre">
-          <Mots texte={nom ? `Les dernières annonces à ${nom}` : "Les dernières annonces"} />
+      <Mots texte={nom ? `Les dernières annonces à ${nom}` : "Les dernières annonces"} />
         </h2>
         <Link href="/annonces" className="lien-feuille">
-          Voir toutes les annonces
+      Voir toutes les annonces
         </Link>
       </div>
       {lecture.statut === "erreur" ? (
         <div role="alert" className="message-erreur ep-message">
-          <span>
-            Impossible de charger les annonces : vérifie ta connexion, puis{" "}
-            <Link href="/accueil" className="lien-feuille">
-              recharge la page
-            </Link>
-            .
-          </span>
+      <span>
+        Impossible de charger les annonces : vérifie ta connexion, puis{" "}
+        <Link href="/accueil" className="lien-feuille">
+          recharge la page
+        </Link>
+        .
+      </span>
         </div>
       ) : lecture.annonces.length === 0 ? (
         <div className="ep-vide">
-          <p className="ep-texte">Aucune annonce sur ton campus pour l’instant : lance-toi, la première sera la tienne.</p>
-          <Link href="/annonces/publier" className="btn btn-contour-feuille">
-            Publier la première annonce
-          </Link>
+      <p className="ep-texte">Aucune annonce sur ton campus pour l’instant : lance-toi, la première sera la tienne.</p>
+      <Link href="/annonces/publier" className="btn btn-contour-feuille">
+        Publier la première annonce
+      </Link>
         </div>
       ) : (
         <ul className="ep-annonces" aria-label="Dernières annonces">
-          {lecture.annonces.slice(0, 6).map((a, i) => {
-            const categorie = (CATEGORIES.find((c) => c.id === a.categorie)?.id ?? "autre") as Categorie;
-            const univers = nomUnivers(categorie, a.univers);
-            const type = TYPES_ANNONCE.find((t) => t.id === a.type)?.libelle ?? "";
-            return (
-              <li key={a.id} style={{ "--rang": i } as React.CSSProperties}>
-                <article className="ep-annonce" data-univers={categorie}>
-                  <p className="ep-annonce-univers">
-                    <span aria-hidden="true" className="ep-point" />
-                    {univers} · {type}
-                    {a.exemple ? <span className="pastille-exemple">Exemple</span> : null}
-                  </p>
-                  <h3 className="ep-annonce-titre">
-                    <Link href={`/annonces/${a.id}`} className="lien-carte">
-                      <span className="sr-only">Voir l’annonce :</span> {a.titre}
-                    </Link>
-                  </h3>
-                  <p className="ep-annonce-texte">{a.description}</p>
-                  <p className="ep-annonce-qui">
-                    {a.profils?.prenom ?? "Un élève"} · {ilYa(new Date(a.cree_le))}
-                  </p>
-                </article>
-              </li>
-            );
-          })}
+      {lecture.annonces.slice(0, 6).map((a, i) => {
+        const categorie = (CATEGORIES.find((c) => c.id === a.categorie)?.id ?? "autre") as Categorie;
+        const univers = nomUnivers(categorie, a.univers);
+        const type = TYPES_ANNONCE.find((t) => t.id === a.type)?.libelle ?? "";
+        return (
+          <li key={a.id} style={{ "--rang": i } as React.CSSProperties}>
+            <article className="ep-annonce" data-univers={categorie}>
+              <p className="ep-annonce-univers">
+                <span aria-hidden="true" className="ep-point" />
+                {univers} · {type}
+                {a.exemple ? <span className="pastille-exemple">Exemple</span> : null}
+              </p>
+              <h3 className="ep-annonce-titre">
+                <Link href={`/annonces/${a.id}`} className="lien-carte">
+                  <span className="sr-only">Voir l’annonce :</span> {a.titre}
+                </Link>
+              </h3>
+              <p className="ep-annonce-texte">{a.description}</p>
+              <p className="ep-annonce-qui">
+                {a.profils?.prenom ?? "Un élève"} · {ilYa(new Date(a.cree_le))}
+              </p>
+            </article>
+          </li>
+        );
+      })}
         </ul>
       )}
     </>
   );
 }
 
-async function CampusPourCompte() {
-  const session = await lireSession();
-  if (!session) return null;
-  return (
-    <section aria-labelledby="ac-campus" className="dia revele" data-ton="feuille" data-dia="Campus">
-      <Etiquettes nom="Campus" droite="6 campus ESP" />
-      <div className="dia-contenu">
-      <div className="ep-entete">
-        <h2 id="ac-campus" className="dia-titre">
-          <Mots texte="6 campus ESP" />
-        </h2>
-        <p className="ep-intro">Chaque campus a ses annonces : tu échanges avec les étudiants que tu croises. Tu peux changer de campus dans ton profil.</p>
-      </div>
-      <ul className="choix-campus ep-campus" aria-label="Campus de l’ESP">
-        {CAMPUS.map((c, i) => (
-          <li key={c.id} className="tuile-campus tuile-campus-info" data-rang={i} style={{ "--rang": i } as React.CSSProperties}>
-            <CarteCampus campus={c.id} libelle={c.libelle} />
-          </li>
-        ))}
-      </ul>
-      </div>
-    </section>
-  );
-}
-
-// Le dernier appel : publier (compte) ou rejoindre (visiteur), en très grand, puis le pied de page
-async function AppelFinal() {
-  const session = await lireSession();
-  const titre = session ? "Ton talent manque au campus." : "Ton campus t’attend.";
+// Le dernier appel (visiteur) : rejoindre, en très grand, puis le pied de page
+function AppelFinal() {
   return (
     <section aria-labelledby="ac-appel" className="dia ep-appel revele" data-ton="feuille" data-dia="À toi">
       <Etiquettes nom="À toi" />
       <div className="dia-contenu dia-appel-contenu">
         <h2 id="ac-appel" className="dia-titre dia-titre-geant">
-          <Mots texte={titre} />
+          <Mots texte="Ton campus t’attend." />
         </h2>
-        <p className="ep-intro">{session ? "Une annonce prend deux minutes, et l’IA peut la rédiger pour toi." : "Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi."}</p>
+        <p className="ep-intro">Crée ton compte avec ton adresse de l’école : c’est gratuit, et tes coordonnées restent à toi.</p>
         {/* Le bouton est dans un conteneur : c'est lui qui apparaît, le bouton garde ses propres transitions au survol */}
         <div className="ep-actions">
-          <Link href={session ? "/annonces/publier" : "/inscription"} className="btn btn-citron">
-            {session ? "Publier une annonce" : "Créer mon compte"}
+          <Link href="/inscription" className="btn btn-citron">
+            Créer mon compte
             {FLECHE}
           </Link>
         </div>
       </div>
-      <footer className="pied-accueil dia-contenu">
-        <p className="pied-accueil-signature">Trokéo — l’entraide des étudiants de l’ESP</p>
-        <nav aria-label="Liens du pied de page" className="pied-accueil-liens">
-          <Link href="/annonces" className="lien-jaune">
-            Annonces
-          </Link>
-          <Link href="/annonces/publier" className="lien-jaune">
-            Publier
-          </Link>
-          <Link href="/accueil#comment-ca-marche" className="lien-jaune">
-            Comment ça marche
-          </Link>
-          <Link href="/mentions-legales" className="lien-jaune">
-            Mentions légales
-          </Link>
-          <Link href="/confidentialite" className="lien-jaune">
-            Confidentialité
-          </Link>
-        </nav>
-      </footer>
+      <PiedAccueil />
     </section>
+  );
+}
+
+// Pied de page de l'accueil : sous le dernier appel (visiteur), sous les questions (compte)
+function PiedAccueil() {
+  return (
+    <footer className="pied-accueil dia-contenu">
+      <p className="pied-accueil-signature">Trokéo — l’entraide des étudiants de l’ESP</p>
+      <nav aria-label="Liens du pied de page" className="pied-accueil-liens">
+        <Link href="/annonces" className="lien-jaune">
+          Annonces
+        </Link>
+        <Link href="/annonces/publier" className="lien-jaune">
+          Publier
+        </Link>
+        <Link href="/accueil#comment-ca-marche" className="lien-jaune">
+          Comment ça marche
+        </Link>
+        <Link href="/mentions-legales" className="lien-jaune">
+          Mentions légales
+        </Link>
+        <Link href="/confidentialite" className="lien-jaune">
+          Confidentialité
+        </Link>
+      </nav>
+    </footer>
   );
 }

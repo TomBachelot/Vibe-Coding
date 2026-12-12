@@ -23,7 +23,7 @@ describe("règles du formulaire", () => {
     const r = validerAnnonce({ type: null, categorie: undefined, titre: 42, description: ["x"] });
     expect(r.valide).toBe(false);
     expect(r.erreurs).toEqual({
-      type: "Choisis « Je propose » ou « Je cherche ».",
+      type: "Choisis « Talent » ou « Besoin ».",
       categorie: "Choisis une catégorie.",
       titre: "Donne un titre à ton annonce.",
       description: "Décris ton annonce.",
@@ -31,7 +31,7 @@ describe("règles du formulaire", () => {
   });
 
   test.each([
-    ["un type hors liste", { type: "vend" }, "type", "Choisis « Je propose » ou « Je cherche »."],
+    ["un type hors liste", { type: "vend" }, "type", "Choisis « Talent » ou « Besoin »."],
     ["une catégorie hors liste", { categorie: "musique" }, "categorie", "Choisis une catégorie."],
     ["une catégorie écrite comme son libellé", { categorie: "Photo" }, "categorie", "Choisis une catégorie."],
     ["un titre de 4 caractères", { titre: "Abcd" }, "titre", "Ton titre doit faire 5 caractères au moins (4 pour l’instant)."],

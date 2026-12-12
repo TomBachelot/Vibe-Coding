@@ -27,7 +27,7 @@ describe("Publier : rédiger avec l'IA", () => {
   test("sans l'IA, la première étape reste celle d'avant (aucun bouton IA)", () => {
     render(<ParcoursPublier action={action} />);
     expect(screen.queryByRole("button", { name: /Rédiger avec l’IA/ })).toBeNull();
-    expect(screen.getByRole("button", { name: /Je propose/ })).toBeDefined();
+    expect(screen.getByRole("button", { name: /Talent/ })).toBeDefined();
   });
 
   test("le panneau s'ouvre au clic (annoncé aux lecteurs d'écran), avec un libellé visible", () => {

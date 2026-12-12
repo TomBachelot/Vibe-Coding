@@ -1757,28 +1757,12 @@
     border-radius: 28px;
   }
 
-  .fiche-corps {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
   .titre-annonce {
     font-family: var(--font-titre);
     font-size: clamp(32px, 4vw, 52px);
     font-weight: 700;
     line-height: 1;
     overflow-wrap: anywhere;
-  }
-
-  .auteur-fiche {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding-top: 16px;
-    border-top: 1px solid var(--color-feuille-filet);
-    color: var(--color-sur-feuille-doux);
-    font-size: 14px;
   }
 
   .message-fete {
@@ -1814,13 +1798,6 @@
     display: grid;
     gap: 24px;
     align-items: center;
-  }
-
-  .fiche-vide-objet {
-    justify-self: center;
-    width: min(240px, 70vw);
-    aspect-ratio: 1;
-    color: var(--color-sur-feuille-doux);
   }
 
   .squelette {
@@ -2830,17 +2807,6 @@
     box-shadow: 0 30px 60px color-mix(in srgb, var(--u) 30%, transparent);
   }
 
-  .heros-fiche-objet {
-    flex: 1;
-    min-height: 260px;
-    color: var(--u-texte);
-  }
-
-  .heros-fiche-objet .icone-heros {
-    width: 120px;
-    height: 120px;
-  }
-
   @media (min-width: 64rem) {
     .heros-fiche {
       min-height: 460px;
@@ -2851,10 +2817,6 @@
   .fiche-demande .avatar {
     background: var(--u);
     color: var(--u-texte);
-  }
-
-  .filtre[aria-current="true"]:has(.pastille-point) {
-    border-color: var(--u-actif, var(--color-feuille-accent));
   }
 
   .vignette-ronde[data-univers],
@@ -2917,10 +2879,6 @@
 
   .grille-profil {
     gap: 28px;
-  }
-
-  .fiche-corps {
-    gap: 20px;
   }
 
   /* --- Liens de navigation : même survol dans les deux thèmes (la couleur d'accent, un trait qui se dessine) --- */
@@ -3577,15 +3535,6 @@
     }
   }
 
-  .point-campus {
-    flex-shrink: 0;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--color-univers-photo);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-univers-photo) 25%, transparent);
-  }
-
   .choix-campus {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4119,16 +4068,6 @@
   }
 
   /* Comment ça marche : les campus sont une information, pas des boutons */
-  .tuile-campus-info {
-    cursor: default;
-    animation: none;
-  }
-
-  @media (hover: hover) and (min-width: 48rem) {
-    .tuile-campus-info:hover {
-      transform: none;
-    }
-  }
 
   /* Pages de l'appli, sur téléphone : le menu s'ouvre par-dessus la feuille (le bandeau masque ce qui dépasse) */
   @media (max-width: 47.99rem) {
@@ -4568,16 +4507,6 @@
     }
   }
 
-  .pastille-bientot {
-    align-self: flex-start;
-    padding: 4px 12px;
-    border: 1px solid var(--color-feuille-trait);
-    border-radius: 999px;
-    color: var(--color-sur-feuille-doux);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
   /* Questions fréquentes : des <details> natifs (clavier, lecteurs d'écran, sans JavaScript) */
   .faq {
     display: flex;
@@ -4860,10 +4789,6 @@
       inset 0 1px 0 color-mix(in srgb, var(--color-blanc) 45%, transparent),
       0 22px 50px color-mix(in srgb, var(--vc-base) 26%, transparent);
   }
-
-  .tuile-campus-info {
-    border-color: color-mix(in srgb, var(--color-blanc) 22%, transparent);
-  }
 }
 
 /* === Pleine largeur, suite (12/11) : plus de colonne étroite sur ordinateur ============================= */
@@ -5044,57 +4969,7 @@
     line-height: 1.55;
   }
 
-  /* Raccourcis d'un compte : trois liens texte, séparés par un filet */
-  .ep-raccourcis {
-    display: grid;
-    width: 100%;
-    max-width: 1120px;
-    margin: clamp(56px, 9vh, 104px) auto 0;
-  }
-
-  .ep-raccourcis > li + li {
-    border-top: 1px solid var(--ep-trait);
-  }
-
-  @media (min-width: 48rem) {
-    .ep-raccourcis {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .ep-raccourcis > li + li {
-      border-top: 0;
-      border-left: 1px solid var(--ep-trait);
-    }
-  }
-
-  .ep-raccourci {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    align-items: center;
-    padding: 24px 20px;
-    border-radius: 20px;
-    color: var(--color-sur-feuille);
-    text-align: center;
-    text-decoration: none;
-    transition: background-color 250ms ease;
-  }
-
-  .ep-raccourci-emoji {
-    font-size: 24px;
-  }
-
-  .ep-raccourci-titre {
-    font-size: 18px;
-    font-weight: 600;
-  }
-
-  .ep-raccourci-texte {
-    color: var(--color-sur-feuille-doux);
-    font-size: 15px;
-  }
-
-  /* Les dernières annonces : les seules cartes de la page, sobres ; le point de couleur dit l'univers */
+  /* Les dernières annonces : les seules cartes de la page, sobres */
   .ep-annonces {
     display: grid;
     gap: 20px;
@@ -5212,9 +5087,6 @@
   }
 
   @media (hover: hover) and (min-width: 48rem) {
-    .ep-raccourci:hover {
-      background: color-mix(in srgb, var(--color-sur-feuille) 5%, transparent);
-    }
 
     .ep-annonce:hover {
       border-color: color-mix(in srgb, var(--u) 70%, transparent);
@@ -5248,14 +5120,14 @@
     transform: translateY(24px);
   }
 
-  :root[data-revele] .epure .revele :is(.ep-colonne, .ep-chiffre, .ep-univers > li, .ep-annonces > li, .ep-campus > li), :root[data-revele] .epure .ep-raccourcis.revele > li {
+  :root[data-revele] .epure .revele :is(.ep-colonne, .ep-chiffre, .ep-univers > li, .ep-annonces > li, .ep-campus > li) {
     transition:
       opacity 800ms cubic-bezier(0.22, 0.61, 0.36, 1),
       transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
     transition-delay: calc(var(--rang, 0) * 90ms + 150ms);
   }
 
-  :root[data-revele] .epure .revele:not([data-vu]) :is(.ep-colonne, .ep-chiffre, .ep-univers > li, .ep-annonces > li, .ep-campus > li), :root[data-revele] .epure .ep-raccourcis.revele:not([data-vu]) > li {
+  :root[data-revele] .epure .revele:not([data-vu]) :is(.ep-colonne, .ep-chiffre, .ep-univers > li, .ep-annonces > li, .ep-campus > li) {
     opacity: 0;
     transform: translateY(16px);
   }
@@ -5751,15 +5623,15 @@
   }
 
   @media (hover: hover) and (min-width: 48rem) {
-    .tuile-campus:not(.tuile-campus-info):hover {
+    .tuile-campus:hover {
       transform: translateY(-6px);
     }
 
-    .tuile-campus:not(.tuile-campus-info):hover .tuile-campus-photo {
+    .tuile-campus:hover .tuile-campus-photo {
       transform: scale(1.05);
     }
 
-    .tuile-campus:not(.tuile-campus-info):hover .tuile-campus-pilule > span {
+    .tuile-campus:hover .tuile-campus-pilule > span {
       transform: translateX(4px);
     }
   }
@@ -5985,10 +5857,6 @@
     justify-content: flex-start;
   }
 
-  .dia-heros .ep-raccourcis {
-    margin-top: clamp(32px, 5vh, 56px);
-  }
-
   @media (min-width: 64rem) {
     .dia-heros-grille {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
@@ -6069,13 +5937,8 @@
   }
 
   /* Toute la largeur de l'écran : les grilles de l'accueil ne gardent plus de colonne étroite */
-  .accueil-plein :is(.ep-colonnes, .ep-annonces, .ep-etapes, .ep-raccourcis, .ep-univers, .ep-campus) {
+  .accueil-plein :is(.ep-colonnes, .ep-annonces, .ep-etapes, .ep-univers, .ep-campus) {
     max-width: none;
-  }
-
-  .accueil-plein .dia-heros .ep-raccourcis {
-    max-width: 1440px;
-    margin-inline: auto;
   }
 
   .accueil-plein .ep-sous-titre {
@@ -6262,18 +6125,6 @@
   :root[data-revele] .accueil-plein .dia:not([data-vu]) .ecran-demo {
     opacity: 0;
     transform: translateY(48px) scale(0.94);
-  }
-
-  :root[data-revele] .accueil-plein .dia .ep-raccourcis > li {
-    transition:
-      opacity 800ms cubic-bezier(0.22, 0.61, 0.36, 1),
-      transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1);
-    transition-delay: calc(var(--rang, 0) * 90ms + 700ms);
-  }
-
-  :root[data-revele] .accueil-plein .dia:not([data-vu]) .ep-raccourcis > li {
-    opacity: 0;
-    transform: translateY(16px);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -6463,7 +6314,6 @@
     width: 46%;
     max-width: 150px;
     height: auto;
-    filter: drop-shadow(0 18px 22px color-mix(in srgb, var(--color-encre) 60%, transparent));
     pointer-events: none;
     transform: rotate(-6deg);
     transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -7329,7 +7179,7 @@
       transform: translateY(-50%) rotate(4deg) scale(1.12);
     }
 
-    .accueil-plein .tuile-campus:not(.tuile-campus-info):hover {
+    .accueil-plein .tuile-campus:hover {
       transform: none;
     }
   }
@@ -7483,27 +7333,12 @@
     background: color-mix(in srgb, var(--color-sur-feuille) 7%, transparent);
   }
 
-  /* Univers : pastille de couleur, texte du thème, objet 3D à droite */
-  .bento-pastille {
-    display: block;
-    width: 12px;
-    height: 12px;
-    margin-bottom: 8px;
-    border-radius: 50%;
-    background: var(--u);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--u) 25%, transparent);
-  }
-
-  .bento-plus .bento-pastille {
-    background: var(--color-sur-feuille);
-  }
-
+  /* Univers : texte du thème, objet 3D à droite */
   .bento-texte {
     color: var(--color-sur-feuille-doux);
   }
 
   .bento-objet {
-    filter: drop-shadow(0 14px 16px color-mix(in srgb, var(--color-encre) 30%, transparent));
   }
 
   /* L'exemple qui défile : une fenêtre de la hauteur exacte d'une ligne */
@@ -7640,10 +7475,6 @@
       aspect-ratio: 16 / 10;
       transform: none;
     }
-
-    .dia-heros .ep-raccourcis {
-      display: none;
-    }
   }
 
   /* Très petits téléphones : la vidéo s'efface plutôt que de serrer le texte */
@@ -7677,11 +7508,6 @@
 
     .bento-tuile:hover .bento-defile {
       background: color-mix(in srgb, var(--u-texte) 14%, transparent);
-    }
-
-    .bento-tuile:hover .bento-pastille {
-      background: var(--u-texte);
-      box-shadow: none;
     }
 
     /* « + Ton univers » : un gris neutre du thème, qui ne reprend la couleur d'aucun univers */
@@ -7831,11 +7657,6 @@
     }
   }
 
-  :root:not([data-theme="clair"]) .bento-tuile[data-univers="video"] .bento-pastille {
-    background: var(--color-blanc);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-blanc) 20%, transparent);
-  }
-
   @media (hover: hover) and (min-width: 48rem) {
     :root:not([data-theme="clair"]) .bento-tuile[data-univers="video"]:hover {
       --u: var(--color-blanc);
@@ -7880,7 +7701,7 @@
 /* === Annonces : les retouches de l'accueil reprises (26/11, ta demande et tes choix) ======================
    Cadre de toutes les pages de l'appli : la feuille n'a plus de coins arrondis en haut ni de reflet clair (la
    ligne de nuit). Titres à l'échelle de l'accueil, titres de section en capitales. Univers : l'objet 3D à la
-   place du petit logo, une pastille de couleur dans les filtres ; une annonce survolée ou ouverte prend toute la
+   place du petit logo ; une annonce survolée ou ouverte prend toute la
    couleur de son univers (Vidéo en blanc la nuit). Aperçu en carte simple, sans dégradé ni contour. Campus : un
    survol simple et plus rapide. */
 @layer components {
@@ -7905,27 +7726,6 @@
     text-wrap: balance;
   }
 
-  /* --- Pastille de couleur de l'univers (filtres, aperçu) --- */
-  .pastille-point {
-    display: inline-block;
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--u, var(--color-sur-feuille));
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--u, var(--color-sur-feuille)) 22%, transparent);
-  }
-
-  /* « Autre » n'a pas de couleur vive : sa pastille prend le texte doux du thème, visible de jour comme de nuit */
-  .pastille-point[data-univers="autre"] {
-    --u: var(--color-sur-feuille-doux);
-  }
-
-  .filtre[aria-current="true"] .pastille-point {
-    background: currentColor;
-    box-shadow: none;
-  }
-
   /* --- Lignes d'annonce : l'objet 3D de l'univers ; survolée ou ouverte, la ligne prend toute sa couleur --- */
   .ligne-annonce {
     border: 0;
@@ -7939,7 +7739,6 @@
     width: 48px;
     height: 48px;
     object-fit: contain;
-    filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--color-encre) 28%, transparent));
     transition: transform 200ms ease;
   }
 
@@ -7977,8 +7776,8 @@
     }
   }
 
-  /* La nuit, Vidéo (noir) se remplit de blanc, et sa pastille est blanche : jamais noir sur noir */
-  :root:not([data-theme="clair"]) :is(.ligne-annonce, .volet-apercu, .pastille-point)[data-univers="video"] {
+  /* La nuit, Vidéo (noir) se remplit de blanc : jamais noir sur noir */
+  :root:not([data-theme="clair"]) :is(.ligne-annonce, .volet-apercu)[data-univers="video"] {
     --u: var(--color-blanc);
     --u-texte: var(--color-encre);
   }
@@ -7996,7 +7795,6 @@
     width: 96px;
     height: 96px;
     object-fit: contain;
-    filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--color-encre) 30%, transparent));
   }
 
   .apercu-contenu {
@@ -8257,13 +8055,6 @@
 }
 
 /* Pastilles claires (jaune, lavande) sur fond blanc : un fin anneau foncé pour qu'elles se détachent (version jour) */
-@layer components {
-  :root[data-theme="clair"] .pastille-point:is([data-univers="community-management"], [data-univers="logement-coloc"]) {
-    box-shadow:
-      inset 0 0 0 1.5px color-mix(in srgb, var(--color-encre) 45%, transparent),
-      0 0 0 3px color-mix(in srgb, var(--u) 22%, transparent);
-  }
-}
 
 /* Téléphone et tablette : le titre d'une annonce tient sur deux lignes au lieu d'être coupé */
 @layer components {
@@ -8469,10 +8260,6 @@
     color: var(--color-sur-feuille-doux);
   }
 
-  .filtre-univers-point {
-    margin-inline: 10px;
-  }
-
   @media (hover: hover) and (min-width: 48rem) {
     .lien-changer:hover,
     .filtre-univers:not([aria-current="true"]):hover {
@@ -8530,7 +8317,6 @@
     width: 140px;
     height: 140px;
     object-fit: contain;
-    filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--color-encre) 22%, transparent));
   }
 
   .etat-vide-titre {
@@ -8859,7 +8645,8 @@
       display: flex;
       gap: 12px;
       margin-inline: calc(-1 * var(--gouttiere-dia));
-      padding-inline: var(--gouttiere-dia);
+      /* De la place en haut et en bas : l'ombre des cartes n'est pas coupée net par la zone qui défile */
+      padding: 8px var(--gouttiere-dia) 32px;
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scroll-padding-inline: var(--gouttiere-dia);
@@ -8876,5 +8663,233 @@
       scroll-snap-align: start;
       scroll-snap-stop: always;
     }
+  }
+}
+
+/* === Annonces : rubriques en couleur, plus d'air, sans points, grille sur téléphone (12/12, tes retours) =====
+   Titres de rubrique (Campus, Univers, nombre d'annonces) dans la couleur des actions : rouge le jour, jaune la
+   nuit, pour bien séparer les parties. Lignes plus aérées. Plus aucun point de couleur décoratif (ton choix).
+   Le volet de gauche garde une petite marge intérieure : rien n'y est plus coupé au bord. Sur téléphone, les
+   annonces en grille de deux colonnes (ton choix) : l'objet 3D en grand, le titre, puis qui et quand. */
+@layer components {
+  .volet-titre,
+  .compte-annonces {
+    color: var(--color-feuille-accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  :root:not([data-theme="clair"]) :is(.volet-titre, .compte-annonces) {
+    color: var(--color-citron);
+  }
+
+  @media (min-width: 64rem) {
+    .volet-filtres {
+      margin-left: -6px;
+      padding-left: 6px;
+    }
+
+    .ligne-annonce {
+      gap: 22px;
+      padding: 20px 22px;
+    }
+
+    .ligne-annonce-objet {
+      width: 56px;
+      height: 56px;
+    }
+
+    .ligne-annonce-titre {
+      font-size: 18px;
+    }
+
+    .ligne-annonce-meta {
+      margin-top: 4px;
+      font-size: 14.5px;
+    }
+
+    .volet-liste {
+      gap: 10px;
+    }
+  }
+
+  /* --- Téléphone et tablette : grille de deux colonnes --- */
+  @media (max-width: 63.99rem) {
+    .volet-liste {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .volet-liste > li {
+      display: flex;
+    }
+
+    .ligne-annonce {
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px 14px;
+      border-radius: 22px;
+      background: color-mix(in srgb, var(--color-sur-feuille) 4%, var(--color-feuille));
+    }
+
+    .ligne-annonce > div {
+      width: 100%;
+    }
+
+    .ligne-annonce-objet {
+      width: 64px;
+      height: 64px;
+    }
+
+    .ligne-annonce-titre {
+      font-size: 16px;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+
+    .ligne-annonce-meta {
+      display: -webkit-box;
+      overflow: hidden;
+      font-size: 13px;
+      white-space: normal;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+  }
+}
+
+/* === Fiche d'une annonce, éditoriale (12/12, ton choix) ====================================================
+   Plus de grande carte avec l'objet 3D seul. Une colonne de lecture : l'univers (petit objet 3D, « Talent · Photo »
+   en couleur d'action), le grand titre, qui et quand, puis la description en grand texte aéré. À côté (dessous sur
+   téléphone), l'encart de l'auteur avec la demande de contact, qui reste en vue sur ordinateur. En haut, le
+   retour vers les annonces du campus de l'annonce. */
+@layer components {
+  .fiche-annonce {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .fiche-retour {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .fiche-grille {
+    display: grid;
+    gap: 36px;
+  }
+
+  .fiche-principale {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .fiche-surtitre {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    color: var(--color-feuille-accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  :root:not([data-theme="clair"]) .fiche-surtitre {
+    color: var(--color-citron);
+  }
+
+  .fiche-surtitre .pastille-exemple {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .fiche-surtitre-objet {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .fiche-titre {
+    font-size: clamp(34px, 4.4vw, 64px);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .fiche-qui {
+    color: var(--color-sur-feuille-doux);
+    font-size: 15px;
+  }
+
+  .fiche-texte {
+    max-width: 62ch;
+    font-size: clamp(17px, 1.3vw, 20px);
+    line-height: 1.65;
+  }
+
+  .fiche-encart {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 28px;
+    border-radius: 28px;
+    background: color-mix(in srgb, var(--color-sur-feuille) 4%, var(--color-feuille));
+    box-shadow: 0 24px 48px -32px color-mix(in srgb, var(--color-encre) 45%, transparent);
+  }
+
+  .fiche-auteur {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .fiche-auteur strong {
+    display: block;
+    color: var(--color-sur-feuille);
+    font-size: 18px;
+  }
+
+  .fiche-auteur span:not(.avatar) {
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+  }
+
+  @media (min-width: 64rem) {
+    .fiche-grille {
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
+      gap: clamp(48px, 6vw, 112px);
+      align-items: start;
+    }
+
+    .fiche-encart {
+      position: sticky;
+      top: 24px;
+    }
+  }
+}
+
+/* === Accueil d'un compte connecté (12/12, ta demande) =========================================================
+   Un premier bloc court, sans démo ni boutons : le bonjour, le campus et le titre ; puis les dernières annonces
+   du campus et les questions fréquentes. */
+@layer components {
+  .accueil-plein .dia-heros.dia-heros-compte {
+    height: auto;
+    min-height: 0;
+    padding-top: clamp(88px, 14vh, 150px);
+    padding-bottom: clamp(48px, 8vh, 88px);
   }
 }

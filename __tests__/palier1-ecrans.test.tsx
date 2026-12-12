@@ -105,9 +105,9 @@ describe("B3/B4 : liste des annonces (visiteur, campus choisi dans l'adresse)", 
     render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "paris", type: "cherche", categorie: "photo" }) }));
     expect(filtres("from:annonces")).toEqual([["statut", "ouverte"], ["campus", "paris"], ["type", "cherche"], ["categorie", "photo"]]);
     const barre = screen.getByRole("navigation", { name: "Filtrer les annonces" });
-    expect(within(barre).getByRole("link", { name: "Je cherche" }).getAttribute("aria-current")).toBe("true");
+    expect(within(barre).getByRole("link", { name: "Besoins" }).getAttribute("aria-current")).toBe("true");
     expect(within(barre).getByRole("link", { name: "Photo" }).getAttribute("aria-current")).toBe("true");
-    expect(within(barre).getByRole("link", { name: "Je propose" }).getAttribute("href")).toBe("/annonces?campus=paris&type=propose&categorie=photo");
+    expect(within(barre).getByRole("link", { name: "Talents" }).getAttribute("href")).toBe("/annonces?campus=paris&type=propose&categorie=photo");
     cleanup();
     appels = [];
     render(await ListeAnnonces({ searchParams: Promise.resolve({ campus: "paris", type: "' or 1=1", categorie: "Photo" }) }));

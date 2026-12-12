@@ -30,7 +30,6 @@ export function BentoUnivers({ titres, libres }: { titres: Partial<Record<string
           <li key={c.id} className="bento-tuile" data-univers={c.id} style={{ "--rang": rang } as React.CSSProperties}>
             <ObjetUnivers univers={c.id} taille="120px" className="bento-objet" />
             <Link href={`/annonces?categorie=${c.id}`} className="bento-lien">
-              <span aria-hidden="true" className="bento-pastille" />
               <span className="bento-nom">{c.libelle.replace("/", "/\u200B")}</span>
               <span className="bento-texte">{DESCRIPTIONS_UNIVERS[c.id]}</span>
             </Link>
@@ -100,7 +99,7 @@ export function ScenesIA() {
           </span>
           <span className="redac-carte" data-univers="photo">
             <span className="redac-pastilles">
-              <span>Je propose</span>
+              <span>Talent</span>
               <span>Photo</span>
             </span>
             <span className="redac-titre">Je fais des photos de soirées</span>
@@ -122,7 +121,7 @@ export function ScenesIA() {
           </span>
         </div>
         <h3 className="ep-sous-titre">Les bonnes personnes</h3>
-        <p className="ep-texte">Sur une annonce « Je cherche », l’IA te suggère les étudiants qui ont le talent qu’il te faut.</p>
+        <p className="ep-texte">Sur une annonce « Besoin », l’IA te suggère les étudiants qui ont le talent qu’il te faut.</p>
       </li>
     </ul>
   );

@@ -32,7 +32,7 @@ export default function CarteUnivers({ type, categorie, univers: libre, titre, d
     <article className={`carte-univers ${className}`} data-univers={c ? univers : "aucun"} data-type={t?.id ?? "aucun"}>
       <div className="carte-univers-haut">
         <p className="pastilles-univers">
-          <span className="pastille-univers">{t?.libelle ?? "Je propose ou je cherche ?"}</span>
+          <span className="pastille-univers">{t?.libelle ?? "Talent ou besoin ?"}</span>
           <span className="sr-only">{" · "}</span>
           <span className="pastille-univers pastille-univers-claire">{libre || (c?.libelle ?? "Univers ?")}</span>
         </p>

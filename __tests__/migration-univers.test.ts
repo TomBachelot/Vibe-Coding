@@ -36,11 +36,15 @@ async function essayer(sql: string, params: unknown[] = []) {
   }
 }
 
-const publier = (categorie: string, univers: string | null) =>
-  essayer(
-    "insert into public.annonces (type, categorie, univers, titre, description) values ('propose', $1, $2, 'Cours de guitare', 'Je donne des cours de guitare aux débutants, le soir.') returning categorie, univers",
-    [categorie, univers],
+// Textes numérotés : deux annonces ouvertes identiques d'un même compte sont refusées (anti-doublon, 12/12)
+let numero = 0;
+const publier = (categorie: string, univers: string | null) => {
+  numero += 1;
+  return essayer(
+    "insert into public.annonces (type, categorie, univers, titre, description) values ('propose', $1, $2, $3, $4) returning categorie, univers",
+    [categorie, univers, `Cours de guitare ${numero}`, `Je donne des cours de guitare aux débutants, le soir (${numero}).`],
   );
+};
 
 describe("univers libres : la base vérifie et met en forme", () => {
   test("Sam publie une annonce « Autre » dans l'univers « Musique »", async () => {

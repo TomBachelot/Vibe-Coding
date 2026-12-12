@@ -83,6 +83,13 @@ describe("action serveur « Publier »", () => {
     expect(redirect).not.toHaveBeenCalled();
   });
 
+  test("annonce en double refusée par la base (anti-spam, 12/12) : message clair, saisie gardée", async () => {
+    single.mockResolvedValue(erreurBase("23514", "Annonce en double : tu as déjà une annonce ouverte avec ce titre ou cette description."));
+    const etat = await publierAnnonce({ statut: "saisie" }, formulaire(valide));
+    expect(etat).toEqual({ statut: "saisie", valeurs: nettoye, message: "Tu as déjà une annonce ouverte avec ce titre ou cette description : modifie-la plutôt que d’en publier une autre." });
+    expect(redirect).not.toHaveBeenCalled();
+  });
+
   test("coordonnée refusée par la base (si elle avait échappé à l'appli) : le même message", async () => {
     single.mockResolvedValue(erreurBase("23514", 'new row for relation "annonces" violates check constraint "annonce_sans_coordonnees"'));
     const etat = await publierAnnonce({ statut: "saisie" }, formulaire(valide));

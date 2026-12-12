@@ -68,10 +68,9 @@ describe("accueil complet (/accueil)", () => {
   });
 
   test("plein écran : chaque partie est une diapo nommée, avec ses étiquettes ; la phrase et la photo de l'ESP sont retirées (26/11)", async () => {
-    session = { id: "u1", prenom: "Sam" };
     await afficher();
     const parties = Array.from(document.querySelectorAll<HTMLElement>(".accueil-plein > .dia"));
-    expect(parties.map((p) => p.dataset.dia)).toEqual(["Trokéo", "Annonces", "Comment ça marche", "Univers", "IA", "Protections", "Campus", "Questions", "À toi"]);
+    expect(parties.map((p) => p.dataset.dia)).toEqual(["Trokéo", "Annonces", "Comment ça marche", "Univers", "IA", "Protections", "Questions", "À toi"]);
     // Plus de partie « En chiffres » (26/11, à ta demande)
     expect(screen.queryByRole("region", { name: "Trokéo en chiffres" })).toBeNull();
     for (const p of parties) expect(p.querySelector(".dia-etiquettes")?.getAttribute("aria-hidden")).toBe("true");
@@ -89,15 +88,10 @@ describe("accueil complet (/accueil)", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Comment ça marche\u00a0?" })).toBeDefined();
   });
 
-  test("le dernier appel, centré : rejoindre (visiteur) ou publier (compte)", async () => {
+  test("le dernier appel, centré : rejoindre (visiteur seulement)", async () => {
     await afficher();
-    let appel = within(screen.getByRole("region", { name: "Ton campus t’attend." }));
+    const appel = within(screen.getByRole("region", { name: "Ton campus t’attend." }));
     expect(appel.getByRole("link", { name: /Créer mon compte/ }).getAttribute("href")).toBe("/inscription");
-    cleanup();
-    session = { id: "u1", prenom: "Sam" };
-    await afficher();
-    appel = within(screen.getByRole("region", { name: /Ton talent manque au campus/ }));
-    expect(appel.getByRole("link", { name: /Publier une annonce/ }).getAttribute("href")).toBe("/annonces/publier");
   });
 
   test("épuré : ni bandeau qui défile, ni cartes qui flottent sur la vidéo, ni inclinaison à la souris", async () => {
@@ -129,18 +123,20 @@ describe("accueil complet (/accueil)", () => {
     expect(campus.map((l) => l.getAttribute("href"))).toEqual(["paris", "lyon", "bordeaux", "toulouse", "nantes", "lille"].map((c) => `/annonces?campus=${c}`));
   });
 
-  test("compte connecté : bonjour avec le prénom et le campus, publier en premier, raccourcis", async () => {
+  test("compte connecté (12/12) : un accueil à lui, le bonjour et le titre, les dernières annonces du campus et les questions, rien d'autre", async () => {
     session = { id: "u1", prenom: "Sam" };
     await afficher();
+    const parties = Array.from(document.querySelectorAll<HTMLElement>(".accueil-plein > .dia"));
+    expect(parties.map((p) => p.dataset.dia)).toEqual(["Trokéo", "Annonces", "Questions"]);
     const bandeau = within(screen.getByRole("region", { name: "Troque tes talents avec ton campus." }));
     expect(bandeau.getByText(/Salut Sam/).textContent).toMatch(/Campus de Paris/);
-    const actions = within(document.querySelector(".ep-actions") as HTMLElement);
-    expect(actions.getAllByRole("link")[0].textContent).toMatch(/Publier une annonce/);
-    expect(actions.getAllByRole("link")[0].getAttribute("href")).toBe("/annonces/publier");
-    expect(bandeau.queryByRole("link", { name: "Se connecter" })).toBeNull();
-    const raccourcis = within(screen.getByRole("list", { name: "Raccourcis" })).getAllByRole("link");
-    expect(raccourcis.map((l) => l.getAttribute("href"))).toEqual(["/annonces/publier", "/demandes", "/profil/competences"]);
-    expect(screen.getByText("Ajoute tes compétences")).toBeDefined();
+    // Ni démo, ni boutons, ni raccourcis, ni dernier appel
+    expect(document.querySelector("video")).toBeNull();
+    expect(bandeau.queryAllByRole("link")).toHaveLength(0);
+    expect(screen.queryByRole("list", { name: "Raccourcis" })).toBeNull();
+    expect(screen.queryByRole("region", { name: /Ton talent manque au campus/ })).toBeNull();
+    // Le pied de page reste, sous les questions
+    expect(within(screen.getByRole("region", { name: "Questions fréquentes" })).getByRole("navigation", { name: "Liens du pied de page" })).toBeDefined();
   });
 
   test("les 6 dernières annonces du campus au plus ; un titre « <script> » s'affiche comme du texte", async () => {
@@ -152,7 +148,6 @@ describe("accueil complet (/accueil)", () => {
     expect(within(liste).getAllByRole("listitem")).toHaveLength(6);
     expect(within(liste).getByText("<script>alert(1)</script>")).toBeDefined();
     expect(document.querySelector("script:not([src])")?.textContent ?? "").not.toContain("alert(1)");
-    expect(screen.getByText("Mes compétences")).toBeDefined();
   });
 
   test("univers sans limite : les 6 univers de base mènent à la liste filtrée, « + Ton univers » à la publication ; les questions sont des details natifs", async () => {

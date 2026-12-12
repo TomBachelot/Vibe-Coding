@@ -20,13 +20,14 @@ afterEach(() => {
 const apercu = () => within(screen.getByRole("region", { name: /./ }));
 
 describe("annonces en deux volets", () => {
-  test("chaque ligne est un lien vers la fiche ; la première annonce est ouverte à droite, avec « Demander le contact »", () => {
+  test("chaque ligne est un lien vers la fiche ; la première annonce est ouverte à droite, avec le seul bouton « Demander le contact »", () => {
     render(<DeuxVolets annonces={[A, B]} />);
     const liste = within(screen.getByRole("list", { name: "Annonces" }));
     expect(liste.getByRole("link", { name: "Voir l’annonce : Photos de soirées" }).getAttribute("href")).toBe(`/annonces/${A.id}`);
     expect(apercu().getByRole("heading", { level: 2 }).textContent).toBe("Photos de soirées");
     expect(apercu().getByRole("link", { name: "Demander le contact" }).getAttribute("href")).toBe(`/annonces/${A.id}#contact`);
-    expect(apercu().getByRole("link", { name: "Ouvrir l’annonce" }).getAttribute("href")).toBe(`/annonces/${A.id}`);
+    // Un seul bouton (12/12, ton choix) : plus de lien « Ouvrir l’annonce » qui menait à la même page
+    expect(apercu().queryByRole("link", { name: "Ouvrir l’annonce" })).toBeNull();
   });
 
   test("ordinateur : un clic ouvre l'annonce à droite sans quitter la page ; un titre « <script> » reste du texte", () => {
