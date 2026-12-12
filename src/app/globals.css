@@ -8086,11 +8086,8 @@
   }
 }
 
-/* === Téléphone : le menu toujours devant (26/11, ta remarque « l'accueil se met derrière le premier bloc ») ===
-   Sur iPhone (Safari), un élément en 3D se dessine au-dessus des menus, quel que soit leur ordre : le panneau du
-   menu (dont le lien « Accueil ») passait derrière l'écran de démo du premier bloc. L'écran n'est incliné que sur
-   ordinateur : sur téléphone et tablette, il redevient plat ; et le menu est posé au premier plan en 3D aussi,
-   devant les cartes qui se retournent plus bas. */
+/* === Téléphone : l'écran de démo à plat (26/11) ===========================================================
+   L'écran de démo n'est incliné que sur ordinateur : sur téléphone et tablette, il redevient plat. */
 @layer components {
   @media (max-width: 63.99rem) {
     .ecran-demo {
@@ -8100,14 +8097,6 @@
     .ecran-demo-cadre {
       transform-style: flat;
     }
-  }
-
-  /* Posé sur le bouton et sur le panneau ouvert (propriété translate, à part de leurs animations) : le panneau garde
-     sa position sur l'écran, qu'un transform sur son conteneur lui ferait perdre. Jamais sur le panneau fermé :
-     Safari dessine alors le contenu d'un <details> fermé (une barre noire apparaissait sous le bouton du menu). */
-  .menu-mobile > summary,
-  .menu-mobile[open] .menu-panneau {
-    translate: 0 0 200px;
   }
 }
 
@@ -8752,6 +8741,117 @@
   @media (max-width: 47.99rem) {
     .filtres-univers.filtres-defilants {
       flex-wrap: nowrap;
+    }
+  }
+}
+
+/* === Menu du téléphone en plein écran, façon Apple (12/12, ton choix) ======================================
+   Posé dans <body> (MenuTelephone.tsx), hors de l'en-tête : rien ne peut le couper ni passer devant, même dans
+   Safari. Fond flouté du thème, liens en grand l'un sous l'autre, pages légales en plus petit sous un filet ;
+   en-tête du menu à la même place que celui de la page (le logo à gauche, la croix à la place du bouton). */
+@layer components {
+  .menu-plein {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: max(12px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: color-mix(in srgb, var(--color-feuille) 84%, transparent);
+    -webkit-backdrop-filter: blur(28px) saturate(1.6);
+    backdrop-filter: blur(28px) saturate(1.6);
+    color: var(--color-sur-feuille);
+    animation: menu-plein-entree 220ms ease-out;
+  }
+
+  .menu-plein-haut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+  }
+
+  .menu-plein-liens {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 36px;
+  }
+
+  .menu-plein-liens > a,
+  .menu-plein-liens form button {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-sur-feuille);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-align: left;
+    text-decoration: none;
+    animation: menu-plein-lien 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .menu-plein-liens > :nth-child(2) {
+    animation-delay: 30ms;
+  }
+
+  .menu-plein-liens > :nth-child(3) {
+    animation-delay: 60ms;
+  }
+
+  .menu-plein-liens > :nth-child(4) {
+    animation-delay: 90ms;
+  }
+
+  .menu-plein-liens > :nth-child(n + 5) {
+    animation-delay: 120ms;
+  }
+
+  .menu-plein-liens > a:active,
+  .menu-plein-liens form button:active {
+    opacity: 0.6;
+  }
+
+  .menu-plein-liens .menu-filet {
+    display: block;
+    height: 1px;
+    margin: 24px 0 12px;
+    background: color-mix(in srgb, var(--color-sur-feuille) 14%, transparent);
+  }
+
+  /* Pages légales : plus petites, sous le filet */
+  .menu-plein-liens .menu-filet ~ a {
+    min-height: 44px;
+    color: var(--color-sur-feuille-doux);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  @keyframes menu-plein-entree {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes menu-plein-lien {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-plein,
+    .menu-plein-liens > a,
+    .menu-plein-liens form button {
+      animation: none;
     }
   }
 }
