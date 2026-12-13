@@ -1,6 +1,6 @@
 # Passation — Trokéo (état au 13/12/2026)
 
-Fichier à lire en premier dans une nouvelle conversation, avec `CLAUDE.md` (fiche du projet, règles d'or, éléments validés), `.claude/rules/methode.md` et `.claude/rules/garde-fous.md` (méthode et garde-fous, obligatoires), `AGENTS.md` (Next.js 16), puis `JOURNAL.md` (69 entrées), `DECISIONS.md` et `FAILLES.md`.
+Fichier à lire en premier dans une nouvelle conversation, avec `CLAUDE.md` (fiche du projet, règles d'or, éléments validés), `.claude/rules/methode.md` et `.claude/rules/garde-fous.md` (méthode et garde-fous, obligatoires), `AGENTS.md` (Next.js 16), puis `JOURNAL.md` (75 entrées), `DECISIONS.md` et `FAILLES.md`.
 
 ---
 
@@ -14,26 +14,27 @@ Fichier à lire en premier dans une nouvelle conversation, avec `CLAUDE.md` (fic
 ## 2. Où on en est
 
 ### Lots de construction (`CLAUDE.md`, « Ordre de construction »)
-- **Faits et en ligne :** lot A (charte, accueil, comptes), lot B (annonces), lot C (coordonnées, demandes, badge, suppression du compte), lot D (IA du CV, IA de rédaction, pages légales, Supabase gardé actif, statistiques). En plus : univers libres sous « Autre », site vivant d'exemple (13 profils, 24 annonces « Exemple », à effacer en J1), IA maison gratuite, anti-doublon (12/12).
-- **Pas encore faits :** lot E (audit de sécurité, `FAILLES.md`), lot F (messagerie, signalement, modération), lot G (suggestions de personnes, photos), lot H (avis, finition), lot I (démo), lot J (ouverture).
+- **Faits et en ligne :** lots A à D, puis, dans la passe finale du 13/12 : lot E (audit de sécurité, `FAILLES.md` F-04 à F-09), lot F (messagerie en temps réel, signalement, modération), lot G (suggestions de personnes par l'IA maison, invitations, photos d'annonce), lot H (avis, profil public, pages d'erreur, check-up de toutes les pages restantes), lot I (étiquette « Exemple » partout, clés vérifiées dans tout l'historique). Détail dans `JOURNAL.md`, entrées 70 à 75.
+- **Reste du lot I, avec l'accord de Tom :** ouvrir les deux comptes de démo en production (Tom les crée lui-même, ou donne son accord), puis rejouer la démo 3 fois en ligne (script ci-dessous). Dépôt laissé privé (I2 : « dépôt rendu public » attend son accord).
+- **Lot J (après le module) :** rien de fait, seulement la liste au § 7.
+- **Tout attend la validation de Tom en une fois** (checklist de fin de passe, dans la conversation du 13/12).
 
-### Le check-up en cours (Tom revoit l'appli page par page)
-- **Page 1, l'entrée `/` :** retouches faites.
-- **Page 2, l'accueil complet `/accueil` :** validée le 26/11 (élément validé n° 15 dans `CLAUDE.md`), puis modifiée à sa demande le 12/12 et le 13/12.
-- **Page 3, Annonces `/annonces` (+ fiche `/annonces/<UUID>`) :** validée le 13/12 (élément validé n° 16 dans `CLAUDE.md`).
-- **Pages suivantes, à revoir ensuite :** Publier, Modifier, Mes demandes (et une demande), Mon profil et compétences, Ton campus, Connexion, Inscription, Mot de passe oublié, Mentions légales, Confidentialité.
+### Script de la démo (3 min, `CLAUDE.md`)
+1. Sam (compte 1, téléphone) : Mon profil → Compétences → « Analyser mon CV » (un PDF avec « photographie ») → Valider.
+2. Léa (compte 2, ordinateur) : Publier → « Rédiger avec l'IA » : « je cherche un photographe pour le gala de mon asso » → vérifier le formulaire pré-rempli (Besoin, Photo) → Publier.
+3. Léa, sur sa fiche : « Voir les personnes suggérées » → Sam apparaît avec sa raison → « Inviter ».
+4. Sam : badge → Mes demandes → Invitations → ouvrir l'annonce → « Demander le contact » (message) → Léa est prévenue.
+5. Léa : badge → Mes demandes → Reçues → Accepter → coordonnées visibles des deux côtés.
+6. Conversation : un message de chaque côté, il arrive sans recharger.
+7. Avis : chacun laisse une note ; elle apparaît sur le profil public de l'autre.
+- Avant : deux comptes de l'école activés, Sam et Léa sur le même campus, Sam « apparaître dans les suggestions » coché ; partage de connexion du téléphone testé ; code gelé la veille.
+- Après la démo : supprimer ou garder ces comptes selon le choix de Tom (ils ne sont pas marqués « exemple »).
 
 ### À faire confirmer par Tom sur son iPhone (Safari indisponible côté Claude)
 1. Menu du téléphone (plein écran) : s'ouvre devant tout, sans anneau jaune ni croix invisible, en haut de page et après défilement (bouton flottant).
 2. Bouton flottant du menu visible après défilement (il était caché dans Safari, corrigé le 12/12).
 3. Univers de l'accueil (téléphone, jour) : plus de carré gris autour des objets 3D.
-
-### Dernière checklist donnée à Tom (page Annonces, entrée 68)
-- Publier deux fois la même annonce avec son compte : la seconde doit être refusée avec un message clair.
-- Annonces de Bordeaux (ordinateur) : titres de rubrique rouges le jour, jaunes la nuit ; plus de points de couleur ; un seul bouton « Demander le contact » dans l'aperçu ; une seule annonce « Vibe coding ».
-- Fiche d'une annonce : mise en page éditoriale ; « ← Annonces de Bordeaux » ramène à Bordeaux.
-- Téléphone : grille de deux colonnes, fiche avec l'encart dessous, univers sans carré gris.
-- Connecté sur l'accueil : seulement le bonjour, les dernières annonces du campus et la FAQ.
+4. Conversation : les bulles s'empilent et le clavier ne cache pas le champ.
 
 ## 3. Les changements des dernières passes (26/11 → 13/12)
 
@@ -128,7 +129,7 @@ Détail complet dans `JOURNAL.md`, entrées 48 à 69.
 ### Nouveau conteneur
 - `npm ci` avant tout.
 - `npx tsc --noEmit` a besoin des types générés par le build (`LayoutProps`).
-- Tests : `npx vitest run` (73 fichiers, 1 116 tests au 13/12). Lint : `npm run lint`.
+- Tests : `npx vitest run` (91 fichiers, 1 349 tests au 13/12). Lint : `npm run lint`.
 - Construction locale, toujours après `rm -rf ./.next` :
 
 ```bash
@@ -141,6 +142,7 @@ NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE
 - Playwright avec Chromium déjà installé : `NODE_PATH=$(npm root -g) node script.cjs`.
 - Captures : ordinateur 1440 × 900 et téléphone `devices["iPhone 13"]`, jour et nuit. Thème choisi par `localStorage.setItem("trokeo-theme", "clair" | "sombre")` dans `addInitScript`.
 - Pas de WebKit : Safari se vérifie sur l'iPhone de Tom.
+- Écrans connectés en local (13/12) : le faux Supabase répond aussi `/auth/v1/user` (Léa) pour un jeton HS256 dont la signature est en base64url ; le cookie `sb-localhost-auth-token` vaut `base64-` + la session en JSON encodée en base64url. Le client serveur appelle `connection()` avant de lire la session.
 - Pour voir des annonces en local, un faux Supabase (port 54321, à mettre dans le dossier temporaire, jamais dans le dépôt) :
   - `GET /rest/v1/annonces` renvoie une liste filtrée sur `campus=eq.…`, `type=eq.…`, `categorie=eq.…` et `id=eq.…` ; avec l'en-tête `Accept: application/vnd.pgrst.object+json`, il renvoie un seul objet ;
   - `/rest/v1/rpc/univers_libres` renvoie `[]` ;
@@ -150,21 +152,18 @@ NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE
 ### Données
 - Comptes de test Sam, Léa et Intrus seulement dans la base de test PGlite (`__tests__/outils/base.ts`, `comptesDeTest()`), jamais en production.
 
-## 7. Les prochaines étapes que j'avais en tête
+## 7. Les prochaines étapes
 
-1. **Page 3 (Annonces et fiche) : validée le 13/12** (élément validé n° 16).
-2. **Faire confirmer les correctifs Safari** sur son iPhone (menu, bouton flottant, carré d'ombre). Si un problème reste, ne pas retenter des réglages 3D : chercher ce qui enferme l'élément (`overflow`, `transform`, `filter`) et le sortir dans `<body>`.
-3. **Continuer le check-up page par page** : Publier (les libellés « Talent / Besoin » y sont déjà ; à revoir visuellement), Modifier, Mes demandes et une demande, Mon profil et compétences, Ton campus, Connexion, Inscription (élément validé), Mot de passe oublié, pages légales. À chaque page, reprendre ce que Tom a déjà demandé ailleurs :
-   - épuré et aéré, échelle de tailles de l'accueil ;
-   - titres de rubrique rouges le jour et jaunes la nuit ;
-   - pas de points de couleur décoratifs, pas de dégradés après le haut de page ;
-   - contrastes de 4,5:1 (3:1 pour les objets) ;
-   - aucun survol sous 768 px ;
-   - 375 px sans débordement, avec `innerWidth` exact ;
-   - pas de défilement inutile sur ordinateur.
-4. **Vérifier l'accueil d'un compte connecté en vrai** (Tom connecté) : je ne l'ai vu que dans les tests.
-5. **Ensuite reprendre la construction dans l'ordre :** lot E (audit de sécurité, attaques depuis Intrus, clés, injections, robustesse ; tout noter dans `FAILLES.md`), puis lot F (messagerie après accord, temps réel, signalement, modération), lot G (suggestions par l'IA maison, invitations, photos d'annonce), lot H (avis, finition), lot I (démo), lot J (ménage des exemples et ouverture).
-6. **Points à surveiller :**
-   - anti-spam : Tom pourrait demander aussi une limite de publications par jour (proposée, non retenue le 12/12) ;
-   - les 24 annonces « Exemple » et les 13 profils simulés sont à effacer en J1 ;
-   - l'attaque F-03 est à refaire en ligne (publier deux fois la même annonce).
+1. **Validation de Tom** sur la checklist de fin de passe (13/12). Les écrans changés pendant la passe (Publier à plat, Mes demandes, une demande, Mon profil, profil public, pages d'erreur) attendent son avis sur captures ou en ligne.
+2. **Attaques anonymes en ligne** (F-01 : inscription hors école par requête directe ; lectures anonymes à 0 ligne ; écritures refusées) : le script est prêt dans le dossier temporaire de la session, son lancement attend l'accord de Tom. F-03 et les attaques connectées sont dans la checklist.
+3. **Démo :** comptes de démo (accord de Tom), puis 3 répétitions en ligne avec le script du § 2.
+4. **Lot J (après le module), à faire seulement quand Tom le demandera :**
+   - migration de ménage : supprimer les 24 annonces « exemple » (`delete from public.annonces where exemple`) et les 13 comptes simulés (`delete from auth.users where raw_app_meta_data ->> 'exemple' = 'true'`), qui emportent leurs profils, demandes, invitations, messages, avis et photos (alerte à afficher : suppression de données en production) ;
+   - retirer ensuite le code devenu inutile : étiquette « Exemple », filtre des comptes d'exemple dans les suggestions et le choix du modérateur, `src/lib/exemples.ts`, tests associés ;
+   - désigner le modérateur pour de bon si ce n'est plus le 1er compte réel ;
+   - réglages hors code, demandés à Tom : protection des mots de passe fuités (offre payante de Supabase), limites d'envoi de Brevo pour plus d'inscriptions, éventuel domaine ;
+   - annonce de l'ouverture au campus (hors appli).
+5. **Points à surveiller :**
+   - F-09 : une photo envoyée directement à l'API de stockage (sans passer par l'appli) n'est pas nettoyée ; limite acceptée et documentée ;
+   - anti-spam : une limite de publications par jour reste possible (proposée le 12/12, non retenue) ;
+   - les captures se font sur un faux Supabase local (session simulée de Léa), décrit au § 6.
