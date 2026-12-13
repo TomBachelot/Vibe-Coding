@@ -366,7 +366,8 @@ async function Univers() {
   if (lecture.statut === "ok") {
     for (const a of lecture.annonces) {
       const liste = (titres[a.categorie] ??= []);
-      if (liste.length < 3) liste.push(a.titre);
+      // I1 : les annonces d'exemple ne défilent pas ici (pas de place pour leur étiquette)
+      if (!a.exemple && liste.length < 3) liste.push(a.titre);
     }
   }
   return <BentoUnivers titres={titres} libres={libres} />;

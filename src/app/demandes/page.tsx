@@ -5,7 +5,9 @@ import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
 import ObjetUnivers from "../../components/ObjetUnivers";
 import { CATEGORIES, type Categorie } from "../../lib/annonces";
+import { annoncesExemple } from "../../lib/exemples";
 import { lireSession } from "../../lib/session";
+import { creerClientServeur } from "../../lib/supabase/serveur";
 import { ilYa } from "../../lib/temps";
 import { ignorerInvitation } from "./invitations";
 import { lireMesDemandes, lireMesInvitations, lireMessagesNonLus, STATUTS, type Demande, type Invitation } from "./lire";
@@ -34,7 +36,9 @@ async function Demandes({ searchParams }: Props) {
   const vue = recherche.vue === "envoyees" ? "envoyees" : recherche.vue === "invitations" ? "invitations" : "recues";
   const [lues, nonLus, invitations] = await Promise.all([lireMesDemandes(), lireMessagesNonLus(), lireMesInvitations(session.id)]);
   // Une demande avec des messages non lus compte comme nouvelle (F3)
-  const toutes = lues?.map((d) => ({ ...d, nouvelle: d.nouvelle || (nonLus.get(d.id) ?? 0) > 0, messages: nonLus.get(d.id) ?? 0 }));
+  // I1 : une demande sur une annonce d'exemple (demandes simulées du 19/11) porte l'étiquette « Exemple »
+  const exemples = lues?.length ? await annoncesExemple(await creerClientServeur(), lues.map((d) => d.annonce)) : new Set<string>();
+  const toutes = lues?.map((d) => ({ ...d, nouvelle: d.nouvelle || (nonLus.get(d.id) ?? 0) > 0, messages: nonLus.get(d.id) ?? 0, exemple: exemples.has(d.annonce) }));
   if (!toutes) {
     return (
       <p role="alert" className="message-erreur">
@@ -92,6 +96,8 @@ async function Demandes({ searchParams }: Props) {
                   </h2>
                   <p className="texte-ligne">« {d.titre} »</p>
                   <p className="texte-ligne doux">
+                    {d.exemple ? <span className="pastille-exemple">Exemple</span> : null}
+                    {d.exemple ? " " : null}
                     {ilYa(new Date(d.cree_le))}
                     {d.messages ? ` · ${d.messages} nouveau${d.messages > 1 ? "x" : ""} message${d.messages > 1 ? "s" : ""}` : ""}
                   </p>

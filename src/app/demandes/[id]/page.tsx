@@ -5,7 +5,9 @@ import { Suspense } from "react";
 import CadreAppli from "../../../components/CadreAppli";
 import ObjetUnivers from "../../../components/ObjetUnivers";
 import { CATEGORIES, type Categorie } from "../../../lib/annonces";
+import { annoncesExemple } from "../../../lib/exemples";
 import { lireSession } from "../../../lib/session";
+import { creerClientServeur } from "../../../lib/supabase/serveur";
 import { afficherTelephone } from "../../../lib/telephone";
 import { ilYa } from "../../../lib/temps";
 import { repondre } from "../actions";
@@ -71,6 +73,8 @@ async function Detail({ params, searchParams }: Props) {
   const coordonnees = d.statut === "acceptee" ? await lireCoordonnees(d.autre) : null;
   // F1 : la conversation n'existe qu'après l'accord (la base refuse tout message avant)
   const [messages, monAvis] = d.statut === "acceptee" ? await Promise.all([lireConversation(d.id), lireMonAvis(d.id, session.id)]) : [null, null];
+  // I1 : demande simulée (sur une annonce d'exemple) → étiquette « Exemple », et pas de lien vers un profil simulé
+  const exemple = (await annoncesExemple(await creerClientServeur(), [d.annonce])).has(d.annonce);
   const acceptee = recherche.reponse === "acceptee";
   const envoyee = recherche.envoyee === "1";
   const erreur = typeof recherche.erreur === "string";
@@ -88,7 +92,15 @@ async function Detail({ params, searchParams }: Props) {
       <div className="demande-entete">
         <ObjetUnivers univers={categorie} taille="96px" className="demande-entete-objet" />
         <div className="flex min-w-0 flex-col gap-2">
-          <p className="etiquette text-sur-feuille-doux">{d.recue ? "Demande reçue" : "Ta demande"}</p>
+          <p className="etiquette text-sur-feuille-doux">
+            {d.recue ? "Demande reçue" : "Ta demande"}
+            {exemple ? (
+              <>
+                {" "}
+                <span className="pastille-exemple">Exemple</span>
+              </>
+            ) : null}
+          </p>
           <h1 className="titre-annonce">{d.recue ? `${d.prenom_autre} veut te contacter` : `Ta demande à ${d.prenom_autre}`}</h1>
           <p className="text-[15px]">
             Pour l’annonce{" "}
@@ -217,9 +229,11 @@ async function Detail({ params, searchParams }: Props) {
         <Link href={d.recue ? "/demandes" : "/demandes?vue=envoyees"} className="lien-feuille">
           Mes demandes
         </Link>
-        <Link href={`/profils/${d.autre}`} className="lien-feuille">
-          Profil de {d.prenom_autre}
-        </Link>
+        {!exemple ? (
+          <Link href={`/profils/${d.autre}`} className="lien-feuille">
+            Profil de {d.prenom_autre}
+          </Link>
+        ) : null}
       </div>
     </article>
   );

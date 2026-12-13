@@ -991,3 +991,11 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Mêmes règles que les pages validées :** Publier passe à plat (cartes Talent / Besoin et tuiles d'univers sans dégradé ni ombre, titres de rubrique rouges le jour et jaunes la nuit). Publier, Modifier, Mes demandes, une demande et Mon profil montrent l'objet 3D de l'univers (rouge le jour, nacré la nuit) au lieu d'icônes plates sur des carrés en dégradé. Au survol (ordinateur seulement), une tuile se remplit de la couleur de son univers, comme la liste des annonces.
 - **Détails :** « le 1er décembre » au lieu de « le 1 décembre » ; compteurs de caractères sur une seule ligne ; la fiche d'une annonce ne fait plus d'erreur de rendu pour un compte connecté (le client Supabase attend la visite réelle avant de lire la session).
 - **Vérifié :** 1 347 tests, lint, types et build ; captures de chaque page, ordinateur et téléphone, jour et nuit, sur un faux Supabase local (jamais la base en ligne).
+
+### 75. Démo : étiquettes « Exemple » et clés (lot I, 13/12)
+- **Étiquette « Exemple » partout (I1) :** elle était déjà sur la liste, l'aperçu, la fiche, l'accueil connecté et Mon profil. Trois trous comblés :
+  - les demandes simulées du 19/11 (les 3 reçues sur ton annonce d'exemple à Bordeaux) portent maintenant l'étiquette dans Mes demandes et sur leur page, sans lien vers le profil simulé (comme la fiche d'une annonce d'exemple) ;
+  - l'accueil ne fait plus défiler de titres d'annonces d'exemple dans les tuiles des univers (pas de place pour l'étiquette) ;
+  - sans migration ni nouvelle fonction dans la base : l'appli lit la marque « exemple » des annonces, déjà lisible.
+- **Clés (I2) :** tout l'historique Git (142 commits, toutes les branches) et les 18 fichiers JavaScript du site en ligne relus : aucune clé `sk-ant`, `service_role`, `sb_secret`, Brevo, aucun jeton, aucun fichier de secrets. Les seules occurrences sont des mentions dans la fiche du projet et dans le test qui les interdit. Le dépôt reste privé (à ta demande).
+- **Démo (I3-I4) :** script de la démo et liste des comptes à ouvrir prêts dans `PASSATION.md` ; non rejouée en ligne, car elle demande deux comptes réels que tu n'as pas encore autorisés.
