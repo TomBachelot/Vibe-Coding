@@ -27,8 +27,9 @@ Fichier à lire en premier dans une nouvelle conversation, avec `CLAUDE.md` (fic
 5. Léa : badge → Mes demandes → Reçues → Accepter → coordonnées visibles des deux côtés.
 6. Conversation : un message de chaque côté, il arrive sans recharger.
 7. Avis : chacun laisse une note ; elle apparaît sur le profil public de l'autre.
-- Avant : deux comptes de l'école activés, Sam et Léa sur le même campus, Sam « apparaître dans les suggestions » coché ; partage de connexion du téléphone testé ; code gelé la veille.
-- Après la démo : supprimer ou garder ces comptes selon le choix de Tom (ils ne sont pas marqués « exemple »).
+- Comptes de démo ouverts le 13/12 (accord de Tom) : Sam (`trokeo-demo-sam@mail-esp.com`) et Léa (`trokeo-demo-lea@mail-esp.com`), campus de Bordeaux, activés par la migration `20261217120000_comptes_demo.sql` (sans le lien de l'email, choix de Tom). Mots de passe remis à Tom dans la conversation du 13/12, jamais écrits dans le dépôt. Gardés après les répétitions (choix de Tom), non marqués « exemple ».
+- Démo répétée 3 fois en ligne le 13/12 (voir JOURNAL, entrée 77), sans l'étape de l'avis : « aucun avis n'est jamais créé par un script ». En direct, l'avis se laisse à la main.
+- Avant la démo en direct : partage de connexion du téléphone testé, code gelé la veille. Les analyses de CV de Sam sont limitées à 5 par jour.
 
 ### À faire confirmer par Tom sur son iPhone (Safari indisponible côté Claude)
 1. Menu du téléphone (plein écran) : s'ouvre devant tout, sans anneau jaune ni croix invisible, en haut de page et après défilement (bouton flottant).
@@ -129,7 +130,7 @@ Détail complet dans `JOURNAL.md`, entrées 48 à 69.
 ### Nouveau conteneur
 - `npm ci` avant tout.
 - `npx tsc --noEmit` a besoin des types générés par le build (`LayoutProps`).
-- Tests : `npx vitest run` (91 fichiers, 1 349 tests au 13/12). Lint : `npm run lint`.
+- Tests : `npx vitest run` (93 fichiers, 1 358 tests au 13/12). Lint : `npm run lint`.
 - Construction locale, toujours après `rm -rf ./.next` :
 
 ```bash
@@ -156,7 +157,7 @@ NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE
 
 1. **Validation de Tom** sur la checklist de fin de passe (13/12). Les écrans changés pendant la passe (Publier à plat, Mes demandes, une demande, Mon profil, profil public, pages d'erreur) attendent son avis sur captures ou en ligne.
 2. **Attaques anonymes en ligne : faites le 13/12, avec l'accord de Tom, toutes bloquées** (voir JOURNAL, entrée 76). F-03 et les attaques connectées restent dans la checklist.
-3. **Démo :** comptes de démo (accord de Tom), puis 3 répétitions en ligne avec le script du § 2.
+3. **Démo :** comptes de démo ouverts et démo répétée 3 fois en ligne le 13/12 (§ 2). Reste à Tom : tester le partage de connexion du téléphone et laisser un avis à la main.
 4. **Lot J (après le module), à faire seulement quand Tom le demandera :**
    - migration de ménage : supprimer les 24 annonces « exemple » (`delete from public.annonces where exemple`) et les 13 comptes simulés (`delete from auth.users where raw_app_meta_data ->> 'exemple' = 'true'`), qui emportent leurs profils, demandes, invitations, messages, avis et photos (alerte à afficher : suppression de données en production) ;
    - retirer ensuite le code devenu inutile : étiquette « Exemple », filtre des comptes d'exemple dans les suggestions et le choix du modérateur, `src/lib/exemples.ts`, tests associés ;

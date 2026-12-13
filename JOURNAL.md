@@ -1006,3 +1006,18 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Fonctions sans compte :** mes demandes, supprimer mon compte, compteur d'IA, notifications et annonces signalées sont refusés. Les deux fonctions que le script n'a pas atteintes (mauvais paramètre), contact accepté et candidats d'une suggestion, sont fermées aux visiteurs dans leurs migrations.
 - **Écritures sans compte :** créer, modifier ou supprimer une annonce est refusé.
 - **Rien n'a été écrit dans la base en ligne.**
+
+### 77. Comptes de démo et démo répétée 3 fois en ligne (lot I3-I4, 13/12, avec l'accord de Tom)
+- **Deux comptes de démo (I3) :** Sam et Léa, au campus de Bordeaux, inscrits par la vraie page d'inscription en ligne avec deux adresses de l'école inventées. Tu as choisi de les activer sans le lien de l'email : la migration `20261217120000_comptes_demo.sql` active ces deux adresses, et elles seules. Aucun mot de passe dans le dépôt. Ni « exemple » ni modérateurs. Gardés après les répétitions (ton choix).
+- **Démo répétée 3 fois en ligne (I4) :** Sam sur téléphone (iPhone 13), Léa sur ordinateur, environ 65 secondes de script par répétition. À chaque fois :
+  - Sam analyse son CV (9 compétences, dont « Photographie ») et valide ;
+  - Léa écrit « je cherche un photographe pour le gala de mon asso » : l'IA propose Besoin · Photo, elle publie ;
+  - Sam est suggéré avec sa raison (« a "Photographie" et "Photographie événementielle" dans ses compétences ») ; Léa l'invite ;
+  - Sam voit le badge, ouvre l'invitation, est prévenu de ce que Léa verra, demande le contact ;
+  - Léa accepte : chacun voit l'email de l'autre. Avant l'accord, le navigateur de Sam n'a jamais reçu l'adresse de Léa ;
+  - un message de chaque côté arrive sans recharger ;
+  - le formulaire d'avis est là des deux côtés, mais rien n'est envoyé (« aucun avis n'est jamais créé par un script ») ;
+  - l'annonce de Léa est ensuite marquée « pourvue ».
+  - Aucune erreur JavaScript.
+- **Badge corrigé :** pendant les répétitions, le badge restait à 1 sur la page qui venait de marquer la demande, l'invitation ou le message comme vu. Il ne s'éteignait qu'à la page suivante, car il est calculé dans l'en-tête en même temps que la page. Désormais, la page actualise l'affichage (`refresh()` de Next 16) seulement dans ce cas. Vérifié en ligne : le badge passe à 0 à l'ouverture de l'invitation, de la demande reçue, de la demande acceptée et pendant la conversation.
+- **Vérifié :** 1 358 tests, lint, types et build ; une 4e passe en ligne, sans le CV (limite de 5 analyses par jour atteinte), pour le badge.
