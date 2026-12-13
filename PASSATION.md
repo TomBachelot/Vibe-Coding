@@ -20,7 +20,7 @@ Fichier à lire en premier dans une nouvelle conversation, avec `CLAUDE.md` (fic
 ### Le check-up en cours (Tom revoit l'appli page par page)
 - **Page 1, l'entrée `/` :** retouches faites.
 - **Page 2, l'accueil complet `/accueil` :** validée le 26/11 (élément validé n° 15 dans `CLAUDE.md`), puis modifiée à sa demande le 12/12 et le 13/12.
-- **Page 3, Annonces `/annonces` (+ fiche `/annonces/<UUID>`) :** en cours. Dernière version en ligne (entrée 68 du journal), **en attente de son retour**.
+- **Page 3, Annonces `/annonces` (+ fiche `/annonces/<UUID>`) :** validée le 13/12 (élément validé n° 16 dans `CLAUDE.md`).
 - **Pages suivantes, à revoir ensuite :** Publier, Modifier, Mes demandes (et une demande), Mon profil et compétences, Ton campus, Connexion, Inscription, Mot de passe oublié, Mentions légales, Confidentialité.
 
 ### À faire confirmer par Tom sur son iPhone (Safari indisponible côté Claude)
@@ -152,7 +152,7 @@ NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE
 
 ## 7. Les prochaines étapes que j'avais en tête
 
-1. **Recueillir le retour de Tom sur la page 3 (Annonces et fiche)**, corriger, puis la faire valider. L'ajouter aux éléments validés de `CLAUDE.md`.
+1. **Page 3 (Annonces et fiche) : validée le 13/12** (élément validé n° 16).
 2. **Faire confirmer les correctifs Safari** sur son iPhone (menu, bouton flottant, carré d'ombre). Si un problème reste, ne pas retenter des réglages 3D : chercher ce qui enferme l'élément (`overflow`, `transform`, `filter`) et le sortir dans `<body>`.
 3. **Continuer le check-up page par page** : Publier (les libellés « Talent / Besoin » y sont déjà ; à revoir visuellement), Modifier, Mes demandes et une demande, Mon profil et compétences, Ton campus, Connexion, Inscription (élément validé), Mot de passe oublié, pages légales. À chaque page, reprendre ce que Tom a déjà demandé ailleurs :
    - épuré et aéré, échelle de tailles de l'accueil ;
