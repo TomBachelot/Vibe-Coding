@@ -33,6 +33,17 @@ export async function lireMesDemandes(): Promise<Demande[] | null> {
   }
 }
 
+// F3 : messages non lus, par demande (la base compte ceux du compte connecté seulement)
+export async function lireMessagesNonLus(): Promise<Map<string, number>> {
+  try {
+    const supabase = await creerClientServeur();
+    const { data } = await supabase.rpc("messages_non_lus");
+    return new Map(((data as { demande: string; nombre: number }[] | null) ?? []).map((l) => [l.demande, l.nombre]));
+  } catch {
+    return new Map();
+  }
+}
+
 // Une demande : « introuvable » si elle n'existe pas ou si je n'en suis pas participant (Intrus)
 export async function lireDemande(id: string): Promise<{ statut: "ok"; demande: Demande } | { statut: "introuvable" } | { statut: "erreur" }> {
   if (!UUID.test(id)) return { statut: "introuvable" };

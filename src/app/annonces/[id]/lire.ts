@@ -51,3 +51,14 @@ export async function lireMaDemande(annonce: string, moi: string): Promise<MaDem
     return null;
   }
 }
+
+// F4 : ai-je déjà signalé cette annonce ? (chacun ne lit que ses propres signalements)
+export async function lireMonSignalement(annonce: string): Promise<boolean> {
+  try {
+    const supabase = await creerClientServeur();
+    const { data } = await supabase.from("signalements").select("id").eq("annonce", annonce).maybeSingle();
+    return Boolean(data);
+  } catch {
+    return false;
+  }
+}

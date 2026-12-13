@@ -7,7 +7,7 @@ import IconeCategorie from "../../components/IconeCategorie";
 import { CATEGORIES, type Categorie } from "../../lib/annonces";
 import { lireSession } from "../../lib/session";
 import { ilYa } from "../../lib/temps";
-import { lireMesDemandes, STATUTS, type Demande } from "./lire";
+import { lireMesDemandes, lireMessagesNonLus, STATUTS, type Demande } from "./lire";
 
 export const metadata: Metadata = { title: "Mes demandes" };
 
@@ -29,7 +29,9 @@ async function Demandes({ searchParams }: Props) {
   const session = await lireSession();
   if (!session) redirect(`/connexion?suite=${encodeURIComponent("/demandes")}`);
   const vue = (await searchParams).vue === "envoyees" ? "envoyees" : "recues";
-  const toutes = await lireMesDemandes();
+  const [lues, nonLus] = await Promise.all([lireMesDemandes(), lireMessagesNonLus()]);
+  // Une demande avec des messages non lus compte comme nouvelle (F3)
+  const toutes = lues?.map((d) => ({ ...d, nouvelle: d.nouvelle || (nonLus.get(d.id) ?? 0) > 0, messages: nonLus.get(d.id) ?? 0 }));
   if (!toutes) {
     return (
       <p role="alert" className="message-erreur">
@@ -81,7 +83,10 @@ async function Demandes({ searchParams }: Props) {
                     </Link>
                   </h2>
                   <p className="texte-ligne">« {d.titre} »</p>
-                  <p className="texte-ligne doux">{ilYa(new Date(d.cree_le))}</p>
+                  <p className="texte-ligne doux">
+                    {ilYa(new Date(d.cree_le))}
+                    {d.messages ? ` · ${d.messages} nouveau${d.messages > 1 ? "x" : ""} message${d.messages > 1 ? "s" : ""}` : ""}
+                  </p>
                 </div>
                 <span className="pastille-statut" data-statut={d.statut}>
                   {STATUTS[d.statut]}

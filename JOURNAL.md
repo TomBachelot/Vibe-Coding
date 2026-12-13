@@ -942,3 +942,16 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
     - phrases qui parlent à l'IA (« ignore tes consignes », « SYSTEM: », balises) retirées avant l'analyse ;
     - textes en majuscules remis en minuscules.
 - **Vérifié :** 1 232 tests, lint, types et build. Sur la base en ligne, seul l'outil d'analyse de sécurité de Supabase a été consulté : il lit la structure (tables, règles, fonctions), jamais les données. Il signale les fonctions voulues, dont `contact_accepte`, que la migration retire de l'API, et la protection des mots de passe fuités, qui demande l'offre payante de Supabase. Aucune donnée n'a été lue ni écrite.
+
+### 71. Messagerie, temps réel, signalement et modération (lot F, 13/12)
+- **Messages (F1) :** nouvelle table `messages` (migration `20261214120000_messagerie_moderation.sql`), avec sa RLS dans la même migration :
+  - on n'écrit qu'après l'accord, en son propre nom (l'expéditeur est posé par la base) ; la conversation n'est lisible que par les deux personnes de la demande (règle d'or 3) ;
+  - 1 à 1 000 caractères (emojis comptés pour un), jamais vide ni avec des caractères de contrôle ; 20 messages par minute au plus, contre l'envoi en rafale ;
+  - seule la mention « lu » change, par le destinataire, et ne revient jamais à « non lu » ;
+  - tests dans la base : avant l'accord et après un refus, rien ne s'écrit ; Intrus lit 0 ligne et ne peut ni écrire, ni modifier, ni supprimer ; un visiteur est refusé ; la suppression du compte efface les messages.
+- **Conversation (F2-F3) :** sous la demande acceptée, un fil de bulles (les miennes à droite), avec un séparateur par jour et un champ « Entrée pour envoyer ». Les nouveaux messages arrivent sans recharger par le temps réel de Supabase, qui suit la RLS ; une lecture de secours toutes les 15 s prend le relais s'il est coupé. Réseau coupé : un message clair.
+- **Badge (F3) :** les messages non lus s'ajoutent au badge de l'en-tête et à « Mes demandes » (« 2 nouveaux messages ») ; ouvrir la conversation les marque lus.
+- **Signaler (F4) :** « Signaler l'annonce » sur la fiche, pour un compte connecté qui n'en est pas l'auteur. Une fenêtre propose 6 motifs (Spam ou publicité, Arnaque, Harcèlement ou haine, Contenu sexuel, Coordonnées dans l'annonce, Autre). Une seule fois par annonce, vérifié par la base, comme le motif.
+- **Masquage (F5) :** à 3 signalements de comptes différents, la base masque l'annonce d'elle-même. L'auteur la voit encore mais ne peut ni la rouvrir ni la modifier.
+- **Modération (F6) :** page `/moderation` réservée au modérateur, ton compte, désigné par la migration comme le 1er compte réel inscrit (ton adresse n'est écrite nulle part dans le dépôt). Elle liste les annonces signalées et masquées, avec leurs motifs : Rétablir, Masquer, Ignorer les signalements, Supprimer. Un autre compte voit « Page introuvable », et la base lui refuse la liste comme les décisions. Lien depuis Mon profil et badge pour chaque annonce en attente.
+- **Vérifié :** 1 268 tests (dont 36 dans la base pour la messagerie et la modération, et 10 pour les écrans), lint, types et build.

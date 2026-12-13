@@ -11,6 +11,7 @@ import { afficherTelephone } from "../../lib/telephone";
 import { enregistrerSuggestions, enregistrerTelephone, supprimerCompte } from "./actions";
 import FormulaireTelephone from "./FormulaireTelephone";
 import { lireMonProfil } from "./lire";
+import { suisModerateur } from "../moderation/lire";
 
 export const metadata: Metadata = { title: "Mon profil" };
 
@@ -39,7 +40,7 @@ async function Profil({ searchParams }: Props) {
   const session = await lireSession();
   if (!session) redirect(`/connexion?suite=${encodeURIComponent("/profil")}`);
   const recherche = await searchParams;
-  const profil = await lireMonProfil(session.id);
+  const [profil, moderateur] = await Promise.all([lireMonProfil(session.id), suisModerateur()]);
   if (!profil) {
     return (
       <p role="alert" className="message-erreur">
@@ -63,6 +64,19 @@ async function Profil({ searchParams }: Props) {
           {profil.telephone ? <p className="identite-detail">{afficherTelephone(profil.telephone)}</p> : null}
         </div>
       </section>
+
+      {/* F6 : l'accès à la modération, pour le seul modérateur */}
+      {moderateur ? (
+        <section aria-labelledby="titre-moderation" className="carte-profil apparition">
+          <h2 id="titre-moderation" className="titre-section-feuille">
+            Modération
+          </h2>
+          <p className="text-[15px]">Tu es le modérateur de Trokéo : les annonces signalées t’attendent ici.</p>
+          <Link href="/moderation" className="btn btn-contour-feuille self-start">
+            Ouvrir la modération
+          </Link>
+        </section>
+      ) : null}
 
       <section aria-labelledby="titre-campus" className="carte-profil carte-campus apparition apparition-2">
         <h2 id="titre-campus" className="titre-section-feuille">

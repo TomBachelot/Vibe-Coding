@@ -5,7 +5,9 @@ import { CATEGORIES, TYPES_ANNONCE } from "../../../lib/annonces";
 import { lireSession } from "../../../lib/session";
 import { basculerStatut, demanderContact, supprimerAnnonce } from "./actions";
 import FormulaireContact from "./FormulaireContact";
-import { lireAnnonce, lireMaDemande, type Annonce } from "./lire";
+import { lireAnnonce, lireMaDemande, lireMonSignalement, type Annonce } from "./lire";
+import Signaler from "./Signaler";
+import { signalerAnnonce } from "./signaler";
 import { libelleCampus } from "../../../lib/campus";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -59,7 +61,7 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
   const a = lecture.annonce;
   const session = await lireSession();
   const auteur = session?.id === a.auteur;
-  const maDemande = session && !auteur ? await lireMaDemande(a.id, session.id) : null;
+  const [maDemande, dejaSignale] = session && !auteur ? await Promise.all([lireMaDemande(a.id, session.id), lireMonSignalement(a.id)]) : [null, false];
   const type = TYPES_ANNONCE.find((t) => t.id === a.type);
   const categorie = CATEGORIES.find((c) => c.id === a.categorie);
   const publiee = recherche.publiee === "1";
@@ -136,6 +138,8 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
             </p>
           </div>
           <Actions annonce={a} prenom={prenom} connecte={Boolean(session)} auteur={auteur} maDemande={maDemande} erreur={typeof recherche.erreur === "string" ? recherche.erreur : undefined} />
+          {/* F4 : un compte connecté signale une annonce ouverte qui n'est pas la sienne, une seule fois */}
+          {session && !auteur && a.statut === "ouverte" ? <Signaler action={signalerAnnonce} annonce={a.id} deja={dejaSignale} /> : null}
         </aside>
       </div>
     </article>

@@ -8915,3 +8915,316 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
+
+/* === Conversation, signalement et modération (lot F, 13/12) ===================================================
+   Conversation : fil de bulles aéré (les miennes à droite, en rouge le jour et en jaune la nuit ; celles de l'autre
+   à gauche, sur la surface de la feuille), séparateurs de jour discrets, champ d'écriture collé sous le fil.
+   Signalement : un lien discret, puis une fenêtre native (<dialog>) au-dessus de toute la page. Modération : des
+   cartes simples, sans ombre ni dégradé. Aucun survol sous 768 px. */
+@layer components {
+  .conversation {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-feuille-filet);
+  }
+
+  .conversation-vide {
+    color: var(--color-sur-feuille-doux);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .fil-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: min(56vh, 560px);
+    padding: 4px 2px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-behavior: smooth;
+  }
+
+  .fil-ligne {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .fil-ligne[data-mien="true"] {
+    align-items: flex-end;
+  }
+
+  .fil-jour {
+    align-self: center;
+    margin: 10px 0 2px;
+    color: var(--color-sur-feuille-doux);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .fil-jour::first-letter {
+    text-transform: uppercase;
+  }
+
+  .bulle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: min(78%, 560px);
+    padding: 10px 14px 8px;
+    border-radius: 20px 20px 20px 6px;
+    background: var(--color-feuille-surface);
+    color: var(--color-sur-feuille);
+    animation: bulle-arrivee 240ms ease-out both;
+  }
+
+  .bulle[data-mien="true"] {
+    border-radius: 20px 20px 6px 20px;
+    background: var(--color-vert);
+    color: var(--color-blanc);
+  }
+
+  :root:not([data-theme="clair"]) .bulle[data-mien="true"] {
+    background: var(--color-citron);
+    color: var(--color-encre);
+  }
+
+  .bulle-texte {
+    font-size: 16px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .bulle-heure {
+    align-self: flex-end;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  @keyframes bulle-arrivee {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bulle {
+      animation: none;
+    }
+
+    .fil-messages {
+      scroll-behavior: auto;
+    }
+  }
+
+  .composer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    align-items: end;
+  }
+
+  .composer-champ.champ-texte {
+    min-height: 52px;
+    max-height: 200px;
+    resize: none;
+    field-sizing: content;
+  }
+
+  .composer-bouton {
+    min-height: 52px;
+  }
+
+  .composer-aide {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 12px;
+    justify-content: space-between;
+    color: var(--color-sur-feuille-doux);
+    font-size: 13px;
+  }
+
+  .composer-erreur {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 47.99rem) {
+    .composer-aide > span:first-child {
+      display: none;
+    }
+
+    .composer-aide {
+      justify-content: flex-end;
+    }
+
+    .bulle {
+      max-width: 86%;
+    }
+  }
+
+  /* --- Signaler une annonce --- */
+  .lien-signaler {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  @media (hover: hover) and (min-width: 48rem) {
+    .lien-signaler:hover {
+      color: var(--color-feuille-accent);
+    }
+  }
+
+  .signalement-fait {
+    color: var(--color-sur-feuille-doux);
+    font-size: 14px;
+  }
+
+  .fenetre {
+    width: min(480px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-feuille-bord);
+    border-radius: 28px;
+    background: var(--color-feuille);
+    color: var(--color-sur-feuille);
+  }
+
+  .fenetre::backdrop {
+    background: color-mix(in srgb, var(--color-encre) 55%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .fenetre[open] {
+    animation: fenetre-ouverture 200ms ease-out;
+  }
+
+  @keyframes fenetre-ouverture {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fenetre[open] {
+      animation: none;
+    }
+  }
+
+  .fenetre-corps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+  }
+
+  .titre-fenetre {
+    font-family: var(--font-titre);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .choix-motif {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--color-feuille-bord);
+    border-radius: 14px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .choix-motif:has(input:checked) {
+    border-color: var(--color-feuille-accent);
+    box-shadow: inset 0 0 0 1px var(--color-feuille-accent);
+  }
+
+  .choix-motif input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-feuille-accent);
+  }
+
+  /* --- Modération --- */
+  .moderation {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .liste-moderation {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 64rem) {
+    .liste-moderation {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .carte-moderation {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    padding: 24px;
+    border: 1px solid var(--color-feuille-bord);
+    border-radius: 24px;
+    background: var(--color-feuille);
+  }
+
+  .carte-moderation[data-statut="masquee"] {
+    border-color: var(--color-feuille-accent);
+  }
+
+  .carte-moderation-tete {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .carte-moderation-texte {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+  }
+}
+
+@layer components {
+  .moderation-vide-objet {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+  }
+
+  .carte-moderation-objet {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+}

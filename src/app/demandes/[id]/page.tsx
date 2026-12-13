@@ -11,6 +11,8 @@ import { lireSession } from "../../../lib/session";
 import { afficherTelephone } from "../../../lib/telephone";
 import { ilYa } from "../../../lib/temps";
 import { repondre } from "../actions";
+import { lireConversation } from "../conversation";
+import Conversation from "./Conversation";
 import { lireCoordonnees, lireDemande, marquerVue, STATUTS } from "../lire";
 
 export const metadata: Metadata = { title: "Demande" };
@@ -67,6 +69,8 @@ async function Detail({ params, searchParams }: Props) {
   const categorie = (CATEGORIES.find((c) => c.id === d.categorie)?.id ?? "autre") as Categorie;
   // Règle d'or 1 : aucune requête vers les coordonnées avant l'accord
   const coordonnees = d.statut === "acceptee" ? await lireCoordonnees(d.autre) : null;
+  // F1 : la conversation n'existe qu'après l'accord (la base refuse tout message avant)
+  const messages = d.statut === "acceptee" ? await lireConversation(d.id) : null;
   const acceptee = recherche.reponse === "acceptee";
   const envoyee = recherche.envoyee === "1";
   const erreur = typeof recherche.erreur === "string";
@@ -189,6 +193,16 @@ async function Detail({ params, searchParams }: Props) {
           </p>
         )}
       </section>
+
+      {d.statut === "acceptee" ? (
+        messages ? (
+          <Conversation demande={d.id} moi={session.id} prenomAutre={d.prenom_autre} initiaux={messages} />
+        ) : (
+          <p role="alert" className="message-erreur">
+            Impossible de charger la conversation : vérifie ta connexion, puis recharge la page.
+          </p>
+        )
+      ) : null}
 
       <Link href={d.recue ? "/demandes" : "/demandes?vue=envoyees"} className="lien-feuille self-start">
         Mes demandes
