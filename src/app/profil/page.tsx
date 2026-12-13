@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
-import IconeCategorie from "../../components/IconeCategorie";
+import ObjetUnivers from "../../components/ObjetUnivers";
 import { CATEGORIES, type Categorie } from "../../lib/annonces";
 import { libelleCampus } from "../../lib/campus";
 import { lireSession } from "../../lib/session";
@@ -167,9 +167,7 @@ async function Profil({ searchParams }: Props) {
             {profil.annonces.map((a) => (
               <li key={a.id}>
                 <article className="ligne-demande" data-statut={a.statut}>
-                  <span className="vignette-ronde" data-univers={a.categorie} aria-hidden="true">
-                    <IconeCategorie categorie={(CATEGORIES.find((c) => c.id === a.categorie)?.id ?? "autre") as Categorie} taille={24} />
-                  </span>
+                  <ObjetUnivers univers={(CATEGORIES.find((c) => c.id === a.categorie)?.id ?? "autre") as Categorie} taille="48px" className="ligne-annonce-objet" />
                   <h3 className="titre-ligne min-w-0 flex-1">
                     <Link href={`/annonces/${a.id}`} className="lien-carte">
                       {a.titre}

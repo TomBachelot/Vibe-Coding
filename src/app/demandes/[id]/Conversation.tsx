@@ -97,7 +97,7 @@ export default function Conversation({ demande, moi, prenomAutre, initiaux }: Pr
             return (
               <li key={m.id} className="fil-ligne" data-mien={mien}>
                 {separateur ? <p className="fil-jour">{leJour}</p> : null}
-                <div className="bulle" data-mien={mien}>
+                <div className="message-bulle" data-mien={mien}>
                   <span className="sr-only">{mien ? "Toi : " : `${prenomAutre} : `}</span>
                   <p className="bulle-texte">{m.texte}</p>
                   <time dateTime={m.cree_le} className="bulle-heure">

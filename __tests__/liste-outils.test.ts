@@ -35,7 +35,8 @@ describe("durée écoulée, en mots", () => {
     ["2026-11-02T09:00:00Z", "il y a 3 h"],
     ["2026-11-01T10:00:00Z", "hier"],
     ["2026-10-29T12:00:00Z", "il y a 4 j"],
-    ["2026-09-01T12:00:00Z", "le 1 septembre"],
+    ["2026-09-01T12:00:00Z", "le 1er septembre"],
+    ["2026-09-15T12:00:00Z", "le 15 septembre"],
   ])("%s → « %s »", (date, attendu) => {
     expect(ilYa(new Date(date), maintenant)).toBe(attendu);
   });

@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import CarteUnivers from "../../../components/CarteUnivers";
-import IconeCategorie from "../../../components/IconeCategorie";
-import Objets3D from "../../../components/Objets3D";
-import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
+import ObjetUnivers from "../../../components/ObjetUnivers";
 import { CATEGORIES, DESCRIPTIONS_UNIVERS, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, UNIVERS_MAX, nomUnivers, type Categorie } from "../../../lib/annonces";
 import { annonceLimite, longueur, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
 import type { EtatRedaction } from "../../../lib/redaction";
@@ -21,9 +19,9 @@ const TITRES: Record<Etape, string> = {
   3: "Raconte-nous tout",
   4: "Prêt à publier ?",
 };
-const TYPES: Record<string, { emoji: string; texte: string }> = {
-  propose: { emoji: "🙌", texte: "Un talent ou un coup de main que tu offres." },
-  cherche: { emoji: "🔎", texte: "Un service, une coloc, un covoit’ : ce dont tu as besoin." },
+const TYPES: Record<string, { verbe: string; texte: string }> = {
+  propose: { verbe: "Je propose", texte: "Un talent ou un coup de main que tu offres." },
+  cherche: { verbe: "Je cherche", texte: "Un service, une coloc, un covoit’ : ce dont tu as besoin." },
 };
 const UNIVERS = DESCRIPTIONS_UNIVERS;
 const nombre = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
@@ -111,12 +109,9 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
   };
   const garderTexte = (texte: string) => changer("description", texte.trim());
   const categorie = CATEGORIES.find((c) => c.id === saisie.categorie);
-  const heros = (taille: number) => (
-    <Objets3D objets={[{ nom: categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece", x: 0, y: 0, taille }]} className="parcours-objet">
-      <IconeCategorie categorie={(categorie?.id ?? "autre") as Categorie} taille={86} className="icone-heros" />
-    </Objets3D>
-  );
-  const carte = (taille: number) => (
+  // Objet 3D de l'univers (rouge le jour, nacré la nuit), comme sur la fiche et la liste des annonces
+  const heros = () => <ObjetUnivers univers={(categorie?.id ?? "autre") as Categorie} taille="120px" className="carte-univers-objet" />;
+  const carte = () => (
     <CarteUnivers
       type={saisie.type}
       categorie={saisie.categorie}
@@ -127,7 +122,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
       quand="à l’instant"
       titreVide="Ton titre apparaîtra ici"
       descriptionVide="Et ta description, juste là."
-      heros={heros(taille)}
+      heros={heros()}
     />
   );
 
@@ -193,9 +188,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
           <div className="choix-types">
             {TYPES_ANNONCE.map((t) => (
               <button key={t.id} type="button" aria-pressed={saisie.type === t.id} onClick={() => choisir("type", t.id, 2)} className="carte-type" data-type={t.id}>
-                <span className="carte-type-emoji" aria-hidden="true">
-                  {TYPES[t.id].emoji}
-                </span>
+                <span className="carte-type-etiquette">{TYPES[t.id].verbe}</span>
                 <span className="carte-type-titre">{t.libelle}</span>
                 <span className="carte-type-texte">{TYPES[t.id].texte}</span>
               </button>
@@ -211,11 +204,11 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
                 type="button"
                 aria-pressed={saisie.categorie === c.id}
                 onClick={() => choisir("categorie", c.id, c.id === "autre" ? 2 : 3)}
-                className="tuile-univers fond-univers"
+                className="tuile-univers"
                 data-univers={c.id}
                 style={{ animationDelay: `${i * 40}ms` }}
               >
-                <IconeCategorie categorie={c.id} taille={44} className="tuile-icone" />
+                <ObjetUnivers univers={c.id} taille="64px" className="tuile-objet" />
                 <span className="tuile-nom">{c.libelle.replace("/", "/\u200B")}</span>
                 <span className="tuile-texte">{c.id === "autre" ? "Crée ton univers" : UNIVERS[c.id]}</span>
               </button>
@@ -320,7 +313,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
               </div>
             </div>
             <div className="parcours-carte" aria-hidden="true">
-              {carte(0.62)}
+              {carte()}
             </div>
             {/* Limite approchée ou dépassée : annoncée sans interrompre */}
             <p aria-live="polite" className="sr-only">
@@ -332,7 +325,7 @@ export default function ParcoursPublier({ action, prenom = "Toi", campus, ia }: 
         {etape === 4 ? (
           <div className="parcours-final">
             <div className="parcours-carte parcours-carte-finale" aria-hidden="true">
-              {carte(0.66)}
+              {carte()}
             </div>
             <div className="parcours-recap">
               <p>{campus ? `Voilà ce que verront les étudiants de l’ESP, campus de ${campus}.` : "Voilà ce que verra le campus."} Un détail à changer ?</p>

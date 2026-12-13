@@ -47,8 +47,10 @@ describe("pleine largeur et cartes de verre", () => {
     expect(verre).toMatch(/\.fiche-demande\s*\{[^}]*max-width:\s*none/);
   });
 
-  test("toutes les cartes de couleur passent au verre : reflet, halo, liseré clair, et plus aucun cercle tracé", () => {
-    const regle = verre.match(/\.fond-univers,\s*\.carte-univers,\s*\.heros-fiche,\s*\.tuile-univers,\s*\.carte-type,\s*\.tuile-campus,\s*\.carte-identite\s*\{([^}]*)\}/)?.[1] ?? "";
+  // 13/12 (check-up, règle « pas de dégradés après le haut de page ») : les cartes et tuiles de Publier et son aperçu
+  // sortent du verre et passent à plat (test charte-checkup)
+  test("les cartes de couleur restantes passent au verre : reflet, halo, liseré clair, et plus aucun cercle tracé", () => {
+    const regle = verre.match(/\.fond-univers,\s*\.heros-fiche,\s*\.tuile-campus,\s*\.carte-identite\s*\{([^}]*)\}/)?.[1] ?? "";
     expect(regle).toMatch(/border:\s*1px solid/);
     expect(regle).toMatch(/background:\s*linear-gradient\(180deg/);
     expect(regle).toMatch(/inset 0 1px 0/);

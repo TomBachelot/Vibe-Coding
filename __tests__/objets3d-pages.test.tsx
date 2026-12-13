@@ -7,7 +7,6 @@ const demarrerObjets = vi.fn<(canvas: HTMLCanvasElement, options: { objets: unkn
 vi.mock("../src/components/scene-objets", () => ({ demarrerObjets }));
 
 import Objets3D from "../src/components/Objets3D";
-import IconeCategorie from "../src/components/IconeCategorie";
 import { DUREE_ANIMATION, OBJET_DE_CATEGORIE, etatAnime } from "../src/components/objets-noms";
 import { CATEGORIES } from "../src/lib/annonces";
 import { ecrirePause } from "../src/lib/mouvement";
@@ -127,18 +126,5 @@ describe("objets 3D des pages (aperçu, fiche, décor)", () => {
     const { unmount } = await rendre();
     unmount();
     expect(scene.arreter).toHaveBeenCalled();
-  });
-});
-
-describe("icônes de catégorie", () => {
-  test("une icône par catégorie, décorative (le nom est écrit à côté)", () => {
-    for (const c of CATEGORIES) {
-      const { container } = render(<IconeCategorie categorie={c.id} />);
-      const svg = container.querySelector("svg");
-      expect(svg, c.id).not.toBeNull();
-      expect(svg?.getAttribute("aria-hidden")).toBe("true");
-      expect(svg?.getAttribute("data-categorie")).toBe(c.id);
-      cleanup();
-    }
   });
 });

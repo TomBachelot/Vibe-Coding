@@ -9,5 +9,6 @@ export function ilYa(quand: Date, maintenant = new Date()): string {
   const jours = Math.floor(s / 86400);
   if (jours === 1) return "hier";
   if (jours < 7) return `il y a ${jours} j`;
-  return `le ${date.format(quand)}`;
+  // « le 1er décembre », comme on l'écrit en français
+  return `le ${date.format(quand).replace(/^1 /, "1er ")}`;
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import CadreAppli from "../../components/CadreAppli";
-import IconeCategorie from "../../components/IconeCategorie";
+import ObjetUnivers from "../../components/ObjetUnivers";
 import { CATEGORIES, type Categorie } from "../../lib/annonces";
 import { lireSession } from "../../lib/session";
 import { ilYa } from "../../lib/temps";
@@ -82,9 +82,7 @@ async function Demandes({ searchParams }: Props) {
           {liste.map((d, i) => (
             <li key={d.id} className="apparition" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
               <article className="ligne-demande" data-statut={d.statut} data-nouvelle={d.nouvelle}>
-                <span className="vignette-ronde" data-univers={d.categorie} aria-hidden="true">
-                  <IconeCategorie categorie={(CATEGORIES.find((c) => c.id === d.categorie)?.id ?? "autre") as Categorie} taille={24} />
-                </span>
+                <ObjetUnivers univers={(CATEGORIES.find((c) => c.id === d.categorie)?.id ?? "autre") as Categorie} taille="48px" className="ligne-annonce-objet" />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <h2 className="titre-ligne">
                     <Link href={`/demandes/${d.id}`} className="lien-carte">
@@ -145,9 +143,7 @@ function Invitations({ invitations, ignoree, erreur }: { invitations: Invitation
           {invitations.map((inv, i) => (
             <li key={inv.id} className="apparition" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
               <article className="ligne-demande" data-nouvelle={!inv.vue}>
-                <span className="vignette-ronde" data-univers={inv.categorie ?? "autre"} aria-hidden="true">
-                  <IconeCategorie categorie={(CATEGORIES.find((c) => c.id === inv.categorie)?.id ?? "autre") as Categorie} taille={24} />
-                </span>
+                <ObjetUnivers univers={(CATEGORIES.find((c) => c.id === inv.categorie)?.id ?? "autre") as Categorie} taille="48px" className="ligne-annonce-objet" />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <h2 className="titre-ligne">
                     {inv.ouverte ? (

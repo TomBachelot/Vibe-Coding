@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CATEGORIES, TYPES_ANNONCE, type Categorie } from "../lib/annonces";
-import IconeCategorie from "./IconeCategorie";
+import ObjetUnivers from "./ObjetUnivers";
 
 type Props = {
   type: string;
@@ -13,7 +13,7 @@ type Props = {
   quand?: string;
   // Lien vers la fiche : toute la carte devient cliquable (un seul arrêt au clavier)
   href?: string;
-  // Héros de la carte (objet 3D) ; par défaut, l'icône de la catégorie en grand
+  // Héros de la carte ; par défaut, l'objet 3D de l'univers
   heros?: React.ReactNode;
   // Textes affichés quand un champ est encore vide (aperçu pendant la saisie)
   titreVide?: string;
@@ -22,7 +22,7 @@ type Props = {
   className?: string;
 };
 
-// Carte d'annonce aux couleurs de son univers (inspiration : fond saturé, objet en héros, panneau blanc arrondi).
+// Carte d'annonce (aperçu de Publier et de Modifier) : surface calme, objet 3D de l'univers, titre et auteur.
 // Le texte passe par React : un titre « <script> » s'affiche comme du texte.
 export default function CarteUnivers({ type, categorie, univers: libre, titre, description, prenom, quand, href, heros, titreVide, descriptionVide, className = "" }: Props) {
   const t = TYPES_ANNONCE.find((x) => x.id === type);
@@ -37,7 +37,7 @@ export default function CarteUnivers({ type, categorie, univers: libre, titre, d
           <span className="pastille-univers pastille-univers-claire">{libre || (c?.libelle ?? "Univers ?")}</span>
         </p>
         <div className="carte-univers-heros" aria-hidden="true">
-          {heros ?? <IconeCategorie categorie={univers} taille={76} className="icone-heros" />}
+          {heros ?? <ObjetUnivers univers={univers} taille="120px" className="carte-univers-objet" />}
         </div>
       </div>
       <div className="carte-univers-panneau">

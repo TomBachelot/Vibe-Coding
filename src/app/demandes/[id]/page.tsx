@@ -3,9 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import CadreAppli from "../../../components/CadreAppli";
-import IconeCategorie from "../../../components/IconeCategorie";
-import Objets3D from "../../../components/Objets3D";
-import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
+import ObjetUnivers from "../../../components/ObjetUnivers";
 import { CATEGORIES, type Categorie } from "../../../lib/annonces";
 import { lireSession } from "../../../lib/session";
 import { afficherTelephone } from "../../../lib/telephone";
@@ -88,9 +86,7 @@ async function Detail({ params, searchParams }: Props) {
       ) : null}
 
       <div className="demande-entete">
-        <Objets3D objets={[{ nom: OBJET_DE_CATEGORIE[categorie], x: 0, y: 0, taille: 0.7 }]} className="vignette-ronde vignette-ronde-grande" >
-          <IconeCategorie categorie={categorie} taille={36} />
-        </Objets3D>
+        <ObjetUnivers univers={categorie} taille="96px" className="demande-entete-objet" />
         <div className="flex min-w-0 flex-col gap-2">
           <p className="etiquette text-sur-feuille-doux">{d.recue ? "Demande reçue" : "Ta demande"}</p>
           <h1 className="titre-annonce">{d.recue ? `${d.prenom_autre} veut te contacter` : `Ta demande à ${d.prenom_autre}`}</h1>

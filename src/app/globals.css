@@ -1368,6 +1368,7 @@
     font-size: 13px;
     font-variant-numeric: tabular-nums;
     color: var(--color-sur-feuille-doux);
+    white-space: nowrap;
   }
 
   .compteur[data-depasse="true"] {
@@ -1559,7 +1560,7 @@
     }
 
     .feuille-appli {
-      padding: 48px clamp(24px, 4vw, 56px) 72px;
+      padding: 48px clamp(24px, 4vw, 56px) 40px;
     }
   }
 
@@ -2324,34 +2325,6 @@
     border-color: var(--color-feuille-ok);
   }
 
-  .vignette-ronde {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 16px;
-    background: var(--vignette-aucun);
-    color: var(--color-sur-fond);
-  }
-
-  .vignette-ronde[data-type="propose"],
-  [data-type="propose"] > .demande-entete .vignette-ronde {
-    background: var(--vignette-propose);
-  }
-
-  .vignette-ronde[data-type="cherche"],
-  [data-type="cherche"] > .demande-entete .vignette-ronde {
-    background: var(--vignette-cherche);
-  }
-
-  .vignette-ronde-grande {
-    width: 96px;
-    height: 96px;
-    border-radius: 28px;
-  }
-
   .titre-ligne {
     font-size: 16px;
     font-weight: 600;
@@ -2653,7 +2626,6 @@
 
   /* Fond d'univers : couleur pleine, lumière en haut à gauche, cercles concentriques très légers (inspiration) */
   .fond-univers,
-  .carte-univers,
   .heros-fiche {
     background:
       repeating-radial-gradient(circle at 80% 110%, transparent 0 46px, color-mix(in srgb, var(--color-blanc) 9%, transparent) 46px 47.5px),
@@ -2668,9 +2640,17 @@
     flex-direction: column;
     height: 100%;
     padding: 10px;
-    border-radius: 34px;
-    box-shadow: 0 24px 50px color-mix(in srgb, var(--u) 28%, transparent);
-    transition: transform 320ms cubic-bezier(0.2, 0.9, 0.2, 1.15), box-shadow 320ms ease;
+    border: 1px solid var(--color-feuille-bord);
+    border-radius: 32px;
+    background: var(--color-feuille-surface);
+    color: var(--color-sur-feuille);
+  }
+
+  /* Objet 3D de l'univers (ObjetUnivers) : rouge le jour, nacré la nuit, sans ombre */
+  .carte-univers-objet {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
   }
 
   .carte-univers-haut {
@@ -2687,21 +2667,23 @@
     gap: 6px;
   }
 
+  /* Comme l'aperçu de la liste des annonces : « Talent » cerclé, puis l'univers en texte */
   .pastille-univers {
     display: inline-flex;
     align-items: center;
     min-height: 30px;
     padding: 0 14px;
+    border: 1px solid var(--color-feuille-trait);
     border-radius: 999px;
-    background: color-mix(in srgb, var(--color-encre) 78%, transparent);
-    color: var(--color-blanc);
+    color: var(--color-sur-feuille);
     font-size: 13px;
     font-weight: 600;
   }
 
   .pastille-univers-claire {
-    background: var(--color-blanc);
-    color: var(--color-encre);
+    padding: 0 4px;
+    border-color: transparent;
+    color: var(--color-sur-feuille-doux);
   }
 
   .carte-univers-heros {
@@ -2711,15 +2693,6 @@
     min-height: 170px;
   }
 
-  .icone-heros {
-    width: 92px;
-    height: 92px;
-    stroke-width: 1.5;
-    filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--color-encre) 30%, transparent));
-    transform: rotate(-8deg);
-    transition: transform 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
-  }
-
   .carte-univers-panneau {
     display: flex;
     flex: 1;
@@ -2727,8 +2700,6 @@
     gap: 8px;
     padding: 20px 20px 18px;
     border-radius: 26px;
-    background: var(--color-blanc);
-    color: var(--color-encre);
   }
 
   .carte-univers-titre {
@@ -2744,7 +2715,7 @@
     overflow: hidden;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    color: var(--color-texte-doux);
+    color: var(--color-sur-feuille-doux);
     font-size: 15px;
     line-height: 1.5;
     white-space: pre-line;
@@ -2753,7 +2724,7 @@
 
   .carte-univers-titre[data-vide="true"],
   .carte-univers-texte[data-vide="true"] {
-    color: var(--color-indicatif);
+    color: var(--color-sur-feuille-doux);
   }
 
   .carte-univers-auteur {
@@ -2767,31 +2738,12 @@
   }
 
   .carte-univers-auteur .date-carte {
-    color: var(--color-texte-doux);
+    color: var(--color-sur-feuille-doux);
   }
 
   .carte-univers .avatar {
     background: var(--u);
     color: var(--u-texte);
-  }
-
-  .carte-univers:has(:focus-visible) {
-    transform: translateY(-6px) rotate(-1deg);
-  }
-
-  .carte-univers:has(:focus-visible) .icone-heros {
-    transform: rotate(4deg) scale(1.12) translateY(-6px);
-  }
-
-  @media (hover: hover) and (min-width: 48rem) {
-    .carte-univers:hover {
-      transform: translateY(-6px) rotate(-1deg);
-      box-shadow: 0 32px 60px color-mix(in srgb, var(--u) 40%, transparent);
-    }
-
-    .carte-univers:hover .icone-heros {
-      transform: rotate(4deg) scale(1.12) translateY(-6px);
-    }
   }
 
   /* --- Fiche : héros de couleur --- */
@@ -2816,12 +2768,6 @@
   .fiche-annonce .avatar,
   .fiche-demande .avatar {
     background: var(--u);
-    color: var(--u-texte);
-  }
-
-  .vignette-ronde[data-univers],
-  .fiche-demande[data-univers] .vignette-ronde {
-    background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--u) 60%, var(--color-blanc)), var(--u) 60%);
     color: var(--u-texte);
   }
 
@@ -2941,27 +2887,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .carte-univers,
-    .icone-heros {
-      transition: none;
-    }
-
-    .carte-univers:has(:focus-visible),
-    .carte-univers:has(:focus-visible) .icone-heros {
-      transform: none;
-    }
-
-    @media (hover: hover) and (min-width: 48rem) {
-      .carte-univers:hover,
-    .carte-univers:hover .icone-heros {
-        transform: none;
-      }
-    }
-
-    .icone-heros {
-      transform: none;
-    }
-
     ::view-transition-group(*),
     ::view-transition-old(*),
     ::view-transition-new(*) {
@@ -3074,31 +2999,26 @@
     min-height: 210px;
     padding: 28px;
     overflow: hidden;
-    border-radius: 36px;
+    border: 1px solid var(--color-feuille-bord);
+    border-radius: 32px;
     text-align: left;
     cursor: pointer;
-    background:
-      repeating-radial-gradient(circle at 92% 115%, transparent 0 40px, color-mix(in srgb, var(--color-blanc) 14%, transparent) 40px 42px),
-      var(--carte-fond);
-    color: var(--carte-texte);
-    box-shadow: 0 24px 50px color-mix(in srgb, var(--carte-fond) 30%, transparent);
-    transition: transform 320ms cubic-bezier(0.2, 0.9, 0.2, 1.2), box-shadow 320ms ease;
+    background: var(--color-feuille-surface);
+    color: var(--color-sur-feuille);
+    transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
   }
 
-  .carte-type[data-type="propose"] {
-    --carte-fond: var(--color-citron);
-    --carte-texte: var(--color-encre);
+  /* « Je propose » / « Je cherche » : un titre de rubrique, rouge le jour, jaune la nuit */
+  .carte-type-etiquette {
+    color: var(--color-feuille-accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .carte-type[data-type="cherche"] {
-    --carte-fond: var(--color-univers-video);
-    --carte-texte: var(--color-blanc);
-  }
-
-  .carte-type-emoji {
-    font-size: 64px;
-    line-height: 1;
-    transition: transform 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
+  :root:not([data-theme="clair"]) .carte-type-etiquette {
+    color: var(--color-citron);
   }
 
   .carte-type-titre {
@@ -3147,12 +3067,8 @@
     }
 
     .carte-type {
-      min-height: 340px;
+      min-height: 260px;
       padding: 36px;
-    }
-
-    .carte-type-emoji {
-      font-size: 96px;
     }
   }
 
@@ -3172,16 +3088,14 @@
     min-height: 150px;
     padding: 18px;
     overflow: hidden;
+    border: 1px solid var(--color-feuille-bord);
     border-radius: 28px;
     text-align: left;
     cursor: pointer;
-    background:
-      repeating-radial-gradient(circle at 100% 0%, transparent 0 30px, color-mix(in srgb, var(--color-blanc) 13%, transparent) 30px 31.5px),
-      var(--u);
-    color: var(--u-texte);
-    box-shadow: 0 16px 34px color-mix(in srgb, var(--u) 30%, transparent);
+    background: var(--color-feuille-surface);
+    color: var(--color-sur-feuille);
     animation: tuile-pop 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
-    transition: transform 300ms cubic-bezier(0.2, 0.9, 0.2, 1.2), box-shadow 300ms ease;
+    transition: background-color 220ms ease, color 220ms ease, transform 220ms ease;
   }
 
   /* La dernière tuile (Autre) prend toute la largeur sur téléphone : la grille reste pleine */
@@ -3197,11 +3111,11 @@
     }
   }
 
-  .tuile-icone {
-    width: 44px;
-    height: 44px;
+  .tuile-objet {
+    width: 56px;
+    height: 56px;
     margin-bottom: auto;
-    transition: transform 420ms cubic-bezier(0.2, 1.6, 0.4, 1);
+    object-fit: contain;
   }
 
   .tuile-nom {
@@ -3252,12 +3166,45 @@
   @media (hover: hover) and (min-width: 48rem) {
     .carte-type:hover,
     .tuile-univers:hover {
-      transform: translateY(-6px) rotate(-1.2deg);
+      transform: translateY(-3px);
     }
 
-    .carte-type:hover .carte-type-emoji,
-    .tuile-univers:hover .tuile-icone {
-      transform: rotate(-10deg) scale(1.18);
+    .carte-type:hover {
+      background: var(--color-vert);
+      color: var(--color-blanc);
+    }
+
+    .carte-type:hover .carte-type-etiquette {
+      color: inherit;
+    }
+
+    :root:not([data-theme="clair"]) .carte-type:hover {
+      background: var(--color-citron);
+      color: var(--color-encre);
+    }
+
+    .tuile-univers:hover {
+      background: var(--u);
+      color: var(--u-texte);
+    }
+
+    /* Sur la couleur de l'univers, l'objet qui s'en détache (comme la liste des annonces) */
+    :root .tuile-univers:hover .objet-nuit {
+      display: block;
+    }
+
+    :root .tuile-univers:hover .objet-jour {
+      display: none;
+    }
+
+    :root .tuile-univers:is([data-univers="community-management"], [data-univers="logement-coloc"], [data-univers="autre"]):hover .objet-nuit,
+    :root:not([data-theme="clair"]) .tuile-univers[data-univers="video"]:hover .objet-nuit {
+      display: none;
+    }
+
+    :root .tuile-univers:is([data-univers="community-management"], [data-univers="logement-coloc"], [data-univers="autre"]):hover .objet-jour,
+    :root:not([data-theme="clair"]) .tuile-univers[data-univers="video"]:hover .objet-jour {
+      display: block;
     }
   }
 
@@ -3290,17 +3237,6 @@
     justify-self: center;
   }
 
-  .parcours-objet {
-    width: 100%;
-    height: 200px;
-    color: var(--u-texte);
-  }
-
-  .parcours-objet .icone-heros {
-    width: 104px;
-    height: 104px;
-  }
-
   @media (min-width: 64rem) {
     .parcours-texte {
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -3310,7 +3246,6 @@
     .parcours-carte {
       position: sticky;
       top: 24px;
-      transform: rotate(2deg);
     }
   }
 
@@ -3326,18 +3261,10 @@
     animation: carte-posee 700ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
   }
 
-  .parcours-carte-finale .parcours-objet {
-    height: 240px;
-  }
-
   @keyframes carte-posee {
     from {
       opacity: 0;
-      transform: translateY(40px) rotate(-8deg) scale(0.9);
-    }
-
-    to {
-      transform: rotate(-2deg);
+      transform: translateY(24px);
     }
   }
 
@@ -3408,14 +3335,8 @@
       animation: none;
     }
 
-    .parcours-carte-finale {
-      transform: rotate(-2deg);
-    }
-
     .carte-type,
     .tuile-univers,
-    .carte-type-emoji,
-    .tuile-icone,
     .pastille-modifier,
     .parcours-progression span {
       transition: none;
@@ -3429,9 +3350,7 @@
     @media (hover: hover) and (min-width: 48rem) {
       .carte-type:hover,
     .tuile-univers:hover,
-    .pastille-modifier:hover,
-    .carte-type:hover .carte-type-emoji,
-    .tuile-univers:hover .tuile-icone {
+    .pastille-modifier:hover {
         transform: none;
       }
     }
@@ -3593,9 +3512,7 @@
 
   /* Carte ou tuile noire posée sur le fond sombre : un liseré clair la détache */
   .tuile-campus[data-rang="4"],
-  [data-univers="video"].carte-univers,
-  [data-univers="video"].heros-fiche,
-  [data-univers="video"].tuile-univers {
+  [data-univers="video"].heros-fiche {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-blanc) 16%, transparent), 0 16px 34px color-mix(in srgb, var(--color-encre) 30%, transparent);
   }
 
@@ -3687,24 +3604,6 @@
     display: none;
   }
 
-  .carte-univers::after {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--color-blanc) 32%, transparent) 50%, transparent 65%);
-    background-size: 250% 100%;
-    background-position: 150% 0;
-    content: "";
-    pointer-events: none;
-    transition: background-position 700ms ease;
-  }
-
-  @media (hover: hover) and (min-width: 48rem) {
-    .carte-univers:hover::after {
-      background-position: -50% 0;
-    }
-  }
-
   .badge-notif {
     animation: badge-pop 600ms cubic-bezier(0.2, 1.8, 0.4, 1) both;
   }
@@ -3727,8 +3626,7 @@
       background-position: 0 0;
     }
 
-    .tuile-campus,
-    .carte-univers::after {
+    .tuile-campus {
       transition: none;
     }
 
@@ -4753,14 +4651,8 @@
   }
 
   .fond-univers,
-  .carte-univers,
-  .heros-fiche,
-  .tuile-univers {
+  .heros-fiche {
     --vc-base: var(--u);
-  }
-
-  .carte-type {
-    --vc-base: var(--carte-fond);
   }
 
   .tuile-campus {
@@ -4773,10 +4665,7 @@
   }
 
   .fond-univers,
-  .carte-univers,
   .heros-fiche,
-  .tuile-univers,
-  .carte-type,
   .tuile-campus,
   .carte-identite {
     border: 1px solid color-mix(in srgb, var(--color-blanc) 22%, transparent);
@@ -8971,7 +8860,7 @@
     text-transform: uppercase;
   }
 
-  .bulle {
+  .message-bulle {
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -8983,13 +8872,13 @@
     animation: bulle-arrivee 240ms ease-out both;
   }
 
-  .bulle[data-mien="true"] {
+  .message-bulle[data-mien="true"] {
     border-radius: 20px 20px 6px 20px;
     background: var(--color-vert);
     color: var(--color-blanc);
   }
 
-  :root:not([data-theme="clair"]) .bulle[data-mien="true"] {
+  :root:not([data-theme="clair"]) .message-bulle[data-mien="true"] {
     background: var(--color-citron);
     color: var(--color-encre);
   }
@@ -9008,6 +8897,11 @@
     opacity: 0.85;
   }
 
+  /* Sur le rouge du jour, l'heure reste en blanc plein (4,28:1 à 85 %, 5,4:1 en plein) */
+  .message-bulle[data-mien="true"] .bulle-heure {
+    opacity: 1;
+  }
+
   @keyframes bulle-arrivee {
     from {
       opacity: 0;
@@ -9016,7 +8910,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bulle {
+    .message-bulle {
       animation: none;
     }
 
@@ -9065,7 +8959,7 @@
       justify-content: flex-end;
     }
 
-    .bulle {
+    .message-bulle {
       max-width: 86%;
     }
   }
@@ -9527,6 +9421,56 @@
     .profil-public-tete {
       flex-direction: column;
       align-items: flex-start;
+    }
+  }
+}
+
+/* === Erreur imprévue (H3, 13/12) ================================================================================
+   error.tsx s'affiche hors du cadre de l'appli : une feuille seule au centre, sur le fond de la page. */
+@layer components {
+  .page-incident {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: clamp(16px, 4vw, 48px);
+    background: var(--color-fond-haut);
+  }
+
+  .page-incident-feuille {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 560px;
+    padding: clamp(24px, 5vw, 48px);
+    border-radius: 28px;
+    background: var(--color-feuille);
+    color: var(--color-sur-feuille);
+  }
+}
+
+/* === Check-up des pages restantes (H4, 13/12) ===================================================================
+   En-tête d'une demande : l'objet 3D de l'univers, comme sur la fiche (rouge le jour, nacré la nuit), sans carré
+   en dégradé ni ombre. */
+@layer components {
+  /* Catégories du formulaire « Modifier » : le petit objet de l'univers devant son nom */
+  .choix-objet {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+
+  .demande-entete-objet {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+  }
+
+  @media (max-width: 47.99rem) {
+    .demande-entete-objet {
+      width: 72px;
+      height: 72px;
     }
   }
 }

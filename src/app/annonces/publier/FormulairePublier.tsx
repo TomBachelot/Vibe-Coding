@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import CarteUnivers from "../../../components/CarteUnivers";
-import IconeCategorie from "../../../components/IconeCategorie";
-import Objets3D from "../../../components/Objets3D";
-import { OBJET_DE_CATEGORIE } from "../../../components/objets-noms";
+import ObjetUnivers from "../../../components/ObjetUnivers";
 import { CATEGORIES, DESCRIPTION_MAX, TITRE_MAX, TYPES_ANNONCE, UNIVERS_MAX, type Categorie } from "../../../lib/annonces";
 import { annonceLimite, longueur, validerAnnonce, type ChampsAnnonce, type EtatPublication } from "../../../lib/publier";
 
@@ -159,7 +157,7 @@ export default function FormulairePublier({ action, prenom = "Toi", initial, ann
         ) : null}
 
         {choix("type", "Type d’annonce", TYPES_ANNONCE, (t) => <IconeType type={t} />, "Tu proposes un talent, ou tu cherches un coup de main ?")}
-        {choix("categorie", "Catégorie", CATEGORIES, (c) => <IconeCategorie categorie={c as Categorie} />)}
+        {choix("categorie", "Catégorie", CATEGORIES, (c) => <ObjetUnivers univers={c} taille="28px" className="choix-objet" />)}
 
         {/* Univers libre (26/11) : seulement sous « Autre » */}
         {saisie.categorie === "autre" ? (
@@ -300,7 +298,6 @@ export default function FormulairePublier({ action, prenom = "Toi", initial, ann
 // l'objet 3D de sa catégorie. Copie visuelle de la saisie : masquée aux lecteurs d'écran, qui lisent les champs.
 function Apercu({ saisie, prenom }: { saisie: ChampsAnnonce; prenom: string }) {
   const categorie = CATEGORIES.find((c) => c.id === saisie.categorie);
-  const objet = categorie ? OBJET_DE_CATEGORIE[categorie.id] : "piece";
   return (
     <div className="apercu" aria-hidden="true">
       <CarteUnivers
@@ -313,11 +310,7 @@ function Apercu({ saisie, prenom }: { saisie: ChampsAnnonce; prenom: string }) {
         quand="à l’instant"
         titreVide="Ton titre apparaîtra ici"
         descriptionVide="Et ta description, juste là."
-        heros={
-          <Objets3D objets={[{ nom: objet, x: 0, y: 0, taille: 0.62 }]} className="parcours-objet">
-            <IconeCategorie categorie={(categorie?.id ?? "autre") as Categorie} taille={86} className="icone-heros" />
-          </Objets3D>
-        }
+        heros={<ObjetUnivers univers={(categorie?.id ?? "autre") as Categorie} taille="120px" className="carte-univers-objet" />}
       />
     </div>
   );

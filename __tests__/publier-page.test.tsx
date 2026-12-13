@@ -248,8 +248,8 @@ describe("formulaire « Modifier mon annonce » (même règles, tout sur un écr
     expect(carte.querySelector("script")).toBeNull();
     expect(carte.querySelector(".carte-univers-texte")?.textContent).toBe("Je cherche un covoit' pour Lyon vendredi soir.");
     expect([...carte.querySelectorAll(".pastille-univers")].map((p) => p.textContent)).toEqual(["Besoin", "Covoiturage"]);
-    // L'objet de la catégorie (ici la voiture), en icône à plat tant que la 3D n'est pas prête
-    expect(carte.querySelector("svg[data-categorie='covoiturage']")).not.toBeNull();
+    // L'objet 3D de la catégorie (ici la voiture), rouge le jour et nacré la nuit (ObjetUnivers, 13/12)
+    expect(carte.querySelectorAll("img[src*='covoiturage']").length).toBe(2);
   });
 
   test("progression : les 4 étapes se cochent, puis « Tout est bon »", () => {

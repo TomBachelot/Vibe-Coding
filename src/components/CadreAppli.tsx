@@ -96,13 +96,14 @@ export default function CadreAppli({ titre, sousTitre, actif, action, decor, ple
           </div>
         </header>
         {titre ? (
-          <div className="bandeau-titre conteneur-appli">
+          // Repère pour les lecteurs d'écran : le titre de la page, juste avant son contenu (axe « region »)
+          <section aria-labelledby="titre-page" className="bandeau-titre conteneur-appli">
             <div>
-              <h1 className="titre-appli apparition">{titre}</h1>
+              <h1 id="titre-page" className="titre-appli apparition">{titre}</h1>
               {sousTitre ? <p className="sous-titre-appli apparition apparition-2">{sousTitre}</p> : null}
             </div>
             {action ? <div className="action-bandeau apparition apparition-3">{action}</div> : null}
-          </div>
+          </section>
         ) : null}
       </div>
       <main className="feuille feuille-appli">

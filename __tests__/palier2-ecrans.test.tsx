@@ -76,7 +76,7 @@ describe("Conversation", () => {
     expect(screen.getByRole("heading", { name: "Conversation avec Léa" })).toBeTruthy();
     expect(screen.getByText("<script>alert(1)</script> Coucou 👋")).toBeTruthy();
     expect(container.querySelector("script")).toBeNull();
-    expect(container.querySelector('.bulle[data-mien="true"]')?.textContent).toContain("Salut Léa !");
+    expect(container.querySelector('.message-bulle[data-mien="true"]')?.textContent).toContain("Salut Léa !");
     expect(screen.getByLabelText("Ton message à Léa")).toBeTruthy();
   });
 
