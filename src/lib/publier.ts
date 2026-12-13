@@ -31,7 +31,19 @@ export function contientCoordonnees(texte: string): boolean {
 // Lot D : le texte envoyé à l'IA de rédaction ne contient jamais de coordonnées. Chacune est remplacée par
 // « [coordonnée retirée] » avant l'envoi (email ou @pseudo, lien, site, numéro, avec un éventuel +33).
 export const COORDONNEE_RETIREE = "[coordonnée retirée]";
+// Coordonnées déguisées (check-up des IA, lot E) : numéro écrit en lettres (« zéro six douze… », 5 nombres ou plus
+// à la suite), email masqué (« lea point martin arobase gmail point com », « sam[at]example[dot]com ») et
+// pseudo de réseau annoncé (« insta : lea.photo », « ajoute-moi sur snap sam_92 »)
+const NOMBRE_EN_LETTRES = "(?:z[ée]ro|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cent|[0-9]{1,2})";
+const SEPARE = "(?:point|dot|\\[dot\\]|\\(dot\\)|\\{dot\\}|\\.)";
+const MOTIFS_DEGUISES = [
+  new RegExp(`(?<![\\p{L}\\p{N}])${NOMBRE_EN_LETTRES}(?:[\\s,.-]+(?:et[\\s-]+)?${NOMBRE_EN_LETTRES}){4,}(?![\\p{L}\\p{N}])`, "giu"),
+  new RegExp(`[\\p{L}\\p{N}_%+-]+(?:\\s*${SEPARE}\\s*[\\p{L}\\p{N}_-]+)*\\s*(?:arobase|arrobase|\\[at\\]|\\(at\\)|\\{at\\}|\\[arobase\\]|\\(arobase\\))\\s*[\\p{L}\\p{N}_-]+(?:\\s*${SEPARE}\\s*[\\p{L}\\p{N}_-]+)*`, "giu"),
+  /(?<![\p{L}\p{N}])(?:insta(?:gram)?|ig|snap(?:chat)?|tiktok|discord|telegram|whats\s?app|facebook|fb|twitter|linkedin)\s*(?::|=|->|→|c'?est|c’est)\s*@?[\p{L}\p{N}._-]+/giu,
+  /(?<![\p{L}\p{N}])(?:sur|on|via)\s+(?:insta(?:gram)?|snap(?:chat)?|discord|telegram|tiktok|whats\s?app|facebook|fb)\s+@?[\p{L}\p{N}._-]*[._\d][\p{L}\p{N}._-]*/giu,
+];
 const MOTIFS_A_MASQUER = [
+  ...MOTIFS_DEGUISES,
   /(?:https?|ftp):\/\/\S+|www\.\S+/giu,
   /[\p{L}\p{N}._%+-]*@[\p{L}\p{N}._-]*[\p{L}\p{N}_]/gu,
   /[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.(?:com|fr|net|org|io|ee|ly|gg|tv|eu|info|xyz)(?![\p{L}\p{N}_])(?:\/\S*)?/giu,

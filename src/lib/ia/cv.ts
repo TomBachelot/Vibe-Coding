@@ -8,9 +8,10 @@ export type ErreurIA = "delai" | "panne";
 export const DELAI_IA_MS = 20_000;
 
 // Rubriques d'un CV : les compétences qui y sont citées comptent double ; les loisirs ne comptent pas
-const RUBRIQUE_FORTE = /^(competences?|savoir faire|outils|logiciels|langues|skills|competences techniques)\b/;
-const RUBRIQUE_IGNOREE = /^(centres? d interets?|interets|loisirs|hobbies|passions)\b/;
-const RUBRIQUE = /^(competences?|savoir faire|outils|logiciels|langues|skills|experiences?|experience professionnelle|formations?|parcours|projets?|centres? d interets?|interets|loisirs|hobbies|passions|contact|profil|a propos)\b/;
+// (français et anglais : « Skills », « Languages », « Interests »…)
+const RUBRIQUE_FORTE = /^(competences?|savoir faire|outils|logiciels|langues|skills|competences techniques|technical skills|languages|tools|software)\b/;
+const RUBRIQUE_IGNOREE = /^(centres? d interets?|interets|loisirs|hobbies|passions|interests)\b/;
+const RUBRIQUE = /^(competences?|savoir faire|outils|logiciels|langues|skills|technical skills|languages|tools|software|experiences?|experience professionnelle|work experience|formations?|education|parcours|projets?|projects?|centres? d interets?|interets|interests|loisirs|hobbies|passions|contact|profil|profile|summary|a propos|about me)\b/;
 
 // Lit le texte d'un PDF, en mémoire seulement : rien n'est écrit sur le disque ni dans la base
 async function lireTexte(pdf: Uint8Array): Promise<string> {
@@ -41,8 +42,9 @@ export function competencesDuTexte(texte: string): string[] {
       return [{ libelle, ...premier }];
     });
     trouvees.sort((x, y) => x.position - y.position || y.taille - x.taille);
-    // Deux compétences au même endroit (« photographie » et « photographie événementielle ») : la plus précise
-    const precises = trouvees.filter((t, i) => i === 0 || t.position !== trouvees[i - 1].position);
+    // Une expression contenue dans une autre plus précise ne compte pas : « photographie » dans « photographie
+    // événementielle », « js » dans « node js » (sinon « Node.js » donnerait aussi « JavaScript »)
+    const precises = trouvees.filter((t) => !trouvees.some((u) => u !== t && u.position <= t.position && u.position + u.taille >= t.position + t.taille && u.taille > t.taille));
     if (precises.length) lignes[rubrique].push(precises.map((t) => t.libelle));
   }
   const ordre: string[] = [];

@@ -209,3 +209,11 @@ Une ligne par choix structurant : ce qu'on a décidé, pourquoi, ce qu'on a éca
 ## Démo
 - **Annonces d'exemple étiquetées « Exemple »,** supprimées avant l'ouverture au campus. Jamais de faux avis.
 - **Parcours :** Sam crée son profil depuis son CV → Léa publie son besoin avec l'IA → l'IA lui suggère Sam, elle l'invite → Sam demande le contact, Léa accepte, les coordonnées s'affichent → conversation → avis.
+
+## Passe finale (lots E à I, 13/12)
+- **Audit par le catalogue de la base (lot E).** Le test d'audit parcourt toutes les tables et fonctions : une nouvelle table sans RLS, une règle `using (true)` ou une fonction « security definer » non déclarée fait échouer les tests. Écarté : une liste de tables écrite à la main, qu'on oublie de compléter.
+- **Schéma privé `prive` pour les fonctions internes aux règles.** L'API de Supabase n'expose que `public` : ce qui ne sert qu'à la base (vérifications, liste des modérateurs) va dans `prive`.
+- **En-têtes de sécurité sans liste de scripts (CSP minimale).** `frame-ancestors`, `object-src`, `base-uri` et `form-action` ferment le clickjacking et les détournements de formulaire sans risquer de bloquer le script du thème ou la 3D. Écartée pour l'instant : une politique stricte des scripts avec jetons, qui demanderait de rendre chaque page dynamique.
+- **Bancs d'essai des IA mesurés, avec seuils.** CV : rappel ≥ 85 %, précision ≥ 95 %. Rédaction : bon type et bon univers ≥ 90 %. Sécurité : 100 % (aucune coordonnée, aucune consigne suivie). Des phrases de contrôle, jamais utilisées pour régler l'IA, mesurent honnêtement ce qu'elle fait sur des textes nouveaux.
+- **IA de rédaction : sans indice, un logement est un « Besoin », le reste un « Talent ».** C'est le cas le plus fréquent dans chaque univers ; l'étudiant corrige d'un clic. Écarté : laisser le type vide, qui faisait revenir à la 1re étape.
+- **IA de rédaction : univers libres proposés.** Musique, Cuisine, Sport, Langues, Soutien scolaire, Design, Couture, Bricolage, Danse : seulement quand le texte en parle plus que d'un univers de base.

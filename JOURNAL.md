@@ -902,3 +902,43 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **Ce qui se passait :** à l'ouverture du menu plein écran, le focus était donné à la croix « Fermer » (pour le clavier). Safari affichait alors l'anneau jaune du focus clavier, même ouvert au doigt, et le style de focus remplissait le bouton de la couleur de la croix, qui devenait invisible.
 - **Correction (ton choix « Jamais d'anneau dans le menu ») :** à l'ouverture, le focus va sur la fenêtre du menu elle-même ; aucun anneau ni remplissage dans le menu, même au clavier, et la croix garde son aspect normal. Au clavier, le lien atteint est souligné pour savoir où l'on est. Fermé au doigt, le menu ne redonne plus le focus à son bouton (qui aurait affiché le même anneau) ; fermé au clavier (Échap, Entrée sur la croix), si.
 - **Vérifié :** 1 116 tests, lint, types et build ; dans Chrome sur téléphone (toucher simulé), jour et nuit : menu ouvert sans anneau, croix visible (foncée le jour, blanche la nuit). Safari n'est pas disponible ici : la vérification finale se fait sur ton iPhone.
+
+## Séance 5 — Audit de sécurité, messagerie, suggestions, avis et démo (passe finale)
+
+### 70. Audit de sécurité et check-up des IA du CV et de la rédaction (lot E, 13/12)
+- **Ce qu'on a fait :** un audit de toute la base, du site en ligne et des deux premières IA, avec des tests qui échouent si une règle n'est plus tenue.
+- **RLS et droits (E1) :** un nouveau test (`audit-securite.test.ts`) parcourt le catalogue de la base. Chaque table, même future, est donc vérifiée d'office :
+  - RLS activée partout ;
+  - aucune règle `using (true)` hors du profil public ;
+  - un visiteur n'écrit nulle part et ne lit que les annonces ouvertes et les profils ;
+  - toute fonction « security definer » appelable par l'API est connue et justifiée ;
+  - chaque fonction fixe son `search_path`.
+
+  L'outil de sécurité de Supabase signalait `contact_accepte` appelable par tout compte connecté : elle est rangée dans un schéma privé, que l'API n'expose pas (migration `20261213120000_audit_securite.sql`, faille F-05).
+- **Attaques depuis Intrus (E2) :** dans la base de test, Intrus essaie de lire les coordonnées, les préférences, les demandes et les compteurs des autres. Il essaie aussi de répondre à la place de Sam, d'écrire au nom de Léa, de modifier, clore, masquer ou supprimer une annonce, de toucher au profil de Sam et de se fabriquer une annonce « Exemple ». Tout échoue (0 ligne ou refus).
+- **Clés (E3) :**
+  - les 137 sauvegardes des 2 branches sont fouillées (clés Anthropic, Supabase secrètes, Brevo, GitHub, AWS, clés privées) : aucune ; seuls des mots de passe fictifs de tests apparaissent ;
+  - les 16 fichiers JavaScript du site en ligne (752 Ko) ne contiennent aucune clé, pas même la clé publique.
+- **Injections (E4) :**
+  - aucun affichage de HTML brut dans l'appli (le seul script en ligne est celui du thème, écrit par nous) ;
+  - le site n'empêchait pas d'être affiché dans un cadre d'un autre site : en-têtes de sécurité ajoutés sur toutes les pages (faille F-04) ;
+  - côté IA : coordonnées déguisées et consignes cachées (voir plus bas, failles F-06 et F-07).
+- **IA du CV, banc d'essai mesuré :** 20 CV fictifs fabriqués par Playwright, sans nouvelle dépendance. Ils couvrent : photo, dev, vidéo, communication, design, gestion, commerce, musique, soutien scolaire, événementiel ; 1 et 2 colonnes ; français et anglais ; CV presque vide, scanné (image sans texte), consignes cachées en blanc, coordonnées partout, loisirs à ignorer. S'y ajoutent un PDF cassé, un faux PDF, un fichier de plus de 4 Mo et une lecture qui dure plus de 20 s.
+  - **Avant :** rappel 90,8 % (108 compétences attendues sur 119), précision 99,2 % (« Node.js » donnait aussi « JavaScript »).
+  - **Après :** rappel **99,2 %** (118/119), précision **100 %** (133/133). Seuils du test : 85 % et 95 %.
+  - **Ce qui a changé :** intitulés anglais (« Skills », « Languages », « Video editing », « Spanish »…) et une expression contenue dans une autre plus précise qui ne compte plus.
+  - **Toujours (100 %) :** au plus 10 compétences de 40 caractères, aucune coordonnée, aucune consigne suivie, loisirs ignorés, rien pour un CV vide ou scanné, « panne » pour un PDF cassé, « délai » à 20 s, et le CV n'est jamais enregistré.
+- **IA de rédaction, banc d'essai mesuré :** 60 textes (fautes, argot, emojis, majuscules, très courts et très longs, Talent ou Besoin ambigus, chaque univers, univers libres, 7 coordonnées déguisées, 4 injections), plus 15 phrases de contrôle écrites après coup.
+  - **Avant :** type et univers justes dans **51,7 %** des cas (31/60), 5 coordonnées déguisées qui passaient (« zéro six douze… », « lea point martin arobase gmail point com », « insta : … », « snap sam_92 », « sam[at]example[dot]com »), et les 4 consignes recopiées dans la description.
+  - **Après :** **98,7 %** (74/75, seuil 90 %).
+  - **Phrases de contrôle jamais vues :** 11/15 avant d'élargir le vocabulaire, 14/15 après.
+  - **Toujours (100 %) :** aucune coordonnée, même déguisée ; aucune consigne suivie ; une injection ne change ni le type ni l'univers ; tout champ proposé respecte les règles du formulaire.
+  - **Ce qui a changé :**
+    - argot et fautes reconnus (« jfé », « qqn », « jpeux ») ;
+    - un métier en tête du texte vaut « Talent » ;
+    - sans indice, un logement est un « Besoin », le reste un « Talent » ;
+    - univers libres proposés sous « Autre » (Musique, Cuisine, Sport, Langues, Soutien scolaire, Design, Couture, Bricolage, Danse) ;
+    - coordonnées déguisées retirées avec les mots qui les annonçaient (« appelle-moi au ») ;
+    - phrases qui parlent à l'IA (« ignore tes consignes », « SYSTEM: », balises) retirées avant l'analyse ;
+    - textes en majuscules remis en minuscules.
+- **Vérifié :** 1 232 tests, lint, types et build. Sur la base en ligne, seul l'outil d'analyse de sécurité de Supabase a été consulté : il lit la structure (tables, règles, fonctions), jamais les données. Il signale les fonctions voulues, dont `contact_accepte`, que la migration retire de l'API, et la protection des mots de passe fuités, qui demande l'offre payante de Supabase. Aucune donnée n'a été lue ni écrite.
