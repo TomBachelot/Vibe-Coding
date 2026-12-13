@@ -9374,3 +9374,159 @@
     cursor: pointer;
   }
 }
+
+/* === Avis et profil public (lot H, 13/12) =======================================================================
+   Étoiles pleines dans la couleur des actions (rouge le jour, jaune la nuit), vides en trait (4,3:1). Choix de la
+   note au clavier (flèches) avec l'anneau de focus sur l'étoile choisie. Profil public aéré, à l'échelle de
+   l'accueil. */
+@layer components {
+  .etoiles {
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .etoiles svg,
+  .choix-etoile svg {
+    fill: transparent;
+    stroke: var(--color-feuille-trait);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+
+  .etoiles svg[data-pleine="true"],
+  .choix-etoile[data-allumee="true"] svg {
+    fill: var(--color-feuille-accent);
+    stroke: var(--color-feuille-accent);
+  }
+
+  :root:not([data-theme="clair"]) :is(.etoiles svg[data-pleine="true"], .choix-etoile[data-allumee="true"] svg) {
+    fill: var(--color-citron);
+    stroke: var(--color-citron);
+  }
+
+  .avis-demande {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-feuille-filet);
+  }
+
+  .avis-publie {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .choix-note {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .choix-etoile {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 160ms ease;
+  }
+
+  .choix-etoile:has(input:focus-visible) {
+    outline: 3px solid var(--color-citron);
+    outline-offset: 2px;
+  }
+
+  .choix-etoile:active {
+    transform: scale(0.92);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .choix-etoile {
+      transition: none;
+    }
+  }
+
+  .choix-note-libelle {
+    margin-left: 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .avis-champ.champ-texte {
+    min-height: 96px;
+  }
+
+  .fiche-profil {
+    align-self: flex-start;
+    font-size: 15px;
+  }
+
+  .profil-public {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vw, 56px);
+    max-width: 880px;
+  }
+
+  .profil-public-tete {
+    display: flex;
+    gap: clamp(16px, 3vw, 28px);
+    align-items: center;
+  }
+
+  .profil-public-nom {
+    font-size: clamp(40px, 7vw, 72px);
+  }
+
+  .profil-public-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .profil-public-partie {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .liste-avis {
+    display: grid;
+    gap: 14px;
+  }
+
+  @media (min-width: 64rem) {
+    .liste-avis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .carte-avis {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px;
+    border: 1px solid var(--color-feuille-bord);
+    border-radius: 22px;
+  }
+
+  .carte-avis-texte {
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 47.99rem) {
+    .profil-public-tete {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+}

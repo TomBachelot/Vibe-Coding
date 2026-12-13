@@ -12,8 +12,10 @@ import { afficherTelephone } from "../../../lib/telephone";
 import { ilYa } from "../../../lib/temps";
 import { repondre } from "../actions";
 import { lireConversation } from "../conversation";
+import { laisserAvis } from "../avis";
 import Conversation from "./Conversation";
-import { lireCoordonnees, lireDemande, marquerVue, STATUTS } from "../lire";
+import FormulaireAvis from "./FormulaireAvis";
+import { lireCoordonnees, lireDemande, lireMonAvis, marquerVue, STATUTS } from "../lire";
 
 export const metadata: Metadata = { title: "Demande" };
 
@@ -70,7 +72,7 @@ async function Detail({ params, searchParams }: Props) {
   // Règle d'or 1 : aucune requête vers les coordonnées avant l'accord
   const coordonnees = d.statut === "acceptee" ? await lireCoordonnees(d.autre) : null;
   // F1 : la conversation n'existe qu'après l'accord (la base refuse tout message avant)
-  const messages = d.statut === "acceptee" ? await lireConversation(d.id) : null;
+  const [messages, monAvis] = d.statut === "acceptee" ? await Promise.all([lireConversation(d.id), lireMonAvis(d.id, session.id)]) : [null, null];
   const acceptee = recherche.reponse === "acceptee";
   const envoyee = recherche.envoyee === "1";
   const erreur = typeof recherche.erreur === "string";
@@ -204,9 +206,25 @@ async function Detail({ params, searchParams }: Props) {
         )
       ) : null}
 
-      <Link href={d.recue ? "/demandes" : "/demandes?vue=envoyees"} className="lien-feuille self-start">
-        Mes demandes
-      </Link>
+      {/* H1 : après l'accord, chacun peut noter l'autre, une seule fois */}
+      {d.statut === "acceptee" ? (
+        monAvis === "erreur" ? (
+          <p role="alert" className="message-erreur">
+            Impossible de charger ton avis : vérifie ta connexion, puis recharge la page.
+          </p>
+        ) : (
+          <FormulaireAvis demande={d.id} prenomAutre={d.prenom_autre} action={laisserAvis} existant={monAvis} />
+        )
+      ) : null}
+
+      <div className="flex flex-wrap gap-x-6">
+        <Link href={d.recue ? "/demandes" : "/demandes?vue=envoyees"} className="lien-feuille">
+          Mes demandes
+        </Link>
+        <Link href={`/profils/${d.autre}`} className="lien-feuille">
+          Profil de {d.prenom_autre}
+        </Link>
+      </div>
     </article>
   );
 }

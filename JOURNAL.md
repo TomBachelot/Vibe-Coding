@@ -973,3 +973,12 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - Règles du seau : seul l'auteur dépose ou retire la photo de son annonce (Intrus échoue), personne ne modifie un fichier déposé ; une photo n'est lisible que si l'annonce l'est ; la modération peut la retirer. Supprimer une annonce ou son compte retire ses photos du stockage.
 - **Envois de fichiers :** Next.js refusait tout envoi de plus de 1 Mo, donc les CV de 1 à 4 Mo (faille F-08) ; limite portée à 4,5 Mo.
 - **Vérifié :** 1 321 tests (dont 25 dans la base pour les suggestions, invitations et photos, 9 pour le banc de suggestion, 10 pour le nettoyage des photos et 6 pour les écrans), lint, types et build.
+
+### 73. Avis et profil public (lot H, 13/12)
+- **Laisser un avis (H1) :** sous une demande acceptée, « Ton avis sur Sam » : une note de 1 à 5 étoiles (au clic ou aux flèches du clavier) et un mot facultatif de 300 caractères. Nouvelle table `avis` (migration `20261216120000_avis.sql`), avec sa RLS dans la même migration :
+  - seulement après l'accord, par l'une des deux personnes de la demande, une seule fois ;
+  - la personne notée est posée par la base : toujours l'autre personne, donc impossible de se noter soi-même ;
+  - note entière de 1 à 5 ; commentaire de 300 caractères au plus, sans coordonnées ni caractères de contrôle (il s'affiche sur le profil public).
+- **Jamais modifié, jamais inventé (H2) :** aucune règle ne permet de modifier ou supprimer un avis, pas même la personne notée (règle d'or 2). Aucune migration n'en crée : la table est vide au départ, et seul un compte connecté peut en écrire. Supprimer son compte efface ses avis donnés et reçus.
+- **Profil public :** nouvelle page `/profils/<UUID>`, lisible sans compte : prénom, « sur Trokéo depuis », moyenne des notes, compétences et avis reçus (note, mot, prénom de l'auteur, date). Rien d'autre ne sort de la base (fonction `avis_publics`) : ni l'identifiant de la demande, ni l'annonce, ni une coordonnée. On y arrive depuis la fiche d'une annonce (auteur), depuis une demande (l'autre personne) et depuis Mon profil (« Voir mon profil public »).
+- **Vérifié :** 1 340 tests (dont 26 dans la base pour les avis, avec Sam, Léa et Intrus, et 7 pour les écrans), lint, types et build.

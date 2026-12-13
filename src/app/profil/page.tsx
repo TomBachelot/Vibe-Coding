@@ -62,6 +62,9 @@ async function Profil({ searchParams }: Props) {
           </h2>
           <p className="identite-detail break-all">{profil.email}</p>
           {profil.telephone ? <p className="identite-detail">{afficherTelephone(profil.telephone)}</p> : null}
+          <Link href={`/profils/${session.id}`} className="lien-feuille identite-lien">
+            Voir mon profil public
+          </Link>
         </div>
       </section>
 

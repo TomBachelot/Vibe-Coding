@@ -157,6 +157,11 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
               <span>{type?.id === "cherche" ? "cherche de l’aide" : "propose son talent"}</span>
             </p>
           </div>
+          {!a.exemple ? (
+            <Link href={`/profils/${a.auteur}`} className="lien-feuille fiche-profil">
+              {auteur ? "Voir mon profil public" : `Compétences et avis de ${prenom}`}
+            </Link>
+          ) : null}
           {invite ? <p className="encart-prive">{prenom} t’invite à répondre à cette annonce : si elle t’intéresse, demande le contact.</p> : null}
           <Actions annonce={a} prenom={prenom} connecte={Boolean(session)} auteur={auteur} maDemande={maDemande} erreur={typeof recherche.erreur === "string" ? recherche.erreur : undefined} />
           {/* F4 : un compte connecté signale une annonce ouverte qui n'est pas la sienne, une seule fois */}

@@ -110,3 +110,15 @@ export async function lireMesInvitations(moi: string): Promise<Invitation[] | nu
     return null;
   }
 }
+
+// H1 : mon avis sur cette demande, s'il existe (chacun ne lit que les avis qu'il a donnés ou reçus)
+export async function lireMonAvis(demande: string, moi: string): Promise<{ note: number; commentaire: string | null } | null | "erreur"> {
+  try {
+    const supabase = await creerClientServeur();
+    const { data, error } = await supabase.from("avis").select("note, commentaire").eq("demande", demande).eq("auteur", moi).maybeSingle();
+    if (error) return "erreur";
+    return (data as { note: number; commentaire: string | null } | null) ?? null;
+  } catch {
+    return "erreur";
+  }
+}
