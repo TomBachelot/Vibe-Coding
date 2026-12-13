@@ -27,7 +27,7 @@ Fichier à lire en premier dans une nouvelle conversation, avec `CLAUDE.md` (fic
 5. Léa : badge → Mes demandes → Reçues → Accepter → coordonnées visibles des deux côtés.
 6. Conversation : un message de chaque côté, il arrive sans recharger.
 7. Avis : chacun laisse une note ; elle apparaît sur le profil public de l'autre.
-- Comptes de démo ouverts le 13/12 (accord de Tom) : Sam (`trokeo-demo-sam@mail-esp.com`) et Léa (`trokeo-demo-lea@mail-esp.com`), campus de Bordeaux, activés par la migration `20261217120000_comptes_demo.sql` (sans le lien de l'email, choix de Tom). Mots de passe remis à Tom dans la conversation du 13/12, jamais écrits dans le dépôt. Gardés après les répétitions (choix de Tom), non marqués « exemple ».
+- Comptes de démo ouverts le 13/12 (accord de Tom) : Sam (`trokeo-demo-sam@mail-esp.com`) et Léa (`trokeo-demo-lea@mail-esp.com`), campus de Bordeaux, activés par la migration `20261217120000_comptes_demo.sql` (sans le lien de l'email, choix de Tom). Mots de passe dans un fichier du dossier temporaire de la session du 13/12 (à recopier par Tom dans son gestionnaire de mots de passe), jamais écrits dans le dépôt. Gardés après les répétitions (choix de Tom), non marqués « exemple ».
 - Démo répétée 3 fois en ligne le 13/12 (voir JOURNAL, entrée 77), sans l'étape de l'avis : « aucun avis n'est jamais créé par un script ». En direct, l'avis se laisse à la main.
 - Avant la démo en direct : partage de connexion du téléphone testé, code gelé la veille. Les analyses de CV de Sam sont limitées à 5 par jour.
 
