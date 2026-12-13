@@ -8893,3 +8893,25 @@
     padding-bottom: clamp(48px, 8vh, 88px);
   }
 }
+
+/* Menu du téléphone en plein écran (13/12, ton choix) : jamais d'anneau de focus ni de remplissage dans le menu,
+   même au clavier ; la croix garde son aspect normal. Au clavier, le lien atteint est souligné (un trait sous le
+   texte, pas un anneau) pour savoir où l'on est. Hors couche, comme l'anneau de focus général, pour passer devant. */
+.menu-plein:focus,
+.menu-plein :focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.menu-plein .menu-plein-fermer:focus-visible {
+  border-color: var(--contour-bord);
+  background-size: 0% 100%;
+  color: var(--color-sur-fond);
+}
+
+.menu-plein-liens a:focus-visible,
+.menu-plein-liens form button:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}

@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
 // l'ouverture, le menu est posé directement dans <body>, hors de l'en-tête : sur iPhone, Safari coupait le petit
 // panneau au bas de l'en-tête (qui masque ce qui dépasse) et le premier bloc passait devant. Ici, rien ne peut
 // le recouvrir ni le couper, quel que soit le navigateur.
-// Fenêtre de dialogue : le focus va sur « Fermer », Tab reste dans le menu, Échap le referme (FermetureMenus.tsx)
+// Fenêtre de dialogue : le focus va sur la fenêtre, Tab reste dans le menu, Échap le referme (FermetureMenus.tsx)
 // et rend le focus au bouton ; la page ne défile pas derrière. Sans JavaScript, le petit panneau d'origine s'ouvre
 // sous le bouton.
 export default function MenuTelephone({ bouton, icone, children }: { bouton: React.ReactNode; icone: React.ReactNode; children: React.ReactNode }) {
@@ -23,9 +23,10 @@ export default function MenuTelephone({ bouton, icone, children }: { bouton: Rea
   );
   const corps = navigateur ? document.body : null;
 
-  const fermer = () => {
+  // Au clavier seulement, le focus revient au bouton du menu ; au doigt, rien n'est mis en avant (13/12)
+  const fermer = (auClavier: boolean) => {
     if (details.current) details.current.open = false;
-    rendreFocus();
+    if (auClavier) rendreFocus();
   };
 
   useEffect(() => {
@@ -33,7 +34,8 @@ export default function MenuTelephone({ bouton, icone, children }: { bouton: Rea
     const racine = document.documentElement;
     const avant = racine.style.overflow;
     racine.style.overflow = "hidden";
-    fenetre.current?.querySelector<HTMLElement>(".menu-plein-fermer")?.focus();
+    // Le focus va sur la fenêtre elle-même (pas sur la croix) : rien n'est mis en avant à l'ouverture (13/12, ton choix)
+    fenetre.current?.focus({ preventScroll: true });
     // Tab et Maj+Tab tournent dans le menu
     const tab = (e: KeyboardEvent) => {
       if (e.key !== "Tab" || !fenetre.current) return;
@@ -58,7 +60,7 @@ export default function MenuTelephone({ bouton, icone, children }: { bouton: Rea
 
   // Un lien suivi referme le menu (la déconnexion, un envoi de formulaire, se charge de la suite elle-même)
   const clic = (e: React.MouseEvent) => {
-    if ((e.target as Element).closest("a[href]")) fermer();
+    if ((e.target as Element).closest("a[href]")) fermer(false);
   };
 
   return (
@@ -70,12 +72,12 @@ export default function MenuTelephone({ bouton, icone, children }: { bouton: Rea
         </nav>
       ) : ouvert ? (
         createPortal(
-          <div ref={fenetre} role="dialog" aria-modal="true" aria-label="Menu" className="menu-plein" onClick={clic}>
+          <div ref={fenetre} role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1} className="menu-plein" onClick={clic}>
             <div className="menu-plein-haut">
               <Link href="/accueil" aria-label="Trokéo, accueil" className="logo lien menu-plein-logo">
                 TROKÉO
               </Link>
-              <button type="button" className="btn-rond menu-plein-fermer" onClick={fermer}>
+              <button type="button" className="btn-rond menu-plein-fermer" onClick={(e) => fermer(e.detail === 0)}>
                 <span className="sr-only">Fermer le menu</span>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />

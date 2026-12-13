@@ -38,8 +38,8 @@ describe("menu du téléphone en plein écran", () => {
     expect(container.querySelector("header")!.contains(fenetre)).toBe(false);
     const liens = within(fenetre).getAllByRole("link").map((l) => l.textContent);
     expect(liens).toEqual(expect.arrayContaining(["Accueil", "Annonces", "Se connecter", "Mentions légales", "Confidentialité"]));
-    // Le focus est sur « Fermer », la page ne défile pas derrière
-    expect(document.activeElement).toBe(within(fenetre).getByRole("button", { name: "Fermer le menu" }));
+    // Le focus est sur la fenêtre elle-même, pas sur la croix (13/12) ; la page ne défile pas derrière
+    expect(document.activeElement).toBe(fenetre);
     expect(document.documentElement.style.overflow).toBe("hidden");
     await act(async () => {
       details.open = false;
