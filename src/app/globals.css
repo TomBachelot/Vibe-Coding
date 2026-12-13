@@ -9228,3 +9228,149 @@
     object-fit: contain;
   }
 }
+
+/* === Suggestions, invitations et photo d'annonce (lot G, 13/12) ================================================
+   Sous la fiche, pour l'auteur : les personnes à inviter (cartes simples, raison en une phrase, compétences en
+   étiquettes) et la photo de l'annonce. Photo affichée en grand dans la fiche, coins arrondis, sans ombre. */
+@layer components {
+  .fiche-photo {
+    overflow: hidden;
+    margin: 4px 0 8px;
+    border-radius: 24px;
+    background: var(--color-feuille-surface);
+  }
+
+  .fiche-photo img {
+    display: block;
+    width: 100%;
+    max-height: min(62vh, 560px);
+    object-fit: cover;
+  }
+
+  .fiche-outils {
+    display: grid;
+    gap: 40px;
+    margin-top: clamp(40px, 6vw, 72px);
+    padding-top: 32px;
+    border-top: 1px solid var(--color-feuille-filet);
+  }
+
+  @media (min-width: 64rem) {
+    .fiche-outils:has(.suggestions) {
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+      gap: clamp(48px, 6vw, 112px);
+      align-items: start;
+    }
+  }
+
+  .suggestions,
+  .photo-annonce {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .suggestions-intro {
+    max-width: 62ch;
+    color: var(--color-sur-feuille-doux);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .suggestions-vide {
+    color: var(--color-sur-feuille-doux);
+    line-height: 1.55;
+  }
+
+  .liste-suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .carte-suggestion {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    border: 1px solid var(--color-feuille-bord);
+    border-radius: 22px;
+    animation: bulle-arrivee 260ms ease-out both;
+  }
+
+  .carte-suggestion:nth-child(2) { animation-delay: 50ms; }
+  .carte-suggestion:nth-child(3) { animation-delay: 100ms; }
+  .carte-suggestion:nth-child(4) { animation-delay: 150ms; }
+  .carte-suggestion:nth-child(5) { animation-delay: 200ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carte-suggestion {
+      animation: none;
+    }
+  }
+
+  .carte-suggestion-nom {
+    font-family: var(--font-titre);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .carte-suggestion-raison {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .carte-suggestion-competences {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .carte-suggestion-competences li {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--color-feuille-surface);
+    color: var(--color-sur-feuille-doux);
+    font-size: 13px;
+  }
+
+  .carte-suggestion-fait {
+    flex: none;
+    color: var(--color-feuille-accent);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 47.99rem) {
+    .carte-suggestion {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .carte-suggestion > .btn,
+    .carte-suggestion > .carte-suggestion-fait {
+      margin-left: 64px;
+    }
+  }
+
+  .champ-fichier {
+    max-width: 100%;
+    font-size: 15px;
+  }
+
+  .champ-fichier::file-selector-button {
+    min-height: 44px;
+    margin-right: 12px;
+    padding: 0 18px;
+    border: 1px solid var(--color-feuille-trait);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-sur-feuille);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}

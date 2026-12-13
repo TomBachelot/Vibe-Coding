@@ -85,3 +85,18 @@ Une fiche par faille, trouvée par moi, par un voisin ou pendant la chasse aux f
 - **Correction :** les phrases qui s'adressent à l'IA sont retirées avant l'analyse et n'apparaissent jamais dans la proposition (`sansConsignes`, `src/lib/ia/redaction.ts`).
 - **Test qui la vérifie :** `ia-banc-redaction.test.ts` (une injection ne change ni le type ni l'univers, et aucune consigne dans la proposition, dans 100 % des cas).
 - **Attaque refaite :** oui, en local : les 5 injections du banc échouent.
+
+### F-08 — CV de plus de 1 Mo refusés par le serveur, alors que la limite annoncée est 4 Mo
+- **Trouvée par / le :** Claude, le 13/12, en préparant l'envoi des photos (lot G).
+- **Ce qui a été fait :** relecture de la documentation de Next.js 16 sur les actions serveur.
+- **Ce qui a été vu :** Next.js refuse par défaut tout envoi de plus de 1 Mo à une action serveur. Un CV entre 1 et 4 Mo était donc rejeté avant même d'être lu, avec une erreur générique au lieu du message prévu.
+- **Pourquoi c'est grave :** robustesse (E5), pas sécurité : l'IA du CV ne marchait que pour les petits PDF.
+- **Correction :** limite des envois portée à 4,5 Mo dans `next.config.ts` (un CV de 4 Mo avec l'enveloppe du formulaire, et la limite d'un envoi vers Vercel). Chaque action revérifie la taille de son fichier (4 Mo pour un CV, 2 Mo pour une photo).
+- **Test qui la vérifie :** `envois-fichiers.test.ts`.
+- **Attaque refaite :** à vérifier en ligne avec un CV de 2 à 4 Mo (checklist de Tom).
+
+### F-09 — Limite connue : une photo déposée directement par l'API de Supabase Storage n'est pas nettoyée par l'appli
+- **Trouvée par / le :** Claude, le 13/12, en écrivant les règles du seau des photos (lot G).
+- **Ce qui a été vu :** l'appli reconnaît le format aux octets et retire la position GPS. Une personne qui contourne l'appli et dépose un fichier elle-même dans le dossier de sa propre annonce échappe à ces deux vérifications.
+- **Pourquoi c'est acceptable :** gravité faible. Le stockage lui-même n'accepte que JPEG, PNG ou WebP et 2 Mo (règles du seau) ; seul l'auteur peut déposer dans le dossier de son annonce (règle d'or 2, testée avec Intrus) ; il ne peut donc exposer que ses propres informations ; la photo est servie avec son type et `nosniff`, jamais exécutée ; la modération peut la retirer.
+- **Ce qui la fermerait :** une fonction de stockage côté Supabase (Edge Function ou crochet de stockage), hors de l'offre gratuite visée.

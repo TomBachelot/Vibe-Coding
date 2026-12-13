@@ -5,9 +5,13 @@ import { CATEGORIES, TYPES_ANNONCE } from "../../../lib/annonces";
 import { lireSession } from "../../../lib/session";
 import { basculerStatut, demanderContact, supprimerAnnonce } from "./actions";
 import FormulaireContact from "./FormulaireContact";
-import { lireAnnonce, lireMaDemande, lireMonSignalement, type Annonce } from "./lire";
+import { lireAnnonce, lireMaDemande, lireMonSignalement, lirePhoto, ouvrirMonInvitation, type Annonce } from "./lire";
+import { deposerPhoto, retirerPhoto } from "./photo";
+import PhotoAnnonce from "./PhotoAnnonce";
 import Signaler from "./Signaler";
 import { signalerAnnonce } from "./signaler";
+import Suggestions from "./Suggestions";
+import { chercherSuggestions, inviterPersonne } from "./suggestions";
 import { libelleCampus } from "../../../lib/campus";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -61,7 +65,10 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
   const a = lecture.annonce;
   const session = await lireSession();
   const auteur = session?.id === a.auteur;
-  const [maDemande, dejaSignale] = session && !auteur ? await Promise.all([lireMaDemande(a.id, session.id), lireMonSignalement(a.id)]) : [null, false];
+  const [[maDemande, dejaSignale, invite], photo] = await Promise.all([
+    session && !auteur ? Promise.all([lireMaDemande(a.id, session.id), lireMonSignalement(a.id), ouvrirMonInvitation(a.id, session.id)]) : Promise.resolve([null, false, false] as const),
+    lirePhoto(a.id),
+  ]);
   const type = TYPES_ANNONCE.find((t) => t.id === a.type);
   const categorie = CATEGORIES.find((c) => c.id === a.categorie);
   const publiee = recherche.publiee === "1";
@@ -84,6 +91,12 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
       {publiee ? (
         <p role="status" className="message-fete fiche-fete">
           <span aria-hidden="true">🎉</span> Annonce publiée ! Elle est en ligne, visible par tout le campus.
+        </p>
+      ) : null}
+
+      {recherche.photo === "ok" || recherche.photo === "retiree" ? (
+        <p role="status" className="message-ok fiche-fete">
+          {recherche.photo === "ok" ? "Photo ajoutée, sans sa position GPS ni ses autres informations cachées." : "Photo retirée."}
         </p>
       ) : null}
 
@@ -122,6 +135,13 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
             {`Publiée par ${prenom} le ${date.format(new Date(a.cree_le))}`}
             {a.campus ? ` · Campus de ${libelleCampus(a.campus)}` : ""}
           </p>
+          {photo ? (
+            <figure className="fiche-photo">
+              {/* La photo passe par notre serveur, avec la session de la personne : la base décide si elle la voit */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/annonces/${a.id}/photo?v=${encodeURIComponent(photo.split("/")[1] ?? "")}`} alt={`Photo de l’annonce « ${a.titre} »`} loading="lazy" decoding="async" />
+            </figure>
+          ) : null}
           <p className="texte-annonce fiche-texte">{a.description}</p>
           {a.exemple && !auteur ? <p className="encart-prive">Annonce d’exemple : elle montre à quoi ressemble Trokéo, personne n’y répondra.</p> : null}
         </div>
@@ -137,11 +157,20 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
               <span>{type?.id === "cherche" ? "cherche de l’aide" : "propose son talent"}</span>
             </p>
           </div>
+          {invite ? <p className="encart-prive">{prenom} t’invite à répondre à cette annonce : si elle t’intéresse, demande le contact.</p> : null}
           <Actions annonce={a} prenom={prenom} connecte={Boolean(session)} auteur={auteur} maDemande={maDemande} erreur={typeof recherche.erreur === "string" ? recherche.erreur : undefined} />
           {/* F4 : un compte connecté signale une annonce ouverte qui n'est pas la sienne, une seule fois */}
           {session && !auteur && a.statut === "ouverte" ? <Signaler action={signalerAnnonce} annonce={a.id} deja={dejaSignale} /> : null}
         </aside>
       </div>
+
+      {/* G2-G6 : pour l'auteur, la photo de l'annonce et, sur un besoin ouvert, les personnes à inviter */}
+      {auteur && a.statut !== "masquee" ? (
+        <div className="fiche-outils">
+          {a.type === "cherche" && a.statut === "ouverte" ? <Suggestions annonce={a.id} chercher={chercherSuggestions} inviter={inviterPersonne} /> : null}
+          <PhotoAnnonce annonce={a.id} aPhoto={Boolean(photo)} deposer={deposerPhoto} retirer={retirerPhoto} />
+        </div>
+      ) : null}
     </article>
   );
 }
@@ -151,6 +180,7 @@ const ERREURS: Record<string, string> = {
   doublon: "Tu as déjà une annonce ouverte avec ce titre ou cette description : clos-la avant de rouvrir celle-ci.",
   statut: "Le statut n’a pas pu changer. Réessaie dans un instant.",
   suppression: "L’annonce n’a pas pu être supprimée. Réessaie dans un instant.",
+  photo: "La photo n’a pas pu être retirée. Réessaie dans un instant.",
   reseau: "Connexion impossible pour le moment : vérifie ta connexion, puis réessaie.",
 };
 const STATUTS_DEMANDE: Record<string, string> = {

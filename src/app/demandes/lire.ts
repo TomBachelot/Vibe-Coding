@@ -78,3 +78,35 @@ export async function marquerVue(d: Demande) {
     // Le badge restera jusqu'à la prochaine ouverture
   }
 }
+
+export type Invitation = { id: string; annonce: string; vue: boolean; cree_le: string; titre: string | null; categorie: string | null; univers: string | null; ouverte: boolean; prenom_auteur: string };
+
+// G4 : les invitations que j'ai reçues et pas ignorées, avec le prénom de l'auteur (profil public). L'annonce n'est
+// lisible que si elle est encore ouverte sur mon campus : sinon, « annonce close ».
+export async function lireMesInvitations(moi: string): Promise<Invitation[] | null> {
+  try {
+    const supabase = await creerClientServeur();
+    const { data, error } = await supabase
+      .from("invitations")
+      .select("id, annonce, vue, cree_le, annonces(titre, categorie, univers, statut), profils!invitations_auteur_fkey(prenom)")
+      .eq("invite", moi)
+      .eq("ignoree", false)
+      .order("cree_le", { ascending: false })
+      .limit(100);
+    if (error || !data) return null;
+    type Ligne = { id: string; annonce: string; vue: boolean; cree_le: string; annonces: { titre: string; categorie: string; univers: string | null; statut: string } | null; profils: { prenom: string } | null };
+    return (data as unknown as Ligne[]).map((l) => ({
+      id: l.id,
+      annonce: l.annonce,
+      vue: l.vue,
+      cree_le: l.cree_le,
+      titre: l.annonces?.titre ?? null,
+      categorie: l.annonces?.categorie ?? null,
+      univers: l.annonces?.univers ?? null,
+      ouverte: l.annonces?.statut === "ouverte",
+      prenom_auteur: l.profils?.prenom ?? "Un élève",
+    }));
+  } catch {
+    return null;
+  }
+}

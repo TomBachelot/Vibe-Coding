@@ -3,6 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Envois de fichiers (lot G) : Next.js refuse par défaut tout envoi de plus de 1 Mo à une action serveur, ce qui
+  // bloquait les CV de 1 à 4 Mo et bloquerait les photos de 1 à 2 Mo. 4,5 Mo : un CV de 4 Mo avec l'enveloppe du
+  // formulaire, et la limite d'un envoi vers une fonction Vercel. Chaque action revérifie la taille de son fichier.
+  experimental: {
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   // 19/11 : « Comment ça marche » est fusionnée dans l'accueil ; l'ancienne adresse y mène (liens partagés, favoris)
   async redirects() {
     return [{ source: "/comment-ca-marche", destination: "/accueil#comment-ca-marche", permanent: true }];

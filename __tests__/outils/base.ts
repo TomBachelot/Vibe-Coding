@@ -43,9 +43,12 @@ const SOCLE_SUPABASE = `
 `;
 
 // sauf : une migration à ne pas jouer (pour préparer la base avant de la jouer à la main dans un test)
-export async function creerBase(options: { sauf?: string } = {}) {
+// avant : ce que Supabase a déjà en production et que la base de test n'a pas (publication du temps réel, Supabase
+// Storage), posé avant de jouer toutes les migrations dans l'ordre
+export async function creerBase(options: { sauf?: string; avant?: string } = {}) {
   const base = new PGlite();
   await base.exec(SOCLE_SUPABASE);
+  if (options.avant) await base.exec(options.avant);
   for (const fichier of readdirSync(dossierMigrations).filter((f) => f.endsWith(".sql")).sort()) {
     if (fichier === options.sauf) continue;
     await base.exec(readFileSync(join(dossierMigrations, fichier), "utf8"));

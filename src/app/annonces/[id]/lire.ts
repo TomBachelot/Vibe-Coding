@@ -1,3 +1,4 @@
+import { photoActuelle } from "../../../lib/photos-serveur";
 import { creerClientServeur } from "../../../lib/supabase/serveur";
 
 export type Annonce = {
@@ -60,5 +61,28 @@ export async function lireMonSignalement(annonce: string): Promise<boolean> {
     return Boolean(data);
   } catch {
     return false;
+  }
+}
+
+// G4 : suis-je invité sur cette annonce ? L'ouvrir marque l'invitation vue (le badge s'éteint). Chacun ne lit que
+// les invitations qu'il a envoyées ou reçues.
+export async function ouvrirMonInvitation(annonce: string, moi: string): Promise<boolean> {
+  try {
+    const supabase = await creerClientServeur();
+    const { data } = await supabase.from("invitations").select("id, vue").eq("annonce", annonce).eq("invite", moi).maybeSingle();
+    if (!data) return false;
+    if (!data.vue) await supabase.from("invitations").update({ vue: true }).eq("id", data.id);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// G5 : le nom de la photo de l'annonce (le fichier le plus récent de son dossier), si la personne peut la voir
+export async function lirePhoto(annonce: string): Promise<string | null> {
+  try {
+    return await photoActuelle(await creerClientServeur(), annonce);
+  } catch {
+    return null;
   }
 }

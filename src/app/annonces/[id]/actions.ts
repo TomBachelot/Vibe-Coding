@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { validerMessage } from "../../../lib/demande";
+import { retirerPhotosDesAnnonces } from "../../../lib/photos-serveur";
 import { creerClientServeur } from "../../../lib/supabase/serveur";
 
 export type EtatContact = { statut: "saisie"; message?: string; erreur?: string; general?: string };
@@ -59,13 +60,16 @@ export async function basculerStatut(donnees: FormData) {
   redirect(suite);
 }
 
-// B6 : supprimer son annonce (et ses demandes, en cascade). La RLS n'autorise que l'auteur.
+// B6 : supprimer son annonce (et ses demandes, en cascade). La RLS n'autorise que l'auteur. Sa photo est retirée
+// du stockage d'abord (G6), qui ne le permet qu'à l'auteur.
 export async function supprimerAnnonce(donnees: FormData) {
   const id = String(donnees.get("annonce") ?? "");
   if (!UUID.test(id)) redirect("/annonces");
   let suite = "/profil?annonce=supprimee";
   try {
     const supabase = await creerClientServeur();
+    const { data: a } = await supabase.from("annonces").select("id").eq("id", id).maybeSingle();
+    if (a) await retirerPhotosDesAnnonces(supabase, [id]);
     const { data, error } = await supabase.from("annonces").delete().eq("id", id).select("id");
     if (error || !data?.length) suite = `/annonces/${id}?erreur=suppression`;
   } catch {

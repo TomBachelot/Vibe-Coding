@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { retirerPhotosDesAnnonces } from "../../lib/photos-serveur";
 import { creerClientServeur } from "../../lib/supabase/serveur";
 import { validerTelephone } from "../../lib/telephone";
 
@@ -46,6 +47,10 @@ export async function supprimerCompte(donnees: FormData) {
   let ok = false;
   try {
     const supabase = await creerClientServeur();
+    // Les photos de mes annonces d'abord (G6) : le stockage ne les efface pas tout seul
+    const { data: session } = await supabase.auth.getClaims();
+    const { data: miennes } = session?.claims?.sub ? await supabase.from("annonces").select("id").eq("auteur", session.claims.sub) : { data: [] };
+    await retirerPhotosDesAnnonces(supabase, ((miennes as { id: string }[] | null) ?? []).map((a) => a.id));
     const { error } = await supabase.rpc("supprimer_mon_compte");
     if (!error) {
       ok = true;

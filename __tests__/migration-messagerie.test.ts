@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 import type { PGlite } from "@electric-sql/pglite";
-import { commeAdministrateur, commeCompte, commeVisiteur, comptesDeTest, creerBase, lireMigration, type ComptesDeTest } from "./outils/base";
+import { commeAdministrateur, commeCompte, commeVisiteur, comptesDeTest, creerBase, type ComptesDeTest } from "./outils/base";
 import { outilsEssais } from "./outils/essais";
 
 // Lot F (palier 2) : la conversation d'une demande acceptée (F1 à F3). Règle d'or 3 : seuls ses deux participants la
@@ -139,9 +139,8 @@ describe("F3 : badge des messages non lus", () => {
 
 describe("temps réel et suppression du compte", () => {
   test("la table des messages est publiée pour le temps réel de Supabase (la RLS s'y applique)", async () => {
-    const autre = await creerBase({ sauf: "20261214120000_messagerie_moderation.sql" });
-    await autre.exec("create publication supabase_realtime");
-    await autre.exec(lireMigration("20261214120000_messagerie_moderation.sql"));
+    // La publication existe en production (Supabase) : posée avant de jouer toutes les migrations dans l'ordre
+    const autre = await creerBase({ avant: "create publication supabase_realtime" });
     const { rows } = await autre.query("select tablename from pg_publication_tables where pubname = 'supabase_realtime'");
     expect(rows).toEqual([{ tablename: "messages" }]);
     await autre.close();
