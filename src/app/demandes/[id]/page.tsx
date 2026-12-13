@@ -13,6 +13,7 @@ import { ilYa } from "../../../lib/temps";
 import { repondre } from "../actions";
 import { lireConversation } from "../conversation";
 import { laisserAvis } from "../avis";
+import ActualiserBadge from "../../../components/ActualiserBadge";
 import Conversation from "./Conversation";
 import FormulaireAvis from "./FormulaireAvis";
 import { lireCoordonnees, lireDemande, lireMonAvis, marquerVue, STATUTS } from "../lire";
@@ -78,9 +79,12 @@ async function Detail({ params, searchParams }: Props) {
   const acceptee = recherche.reponse === "acceptee";
   const envoyee = recherche.envoyee === "1";
   const erreur = typeof recherche.erreur === "string";
+  // C6 : la demande ou des messages reçus viennent d'être marqués vus → le badge de l'en-tête s'éteint tout de suite
+  const vientDEtreVu = d.nouvelle || Boolean(messages?.some((m) => m.expediteur !== session.id && !m.lu));
 
   return (
     <article className="fiche-demande apparition" data-type={d.type} data-univers={d.categorie}>
+      {vientDEtreVu ? <ActualiserBadge /> : null}
       {acceptee || envoyee ? (
         <div aria-hidden="true" className="confettis">
           {CONFETTIS.map((c, i) => (

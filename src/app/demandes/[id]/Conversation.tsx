@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { fusionnerMessages, MESSAGE_CONVERSATION_MAX, validerTexteMessage, type Message } from "../../../lib/message";
 import { longueur } from "../../../lib/publier";
 import { clientNavigateur } from "../../../lib/supabase/navigateur";
+import { actualiserBadge } from "../../badge";
 import { envoyerMessage, lireConversation } from "../conversation";
 
 type Props = { demande: string; moi: string; prenomAutre: string; initiaux: Message[] };
@@ -29,6 +30,8 @@ export default function Conversation({ demande, moi, prenomAutre, initiaux }: Pr
     const actualiser = async () => {
       const lus = await lireConversation(demande);
       if (actif && lus) setMessages((m) => fusionnerMessages(m, lus));
+      // C6 : des messages reçus viennent d'être marqués lus → le badge de l'en-tête s'éteint
+      if (actif && lus?.some((m) => m.expediteur !== moi && !m.lu)) void actualiserBadge();
     };
     const supabase = clientNavigateur();
     const canal = supabase

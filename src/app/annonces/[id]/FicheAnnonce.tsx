@@ -11,6 +11,7 @@ import PhotoAnnonce from "./PhotoAnnonce";
 import Signaler from "./Signaler";
 import { signalerAnnonce } from "./signaler";
 import Suggestions from "./Suggestions";
+import ActualiserBadge from "../../../components/ActualiserBadge";
 import { chercherSuggestions, inviterPersonne } from "./suggestions";
 import { libelleCampus } from "../../../lib/campus";
 
@@ -162,6 +163,7 @@ export default async function FicheAnnonce({ params, searchParams }: Props) {
               {auteur ? "Voir mon profil public" : `Compétences et avis de ${prenom}`}
             </Link>
           ) : null}
+          {invite === "nouvelle" ? <ActualiserBadge /> : null}
           {invite ? <p className="encart-prive">{prenom} t’invite à répondre à cette annonce : si elle t’intéresse, demande le contact.</p> : null}
           <Actions annonce={a} prenom={prenom} connecte={Boolean(session)} auteur={auteur} maDemande={maDemande} erreur={typeof recherche.erreur === "string" ? recherche.erreur : undefined} />
           {/* F4 : un compte connecté signale une annonce ouverte qui n'est pas la sienne, une seule fois */}
