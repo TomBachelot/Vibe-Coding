@@ -155,7 +155,7 @@ NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE
 ## 7. Les prochaines étapes
 
 1. **Validation de Tom** sur la checklist de fin de passe (13/12). Les écrans changés pendant la passe (Publier à plat, Mes demandes, une demande, Mon profil, profil public, pages d'erreur) attendent son avis sur captures ou en ligne.
-2. **Attaques anonymes en ligne** (F-01 : inscription hors école par requête directe ; lectures anonymes à 0 ligne ; écritures refusées) : le script est prêt dans le dossier temporaire de la session, son lancement attend l'accord de Tom. F-03 et les attaques connectées sont dans la checklist.
+2. **Attaques anonymes en ligne : faites le 13/12, avec l'accord de Tom, toutes bloquées** (voir JOURNAL, entrée 76). F-03 et les attaques connectées restent dans la checklist.
 3. **Démo :** comptes de démo (accord de Tom), puis 3 répétitions en ligne avec le script du § 2.
 4. **Lot J (après le module), à faire seulement quand Tom le demandera :**
    - migration de ménage : supprimer les 24 annonces « exemple » (`delete from public.annonces where exemple`) et les 13 comptes simulés (`delete from auth.users where raw_app_meta_data ->> 'exemple' = 'true'`), qui emportent leurs profils, demandes, invitations, messages, avis et photos (alerte à afficher : suppression de données en production) ;

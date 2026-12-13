@@ -999,3 +999,10 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - sans migration ni nouvelle fonction dans la base : l'appli lit la marque « exemple » des annonces, déjà lisible.
 - **Clés (I2) :** tout l'historique Git (142 commits, toutes les branches) et les 18 fichiers JavaScript du site en ligne relus : aucune clé `sk-ant`, `service_role`, `sb_secret`, Brevo, aucun jeton, aucun fichier de secrets. Les seules occurrences sont des mentions dans la fiche du projet et dans le test qui les interdit. Le dépôt reste privé (à ta demande).
 - **Démo (I3-I4) :** script de la démo et liste des comptes à ouvrir prêts dans `PASSATION.md` ; non rejouée en ligne, car elle demande deux comptes réels que tu n'as pas encore autorisés.
+
+### 76. Attaques anonymes contre la base en ligne (13/12, avec l'accord de Tom)
+- **Inscription hors école (F-01), par requête directe, sans passer par l'appli :** `@example.com`, `@mail-esd.com.example.com` et `@esp.com` sont refusées par la base (« Inscription réservée aux adresses @mail-esd.com et @mail-esp.com. »). Aucun compte créé.
+- **Lectures sans compte :** demandes, coordonnées, préférences, compteurs d'IA, messages, signalements, invitations et avis sont refusés. Les annonces non ouvertes renvoient 0 ligne. Les profils restent lisibles (voulu), mais l'e-mail n'y existe pas.
+- **Fonctions sans compte :** mes demandes, supprimer mon compte, compteur d'IA, notifications et annonces signalées sont refusés. Les deux fonctions que le script n'a pas atteintes (mauvais paramètre), contact accepté et candidats d'une suggestion, sont fermées aux visiteurs dans leurs migrations.
+- **Écritures sans compte :** créer, modifier ou supprimer une annonce est refusé.
+- **Rien n'a été écrit dans la base en ligne.**
