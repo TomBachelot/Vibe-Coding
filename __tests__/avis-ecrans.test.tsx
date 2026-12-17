@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import FormulaireAvis from "../src/app/demandes/[id]/FormulaireAvis";
-import { AVIS_COMMENTAIRE_MAX, moyenne, validerAvis } from "../src/lib/avis";
+import { AVIS_COMMENTAIRE_MAX, moyenne, profilDExemple, validerAvis } from "../src/lib/avis";
 
 // Avis (lot H) : règles partagées par l'écran et le serveur, et formulaire. La base applique les mêmes règles et
 // pose elle-même la personne notée (migration-avis, avec Sam, Léa et Intrus).
@@ -34,6 +34,13 @@ describe("Règles d'un avis", () => {
     expect(moyenne([])).toBeNull();
     expect(moyenne([{ note: 4 }, { note: 5 }])).toBe("4,5");
     expect(moyenne([{ note: 5 }, { note: 5 }])).toBe("5");
+  });
+
+  test("un profil qui a reçu un avis d'exemple est un profil d'exemple (pastille sur sa page)", () => {
+    const avis = { note: 5, commentaire: null, prenom_auteur: "Nora", cree_le: "2026-12-10T10:00:00Z" };
+    expect(profilDExemple([])).toBe(false);
+    expect(profilDExemple([{ ...avis, exemple: false }])).toBe(false);
+    expect(profilDExemple([{ ...avis, exemple: false }, { ...avis, exemple: true }])).toBe(true);
   });
 });
 

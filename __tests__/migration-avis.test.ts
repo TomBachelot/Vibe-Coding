@@ -8,7 +8,8 @@ import { outilsEssais } from "./outils/essais";
 
 // Lot H, avis (H1-H2) : je ne peux noter que l'autre personne d'une demande acceptée, une seule fois, de 1 à 5, avec
 // 300 caractères au plus. Ni me noter moi-même, ni modifier ou supprimer l'avis d'un autre (règle d'or 2). Avis
-// affichés sur le profil public. Aucun avis n'est jamais créé par un script.
+// affichés sur le profil public. Aucun avis n'est jamais créé par un script, sauf les avis « exemple » entre profils
+// d'exemple de la migration du site vivant (17/12, accord de Tom), qui partent avec eux au lot J1.
 let base: PGlite;
 let c: ComptesDeTest;
 const { essayer, lignes, publier, demander, repondre, miseEnRelation } = outilsEssais(() => base);
@@ -128,7 +129,8 @@ describe("Avis sur le profil public", () => {
     const r = await lignes("select * from public.avis_publics($1)", [c.sam]);
     expect(r).toHaveLength(1);
     expect(r[0]).toMatchObject({ note: 5, commentaire: "Photos superbes, rendues en deux jours.", prenom_auteur: "Léa" });
-    expect(Object.keys(r[0]).sort()).toEqual(["commentaire", "cree_le", "note", "prenom_auteur"]);
+    expect(r[0].exemple).toBe(false);
+    expect(Object.keys(r[0]).sort()).toEqual(["commentaire", "cree_le", "exemple", "note", "prenom_auteur"]);
     expect(await lignes("select * from public.avis_publics($1)", [c.intrus])).toEqual([]);
   });
 
@@ -142,10 +144,19 @@ describe("Avis sur le profil public", () => {
     expect(await lignes("select * from public.avis")).toEqual([]);
   });
 
-  test("aucun avis n'est jamais créé par un script : aucune migration n'en insère, la table est vide au départ", async () => {
+  test("aucun avis n'est créé par un script, sauf les avis « exemple » de la migration du site vivant ; la table est vide au départ", async () => {
     const dossier = join(__dirname, "../supabase/migrations");
-    for (const f of readdirSync(dossier)) expect(readFileSync(join(dossier, f), "utf8"), f).not.toMatch(/insert\s+into\s+public\.avis\b/i);
+    const avecAvis = readdirSync(dossier).filter((f) => /insert\s+into\s+public\.avis\b/i.test(readFileSync(join(dossier, f), "utf8")));
+    expect(avecAvis).toEqual(["20261219120000_site_vivant_complet.sql"]);
+    const sql = readFileSync(join(dossier, avecAvis[0]), "utf8");
+    for (const insertion of sql.match(/insert\s+into\s+public\.avis\b[^;]*;/gi) ?? []) expect(insertion).toMatch(/\(demande, auteur, note, commentaire, exemple\)[\s\S]*true\),[\s\S]*true\);$/);
     await commeAdministrateur(base);
     expect(await lignes("select count(*)::int as n from public.avis")).toEqual([{ n: 0 }]);
+  });
+
+  test("un compte ne peut pas marquer son avis comme « exemple »", async () => {
+    const { demande } = await miseEnRelation(c);
+    await commeCompte(base, c.lea);
+    expect((await essayer("insert into public.avis (demande, note, exemple) values ($1, 5, true)", [demande])).refuse).toBe(true);
   });
 });

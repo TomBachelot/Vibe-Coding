@@ -8,7 +8,13 @@ export const NOTES = [1, 2, 3, 4, 5] as const;
 export const LIBELLES_NOTE: Record<number, string> = { 1: "Décevant", 2: "Moyen", 3: "Bien", 4: "Très bien", 5: "Parfait" };
 
 export type EtatAvis = { statut: "saisie" | "publie"; note?: number; commentaire?: string; erreur?: string };
-export type AvisPublic = { note: number; commentaire: string | null; prenom_auteur: string; cree_le: string };
+// exemple : avis d'exemple entre profils d'exemple (migration du site vivant), toujours affiché avec la pastille
+export type AvisPublic = { note: number; commentaire: string | null; prenom_auteur: string; cree_le: string; exemple?: boolean };
+
+// Un profil d'exemple n'a reçu que des avis d'exemple (ils ne viennent que d'autres profils d'exemple)
+export function profilDExemple(avis: AvisPublic[]): boolean {
+  return avis.some((a) => a.exemple);
+}
 
 export function validerAvis(note: unknown, commentaire: unknown): { note: number; commentaire: string | null; erreur?: string } {
   const n = Number(note);

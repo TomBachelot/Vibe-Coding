@@ -97,7 +97,7 @@ Relis cette fiche avant chaque demande. Obligatoires aussi : ma méthode de rép
 
 **Avis**
 - Je ne peux noter que l'autre personne d'une demande acceptée, une seule fois, de 1 à 5, avec 300 car. max.
-- Je ne peux ni me noter, ni modifier l'avis d'un autre. Aucun avis n'est jamais créé par un script.
+- Je ne peux ni me noter, ni modifier l'avis d'un autre. Aucun avis n'est jamais créé par un script, sauf (17/12, à ta demande) les avis « Exemple » entre profils d'exemple et ceux de Sam et Léa (comptes de démo) : tous effacés au lot J1.
 
 **Modération**
 - Un compte connecté peut signaler une annonce une seule fois, avec un motif de la liste.
@@ -201,7 +201,7 @@ Chaque lot est découpé en morceaux (A1, A2…), qui servent de liste de contr�
 - I4 Démo répétée 3 fois en ligne, code gelé la veille.
 
 **Lot J (après le module) : ouverture**
-- J1 Suppression de toutes les annonces, comptes et avis d'exemple.
+- J1 Suppression de toutes les annonces, comptes et avis d'exemple, et des avis échangés par Sam et Léa (comptes de démo).
 - J2 Ouverture au campus.
 
 En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On ne rogne jamais sur les règles d'or ni sur les failles.
@@ -211,7 +211,7 @@ En cas de manque de temps, on retire dans cet ordre : avis, photos, palier 3. On
 - Jamais de clé ou de secret dans le code : la clé Brevo vit côté serveur (variables Vercel ou réglages Supabase), sans préfixe `NEXT_PUBLIC_`. La clé `service_role` n'est jamais utilisée par l'appli.
 - Jamais de modification directe de la base : chaque changement est un fichier dans `supabase/migrations/`, sauvegardé sur `main`. Réglages Auth, SMTP, Storage, tâches planifiées et visibilité du dépôt : demandés à part.
 - Jamais de coordonnées dans les annonces, les photos, le profil public ou ce qui est envoyé à l'IA ; jamais de protection seulement à l'écran.
-- Jamais de contenu d'exemple sans l'étiquette « Exemple » ; jamais de faux avis.
+- Jamais de contenu d'exemple sans l'étiquette « Exemple » ; jamais de faux avis (sauf les avis de présentation du 17/12, voir Avis, effacés au lot J1).
 - Jamais de nouvelle dépendance sans me le demander, sauf les bibliothèques d'animation, de 3D et d'interface (ajoutées librement, annoncées, chargées à part).
 
 ## Démo (3 min, sur l'appli en ligne, en direct)

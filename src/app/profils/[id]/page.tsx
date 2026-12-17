@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import CadreAppli from "../../../components/CadreAppli";
 import ObjetUnivers from "../../../components/ObjetUnivers";
-import { LIBELLES_NOTE, moyenne, NOTES, type AvisPublic } from "../../../lib/avis";
+import { LIBELLES_NOTE, moyenne, NOTES, profilDExemple, type AvisPublic } from "../../../lib/avis";
 import { lireSession } from "../../../lib/session";
 import { creerClientServeur } from "../../../lib/supabase/serveur";
 import { ilYa } from "../../../lib/temps";
@@ -84,6 +84,7 @@ async function ProfilPublic({ params }: Props) {
   const { profil, avis } = lecture;
   const m = moyenne(avis);
   const moi = session?.id === id;
+  const exemple = profilDExemple(avis);
 
   return (
     <article className="profil-public apparition">
@@ -93,6 +94,7 @@ async function ProfilPublic({ params }: Props) {
         </span>
         <div className="flex min-w-0 flex-col gap-2">
           <h1 className="titre-annonce profil-public-nom">{profil.prenom}</h1>
+          {exemple ? <span className="pastille-exemple self-start">Profil d’exemple</span> : null}
           <p className="text-sur-feuille-doux">
             {moi ? "Ton profil public, tel que les autres élèves le voient." : "Élève de l’ESP"} · sur Trokéo depuis {mois.format(new Date(profil.cree_le))}
           </p>
@@ -138,6 +140,7 @@ async function ProfilPublic({ params }: Props) {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Etoiles note={a.note} />
                   <span className="text-[14px] font-semibold">{LIBELLES_NOTE[a.note]}</span>
+                  {a.exemple ? <span className="pastille-exemple">Exemple</span> : null}
                 </div>
                 {a.commentaire ? <p className="carte-avis-texte">« {a.commentaire} »</p> : null}
                 <p className="text-[14px] text-sur-feuille-doux">
