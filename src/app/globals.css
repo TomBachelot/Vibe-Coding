@@ -9516,3 +9516,37 @@
   }
 }
 
+
+/* Remplissage du 17/12 : sur téléphone, un long titre dans Mon profil (« Mes annonces ») se réduisait à un mot par
+   ligne et élargissait l'écran. La grille ne s'élargit plus ; sur téléphone, le titre prend toute la place à côté
+   de l'objet et les pastilles passent dessous. */
+@layer components {
+  @media (max-width: 63.99rem) {
+    .grille-profil {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .ligne-demande > .titre-ligne {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 29.99rem) {
+    .carte-profil .ligne-demande {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 8px 14px;
+      align-items: center;
+    }
+
+    .carte-profil .ligne-demande > .ligne-annonce-objet {
+      grid-row: span 2;
+    }
+
+    .carte-profil .ligne-demande > .pastille-statut,
+    .carte-profil .ligne-demande > .pastille-exemple {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+}

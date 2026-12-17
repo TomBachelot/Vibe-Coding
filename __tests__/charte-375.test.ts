@@ -16,4 +16,10 @@ describe("rien n'élargit l'écran à 375 px", () => {
     expect(css).toMatch(/\.onglets\s*\{\s*max-width:\s*100%;\s*overflow-x:\s*auto;/);
     expect(css).toMatch(/\.onglet:focus-visible\s*\{\s*outline-offset:\s*-3px;/);
   });
+
+  test("Mon profil : la grille et les lignes d'annonce restent dans l'écran, même avec un long titre", () => {
+    expect(css).toMatch(/@media \(max-width: 63\.99rem\)\s*\{\s*\.grille-profil\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\);/);
+    expect(css).toMatch(/\.ligne-demande > \.titre-ligne\s*\{\s*overflow-wrap:\s*anywhere;/);
+    expect(css).toMatch(/\.carte-profil \.ligne-demande\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*auto minmax\(0, 1fr\);/);
+  });
 });
