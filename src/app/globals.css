@@ -9474,3 +9474,45 @@
     }
   }
 }
+
+/* Check-up en ligne (17/12) : à 375 px, connecté, deux pages élargissaient l'écran du téléphone (392 à 404 px).
+   - Publier : l'étape entre en glissant de 48 px depuis la droite ; la feuille de la page contient ce glissement
+     (sa marge intérieure garde les anneaux de focus visibles).
+   - Mes demandes : avec les nombres et les points « nouveau », les trois onglets dépassaient la feuille. Sur
+     téléphone, ils se resserrent ; s'il manque encore de la place, ils défilent seuls, jamais la page. */
+@layer components {
+  .feuille-appli:has(.parcours) {
+    overflow-x: clip;
+  }
+
+  .onglets {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .onglets::-webkit-scrollbar {
+    display: none;
+  }
+
+  .onglet {
+    flex: none;
+  }
+
+  .onglet:focus-visible {
+    outline-offset: -3px;
+  }
+
+  @media (max-width: 29.99rem) {
+    .onglets {
+      gap: 2px;
+    }
+
+    .onglet {
+      gap: 6px;
+      padding: 0 12px;
+      font-size: 15px;
+    }
+  }
+}
+
