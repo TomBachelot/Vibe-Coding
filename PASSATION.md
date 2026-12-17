@@ -18,6 +18,11 @@ Fichier à lire en premier dans une nouvelle conversation, avec `CLAUDE.md` (fic
 - **Reste du lot I, avec l'accord de Tom :** ouvrir les deux comptes de démo en production (Tom les crée lui-même, ou donne son accord), puis rejouer la démo 3 fois en ligne (script ci-dessous). Dépôt laissé privé (I2 : « dépôt rendu public » attend son accord).
 - **Lot J (après le module) :** rien de fait, seulement la liste au § 7.
 - **Tout attend la validation de Tom en une fois** (checklist de fin de passe, dans la conversation du 13/12).
+- **Checklist vérifiée en ligne le 17/12 avec les comptes de démo** (JOURNAL, entrée 78) : `<script>`, emojis et accents, doublon refusé, faux .jpg et image de 3 Mo refusés, GPS retiré de la photo, CV de 3 Mo analysé, téléphone `12345` refusé et `+33` accepté. Tout ce qui a été créé a été retiré.
+- **Reste pour Tom, impossible ou interdit côté Claude :**
+  - Safari sur iPhone (pas de WebKit ici), partage de connexion du téléphone ;
+  - laisser un avis à la main (aucun avis par script) ;
+  - signalement par 3 comptes différents et « Supprimer mon compte » en ligne (il faudrait d'autres comptes réels, non autorisés) : prouvés dans la base de test.
 
 ### Script de la démo (3 min, `CLAUDE.md`)
 1. Sam (compte 1, téléphone) : Mon profil → Compétences → « Analyser mon CV » (un PDF avec « photographie ») → Valider.

@@ -1021,3 +1021,14 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - Aucune erreur JavaScript.
 - **Badge corrigé :** pendant les répétitions, le badge restait à 1 sur la page qui venait de marquer la demande, l'invitation ou le message comme vu. Il ne s'éteignait qu'à la page suivante, car il est calculé dans l'en-tête en même temps que la page. Désormais, la page actualise l'affichage (`refresh()` de Next 16) seulement dans ce cas. Vérifié en ligne : le badge passe à 0 à l'ouverture de l'invitation, de la demande reçue, de la demande acceptée et pendant la conversation.
 - **Vérifié :** 1 358 tests, lint, types et build ; une 4e passe en ligne, sans le CV (limite de 5 analyses par jour atteinte), pour le badge.
+
+### 78. Checklist vérifiée en ligne avec les comptes de démo (17/12, « Fini tout »)
+- **Saisies bizarres :** une annonce titrée `<script>alert(1)</script> Portraits 📸` s'affiche comme du texte, sans aucune alerte. Emojis et accents (`🎉`, `àéèçù ôï`) sont intacts après rechargement.
+- **Doublon (F-03) :** la même annonce publiée une 2e fois est refusée avec le message prévu.
+- **Photos :**
+  - un PDF renommé en .jpg est refusé par le serveur (« Ce fichier n'est pas une photo JPEG, PNG ou WebP. ») ;
+  - une image de 3 Mo est refusée avant l'envoi ;
+  - une photo de téléphone avec position GPS est acceptée. La photo servie en ligne n'a plus ni GPS, ni marque, ni modèle d'appareil, et garde son orientation.
+- **CV de 3 Mo (F-08) :** analysé en ligne, 9 compétences, aucune erreur.
+- **Téléphone :** `12345` refusé, `+33 6 12 34 56 78` accepté, puis retiré.
+- **Ménage :** l'annonce de test et sa photo sont supprimées, le téléphone de Sam est vidé. Rien d'autre n'a été écrit.
