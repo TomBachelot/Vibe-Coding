@@ -1032,3 +1032,18 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 - **CV de 3 Mo (F-08) :** analysé en ligne, 9 compétences, aucune erreur.
 - **Téléphone :** `12345` refusé, `+33 6 12 34 56 78` accepté, puis retiré.
 - **Ménage :** l'annonce de test et sa photo sont supprimées, le téléphone de Sam est vidé. Rien d'autre n'a été écrit.
+
+### 79. Check-up complet (17/12)
+- **Code :** 1 362 tests, lint, types et build. `npm audit` signalait 5 failles dans des sous-dépendances : 2 critiques et 1 moyenne dans les outils de développement (vite, cross-spawn, semver), plus minimatch et le semver de sharp. Elles sont corrigées sans changer de version majeure ni ajouter de dépendance. Il reste 0 faille.
+- **Base en ligne :**
+  - conseiller de sécurité de Supabase : rien de nouveau. Les fonctions signalées sont toutes voulues, et la protection des mots de passe fuités reste un réglage payant à décider par Tom ;
+  - conseiller de performance : deux clés étrangères sans index (`avis.auteur`, `invitations.auteur`), utiles quand on supprime un compte. La migration `20261218120000_index_auteurs.sql` ajoute seulement ces deux index, et elle est appliquée en ligne.
+- **Mise en ligne :** les deux seules erreurs serveur de la semaine datent du 12/12. Elles sont corrigées depuis le 13/12. En-têtes de sécurité en place, aucune clé dans le JavaScript du site, appel quotidien de Supabase configuré.
+- **Toutes les pages en ligne :** 168 mesures :
+  - 13 pages en visiteur et 15 pages connecté (Léa sur ordinateur, Sam sur téléphone et à 375 px), de jour et de nuit ;
+  - aucune erreur JavaScript, aucune alerte d'accessibilité (contraste, libellés, repères), aucun débordement visible ;
+  - les seules pages en 404 sont la page inconnue, voulue.
+- **Défaut trouvé et corrigé :** connecté, à 375 px, deux pages élargissaient l'écran du téléphone à 392-404 px :
+  - Publier, à cause de l'entrée en glissement de l'étape ;
+  - Mes demandes, dont les trois onglets avec leurs nombres faisaient 372 px pour 335 px disponibles.
+  - La feuille contient maintenant le glissement, et les onglets se resserrent sur téléphone. S'il manque encore de la place, ils défilent seuls, jamais la page.

@@ -135,7 +135,7 @@ Détail complet dans `JOURNAL.md`, entrées 48 à 69.
 ### Nouveau conteneur
 - `npm ci` avant tout.
 - `npx tsc --noEmit` a besoin des types générés par le build (`LayoutProps`).
-- Tests : `npx vitest run` (93 fichiers, 1 358 tests au 13/12). Lint : `npm run lint`.
+- Tests : `npx vitest run` (95 fichiers, 1 362 tests au 17/12). Lint : `npm run lint`.
 - Construction locale, toujours après `rm -rf ./.next` :
 
 ```bash
