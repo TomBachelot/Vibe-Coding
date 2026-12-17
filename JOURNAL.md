@@ -1063,5 +1063,5 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
 ### 81. Le dépôt prêt à devenir public (17/12, I2, accord de Tom)
 - **Historique relu :** 157 commits, toutes les branches. Aucune clé (`sk-ant`, `service_role`, Brevo, `sb_secret`, GitHub, AWS, Vercel) : ces mots n'apparaissent que dans les règles et le test qui les interdisent. Aucun fichier `.env`, aucun vrai mot de passe, aucune vraie adresse d'élève.
 - **Adresse personnelle retirée :** les 2 premiers commits portaient l'adresse personnelle de Tom. L'historique est réécrit avec son adresse anonyme GitHub, puis envoyé de force sur `main`. Les fichiers sont identiques au bit près, et la mise en ligne Vercel est repassée sans erreur.
-- **Reste à Tom :** passer le dépôt en public dans les réglages GitHub (refusé à Claude), et demander au support GitHub d'effacer les 2 anciens commits, encore joignables par leur identifiant exact.
+- **Dépôt public :** Tom l'a rendu public dans les réglages GitHub (refusé à Claude), vérifié sans compte. Il a demandé au support GitHub d'effacer les 2 anciens commits, encore joignables par leur identifiant exact en attendant.
 
