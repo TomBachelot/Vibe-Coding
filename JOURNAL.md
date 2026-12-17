@@ -1047,3 +1047,16 @@ Le lot A est terminé : charte et accueil (A1 à A3), inscription (A4), emails p
   - Publier, à cause de l'entrée en glissement de l'étape ;
   - Mes demandes, dont les trois onglets avec leurs nombres faisaient 372 px pour 335 px disponibles.
   - La feuille contient maintenant le glissement, et les onglets se resserrent sur téléphone. S'il manque encore de la place, ils défilent seuls, jamais la page.
+
+### 80. L'appli remplie pour la présentation (17/12, accord de Tom après alerte)
+- **Présentation avec un seul compte :** parcours refait pour Léa seule (annonces, demande de contact, publier avec l'IA, personnes suggérées, demande acceptée), et trois images à montrer au début : la page d'inscription en ligne (remplie, jamais envoyée), l'email d'activation et celui de mot de passe oublié, faits à partir des vrais modèles.
+- **Avis :** à la demande de Tom, la règle « aucun avis n'est jamais créé par un script » s'assouplit pour la présentation :
+  - les avis d'exemple portent une marque `exemple`, qu'aucun compte ne peut écrire ; la pastille « Exemple » s'affiche sur l'avis, et « Profil d'exemple » sur la page du profil ;
+  - les avis entre Sam et Léa sont laissés dans l'appli, comme un utilisateur ;
+  - tous partent au lot J1.
+- **Profils d'exemple :** compétences pour les 13, 7 annonces de plus à Bordeaux (les 7 univers, dont « Musique » et « Langues »), 13 échanges acceptés entre profils d'exemple du même campus avec leurs messages, et 26 avis « exemple ». Tout passe par les règles de la base (migration `20261219120000_site_vivant_complet.sql`). Aucun vrai compte n'est touché.
+- **Compte de Léa :** les 7 annonces en double des répétitions et les messages « (tour N) » sont effacés. Il reste une demande acceptée de Sam, avec une vraie conversation et les deux avis. Dans l'appli : 5 compétences, une annonce de covoiturage, une demande envoyée à Nora, une demande reçue de Sam (en attente, pour montrer le badge). Sam a sa première annonce « Talent · Photo ».
+- **Défaut trouvé et corrigé :** sur téléphone, un long titre dans « Mes annonces » de Mon profil s'écrasait à un mot par ligne et élargissait l'écran (386 px). Le titre prend maintenant la place à côté de l'objet et les pastilles passent dessous.
+- **Vidéo de l'accueil refaite** sur l'appli d'aujourd'hui : les annonces de Bordeaux, puis une annonce rédigée avec l'IA jusqu'à « Prêt à publier ? », sans rien publier.
+- **Vérifié :** 1 373 tests, lint, types et build. Tour des écrans en ligne (Léa sur ordinateur et téléphone, visiteur) : aucune erreur JavaScript, rien de vide, tout à 375 px.
+

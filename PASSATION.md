@@ -135,7 +135,7 @@ Détail complet dans `JOURNAL.md`, entrées 48 à 69.
 ### Nouveau conteneur
 - `npm ci` avant tout.
 - `npx tsc --noEmit` a besoin des types générés par le build (`LayoutProps`).
-- Tests : `npx vitest run` (95 fichiers, 1 362 tests au 17/12). Lint : `npm run lint`.
+- Tests : `npx vitest run` (96 fichiers, 1 373 tests au 17/12). Lint : `npm run lint`.
 - Construction locale, toujours après `rm -rf ./.next` :
 
 ```bash
@@ -162,9 +162,10 @@ NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321 NEXT_PUBLIC_SUPABASE_PUBLISHABLE
 
 1. **Validation de Tom** sur la checklist de fin de passe (13/12). Les écrans changés pendant la passe (Publier à plat, Mes demandes, une demande, Mon profil, profil public, pages d'erreur) attendent son avis sur captures ou en ligne.
 2. **Attaques anonymes en ligne : faites le 13/12, avec l'accord de Tom, toutes bloquées** (voir JOURNAL, entrée 76). F-03 et les attaques connectées restent dans la checklist.
-3. **Démo :** comptes de démo ouverts et démo répétée 3 fois en ligne le 13/12 (§ 2). Reste à Tom : tester le partage de connexion du téléphone et laisser un avis à la main.
+3. **Démo :** comptes de démo ouverts et démo répétée 3 fois en ligne le 13/12 (§ 2). Le 17/12, présentation avec le seul compte de Léa (parcours et images de l'inscription et des emails hors dépôt) ; site rempli (JOURNAL, entrée 80) : avis de Léa et Sam laissés dans l'appli, à la demande de Tom ; le wifi suffit (pas de partage de connexion).
 4. **Lot J (après le module), à faire seulement quand Tom le demandera :**
-   - migration de ménage : supprimer les 24 annonces « exemple » (`delete from public.annonces where exemple`) et les 13 comptes simulés (`delete from auth.users where raw_app_meta_data ->> 'exemple' = 'true'`), qui emportent leurs profils, demandes, invitations, messages, avis et photos (alerte à afficher : suppression de données en production) ;
+   - migration de ménage : supprimer les 32 annonces « exemple » (dont celle de Tom, marquée exemple) (`delete from public.annonces where exemple`) et les 13 comptes simulés (`delete from auth.users where raw_app_meta_data ->> 'exemple' = 'true'`), qui emportent leurs profils, demandes, invitations, messages, avis « exemple » et photos ; supprimer aussi les 2 avis échangés par Sam et Léa (comptes de démo), ou les deux comptes de démo eux-mêmes (alerte à afficher : suppression de données en production) ;
+   - retirer ensuite la colonne `avis.exemple` et sa pastille, et remettre la règle « aucun avis n'est jamais créé par un script » (test `migration-avis`) ;
    - retirer ensuite le code devenu inutile : étiquette « Exemple », filtre des comptes d'exemple dans les suggestions et le choix du modérateur, `src/lib/exemples.ts`, tests associés ;
    - désigner le modérateur pour de bon si ce n'est plus le 1er compte réel ;
    - réglages hors code, demandés à Tom : protection des mots de passe fuités (offre payante de Supabase), limites d'envoi de Brevo pour plus d'inscriptions, éventuel domaine ;
